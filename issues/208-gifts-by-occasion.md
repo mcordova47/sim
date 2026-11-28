@@ -67,7 +67,10 @@ decisions:
       - "keep them as they are"
       - "retire them too: those three items come only from the pool and the occasions"
     recommendation: "keep them as they are"
-    status: open
+    status: answered
+    answer: "keep them as they are"
+    by: marc
+    on: 2026-11-28
   - id: d6
     who: marc
     q: "Old saves: retire the day-based gift checkpoints (days 1 to 108) for everyone, so their items come only from the occasions and the pool (nothing owned is lost)?"

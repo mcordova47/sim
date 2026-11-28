@@ -81,7 +81,10 @@ decisions:
       - "name the month in the line (a real month name, no holiday)"
       - "invented names for each box (say which)"
     recommendation: "plain: a short unnamed line, nothing about the month"
-    status: open
+    status: answered
+    answer: "the plain boxes read as a package from someone: mom, brother, sister, a friend, a partner (a generic relation, no names); the sender changes from box to box"
+    by: marc
+    on: 2026-11-28
   - id: d8
     who: marc
     q: "Day zero is the birthday, in April. Which date (it is never shown in the game; it only sets the day numbers)?"

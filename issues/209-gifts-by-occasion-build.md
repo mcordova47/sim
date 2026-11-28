@@ -16,7 +16,10 @@ decisions:
       - "one page, as built"
       - "two pages"
     recommendation: "one page, as built"
-    status: open
+    status: answered
+    answer: "one page, as built"
+    by: planner
+    on: 2026-11-28
 ---
 
 ## Goal

@@ -11,7 +11,7 @@ changelog: none
 needs:
   - who: marc
     kind: decide
-    why: "Six open decisions (d1 to d6), each with a recommended default; answer in order."
+    why: "Five open decisions (d7, d4, d5, d6, d8) after the redesign, each with a recommended default; answer in that order."
     since: 2026-11-28
 decisions:
   - id: d1
@@ -51,28 +51,44 @@ decisions:
     on: 2026-11-28
   - id: d4
     who: marc
-    q: "How many gifts does an occasion bring?"
+    q: "How many gifts does an occasion bring (twelve a year, about one every 30 game days, one every 4.5 to 6 hours of play)?"
     options:
-      - "birthday 2 items, the others 1"
-      - "birthday 3 items, the others 2"
-      - "one item each"
-    recommendation: "birthday 2 items, the others 1"
+      - "one item each, twelve a year"
+      - "the birthday two items, the others one, thirteen a year"
+    recommendation: "one item each, twelve a year"
     status: open
   - id: d5
     who: marc
-    q: "The three achievement gifts (Green Thumb, Desk Job, Record Keeper) are small acknowledgements, not on a schedule. Keep them as they are?"
+    q: "The three achievement gifts (Green Thumb, Desk Job, Record Keeper) are small acknowledgements, not on a schedule. Keep them, or let them go to the pool and the occasion lists?"
     options:
       - "keep them as they are"
-      - "fold them into the occasions"
+      - "retire them too: those three items come only from the pool and the occasions"
     recommendation: "keep them as they are"
     status: open
   - id: d6
     who: marc
-    q: "Old saves: retire the day-based gift checkpoints for everyone, so a save that has not reached day 33 yet gets those items from occasions (slower, nothing lost)?"
+    q: "Old saves: retire the day-based gift checkpoints (days 1 to 108) for everyone, so their items come only from the occasions and the pool (nothing owned is lost)?"
     options:
       - "yes, retire them for everyone"
       - "no, keep the old days running for saves that already started"
     recommendation: "yes, retire them for everyone"
+    status: open
+  - id: d7
+    who: marc
+    q: "The seven months without a sky day or the birthday (May, July, August, October, November, January, February) each bring a plain box on the 20th. Name them, or keep them plain?"
+    options:
+      - "plain: a short unnamed line, nothing about the month"
+      - "name the month in the line (a real month name, no holiday)"
+      - "invented names for each box (say which)"
+    recommendation: "plain: a short unnamed line, nothing about the month"
+    status: open
+  - id: d8
+    who: marc
+    q: "Day zero is the birthday, in April. Which date (it is never shown in the game; it only sets the day numbers)?"
+    options:
+      - "12 April"
+      - "another April date (say which)"
+    recommendation: "12 April"
     status: open
 ---
 

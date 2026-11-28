@@ -22,7 +22,10 @@ decisions:
       - "four: drop First Warm Day"
       - "other names (say which)"
     recommendation: "five: birthday, First Snow, Friend's Visit, Move-In Anniversary, First Warm Day"
-    status: open
+    status: answered
+    answer: "the two solstices, the two equinoxes and your birthday (day zero); random encounters unchanged, gifts very rare: about five per 365-day year"
+    by: marc
+    on: 2026-11-28
   - id: d2
     who: marc
     q: "Should any real holiday be an occasion, by name?"

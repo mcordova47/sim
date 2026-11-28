@@ -19,7 +19,10 @@ decisions:
       - "earlier in the ladder, next to the other plants"
       - "all four normal"
     recommendation: "succulent easy, cactus easy, moss normal, bonsai hard, in that order, after the alebrijes"
-    status: open
+    status: answered
+    answer: "succulent easy, cactus easy, moss normal, bonsai hard, in that order, after the alebrijes"
+    by: planner
+    on: 2026-11-28
 kind: build
 changelog: "Four small plants (moss, a succulent, a cactus and a bonsai) can sit in the bookshelf's bowl."
 ---

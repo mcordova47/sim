@@ -17,6 +17,7 @@ needs:
     why: "Pick which sleepers and howlers to polish (for example 'S3A and H3A'); open ~/Dev/repos/mcordova47/sim-worktrees/202-alebrije-sleepers and run npm run tools -- options."
     since: 2026-11-28
 changelog: none
+needs: [{who: marc, kind: try, why: "Browse the round 2 drafts: cd ~/Dev/repos/mcordova47/sim-worktrees/202-alebrije-sleepers && npm run tools -- options (group Alebrije drafts, round 2); pick which to polish (for example 'S3A and H3A'); 'looks great' merges the page", since: 2026-11-28}]
 ---
 
 ## Goal

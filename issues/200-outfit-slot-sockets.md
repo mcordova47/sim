@@ -8,6 +8,7 @@ depends_on: ["199"]
 summary: "A small round socket beside each outfit slot: an empty ring, or an orb in the equipped outfit's main colour; ticks when worn."
 kind: build
 changelog: "The OUTFITS page shows a small socket for each slot, filled with the colour of the outfit in it."
+needs: [{who: marc, kind: try, why: "Look at the round sockets on the OUTFITS page (dark colours: peacoat, jacket): cd ~/Dev/repos/mcordova47/sim-worktrees/200-outfit-sockets && npm run dev, open with ?own=outfit-casual-hoodie,outfit-casual-cardigan,outfit-pajamas-striped,outfit-pajamas-robe,outfit-out-peacoat,outfit-out-jacket-scarf, press L then F (add &touch=1 for touch)", since: 2026-11-28}]
 ---
 
 ## Goal

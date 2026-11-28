@@ -67,7 +67,7 @@ decisions:
       - "recolour the existing four only"
     recommendation: "show colour and pattern swatches on the sofa forms to choose from (teal as an accent such as cushions or trim), recolour the daybed and the throw, and add an old analyst-style couch (a long reclined couch with a raised head end)"
     status: open
-needs: [{who: marc, kind: try, why: "Browse the 16 furniture candidates: cd ~/Dev/repos/mcordova47/sim-worktrees/192-furniture-pieces && npm run tools -- options (open groups); pick per piece (the agent recommends nightstand A, B, D; desk all four; sofa A, B, D; bookshelf A, B, D) or say 'go with your recommendations'; also whether THINGS stays at two pages", since: 2026-11-27}]
+needs: []
 ---
 
 ## Goal

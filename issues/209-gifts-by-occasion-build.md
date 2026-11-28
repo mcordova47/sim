@@ -2,7 +2,7 @@
 id: "209"
 title: "Build gifts by occasion: twelve a year"
 short: "Build gifts by occasion"
-status: done
+status: review
 owner: marc + claude
 depends_on: ["208"]
 summary: "Replace the day-by-day gift checkpoints with twelve occasions a year, starting with a birthday on day zero."
@@ -59,3 +59,8 @@ Build the design Marc approved in issue 208 (docs/gifts-by-occasion-design.md; e
   - Criteria: stages A to D in the diff, one commit per stage: pass. Section 9 old-save behaviour: pass. Dev frames and first-run timing: can't verify (did not drive Chrome; the author's frames are not re-checked, only the logic behind `?days=` is covered by the withdraw rule and tests). No month/date/year or calendar: pass for code and docs. Lines drafted and in `docs/text-review.md`, nothing assumes a mom or partner beyond the plain line: pass. Reviewer's own checks: done.
   - Minor, not blocking: `waitingFrom` entries for waiting ids dropped by `load()` stay in memory until the next `open()` (never saved). Open decision d1 (one page or two for the birthday line) stays with Marc and does not block.
   - Still unverified (kept in the list above): how the pacing feels; the deadpan wording in a long session; phone-width and touch for the birthday line. PLAN.md table needs updating by the planner.
+- 2026-11-29 (claude): Marc tried it: at `?days=365` he got "A PACKAGE FROM YOUR BROTHER", and nothing said what the occasion was.
+  - Cause: the dev jump `?days=N` ADDED N days to the clock. On a save that already had progress (or after a reload, which added another N) it landed on some later day, so the latest reached occasion was a plain box of year 1 or 2 (a brother box is a running box count of 1 mod 5), not the birthday. Also the occasion ids fired on the first visit stayed in the save, so a second visit to the same day gave nothing for it. The occasion code itself (id, line, sender) was right: the new test `decor-dev-days.test.ts` failed first with the day at 203.8 for `?days=37` on a save at day 166.
+  - Fix: `skipDaysFromSearch` (`decor-dev.ts`, dev server only) now goes TO game day N, forgets fired occasion ids and any unarrived occasion box, then plays the last hour, so each `?days=N` visit gives the box of day N every time, on a fresh or a progressed save. A player who already owns every item on that occasion's list gets nothing and no line (quiet, as designed); that is what a very progressed save will see.
+  - Lines now name the occasion every time: THE LONGEST DAY OF THE YEAR. SOMEONE SENT SOMETHING LIGHT. / THE LONGEST NIGHT OF THE YEAR. SOMEONE SENT A LIGHT. / DAY AND NIGHT ARE EQUAL LENGTH TODAY. SOMEONE SENT A PLANT. (spring) / DAY AND NIGHT ARE EQUAL LENGTH AGAIN. SOMEONE SENT SOMETHING WARM. (autumn); the birthday lines name the birthday. Test added that the birthday and the four sky days always have such a line. The seven plain boxes are unchanged. `docs/text-review.md` updated.
+  - Checks: `npm test` and `tsc` pass; frames re-taken in headless Chrome in fresh profiles for `?days=0` (no param), 37, 69, 98, 162, 252, 341 and 365 (each showed the line above, or for 98 and 37 the sender line then OPENED: FRENCH PRESS), and in one profile with progress visited in turn at 69, 365 and 365 again (each time THE LONGEST DAY OF THE YEAR. ..., then IT IS YOUR BIRTHDAY AGAIN. THERE IS A BOX. twice).

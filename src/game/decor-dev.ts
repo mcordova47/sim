@@ -32,20 +32,24 @@ export function deliverFromSearch(deliveries: Deliveries, search: string): strin
   return queued;
 }
 
-// Dev shortcut (issue 043 stage A): `?days=N` moves the delivery clock on by N game
-// days at once, so the occasion reached (`?days=37`, `69`, `365`) fires without playing for
+// Dev shortcut (issue 043 stage A): `?days=N` moves the delivery clock to game day N
+// at once, so the occasion reached (`?days=37`, `69`, `365`) fires without playing for
 // minutes: each gift arrives 2 game hours later (about a minute of play). Dev
 // server only (main.ts). Returns the hours skipped.
 export function skipDaysFromSearch(deliveries: Deliveries, search: string): number {
   const n = Number(new URLSearchParams(search).get("days"));
   if (!Number.isFinite(n) || n <= 0) return 0;
   const hours = Math.min(n, 400) * 24;
-  // A box an occasion queued but that has not arrived (the birthday, queued when the game loaded) is dropped first,
-  // so the jump gives the box of the day you jumped to and not the birthday as well (issue 209).
+  // Goes TO game day N (it used to add N days, so a save with progress, or a reload, landed on another day).
+  // The occasion ids fired so far and any box an occasion has queued are forgotten first, so the jump gives the
+  // box of the day you asked for, every time (issue 209).
   const now = deliveries.toJSON();
+  now.hours = Math.max(hours - 1, 0);
   now.pending = now.pending.filter((p) => p.occasion === undefined);
+  now.fired = now.fired.filter((id) => !id.startsWith("occasion-"));
   deliveries.load(now);
-  deliveries.advance(hours);
+  // The last hour is played, so the day starts and the clock moves as in play.
+  deliveries.advance(1);
   return hours;
 }
 

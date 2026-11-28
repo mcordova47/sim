@@ -82,8 +82,12 @@ describe("the lines", () => {
   it("sky days and the birthday have their line; the second birthday is different", () => {
     expect(occasionLine("occasion-birthday-0")).toMatch(/^IT IS YOUR BIRTHDAY\. /);
     expect(occasionLine("occasion-birthday-1")).toBe("IT IS YOUR BIRTHDAY AGAIN. THERE IS A BOX.");
-    expect(occasionLine("occasion-summer-solstice-0")).toBe("THE LONGEST DAY. SOMEONE SENT SOMETHING LIGHT.");
-    expect(occasionLine("occasion-summer-solstice-3")).toBe("THE LONGEST DAY. SOMEONE SENT SOMETHING LIGHT.");
+    expect(occasionLine("occasion-summer-solstice-0")).toBe("THE LONGEST DAY OF THE YEAR. SOMEONE SENT SOMETHING LIGHT.");
+    expect(occasionLine("occasion-summer-solstice-3")).toBe("THE LONGEST DAY OF THE YEAR. SOMEONE SENT SOMETHING LIGHT.");
+  });
+  it("the birthday and each of the four sky days always have a line that names the occasion", () => {
+    const want: Record<string, RegExp> = { birthday: /BIRTHDAY/, "summer-solstice": /LONGEST DAY/, "winter-solstice": /LONGEST NIGHT/, "spring-equinox": /EQUAL/, "autumn-equinox": /EQUAL/ };
+    for (const [id, re] of Object.entries(want)) for (const y of [0, 1, 7]) expect(occasionLine(`occasion-${id}-${y}`), `${id} ${y}`).toMatch(re);
   });
   it("plain boxes go mom, brother, sister, friend, partner by the running count over years", () => {
     const seq: string[] = [];

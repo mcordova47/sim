@@ -27,16 +27,16 @@ export interface Occasion {
 export const OCCASIONS: readonly Occasion[] = [
   { id: "birthday", day: 0, count: 1, list: "birthday", line: "IT IS YOUR BIRTHDAY. NOBODY MADE A BIG DEAL OF IT. THERE WAS A BOX, THOUGH.", lineAgain: "IT IS YOUR BIRTHDAY AGAIN. THERE IS A BOX." },
   { id: "box-1", day: 37, count: 1, list: "monthly", box: 1 },
-  { id: "summer-solstice", day: 69, count: 1, list: "summer", line: "THE LONGEST DAY. SOMEONE SENT SOMETHING LIGHT." },
+  { id: "summer-solstice", day: 69, count: 1, list: "summer", line: "THE LONGEST DAY OF THE YEAR. SOMEONE SENT SOMETHING LIGHT." },
   { id: "box-2", day: 98, count: 1, list: "monthly", box: 2 },
   { id: "box-3", day: 129, count: 1, list: "monthly", box: 3 },
-  { id: "autumn-equinox", day: 162, count: 1, list: "autumn", line: "THE DAYS ARE GETTING SHORTER. SOMEONE SENT SOMETHING WARM." },
+  { id: "autumn-equinox", day: 162, count: 1, list: "autumn", line: "DAY AND NIGHT ARE EQUAL LENGTH AGAIN. SOMEONE SENT SOMETHING WARM." },
   { id: "box-4", day: 190, count: 1, list: "monthly", box: 4 },
   { id: "box-5", day: 221, count: 1, list: "monthly", box: 5 },
-  { id: "winter-solstice", day: 252, count: 1, list: "winter", line: "THE LONGEST NIGHT. SOMEONE SENT A LIGHT." },
+  { id: "winter-solstice", day: 252, count: 1, list: "winter", line: "THE LONGEST NIGHT OF THE YEAR. SOMEONE SENT A LIGHT." },
   { id: "box-6", day: 282, count: 1, list: "monthly", box: 6 },
   { id: "box-7", day: 313, count: 1, list: "monthly", box: 7 },
-  { id: "spring-equinox", day: 341, count: 1, list: "spring", line: "THE DAY AND THE NIGHT CAME OUT EVEN. SOMEONE SENT A PLANT." },
+  { id: "spring-equinox", day: 341, count: 1, list: "spring", line: "DAY AND NIGHT ARE EQUAL LENGTH TODAY. SOMEONE SENT A PLANT." },
 ];
 
 export const PLAIN_BOXES = OCCASIONS.filter((o) => o.box !== undefined).length;

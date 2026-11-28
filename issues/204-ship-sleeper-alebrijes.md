@@ -8,6 +8,7 @@ depends_on: ["203"]
 summary: "Turn the polished dragon cat, coil dragon, spiral snake and xolo wolf into trinket items."
 kind: build
 changelog: "Four more painted alebrijes (a dragon cat, a coil dragon, a snake and a howling wolf) can turn up as trinkets."
+needs: [{who: marc, kind: try, why: "Look at the four sleeper alebrijes as trinkets (dragon cat and xolo wolf small sprites are the weakest): cd ~/Dev/repos/mcordova47/sim-worktrees/204-ship-sleeper-alebrijes && npm run dev, open /?own=trinket-alebrije-dragon-cat,trinket-alebrije-coil-dragon,trinket-alebrije-spiral-snake,trinket-alebrije-xolo-wolf, at the desk Tab to Display trinket (E), then Tab to Examine (E)", since: 2026-11-28}]
 ---
 
 ## Goal

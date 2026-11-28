@@ -270,7 +270,7 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 201 | [Ship alebrijes](issues/201-ship-alebrijes.md) | marc + claude | done | 198 |
 | 202 | [Sleeping alebrijes](issues/202-alebrije-sleepers.md) | marc + claude | done | 201 |
 | 203 | [Polish sleepers and howler](issues/203-alebrije-picks-polish.md) | marc + claude | done | 202 |
-| 204 | [Ship sleeper alebrijes](issues/204-ship-sleeper-alebrijes.md) | marc + claude | todo | 203 |
+| 204 | [Ship sleeper alebrijes](issues/204-ship-sleeper-alebrijes.md) | marc + claude | done | 203 |
 <!-- issues:table:end -->
 
 ## Order of work

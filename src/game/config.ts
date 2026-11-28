@@ -231,7 +231,11 @@ export const ENCOUNTERS = {
   // the exit) comes, `escapeFade` at once for Escape. With reduced motion there is no music and no duck.
   music: {
     startFrame: 32,
-    gain: 0.35,
+    // The fight loop's bus level, the one number to move to make the fight music louder or quieter. Chosen
+    // by measurement (issue 207): at 0.35 it rendered about 8 dB under the records (RMS), because this
+    // loop is sparser than they are and the records' bus is at `SOUND.musicLevel`. 0.9 puts it level with
+    // them in RMS (`src/game/sound/loudness.test.ts` keeps it within 2 dB), peaking near -19 dBFS.
+    gain: 0.9,
     maxLoops: 4,
     loopFadeOut: 4,
     duckTo: 0,

@@ -460,6 +460,13 @@ Names and drafts of notes for the nine new alebrije trinkets (drafts: Marc write
 - FROG TURTLE: IT CARRIES A GARDEN. THE GARDEN IS NOT CONSULTED. -
 - ROOSTER LIZARD: IT SAW YOU. IT PRETENDED NOT TO. -
 
+## Four more alebrijes (issue 204)
+Names and drafts of notes for the four sleeper and howler alebrije trinkets (drafts: Marc writes his own favourites later). FROM: A PACKAGE. The prompt reads Examine dragon cat / coil dragon / spiral snake / xolo wolf. All names drop ALEBRIJE (it would not fit the Examine card). The three sleepers read as asleep, the wolf as howling.
+- DRAGON CAT: SHE SLEEPS CURLED AROUND HER TAIL TO KEEP THE FIRE IN. -
+- COIL DRAGON: ASLEEP IN THREE RINGS. HE HAS NEVER BEEN IN A HURRY, EVEN AWAKE. -
+- SPIRAL SNAKE: SHE FELL ASLEEP COILING. NOBODY HAS ASKED WHY SHE STARTED. -
+- XOLO WOLF: HOWLING AT THE MOON. THE MOON HAS NOT ONCE ANSWERED. -
+
 ## Four low plants for the bowl (issue 188)
 Names and drafts of notes for the four low plants (drafts: Marc writes his own favourites later). FROM: A PACKAGE. No gift day: they come through the plant shop's ads. Wired in `src/game/decor-data.ts` (`LOW_PLANT_ITEMS`). Marc to mark: keep / soften / rewrite.
 - MOSS POT: A GREEN HILL WITH ONE MUSHROOM. IT ASKS FOR NOTHING AND GETS IT. -

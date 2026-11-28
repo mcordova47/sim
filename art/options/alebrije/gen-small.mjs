@@ -89,6 +89,42 @@ export const SMALL = {
     ".fffffff",
     ".e.e.e.e",
   ],
+  // issue 204: curled asleep, a plum wing and a brick ridge on a teal back with butter stripes, the banded tail round the front
+  "dragon-cat": [
+    "j.jjj.b.",
+    ".jjjjjbb",
+    "gdgdgdgc",
+    "ggdgdgdd",
+    "kgggggdc",
+    ".ccdccd.",
+  ],
+  // three teal rings with cream belly bands, a small head with two brick horns on top, the tail tip out at the side
+  "coil-dragon": [
+    "b.b.....",
+    ".ggg....",
+    ".gdgdg..",
+    "aaaaaaag",
+    "gdgdgdgg",
+    "aaaaaaab",
+  ],
+  // a flat spiral from above: an orange and plum body round a plum head, a butter rattle tip
+  "spiral-snake": [
+    ".cjcjc..",
+    "c1jjjj1j",
+    "j1jkkj1c",
+    "c1jjjj1j",
+    ".cjcjcjd",
+    "..cjc...",
+  ],
+  // sitting in profile, muzzle straight up, a blush ear, a long thin tail to the left, brick paws
+  "xolo-wolf": [
+    "...kj...",
+    "....jj..",
+    "...jjj..",
+    "c.jjjjj.",
+    "cjjkjjj.",
+    "bjjjjjb.",
+  ],
 };
 
 const only = process.argv.slice(2);

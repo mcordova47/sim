@@ -26,7 +26,7 @@ describe("the nine new alebrijes", () => {
       expect(fresh.owns(id)).toBe(false);
       expect(CHECKPOINTS.some((c) => [c.item].flat().includes(id)), `${id} has a gift day`).toBe(false);
     }
-    expect(DECOR_DATA.items.filter((i) => i.kind === "trinket" && i.id.startsWith("trinket-alebrije"))).toHaveLength(11);
+    expect(DECOR_DATA.items.filter((i) => i.kind === "trinket" && i.id.startsWith("trinket-alebrije"))).toHaveLength(15);
   });
 
   it("have a plain capitals name the font can draw, a short Examine word and a deadpan note within 80 letters", () => {

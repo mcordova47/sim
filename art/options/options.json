@@ -1693,8 +1693,8 @@
       "id": "alebrije-drafts-2",
       "title": "Alebrije drafts, round 2: polished picks (issue 203)",
       "kind": "alebrije-polished",
-      "state": "open",
-      "blurb": "Marc's four picks from the round 2 sleepers and howlers, redrawn as polished 48x48 close-ups (palette only, no text, light from the upper left, a clean outline, painted patterns that follow the body). S2A: the dragon-cat curled round its banded tail, with a plum wing. S9A: the coil dragon, a stack of three rings with a cream belly band and a tiny horned head on top. A snake from the shape of S9B: the flat spiral from above with the head resting in the middle, but its own colours and pattern (tangerine with a chain of plum diamonds, a plum head with a blush mask, a butter rattle tip), so it is not S9A recoloured. The howler: the SITTING body of the H2A wolf in the plum, blush and butter coat of the H4A xolo, with the xolo's long thin tail. Each card shows the polished close-up on the mock Examine card at 3x with its rough draft beside it (the howler's is H2A). Nothing ships: the final small sprites, items and ladder placement are a follow-up after Marc approves the polish. All 18 rough drafts are kept in the folded group below, the picks marked.",
+      "state": "shipped",
+      "blurb": "Marc's four picks from the round 2 sleepers and howlers, redrawn as polished 48x48 close-ups (palette only, no text, light from the upper left, a clean outline, painted patterns that follow the body). S2A: the dragon-cat curled round its banded tail, with a plum wing. S9A: the coil dragon, a stack of three rings with a cream belly band and a tiny horned head on top. A snake from the shape of S9B: the flat spiral from above with the head resting in the middle, but its own colours and pattern (tangerine with a chain of plum diamonds, a plum head with a blush mask, a butter rattle tip), so it is not S9A recoloured. The howler: the SITTING body of the H2A wolf in the plum, blush and butter coat of the H4A xolo, with the xolo's long thin tail. Each card shows the polished close-up on the mock Examine card at 3x with its rough draft beside it (the howler's is H2A). Marc approved the polish and all four are built as trinkets in issue 204 (small sprites, names, notes, ladder). All 18 rough drafts are kept in the folded group below, the picks marked.",
       "candidates": [
         {
           "letter": "S2A",
@@ -1704,7 +1704,9 @@
           "rough": "alebrije/s2a-dragon-cat-curl",
           "label": "Curled up asleep: a teal dragon-cat with a butter-striped coat, a brick ridge down the back, a plum folded wing, and the banded tail ringed round the front with an arrow tip by the chin.",
           "name": "DRAGON CAT",
-          "note": "SHE CURLS AROUND HER OWN TAIL TO KEEP THE FIRE IN."
+          "note": "SHE SLEEPS CURLED AROUND HER TAIL TO KEEP THE FIRE IN.",
+          "picked": true,
+          "shipped": true
         },
         {
           "letter": "S9A",
@@ -1714,7 +1716,9 @@
           "rough": "alebrije/s9a-coil-dragon-stack",
           "label": "A long teal dragon in a stack of three rings, butter lightning bolts on its back, a cream belly band, a tiny red-horned head resting on the top ring and the tail tip out at the side.",
           "name": "COIL DRAGON",
-          "note": "HE IS VERY LONG. HE HAS NEVER ONCE BEEN IN A HURRY."
+          "note": "ASLEEP IN THREE RINGS. HE HAS NEVER BEEN IN A HURRY, EVEN AWAKE.",
+          "picked": true,
+          "shipped": true
         },
         {
           "letter": "S9B snake",
@@ -1724,7 +1728,9 @@
           "rough": "alebrije/s9b-coil-dragon-spiral",
           "label": "A snake from the shape of S9B: a flat spiral seen from above, a tangerine body with a chain of plum diamonds, a plum head with a blush mask resting in the middle, a forked tongue and a butter rattle tip.",
           "name": "SPIRAL SNAKE",
-          "note": "SHE HAS BEEN COILING SINCE MORNING. NOBODY HAS ASKED WHY."
+          "note": "SHE FELL ASLEEP COILING. NOBODY HAS ASKED WHY SHE STARTED.",
+          "picked": true,
+          "shipped": true
         },
         {
           "letter": "H2A + H4A",
@@ -1734,9 +1740,12 @@
           "rough": "alebrije/h2a-wolf-sit-howl",
           "label": "Sitting in profile like the H2A wolf, muzzle straight up, in the H4A coat: plum with butter stripes, blush marigolds and muzzle, brick paws and the long thin tail.",
           "name": "XOLO WOLF",
-          "note": "THE MOON HAS NOT ONCE ANSWERED. THE WOLF REMAINS HOPEFUL."
+          "note": "HOWLING AT THE MOON. THE MOON HAS NOT ONCE ANSWERED.",
+          "picked": true,
+          "shipped": true
         }
-      ]
+      ],
+      "picked": "Marc's four are built as trinkets (issue 204): DRAGON CAT, COIL DRAGON, SPIRAL SNAKE and XOLO WOLF; the roughs are kept in the group below."
     },
     {
       "id": "alebrije-drafts-2-roughs",

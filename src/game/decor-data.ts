@@ -379,6 +379,14 @@ export const ALEBRIJE_ITEMS: DecorItem[] = [
   { id: "trinket-alebrije-rooster-lizard", name: "ROOSTER LIZARD", kind: "trinket", sprite: "trinket-alebrije-rooster-lizard", taskName: "rooster lizard", w: 16, h: 16, color: "leaf", how: "gift", from: "A PACKAGE", note: "IT SAW YOU. IT PRETENDED NOT TO." },
 ];
 
+// Four more alebrijes (issue 204, the polished round 2 picks): two sleepers curled up, a sleeping snake and a howling wolf. No gift day either.
+export const SLEEPER_ALEBRIJE_ITEMS: DecorItem[] = [
+  { id: "trinket-alebrije-dragon-cat", name: "DRAGON CAT", kind: "trinket", sprite: "trinket-alebrije-dragon-cat", taskName: "dragon cat", w: 16, h: 16, color: "leaf", how: "gift", from: "A PACKAGE", note: "SHE SLEEPS CURLED AROUND HER TAIL TO KEEP THE FIRE IN." },
+  { id: "trinket-alebrije-coil-dragon", name: "COIL DRAGON", kind: "trinket", sprite: "trinket-alebrije-coil-dragon", taskName: "coil dragon", w: 16, h: 16, color: "leaf", how: "gift", from: "A PACKAGE", note: "ASLEEP IN THREE RINGS. HE HAS NEVER BEEN IN A HURRY, EVEN AWAKE." },
+  { id: "trinket-alebrije-spiral-snake", name: "SPIRAL SNAKE", kind: "trinket", sprite: "trinket-alebrije-spiral-snake", taskName: "spiral snake", w: 16, h: 16, color: "tangerine", how: "gift", from: "A PACKAGE", note: "SHE FELL ASLEEP COILING. NOBODY HAS ASKED WHY SHE STARTED." },
+  { id: "trinket-alebrije-xolo-wolf", name: "XOLO WOLF", kind: "trinket", sprite: "trinket-alebrije-xolo-wolf", taskName: "xolo wolf", w: 16, h: 16, color: "dusk", how: "gift", from: "A PACKAGE", note: "HOWLING AT THE MOON. THE MOON HAS NOT ONCE ANSWERED." },
+];
+
 // Four low plants for the bowl (issue 188, stage B of docs/plant-pots-design.md): still items of `plantKind: "low"`, so only the `pot-bowl` slot takes
 // them. Like the alebrijes they have no gift day: they come through the random-encounter pool (the plant shop, `line-plants`) in the ladder's order.
 // Still for now: they use none of the plant care variables; a later stage (issue 190) may make them live, very slow and never punished.
@@ -389,7 +397,7 @@ export const LOW_PLANT_ITEMS: DecorItem[] = [
   { id: "plant-bonsai", name: "SMALL BONSAI", kind: "plant", plantKind: "low", sprite: "plant-bonsai", w: 16, h: 16, color: "leaf", how: "gift", from: "A PACKAGE", note: "A TREE THAT AGREED TO FIT. IT STILL THINKS ABOUT THE FOREST." },
 ];
 
-export const DECOR_DATA: DecorData = { slots: DECOR_SLOTS, items: [...DECOR_ITEMS, ...GIFT_ITEMS, ...FURNITURE_ITEMS, ...ALEBRIJE_ITEMS, ...LOW_PLANT_ITEMS, ...TEST_ITEMS], families: FAMILIES };
+export const DECOR_DATA: DecorData = { slots: DECOR_SLOTS, items: [...DECOR_ITEMS, ...GIFT_ITEMS, ...FURNITURE_ITEMS, ...ALEBRIJE_ITEMS, ...SLEEPER_ALEBRIJE_ITEMS, ...LOW_PLANT_ITEMS, ...TEST_ITEMS], families: FAMILIES };
 
 // Every sprite name an item can ask for, so they are loaded before the first frame.
 export function itemSprites(item: DecorItem, families: DecorData["families"] = FAMILIES): string[] {

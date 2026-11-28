@@ -89,6 +89,11 @@ export const LADDER: readonly LadderEntry[] = [
   ["trinket-alebrije-rabbit-antler", "hard"],
   ["trinket-alebrije-peacock", "hard"],
   ["trinket-alebrije-bat-dragon", "hard"],
+  // Four more alebrijes (issue 204, no gift): the simple spiral snake is easy, the coil dragon normal, the dragon cat and the xolo wolf hard.
+  ["trinket-alebrije-spiral-snake", "easy"],
+  ["trinket-alebrije-coil-dragon"],
+  ["trinket-alebrije-dragon-cat", "hard"],
+  ["trinket-alebrije-xolo-wolf", "hard"],
   // Four low plants for the bowl (issue 188), no gift: the plant shop. The common small ones are easy, the bonsai (a whole tree) is hard.
   ["plant-succulent", "easy"],
   ["plant-cactus", "easy"],

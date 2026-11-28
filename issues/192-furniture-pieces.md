@@ -67,7 +67,7 @@ decisions:
       - "recolour the existing four only"
     recommendation: "show colour and pattern swatches on the sofa forms to choose from (teal as an accent such as cushions or trim), recolour the daybed and the throw, and add an old analyst-style couch (a long reclined couch with a raised head end)"
     status: open
-needs: []
+needs: [{who: marc, kind: try, why: "Look at the shipped desks and nightstands and the sofa swatches: cd ~/Dev/repos/mcordova47/sim-worktrees/192-furniture-pieces && npm run tools -- options (groups Sofa and Sofa colours and patterns); ?own=furniture-desk-white,furniture-desk-walnut,furniture-desk-teal,furniture-desk-pine,furniture-nightstand-crates,furniture-nightstand-midcentury,furniture-nightstand-cane,furniture-nightstand-trunk in npm run dev; pick sofas (d6, for example 'sofa B3, A13, D8' or 'couch E2'), bookshelves (d4) and the THINGS pages (d5); say 'looks great' to merge what is built", since: 2026-11-28}]
 ---
 
 ## Goal

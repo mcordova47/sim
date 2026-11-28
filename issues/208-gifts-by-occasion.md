@@ -2,7 +2,7 @@
 id: "208"
 title: "Fewer gifts, tied to occasions in a game year"
 short: "Gifts by occasion"
-status: review
+status: done
 owner: marc + claude
 depends_on: []
 summary: "Replace the fast run of gifts (one every few days) with a few occasions per game year, starting with a birthday on day zero."
@@ -98,3 +98,10 @@ Today gifts are delivery checkpoints (`src/game/delivery-checkpoints.ts`, docs/d
   - Out of scope, for the planner: this branch edits PLAN.md (row 208 todo to in-progress). Only the planner edits it.
   - Not verifiable by anyone yet: how the pacing feels when played (added to unverified:).
 - 2026-11-28 (claude): round 2. Fixed all four review items in the note: fallout sized (day checkpoints stay as ordering data, only firing retired; 14 test files and sync/gen.ts named; stage B now L), the occasion id carried on pending and waiting entries and returned by open(), d1 "four" and d6 "no" alternatives spelled out, section 7 says a far-along save gets one box right away, and the 3-and-2 figure corrected. Reverted the PLAN.md row change that `npm run issues` had regenerated on this branch (only the planner edits it). Status back to review.
+- 2026-11-28 (reviewer, independent, round 2): verdict APPROVE. `git diff 159c656 --stat`: only docs/gifts-by-occasion-design.md and this file (PLAN.md untouched, no code). `npm run issues:check -- --validate`: 243 valid (the same 124-character summary warning).
+  - Re-ran my own script against src/game/delivery-checkpoints.ts and the note after the edits: 46 real checkpoints (dev-days-1 belongs to DEV_CHECKPOINTS, not CHECKPOINTS); all 46 in the section 4 table with the right trigger and item; the five lists are 13, 8, 9, 6, 7 = 43, no repeats, equal to the 43 day items; every "List N" position matches the list order; the three achievement gifts say they stay. Table and lists still agree.
+  - Round-1 items, checked in the note and code, not by the ticks: (1) section 8/9 says the day entries stay as ordering data and only firing is retired; 14 test files import CHECKPOINTS (grep confirms, plus deliveries.ts, decor-dev.ts, sync/gen.ts in code); decor-worn.test.ts:40-42 and encounter-draw.test.ts:69 (at least 34) are named; stage B is L and says "the other 12". Pass. (2) The occasion id rides on the pending and waiting entries, open() returns it, the line is looked up by id and not saved, and parseDeliveries dropping unknown fields is stated. Pass. (3) d1 "four" sends First Warm Day's 7 items to First Snow (outfits) and Move-In (plants); d6 "no" explains possible double gifts and the skip-as-owned-or-queued rule. Pass. (4) Section 7 says a far-along save gets one box right away. Pass.
+  - Numbers: day 83 save, 48-day year: year 1 occasions at 48, 58, 67, 77, 86; latest reached is Move-In at day 77; hours 83 x 24 = 1992. Correct. Alternate year lengths (36: 0,7,14,22,29; 60: 0,12,24,36,48; "four": 0,12,24,36) fine. 6 items a year vs about 19 today is 3 times fewer; 11 a year about 2 times fewer; 3-and-2 lists last 3 to 4.5 years; list lifetimes correct.
+  - Small, not blocking: the unverified: list holds two near-duplicate pacing entries; the "20 to 40 items already owned" figure in section 7 is an estimate, not measured.
+  - Not verifiable by anyone yet: how the pacing feels when played (kept in unverified:). Decisions d1 to d6 are still open for Marc (needs: decide stays).
+  - For the planner: update row 208 in PLAN.md (only the planner edits it) and mirror the decisions onto main.

@@ -28,7 +28,10 @@ decisions:
       - "a field in art/outfits.json that the game reads"
       - "derived from the sprite's torso colours at run time (wrong for 3 of the 14 outfits today)"
     recommendation: "a `main` palette name on each OutfitDef line in outfits.ts, with a test that checks it against art/outfits.json and the sprite"
-    status: open
+    status: answered
+    answer: "a `main` palette name on each OutfitDef line in outfits.ts, with a test that checks it against art/outfits.json and the sprite"
+    by: marc
+    on: 2026-11-28
   - id: d3
     who: marc
     q: "The peacoat's main colour (slate) and the jacket's (dusk) are dark and look close to an empty socket. What should the socket do?"

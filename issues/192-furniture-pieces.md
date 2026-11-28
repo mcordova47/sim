@@ -45,6 +45,14 @@ decisions:
       - "none of these: I will look up inspo"
     recommendation: "A, B and D (C's side rails crowd the pots)"
     status: open
+  - id: d5
+    who: marc
+    q: "The starting things are now 18, so the THINGS page has two pages on the wide view (it had one). Leave it, or add a fourth row of cells?"
+    options:
+      - "leave it: two pages"
+      - "a fourth row on the wide view"
+    recommendation: "leave it: two pages (nothing is lost, and the page already pages)"
+    status: open
 ---
 
 ## Goal

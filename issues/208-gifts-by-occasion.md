@@ -8,7 +8,7 @@ depends_on: []
 summary: "Replace the fast run of gifts (one every few days) with a few occasions per game year, starting with a birthday on day zero."
 kind: design
 changelog: none
-needs: []
+needs: [{who: marc, kind: try, why: "Read the design: the branch copy at ~/Dev/repos/mcordova47/sim-worktrees/208-gifts-by-occasion/docs/gifts-by-occasion-design.md (year table in section 3; mockups; build plan stages A to D)", since: 2026-11-28}]
 decisions:
   - id: d1
     who: marc

@@ -8,6 +8,16 @@ depends_on: ["172"]
 summary: "Replacement sprites for four single-sprite furniture pieces, as items in furniture slots like the record stand."
 kind: build
 changelog: "New nightstands, desks, sofas and bookshelves can turn up and replace the old ones."
+decisions:
+  - id: d1
+    who: marc
+    q: "Which nightstands? Open the options page (group Nightstand): A apple crates, B teal mid-century cabinet, C cane cabinet, D steamer trunk."
+    options:
+      - "A, B and D (keep three)"
+      - "all four"
+      - "none of these: I will look up inspo"
+    recommendation: "A, B and D: C (cane) reads as a flat strip at this size"
+    status: open
 ---
 
 ## Goal

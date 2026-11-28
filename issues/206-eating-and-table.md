@@ -8,6 +8,7 @@ depends_on: []
 summary: "Eating is only offered when there is food on the table, and the plate prop no longer looks odd over existing food."
 kind: fix
 changelog: "Eating is only offered when there is food on the table, and the plate no longer clashes with food already there."
+needs: [{who: marc, kind: try, why: "Check eating: no green bar over the table, and Eat dinner only offered with food out (Reheat or Cook first): cd ~/Dev/repos/mcordova47/sim-worktrees/206-eating-and-table && npm run dev, go to the table", since: 2026-11-28}]
 ---
 
 ## Goal

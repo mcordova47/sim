@@ -2,12 +2,13 @@
 id: "206"
 title: "Eating: show a plate only when it makes sense, and only offer eating with food on the table"
 short: "Eating and the table"
-status: review
+status: done
 owner: marc + claude
 depends_on: []
 summary: "Eating is only offered when there is food on the table, and the plate prop no longer looks odd over existing food."
 kind: fix
 unverified:
+  - "Second reviewer (2026-11-28): not played in a browser either; checked with game-level scratch tests (deleted) instead."
   - "Reviewer: not played in a real browser either (no way to drive the dev server here); checked with composed sprite frames and game-level tests instead."
   - "I did not play it in a browser; I checked the table with sprite frames composed from the art files and the rules with tests."
 changelog: "Eating is only offered when there is food on the table, and the plate no longer clashes with food already there."
@@ -38,3 +39,14 @@ Marc's bug notes: (a) "When eating, there is a green bar on the table, maybe a p
   - Not verified: browser play (see `unverified`).
   - Follow-up for the planner, not a failure: `docs/tasks.md` line 9 and `docs/state.md` line 44 still say Eat dinner is allowed with no plate; they are now wrong.
 - 2026-11-28 (claude, after Marc tried it): Cook and Reheat were allowed with a plate already out. Now both require `plate` 0 (reason FOOD ALREADY ON THE TABLE, after the takeout check so TAKEOUT IS WAITING still wins). Takeout box: not the same gap; `game.ts` already leaves the meal in the box while a plate is out (THERE IS A PLATE ON THE TABLE. THE TAKEOUT CAN WAIT.), so nothing doubles; left alone. No dead end: plate out offers Eat dinner, no plate offers Cook and Reheat. With more than 8 dirty dishes and a plate out, Cook, Reheat and Eat dinner are all refused (NO CLEAN PLATES), so the table offers coffee and the rest; washing up at the sink clears it (same as before for cooking). Docs updated: `docs/tasks.md` line 9 and the plates row, `docs/state.md` line 44. Test added in `blinds-and-plate.test.ts`.
+- 2026-11-28 (reviewer 2): **Re-review of the whole issue, including the follow-up commit f9debdd.** Verdict: approve. Own scratch tests (written, run, removed; tree clean), `npm run build` passes, `npx vitest run` 188 files, 4472 passed, 1 skipped.
+  - Original criteria (green bar named, eat only with food, prop has no stray bar, tests): still pass. Eat-pose test and art unchanged by the follow-up; the earlier review's checks still hold.
+  - Cook and Reheat refused with a plate out: pass. Fresh game: reheat, cook ok, eat-dinner NO FOOD ON THE TABLE. `plate` 1: reheat and cook FOOD ALREADY ON THE TABLE, eat-dinner ok. Same style and wording shape as NO CLEAN PLATES and TAKEOUT IS WAITING; the takeout check comes first (`takeout` 1 with `plate` 1 gives TAKEOUT IS WAITING for all three, Eat takeout ok). After reheat, `plate` is 1 and a second reheat or cook is refused; after Eat dinner both are allowed again. Cook itself is on the stove in the kitchen, so I checked it by refusal reason, not by running it; it shares the same rule constant as reheat.
+  - Takeout box with a plate out: pass, no doubling. `plate` 1, meal arrives and is opened: `takeout` stays 0, `plate` 1, the meal stays in the box (THERE IS A PLATE ON THE TABLE line). Eat dinner clears the plate; opening the box again puts the meal out (`takeout` 1, `plate` 1), Cook and Reheat then say TAKEOUT IS WAITING, Eat takeout clears both. The game checks `plate`, so nothing else sets two meals.
+  - No dead end: pass. Table cycle offers coffee and reheat at `plate` 0, coffee and eat-dinner at `plate` 1. With 9 dirty dishes and a plate out, reheat, cook and eat-dinner all say NO CLEAN PLATES, the table offers only coffee, and Do dishes at the sink is available (ok); after washing, Eat dinner is allowed. Full cycle from a fresh game ran 4 reheat plus eat rounds until dishes reached 9, then refused (as before the issue). Mild friction, not a failure: with a plate out and over 8 dirty dishes the food cannot be eaten until you wash up (already the case before; the author recorded it).
+  - Saved states: `plate` 0 (an old save with no plate) refuses Eat dinner without a crash and offers reheat and cook. A save with `plate` 1 (cooked then saved) loads as eat-dinner only, so it can no longer cook a second plate; eating clears it. Nothing can leave `plate` stuck at 1 apart from takeout, which has its own task.
+  - Tests: the follow-up test in `blinds-and-plate.test.ts` covers both refusals, Eat dinner being offered and cooking being possible again after eating; the takeout test was adjusted to set `plate` only for eat-dinner. Fine. Gap, not a failure: nothing tests the takeout-with-plate-out hold in this issue (it is covered by the 153 code path I exercised).
+  - Docs: `docs/tasks.md` line 9 and the plates row, and `docs/state.md` line 44, are correct against the code. Out of date but outside this issue and historical: `docs/decor-expansion-design.md` line 242 still says `eat-dinner` needs no plate; `docs/text-review.md` does not list the two new reason strings (it says new strings are not kept there).
+  - Scope: tasks.ts, tests, docs, art; no PLAN.md, other issues or reference-photos touched.
+  - Not verified: browser play (listed in `unverified`).
+  - Tell the planner: PLAN.md table needs updating for 206 (done).

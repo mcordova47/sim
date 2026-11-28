@@ -194,6 +194,18 @@ function draftsSection(g) {
   return `<section id="${g.id}"><h2>${esc(g.title)}</h2><p>${esc(g.blurb)}</p><h3>All ${items.length} side by side (2x)</h3>${sheet}<h3>Does the silhouette survive? Each reduced to the in-room size, beside the owl and the cat (4x)</h3>${silhouettes}<h3>On the Examine card (3x)</h3><div class="row">${cards}</div></section>`;
 }
 
+// Polished alebrije close-ups (issue 198): the chosen drafts redrawn; each polished close-up on the mock Examine card at 3x with its rough draft beside it.
+function polishedSection(g) {
+  const items = g.candidates.map((c) => ({ c, img: load(`art/options/${c.file}.sprite`), rough: load(`art/options/${c.rough}.sprite`) })).filter((i) => i.img && i.rough);
+  const sheet = `<div class="sheet">${items.map(({ c, img }) => `<div class="sh${c.favourite ? " fav" : ""}"><img src="${png(img)}" width="96" height="96"><b>${esc(c.letter)}</b></div>`).join("")}</div>`;
+  const owl = load("art/src/trinket-alebrije.sprite"), cat = load("art/src/trinket-alebrije-cat.sprite");
+  const sil = `<div class="sil">${items.map(({ c, img }) => { const r = reduceToCell(img); const s3 = strip([owl, cat, r], 2); return `<div class="si"><img src="${png(s3)}" width="${s3.width * 4}"><small><b>${esc(c.letter)}</b> owl, cat, this</small></div>`; }).join("")}</div>`;
+  const cards = items.map(({ c, img, rough }) => `<figure class="card draft"><figcaption><b>${esc(c.letter)}</b>${c.favourite ? ' <span class="tag chosen">FAVOURITE</span>' : ""} ${esc(c.creature)}, ${esc(c.pattern)}: ${esc(c.label)}</figcaption>
+<div class="pair"><div class="exam"><div class="exam-img"><img src="${png(img)}" width="144" height="144"></div><div class="exam-txt"><b>${esc(c.name)}</b><span>FROM: A PACKAGE</span><p>${esc(c.note)}</p></div></div>
+<div><div class="night"><img src="${png(rough)}" width="144" height="144"></div><small>the rough draft ${esc(c.letter)}, 3x</small></div></div></figure>`).join("");
+  return `<section id="${g.id}"><h2>${esc(g.title)}</h2><p>${esc(g.blurb)}</p><h3>All ${items.length} side by side (2x)</h3>${sheet}<h3>Silhouette check at the in-room size, beside the owl and the cat (4x)</h3>${sil}<h3>On the Examine card (3x), with the rough draft beside it</h3><div class="row">${cards}</div></section>`;
+}
+
 // Replacement furniture (issue 172): each candidate drawn in the real room in place of the piece, at 1x, and an 8x crop of the piece
 // with its neighbours; the first card is the stand now, so the candidates can be judged beside it. The sprite name stays what the game finds.
 function furnitureCard(g, c, now) {
@@ -281,6 +293,7 @@ const bodies = config.groups.map((g) => {
   if (g.kind === "rugs") return rugSection(g);
   if (g.kind === "alebrije") return alebrijeSection(g);
   if (g.kind === "alebrije-drafts") return draftsSection(g);
+  if (g.kind === "alebrije-polished") return polishedSection(g);
   const current = g.current.map((c) => {
     const img = load(c.src);
     return img ? `<figure class="card cur"><figcaption>${esc(c.label)}</figcaption><div class="shots"><div><img class="big" src="${png(img)}" width="128" height="128"><small>8x</small></div><div><img class="small" src="${png(img)}" width="16" height="16"><small>1x</small></div></div></figure>` : "";

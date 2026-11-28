@@ -1505,6 +1505,158 @@
           "note": "IT IS GOING SOMEWHERE. YOU ARE ALSO GOING."
         }
       ]
+    },
+    {
+      "id": "alebrije-polished",
+      "title": "Alebrije close-ups (polished)",
+      "kind": "alebrije-polished",
+      "state": "open",
+      "blurb": "Marc's 14 picks from the rough drafts, redrawn as polished 48x48 close-ups with the pose kept: two or three tones per colour with the light from the upper left, a clean outline, richer patterns that follow the body, and faces and feet. Each card shows the polished close-up on the mock Examine card at 3x and the rough draft it came from beside it. 5C now has a face, 8A a bigger lion with petal-shaped wings, and 12C and 12B a tan goat face with horns and a beard. Palette only, no text, nothing ships: the next step after Marc picks is the small in-room sprite and the item. The rough drafts group is unchanged above.",
+      "candidates": [
+        {
+          "letter": "1C",
+          "creature": "Rooster-lizard",
+          "pattern": "zigzags",
+          "file": "alebrije/p01c-rooster-lizard-asleep",
+          "rough": "alebrije/d01c-rooster-lizard-asleep",
+          "label": "Curled up asleep: a zigzag-painted green lizard ring, a red comb, a butter beak, teal spikes along the back and the long tail round the front.",
+          "name": "SLEEPING ROOSTER LIZARD",
+          "note": "HE IS NOT ASLEEP. HE IS CROWING SILENTLY."
+        },
+        {
+          "letter": "1D",
+          "creature": "Rooster-lizard",
+          "pattern": "zigzags",
+          "file": "alebrije/p01d-rooster-lizard-look-back",
+          "rough": "alebrije/d01d-rooster-lizard-look-back",
+          "label": "Walking with the head turned back: zigzags in red and butter, a striped belly, teal spikes, a red-tipped tail.",
+          "name": "LOOK BACK LIZARD",
+          "note": "IT SAW YOU. IT PRETENDED NOT TO."
+        },
+        {
+          "letter": "1E",
+          "creature": "Rooster-lizard",
+          "pattern": "zigzags",
+          "file": "alebrije/p01e-rooster-lizard-crowing-sit",
+          "rough": "alebrije/d01e-rooster-lizard-crowing-sit",
+          "label": "Sitting up with the beak thrown back: a zigzag body and a sky-and-teal fan tail. Still busy at small sizes: depends on detail.",
+          "name": "CROWING LIZARD UP",
+          "note": "IT CROWS AT NOON. NOBODY HAS TOLD IT."
+        },
+        {
+          "letter": "4B",
+          "creature": "Frog-turtle",
+          "pattern": "flowers",
+          "file": "alebrije/p04b-frog-turtle-top",
+          "rough": "alebrije/d04b-frog-turtle-top",
+          "label": "Favourite, from above: a ringed teal shell with five flowers and a dotted rim, a frog head with pink cheeks, webbed toes.",
+          "name": "FLOWER FROG TURTLE",
+          "note": "IT CARRIES A GARDEN. THE GARDEN IS NOT CONSULTED.",
+          "favourite": true
+        },
+        {
+          "letter": "5B",
+          "creature": "Rabbit with antlers",
+          "pattern": "vines",
+          "file": "alebrije/p05b-rabbit-antlers-front",
+          "rough": "alebrije/d05b-rabbit-antlers-front",
+          "label": "Sitting facing you: big dark eyes, a forked-antler pair with white tips, vines and flowers round a cream belly.",
+          "name": "VINE RABBIT",
+          "note": "THE VINES ARE PAINTED. THE ANTLERS ARE A CHOICE."
+        },
+        {
+          "letter": "5C",
+          "creature": "Rabbit with antlers",
+          "pattern": "vines",
+          "file": "alebrije/p05c-rabbit-leaf-ears",
+          "rough": "alebrije/d05c-rabbit-leaf-ears",
+          "label": "Huge blue-and-teal leaf ears with veins, now with a big-eyed face, whiskers and pink cheeks; vines and flowers on the body.",
+          "name": "LEAF EAR RABBIT",
+          "note": "THE EARS ARE THE LOUDEST THING IN THE ROOM."
+        },
+        {
+          "letter": "8A",
+          "creature": "Butterfly-lion",
+          "pattern": "petals",
+          "file": "alebrije/p08a-butterfly-lion-stand",
+          "rough": "alebrije/d08a-butterfly-lion-stand",
+          "label": "Standing in profile: a bigger lion with a ringed mane and five wing petals (plum and pink, blue and sky). The petals are the idea: depends on detail.",
+          "name": "BUTTERFLY LION",
+          "note": "IT ROARS SOFTLY, SO AS NOT TO SCATTER THE PETALS."
+        },
+        {
+          "letter": "11B",
+          "creature": "Bat-dragon",
+          "pattern": "stars",
+          "file": "alebrije/p11b-bat-dragon-spread",
+          "rough": "alebrije/d11b-bat-dragon-spread",
+          "label": "Favourite: wings spread wide with veins and stars, butter horns, a banded pink belly. Busy at small sizes.",
+          "name": "BAT DRAGON",
+          "note": "HANGS UPSIDE DOWN WHEN NOBODY IS LOOKING.",
+          "favourite": true
+        },
+        {
+          "letter": "12B",
+          "creature": "Goat with a fish tail",
+          "pattern": "waves",
+          "file": "alebrije/p12b-goat-fish-tail-front",
+          "rough": "alebrije/d12b-goat-fish-tail-front",
+          "label": "Facing you: a tan face and legs, ridged curved horns, a beard, wavy coat, a scaled sky-blue fish tail. Depends on detail: the fin carries the fish.",
+          "name": "WAVE GOAT",
+          "note": "HALF MOUNTAIN, HALF SEA, ALL STUBBORN."
+        },
+        {
+          "letter": "12C",
+          "creature": "Goat with a fish tail",
+          "pattern": "waves",
+          "file": "alebrije/p12c-goat-fish-tail-asleep",
+          "rough": "alebrije/d12c-goat-fish-tail-asleep",
+          "label": "Asleep: swept-back horns, a tan face with a beard, a wavy coat, the scaled fish tail curled round the feet. Depends on detail.",
+          "name": "SLEEPING FISH GOAT",
+          "note": "IT SLEEPS IN A DAMP SPOT. IT LIKES IT."
+        },
+        {
+          "letter": "17B",
+          "creature": "Peacock",
+          "pattern": "eyes",
+          "file": "alebrije/p17b-peacock-display",
+          "rough": "alebrije/d17b-peacock-display",
+          "label": "Favourite: nine eye feathers in teal, butter and plum with rays, a teal neck and crest, a blue body with a red flower.",
+          "name": "DISPLAY PEACOCK",
+          "note": "THE EYES ON THE TAIL ARE WATCHING THE SHELF TOO.",
+          "favourite": true
+        },
+        {
+          "letter": "18C",
+          "creature": "Plain dog",
+          "pattern": "patches and dots",
+          "file": "alebrije/p18c-dog-play-bow",
+          "rough": "alebrije/d18c-dog-play-bow",
+          "label": "Play bow: a painted coat with dotted pink, butter and plum patches, striped legs, a collar, a long striped tail.",
+          "name": "PLAY BOW DOG",
+          "note": "THE BOW MEANS: PLAY. THE BOW ALSO MEANS: NOW."
+        },
+        {
+          "letter": "18D",
+          "creature": "Plain dog",
+          "pattern": "patches and dots",
+          "file": "alebrije/p18d-dog-howl",
+          "rough": "alebrije/d18d-dog-howl",
+          "label": "Howling: patches ringed in white dots, a plum collar, striped legs and tail.",
+          "name": "HOWLING DOG",
+          "note": "IT HOWLS AT THE LAPTOP. THE LAPTOP IS UNMOVED."
+        },
+        {
+          "letter": "18E",
+          "creature": "Plain dog",
+          "pattern": "patches and dots",
+          "file": "alebrije/p18e-dog-trot-look-back",
+          "rough": "alebrije/d18e-dog-trot-look-back",
+          "label": "Trotting, head turned back: dotted patches, a collar, striped legs and tail.",
+          "name": "TROTTING DOG",
+          "note": "IT IS GOING SOMEWHERE. YOU ARE ALSO GOING."
+        }
+      ]
     }
   ]
 }

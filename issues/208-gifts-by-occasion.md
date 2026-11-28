@@ -2,7 +2,7 @@
 id: "208"
 title: "Fewer gifts, tied to occasions in a game year"
 short: "Gifts by occasion"
-status: review
+status: done
 owner: marc + claude
 depends_on: []
 summary: "One gift about a month, on a real-month calendar: the April birthday on day zero and the four sky days; encounters unchanged."
@@ -163,3 +163,14 @@ Today gifts are delivery checkpoints (`src/game/delivery-checkpoints.ts`, docs/d
   - For the planner: main's d4 wording and recommendation (birthday 2 items, the others 1) differ from this branch's reworded d4 (one each, matching the one-a-month rate); reconcile when mirroring. Update row 208 in PLAN.md (only the planner edits it).
   - Not verifiable by anyone yet: how the pacing feels when played (still in unverified:).
 - 2026-11-28 (claude): round 5, all decisions answered on main. Copied main's needs and decisions blocks into this file unchanged. d7: the seven plain boxes read as a package from mom, brother, sister, a friend or a partner (a relation, no names, nothing about the player's family), in a fixed order by running box count (n mod 5), so the sender shifts from box to box and year to year; mockup lines revised ("A PACKAGE FROM YOUR MOM." then OPENED). d4 one item each, d5 keep achievement gifts, d8 12 April; section 12 now records the answers. Note: main's d6 still reads open there; the note assumes the recommended yes. Status review.
+- 2026-11-29 (reviewer, independent, round 6): verdict APPROVE. All checks by my own script (scratchpad chk6.py) outside the repo. `npm run issues:check -- --validate`: 243 valid (same 125-character summary warning). `git diff 159c656 --stat`: only docs/gifts-by-occasion-design.md and this file; PLAN.md untouched, no code.
+  - Front matter: the `needs` and `decisions` blocks are identical to main's (diff of the text from `needs:` to the closing `---`). Main shows d6 answered "yes, retire them for everyone", so the note's "assumes yes" matches it.
+  - Checkpoints: 46 in `CHECKPOINTS`, 46 unique ids and items; each appears once in the section 5 table with the right item; the six lists are 8, 13, 7, 6, 3, 6 = 43, no repeats; with the 3 achievement gifts they equal the 46 items; every table position matches its list order.
+  - Calendar (date arithmetic from 12 April 2026): days 0, 38, 70, 99, 130, 163, 191, 222, 253, 283, 314, 342, 365 all match their dates (plain boxes on the 20th; sky days 20 Mar, 21 Jun, 22 Sep, 21 Dec).
+  - Decisions in the note: d1 (12 a year, birthday and four sky days among them, encounters unchanged), d2 (no real holiday), d3 (365), d4 (one each), d5 (keep achievement gifts), d6 (retire, assumed yes and said so), d7 (mom, brother, sister, friend, partner; no names; fixed order), d8 (12 April): all match. Rotation: box n has sender n mod 5; year 0 boxes are 0 to 6 (mom, brother, sister, friend, partner, mom, brother), year 1 starts at box 7 = sister, as the note says; the May mockup (box 0) reads mom. Consistent.
+  - Stale text grep: nothing about open decisions (only the d6 sentence in sections 9 and 12, see below), no "recommended d7 unnamed", no "plain boxes name nothing" (it says they name only a sender), no five a year.
+  - Small, not blocking, for whoever touches the note next:
+    - [ ] Sections 9 and 12 still talk about d6 as if it could be "no" ("If d6 is answered no ..."); on main it is answered yes, so that branch of the text is now only history.
+    - [ ] Section 7 says the plain-box line "fits any player", but "YOUR MOM" and "YOUR PARTNER" do assume the player has one (Marc chose generic relations in d7); the text pass (issue 037) may want to soften it.
+  - Not verifiable by anyone yet: how the pacing feels when played, and the mockup wording (both in `unverified:`).
+  - For the planner: update row 208 in PLAN.md (only the planner edits it).

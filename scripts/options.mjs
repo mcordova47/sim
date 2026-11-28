@@ -157,6 +157,43 @@ function alebrijeSection(g) {
   return `<p>${esc(g.blurb)}</p><div class="row">${g.candidates.map((c) => alebrijeCard(g, c)).join("")}</div>`;
 }
 
+// Alebrije drafts (issue 198): rough 48x48 close-ups, two poses per creature. A contact sheet of all at 2x, each on the mock Examine card
+// at 3x, and each reduced to the in-room box (at most 10x8, foot on cell row 12) beside the owl and cat as a silhouette check.
+function reduceToCell(img) {
+  let x0 = 99, y0 = 99, x1 = -1, y1 = -1;
+  for (let y = 0; y < img.height; y++) for (let x = 0; x < img.width; x++) if (img.rgba[(y * img.width + x) * 4 + 3]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const w = x1 - x0 + 1, h = y1 - y0 + 1, k = Math.min(10 / w, 8 / h);
+  const tw = Math.max(1, Math.round(w * k)), th = Math.max(1, Math.round(h * k));
+  const cell = { width: 16, height: 16, rgba: Buffer.alloc(16 * 16 * 4) };
+  const ox = 3 + Math.floor((10 - tw) / 2), oy = 13 - th;
+  for (let ty = 0; ty < th; ty++) for (let tx = 0; tx < tw; tx++) {
+    const sx0 = x0 + Math.floor(tx * w / tw), sx1 = x0 + Math.max(Math.floor(tx * w / tw) + 1, Math.ceil((tx + 1) * w / tw));
+    const sy0 = y0 + Math.floor(ty * h / th), sy1 = y0 + Math.max(Math.floor(ty * h / th) + 1, Math.ceil((ty + 1) * h / th));
+    const count = new Map(); let total = 0, opaque = 0;
+    for (let y = sy0; y < sy1; y++) for (let x = sx0; x < sx1; x++) {
+      total++; const i = (y * img.width + x) * 4;
+      if (!img.rgba[i + 3]) continue;
+      opaque++; const key = img.rgba.readUIntBE(i, 3);
+      const ink = key === 0x1a1a2e;
+      count.set(key, (count.get(key) ?? 0) + (ink ? 0.4 : 1));
+    }
+    if (opaque * 2 < total) continue;
+    const key = [...count.entries()].sort((a, b) => b[1] - a[1])[0][0];
+    const o = ((oy + ty) * 16 + ox + tx) * 4;
+    cell.rgba.writeUIntBE(key, o, 3); cell.rgba[o + 3] = 255;
+  }
+  return cell;
+}
+function draftsSection(g) {
+  const owl = load("art/src/trinket-alebrije.sprite"), cat = load("art/src/trinket-alebrije-cat.sprite");
+  const items = g.candidates.map((c) => ({ c, img: load(`art/options/${c.file}.sprite`) })).filter((i) => i.img);
+  const sheet = `<div class="sheet">${items.map(({ c, img }) => `<div class="sh"><img src="${png(img)}" width="96" height="96"><b>${esc(c.letter)}</b></div>`).join("")}</div>`;
+  const silhouettes = `<div class="sil">${items.map(({ c, img }) => { const r = reduceToCell(img); const strip3 = strip([owl, cat, r], 2); return `<div class="si"><img src="${png(strip3)}" width="${strip3.width * 4}"><small><b>${esc(c.letter)}</b> owl, cat, this</small></div>`; }).join("")}</div>`;
+  const cards = items.map(({ c, img }) => `<figure class="card draft"><figcaption><b>${esc(c.letter)}</b> ${esc(c.creature)}, ${esc(c.pattern)}: ${esc(c.label)}</figcaption>
+<div class="exam"><div class="exam-img"><img src="${png(img)}" width="144" height="144"></div><div class="exam-txt"><b>${esc(c.name)}</b><span>FROM: A PACKAGE</span><p>${esc(c.note)}</p></div></div></figure>`).join("");
+  return `<section id="${g.id}"><h2>${esc(g.title)}</h2><p>${esc(g.blurb)}</p><h3>All ${items.length} side by side (2x)</h3>${sheet}<h3>Does the silhouette survive? Each reduced to the in-room size, beside the owl and the cat (4x)</h3>${silhouettes}<h3>On the Examine card (3x)</h3><div class="row">${cards}</div></section>`;
+}
+
 // Replacement furniture (issue 172): each candidate drawn in the real room in place of the piece, at 1x, and an 8x crop of the piece
 // with its neighbours; the first card is the stand now, so the candidates can be judged beside it. The sprite name stays what the game finds.
 function furnitureCard(g, c, now) {
@@ -221,6 +258,7 @@ const bodies = config.groups.map((g) => {
   if (g.kind === "furniture") return furnitureSection(g);
   if (g.kind === "rugs") return rugSection(g);
   if (g.kind === "alebrije") return alebrijeSection(g);
+  if (g.kind === "alebrije-drafts") return draftsSection(g);
   const current = g.current.map((c) => {
     const img = load(c.src);
     return img ? `<figure class="card cur"><figcaption>${esc(c.label)}</figcaption><div class="shots"><div><img class="big" src="${png(img)}" width="128" height="128"><small>8x</small></div><div><img class="small" src="${png(img)}" width="16" height="16"><small>1x</small></div></div></figure>` : "";
@@ -253,7 +291,7 @@ figcaption{margin-bottom:8px;min-height:3em}figcaption b{display:inline-block;ba
 .shots{display:flex;gap:16px;align-items:flex-end}.shots>div{display:flex;flex-direction:column;gap:2px}
 img{image-rendering:pixelated;display:block}.big,.small{background:repeating-conic-gradient(#242538 0 25%,#2b2d42 0 50%) 0 0/16px 16px}
 .card.furn{width:auto;max-width:100%}.card.furn img{margin-top:6px}.card.rug{width:auto;max-width:100%}.card.shipped{border:2px solid #5fae6b}.tag{background:#5fae6b;color:#1a1a2e;border-radius:4px;padding:0 6px;font-size:12px;font-weight:700}.card.rug img{margin-top:8px}.scroll{overflow-x:auto;max-width:100%}.layout{margin:24px 0;padding:12px;border:1px solid #3b3e5c;border-radius:8px}.layout h3{margin:0 0 6px}.L{background:#f2a7c0;color:#1a1a2e;border-radius:4px;padding:0 8px;margin-right:6px}.layout ul{color:#a9adc9;margin:6px 0;padding-left:20px;max-width:90ch}
-.card.towel{width:auto;max-width:100%}.card.towel img{margin-top:8px}.small{background-size:2px 2px}.card.alebrije{width:auto;max-width:100%}.pair{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}.night{background:#2b2d42;border:2px solid #1a1a2e;display:inline-block;padding:0}.night.sm{background:#b5835a}.card.alebrije img{margin-top:6px}.exam{display:flex;gap:12px;margin-top:10px;background:#edf2f4;color:#1a1a2e;border:2px solid #1a1a2e;padding:8px;max-width:520px}.exam-img{background:#2b2d42;border:2px solid #1a1a2e}.exam-txt{display:flex;flex-direction:column;gap:6px;font:12px/1.5 ui-monospace,monospace}.exam-txt span{color:#6b6f94}.exam-txt p{margin:0;color:#1a1a2e;max-width:22ch}.scene{margin-top:12px;max-width:100%;height:auto}small{color:#a9adc9;font-size:12px}
+.card.towel{width:auto;max-width:100%}.card.towel img{margin-top:8px}.small{background-size:2px 2px}.card.alebrije{width:auto;max-width:100%}.pair{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}.night{background:#2b2d42;border:2px solid #1a1a2e;display:inline-block;padding:0}.night.sm{background:#b5835a}.card.alebrije img{margin-top:6px}.exam{display:flex;gap:12px;margin-top:10px;background:#edf2f4;color:#1a1a2e;border:2px solid #1a1a2e;padding:8px;max-width:520px}.exam-img{background:#2b2d42;border:2px solid #1a1a2e}.exam-txt{display:flex;flex-direction:column;gap:6px;font:12px/1.5 ui-monospace,monospace}.exam-txt span{color:#6b6f94}.exam-txt p{margin:0;color:#1a1a2e;max-width:22ch}.scene{margin-top:12px;max-width:100%;height:auto}small{color:#a9adc9;font-size:12px}.sheet{display:flex;flex-wrap:wrap;gap:4px;background:#2b2d42;padding:6px;border-radius:8px}.sh{position:relative}.sh b,.si b{background:#f08a4b;color:#1a1a2e;border-radius:4px;padding:0 5px;font-size:12px}.sh b{position:absolute;left:2px;top:2px}.sil{display:flex;flex-wrap:wrap;gap:10px}.si{background:#b5835a;border-radius:6px;padding:6px}.card.draft{width:auto;max-width:100%}.card.draft figcaption{max-width:520px}
 nav{background:#2b2d42;border-radius:8px;padding:8px 16px;margin:16px 0;max-width:70ch}nav ul{margin:4px 0 0;padding-left:20px}a{color:#f2a7c0}
 details.gone{border:1px solid #3b3e5c;border-radius:8px;margin:8px 0;padding:0 12px;background:#202238}details.gone[open]{padding-bottom:12px}
 summary{cursor:pointer;padding:10px 0;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}summary .t{font-weight:700}summary .p{color:#a9adc9;flex:1 1 30ch}summary .n{color:#a9adc9;font-size:13px}

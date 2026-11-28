@@ -581,6 +581,213 @@
           "label": "C cape: a sky-blue towel draped over the shoulders like a cape, bare chest between its ends, over the everyday jeans, a white edge."
         }
       ]
+    },
+    {
+      "id": "alebrije-drafts",
+      "title": "Alebrije drafts (issue 198)",
+      "kind": "alebrije-drafts",
+      "state": "open",
+      "blurb": "Rough 48x48 close-ups of eleven new alebrijes, two poses each, for choosing which to polish. Flat colour blocks, a silhouette and one painted pattern; nothing is polished and nothing ships (no items, no gifts, no pool changes). Numbers 1 to 16 are the ideas from the idea list; 17 is a peacock and 18 a plain dog. Pick a creature and a pose with the number and letter, for example '3B' is the sitting dog with the snake tail. The sprites are generated once into art/options/alebrije/ by gen-drafts.mjs; the page reads the plain sprite files.",
+      "candidates": [
+        {
+          "letter": "1A",
+          "creature": "Rooster-lizard",
+          "pattern": "zigzags",
+          "file": "alebrije/d01a-rooster-lizard-stand",
+          "label": "stands in profile: lizard body and long curled tail, a rooster's comb, beak and wattle, a crest of teal spikes",
+          "name": "ROOSTER LIZARD",
+          "note": "HE CROWS AT DAWN AND THEN BASKS UNTIL NOON."
+        },
+        {
+          "letter": "1B",
+          "creature": "Rooster-lizard",
+          "pattern": "zigzags",
+          "file": "alebrije/d01b-rooster-lizard-crow",
+          "label": "rears up facing you: the teal frill spread wide like wings, comb and beak on top, tail curled to one side",
+          "name": "CROWING LIZARD",
+          "note": "THE FRILL IS FOR SHOW. THE CROWING IS ALSO FOR SHOW."
+        },
+        {
+          "letter": "3A",
+          "creature": "Dog with a snake tail",
+          "pattern": "stripes",
+          "file": "alebrije/d03a-dog-snake-tail-stand",
+          "label": "stands in profile: a tangerine dog with brick stripes and plum floppy ear and legs, the tail a green snake rising in curves",
+          "name": "SNAKE TAIL DOG",
+          "note": "THE TAIL WAGS ITSELF. THE DOG HAS GIVEN UP ASKING."
+        },
+        {
+          "letter": "3B",
+          "creature": "Dog with a snake tail",
+          "pattern": "stripes",
+          "file": "alebrije/d03b-dog-snake-tail-sit",
+          "label": "sits facing you: striped tangerine dog, two plum ears, the snake tail curling up beside it",
+          "name": "SITTING SNAKE DOG",
+          "note": "GOOD DOG. THE TAIL IS A SEPARATE ISSUE."
+        },
+        {
+          "letter": "4A",
+          "creature": "Frog-turtle",
+          "pattern": "flowers",
+          "file": "alebrije/d04a-frog-turtle-profile",
+          "label": "in profile: a teal shell painted with flowers, a frog's head with big eyes, frog legs",
+          "name": "FROG TURTLE",
+          "note": "SLOW AND JUMPY, DEPENDING ON THE DAY."
+        },
+        {
+          "letter": "4B",
+          "creature": "Frog-turtle",
+          "pattern": "flowers",
+          "file": "alebrije/d04b-frog-turtle-top",
+          "label": "seen from above: a round flower shell, the frog head with two eye bumps at the top, a leg at each corner",
+          "name": "FLOWER FROG TURTLE",
+          "note": "IT CARRIES A GARDEN. THE GARDEN IS NOT CONSULTED."
+        },
+        {
+          "letter": "5A",
+          "creature": "Rabbit with antlers",
+          "pattern": "vines",
+          "file": "alebrije/d05a-rabbit-antlers-sit",
+          "label": "sits in profile: a white rabbit with long pink-lined ears, butter antlers and green vines wound round the body",
+          "name": "ANTLER RABBIT",
+          "note": "IT IS NOT A DEER. IT HAS BEEN ASKED."
+        },
+        {
+          "letter": "5B",
+          "creature": "Rabbit with antlers",
+          "pattern": "vines",
+          "file": "alebrije/d05b-rabbit-antlers-front",
+          "label": "sits facing you: both ears up, wide forked antlers between them, vines climbing the sides",
+          "name": "VINE RABBIT",
+          "note": "THE VINES ARE PAINTED. THE ANTLERS ARE A CHOICE."
+        },
+        {
+          "letter": "8A",
+          "creature": "Butterfly-lion",
+          "pattern": "petals",
+          "file": "alebrije/d08a-butterfly-lion-stand",
+          "label": "stands in profile: a butter lion with a tangerine mane and tuft, two butterfly wings on its back painted with petals",
+          "name": "BUTTERFLY LION",
+          "note": "IT ROARS SOFTLY, SO AS NOT TO SCATTER THE PETALS."
+        },
+        {
+          "letter": "8B",
+          "creature": "Butterfly-lion",
+          "pattern": "petals",
+          "file": "alebrije/d08b-butterfly-lion-wings",
+          "label": "sits facing you: a round mane, the wings spread to both sides with petals on each",
+          "name": "PETAL LION",
+          "note": "WINGS OUT, MANE ROUND. IT KNOWS IT LOOKS GOOD."
+        },
+        {
+          "letter": "11A",
+          "creature": "Bat-dragon",
+          "pattern": "stars",
+          "file": "alebrije/d11a-bat-dragon-stand",
+          "label": "stands in profile: a plum dragon with a blue bat wing lifted high, butter horns, a spade tail, stars on the wing",
+          "name": "STAR DRAGON",
+          "note": "IT ONLY COMES OUT AT NIGHT. THE NIGHT IS PAINTED."
+        },
+        {
+          "letter": "11B",
+          "creature": "Bat-dragon",
+          "pattern": "stars",
+          "file": "alebrije/d11b-bat-dragon-spread",
+          "label": "faces you with the wings spread wide: horns, a small plum body, stars across both wings",
+          "name": "BAT DRAGON",
+          "note": "HANGS UPSIDE DOWN WHEN NOBODY IS LOOKING."
+        },
+        {
+          "letter": "12A",
+          "creature": "Goat with a fish tail",
+          "pattern": "waves",
+          "file": "alebrije/d12a-goat-fish-tail-stand",
+          "label": "stands in profile: a white goat with teal waves, butter horn, a fish tail curling up behind it",
+          "name": "FISH TAIL GOAT",
+          "note": "IT CLIMBS THE SHELF. THE TAIL STAYS DAMP."
+        },
+        {
+          "letter": "12B",
+          "creature": "Goat with a fish tail",
+          "pattern": "waves",
+          "file": "alebrije/d12b-goat-fish-tail-front",
+          "label": "faces you: curved butter horns, a wavy white coat, the sky-blue fish tail curling up at the side",
+          "name": "WAVE GOAT",
+          "note": "HALF MOUNTAIN, HALF SEA, ALL STUBBORN."
+        },
+        {
+          "letter": "14A",
+          "creature": "Dragon-cat",
+          "pattern": "long tail",
+          "file": "alebrije/d14a-dragon-cat-sit",
+          "label": "sits in profile: a teal cat with butter spots, horns, spines on its back and a very long tail along the ground ending in a red spade",
+          "name": "DRAGON CAT",
+          "note": "THE TAIL IS LONGER THAN THE CAT. THE CAT IS NOT AWARE."
+        },
+        {
+          "letter": "14B",
+          "creature": "Dragon-cat",
+          "pattern": "long tail",
+          "file": "alebrije/d14b-dragon-cat-front",
+          "label": "stands facing you: a spotted teal cat with horns, the long tail wrapped round it in a big S ending in a red spade",
+          "name": "LONG TAIL DRAGON CAT",
+          "note": "NOBODY HAS FOUND THE END OF THE TAIL."
+        },
+        {
+          "letter": "16A",
+          "creature": "Turtle with a cactus shell",
+          "pattern": "cactus spines",
+          "file": "alebrije/d16a-cactus-turtle-profile",
+          "label": "in profile: a brown shell with three green cacti growing out of it, pink flowers on top, a green head",
+          "name": "CACTUS TURTLE",
+          "note": "WATER IT ONCE A MONTH. IT WILL ACT PUT UPON."
+        },
+        {
+          "letter": "16B",
+          "creature": "Turtle with a cactus shell",
+          "pattern": "cactus spines",
+          "file": "alebrije/d16b-cactus-turtle-top",
+          "label": "seen from above: a round green spiny shell with a flower in the middle, head and four legs out",
+          "name": "SPINY TURTLE",
+          "note": "DO NOT PET THE SHELL."
+        },
+        {
+          "letter": "17A",
+          "creature": "Peacock",
+          "pattern": "eyes",
+          "file": "alebrije/d17a-peacock-profile",
+          "label": "sits in profile: a blue body with a red flower, a long neck and a pink beak and crest, the tail fanned behind with eye feathers",
+          "name": "PEACOCK",
+          "note": "IT WILL NOT FAN THE TAIL UNTIL YOU LOOK."
+        },
+        {
+          "letter": "17B",
+          "creature": "Peacock",
+          "pattern": "eyes",
+          "file": "alebrije/d17b-peacock-display",
+          "label": "faces you: a teal neck, a blue body with a red flower, the whole tail fan open behind with eye feathers",
+          "name": "DISPLAY PEACOCK",
+          "note": "THE EYES ON THE TAIL ARE WATCHING THE SHELF TOO."
+        },
+        {
+          "letter": "18A",
+          "creature": "Plain dog",
+          "pattern": "patches and dots",
+          "file": "alebrije/d18a-dog-sit-profile",
+          "label": "sits in profile: a tangerine dog with a pink patch, butter patch, white dots, brown ear and tail up",
+          "name": "ALEBRIJE DOG",
+          "note": "SITS WHEN ASKED. STAYS UNDER PROTEST."
+        },
+        {
+          "letter": "18B",
+          "creature": "Plain dog",
+          "pattern": "patches and dots",
+          "file": "alebrije/d18b-dog-lying",
+          "label": "lies down in profile with the head up: a patched and dotted coat, brown ear, tail out behind",
+          "name": "LYING DOG",
+          "note": "IT HAS NOTHING TO DO AND IS DOING IT."
+        }
+      ]
     }
   ]
 }

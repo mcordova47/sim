@@ -2,12 +2,15 @@
 id: "198"
 title: "More alebrijes: rough close-up drafts in a couple of poses"
 short: "Alebrije drafts"
-status: todo
+status: review
 owner: marc + claude
 depends_on: ["185"]
 summary: "Rough 48x48 drafts of eleven new alebrijes in two poses each, on the options page, for Marc to pick from."
 kind: design
 changelog: none
+unverified:
+  - "How the page looks in a real browser window beyond one headless Chrome screenshot of the new section."
+  - "Whether the in-room reductions would be drawn the same way by hand: they are automatic and only a silhouette check."
 needs: [{who: marc, kind: try, why: "Browse the alebrije drafts: cd ~/Dev/repos/mcordova47/sim-worktrees/198-alebrije-drafts && npm run tools -- options (the last group); say which creatures and poses to polish, for example '17A, 1B and 3A'", since: 2026-11-27}]
 ---
 
@@ -21,3 +24,7 @@ Marc (2026-11-27): he likes the alebrijes as trinkets and chose from the idea li
 
 ## Progress log
 - 2026-11-27 (planner): filed on main from Marc's picks and started.
+- 2026-11-27 (agent): plan: a throwaway generator (art/options/alebrije/gen-drafts.mjs) draws 22 flat-colour 48x48 sprites with shapes, an automatic outline and one pattern each; the output is ordinary sprite text; the options page reads only the files. Looked at the peacock photo, read-only, for the idea of the piece (not copied).
+- 2026-11-27 (agent): done. 22 drafts d01a..d18b in art/options/alebrije/, group 'Alebrije drafts (issue 198)' (kind alebrije-drafts, state open) appended to art/options/options.json, `draftsSection` and `reduceToCell` added to scripts/options.mjs (contact sheet at 2x, silhouette check at 10x8 beside the owl and cat, each draft on the mock Examine card at 3x with a made-up name and note). `state` did not exist on main when I started; I added `"state": "open"` anyway, which issue 197 defines the same way, and the group works without it. Likely small merge conflicts with 197 and 192 in scripts/options.mjs (the dispatch line and the CSS line) and at the end of options.json.
+- Looked at every draft at 4x and on the page. Read best: 1B, 3A, 4B, 5A/5B, 8B, 11B, 14B, 17A/17B, 18A. Weaker: 12A (the goat's horn sits like a hat and the fish tail looks like a star), 16A (cactus reads but the shell is a brown block), 8A (the wings are two flat slabs), 3A (the head merges into the stripes), 14A (back spines are small). Reduced to 10x8 the tall poses (3B, 5, 12B, 14, 11B) shrink to a few pixels: only colour and the main bulk survive, as with the owl and cat, so the in-room sprites will need their own simple drawings. Patterns read at 3x; the dog dots and the goat waves are noise at 2x.
+- Checks: `npm run sprites` leaves git clean (the drafts are under art/options, not rendered), `npm run build`, `npm test` (4293 passed) and `npm run issues:check -- --validate` pass. Nothing ships.

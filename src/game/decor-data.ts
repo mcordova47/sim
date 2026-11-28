@@ -178,6 +178,13 @@ export const DECOR_SLOTS: DecorSlot[] = [
   // The record stand (issue 172, the first replacement furniture): the same 16x16 on the same piece, which keeps its sprite and object
   // name so the record-play task and the notes emitter still find it. The old stand goes to the inventory when a new one is placed.
   { id: "furniture-record-stand", where: "NEXT TO THE SOFA", room: "main", name: "RECORD STAND", area: { x: 144, y: 112, w: 16, h: 16 }, kinds: ["furniture"], default: "furniture-record-stand-old", object: "record stand" },
+  // The other four single-sprite furniture pieces (issue 192), the same pattern: each piece keeps its sprite and object name (poses, task spots, the
+  // phone, the desk's laptop and the pots find it by those) and the solids do not change. The current piece is the owned default; a replacement is
+  // an item of kind `furniture` of the same size that names the slot. Replacement designs arrive after Marc picks them from the options page.
+  { id: "furniture-nightstand", where: "BY THE BED", room: "main", name: "NIGHTSTAND", area: { x: 224, y: 16, w: 48, h: 16 }, kinds: ["furniture"], default: "furniture-nightstand-old", object: "nightstand" },
+  { id: "furniture-desk", where: "AT THE FAR WALL", room: "main", name: "DESK", area: { x: 96, y: 16, w: 64, h: 32 }, kinds: ["furniture"], default: "furniture-desk-old", object: "standing desk" },
+  { id: "furniture-sofa", where: "AGAINST THE FRONT WALL", room: "main", name: "SOFA", area: { x: 32, y: 80, w: 96, h: 32 }, kinds: ["furniture"], default: "furniture-sofa-old", object: "sofa" },
+  { id: "furniture-bookshelf", where: "IN THE MIDDLE OF THE ROOM", room: "main", name: "BOOKSHELF", area: { x: 160, y: 16, w: 16, h: 64 }, kinds: ["furniture"], default: "furniture-bookshelf-old", object: "cube bookshelf" },
   // The two coffee stations (issue 168): the pour-over cone on the dining table (today's look), and a burner on the stove that starts empty.
   // Each apparatus fits one of them (its item's `slots`). The make-coffee task is offered where an apparatus sits.
   { id: "coffee-table", where: "ON THE TABLE", room: "main", name: "COFFEE ON THE TABLE", area: { x: 62, y: 18, w: 16, h: 16 }, kinds: ["coffee"], default: "coffee-pourover", object: "dining table" },
@@ -201,6 +208,10 @@ export const DECOR_ITEMS: DecorItem[] = [
   { id: "outfit-towel", name: "BATH TOWEL", kind: "outfit", empty: true, sprite: "player-towel-idle-down", w: 16, h: 16, color: "mist", how: "start", from: "ALREADY HERE", note: "BIG, SOFT AND ONLY A LITTLE DAMP." },
   { id: "pantry-bins", name: "CLEAR BINS", kind: "pantry", sprite: "pantry", w: 16, h: 32, color: "mist", how: "start", from: "ALREADY HERE", note: "YOU GUESS THESE WILL DO AS A PANTRY, FOR NOW." },
   { id: "furniture-record-stand-old", name: "RECORD STAND", kind: "furniture", sprite: "record-stand", w: 16, h: 16, color: "paper", how: "start", from: "ALREADY HERE", note: "IT HOLDS THE RECORDS. THE RECORDS HOLD YOU.", slots: ["furniture-record-stand"] },
+  { id: "furniture-nightstand-old", name: "NIGHTSTAND", kind: "furniture", sprite: "nightstand", w: 48, h: 16, color: "tangerine", how: "start", from: "ALREADY HERE", note: "IT HOLDS THE PHONE AND THE DAY'S LAST THOUGHT.", slots: ["furniture-nightstand"] },
+  { id: "furniture-desk-old", name: "STANDING DESK", kind: "furniture", sprite: "desk", w: 64, h: 32, color: "butter", how: "start", from: "ALREADY HERE", note: "YOU STAND AT IT ABOUT AS OFTEN AS YOU SAID YOU WOULD.", slots: ["furniture-desk"] },
+  { id: "furniture-sofa-old", name: "SOFA", kind: "furniture", sprite: "sofa-td", w: 96, h: 32, color: "brick", how: "start", from: "ALREADY HERE", note: "IT HAS SEEN YOU AT YOUR BEST. AND AT THE OTHER TIMES.", slots: ["furniture-sofa"] },
+  { id: "furniture-bookshelf-old", name: "CUBE BOOKSHELF", kind: "furniture", sprite: "bookshelf", w: 16, h: 64, color: "butter", how: "start", from: "ALREADY HERE", note: "A DIVIDER THAT ALSO HOLDS THINGS. IT TAKES BOTH JOBS SERIOUSLY.", slots: ["furniture-bookshelf"] },
   { id: "coffee-pourover", name: "POUR-OVER CONE", kind: "coffee", sprite: "coffee-pourover", taskName: "pour-over", slots: ["coffee-table"], w: 16, h: 16, color: "paper", how: "start", from: "ALREADY HERE", note: "THE SLOW WAY. YOU SAY IT'S FOR THE FLAVOR." },
 ];
 
@@ -307,6 +318,14 @@ export const TEST_ITEMS: DecorItem[] = [
 
 // A placeholder for the slot, not obtainable (issue 172): it only lets the swap be tried; it borrows the stool's sprite. Marc picks the real stand later.
 TEST_ITEMS.push({ id: "furniture-test-stand", name: "TEST RECORD STAND", kind: "furniture", sprite: "stool", w: 16, h: 16, color: "butter", tags: ["test"], slots: ["furniture-record-stand"] });
+
+// Placeholders for the four pieces of issue 192, not obtainable: they borrow other sprites of the same size so each swap can be tried in tests and with `?own=test` in the dev server. Marc picks the real designs from the options page first.
+TEST_ITEMS.push(
+  { id: "furniture-test-nightstand", name: "TEST NIGHTSTAND", kind: "furniture", sprite: "painting-wide", w: 48, h: 16, color: "butter", tags: ["test"], slots: ["furniture-nightstand"] },
+  { id: "furniture-test-desk", name: "TEST DESK", kind: "furniture", sprite: "table", w: 64, h: 32, color: "butter", tags: ["test"], slots: ["furniture-desk"] },
+  { id: "furniture-test-sofa", name: "TEST SOFA", kind: "furniture", sprite: "sp-sofa-back", w: 96, h: 32, color: "butter", tags: ["test"], slots: ["furniture-sofa"] },
+  { id: "furniture-test-bookshelf", name: "TEST BOOKSHELF", kind: "furniture", sprite: "view-bookshelf", w: 16, h: 64, color: "butter", tags: ["test"], slots: ["furniture-bookshelf"] },
+);
 
 export const isTestItem = (item: DecorItem): boolean => item.tags?.includes("test") === true;
 

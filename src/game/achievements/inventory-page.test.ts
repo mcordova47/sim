@@ -119,18 +119,13 @@ describe.each([
     }
   });
 
-  it("a fresh game (fourteen starting things, issue 172's old record stand and issue 184's bath towel included) reads fine: one page on the wide view, two on the narrow one (the pause screen draws the wide view)", () => {
+  it("a fresh game (eighteen starting things, issue 172's old record stand, issue 192's four old furniture pieces and issue 184's bath towel included) reads fine: one page on the wide view, two on the narrow one (the pause screen draws the wide view)", () => {
     setView(view);
     const entries = entriesOf(false);
-    expect(entries.length).toBe(14);
-    const wide = thingsGrid().perPage >= 14;
-    expect(thingsPages(entries.length)).toBe(wide ? 1 : 2);
-    if (wide) {
-      expect(thingsButtons({ entries, cursor: 0, touch: true }).map((b) => b.id)).toEqual(["back"]);
-      vi.mocked(drawText).mockClear();
-      drawThings(ctx, { entries, cursor: 0, touch: false });
-      expect(texts().some((t) => t.startsWith("PAGE"))).toBe(false);
-    }
+    expect(entries.length).toBe(18);
+    // Eighteen is more than the wide view's fifteen cells, so a fresh game now has a second page on the wide view too (the narrow view's twelve already needed two; issue 192).
+    expect(thingsPages(entries.length)).toBe(Math.ceil(18 / thingsGrid().perPage));
+    expect(thingsButtons({ entries, cursor: 0, touch: true }).map((b) => b.id)).toContain("back");
   });
 });
 

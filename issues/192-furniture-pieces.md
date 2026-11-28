@@ -2,7 +2,7 @@
 id: "192"
 title: "Furniture: replacements for the nightstand, desk, sofa and bookshelf"
 short: "Furniture pieces"
-status: todo
+status: in-progress
 owner: marc + claude
 depends_on: ["172"]
 summary: "Replacement sprites for four single-sprite furniture pieces, as items in furniture slots like the record stand."
@@ -66,3 +66,4 @@ Step N of `docs/decor-expansion-design.md` (section 8), with Marc's answer (furn
 
 ## Progress log
 - 2026-11-25 (planner): filed on main from the merged designs; not started (Marc asked to file the remaining build issues without starting them).
+- 2026-11-27 (claude): started, in worktree sim-worktrees/192-furniture-pieces. Plan: (1) the mechanism for all four pieces (slots, defaults, swap tasks, non-obtainable placeholders, THINGS fit); (2) 3 to 4 candidates per piece on the options page only, nightstand first, then desk, sofa, bookshelf; nothing ships as an item until Marc picks.

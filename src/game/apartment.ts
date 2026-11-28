@@ -132,10 +132,10 @@ const MAIN: Record<string, ObjectDef> = {
       { sprite: "table", color: "tangerine" },
     ],
   },
-  D: { name: "standing desk", sprite: "desk", color: "butter", tasks: ["work", "side-project-game", "journal", "tidy-desk", "make-track", "study-spanish", "swap-art-desk", "examine-trinket-desk", "swap-trinket-desk"] },
+  D: { name: "standing desk", sprite: "desk", color: "butter", slot: "furniture-desk", tasks: ["work", "side-project-game", "journal", "tidy-desk", "make-track", "study-spanish", "swap-art-desk", "swap-furniture-desk", "examine-trinket-desk", "swap-trinket-desk"] },
   C: { name: "desk chair", sprite: "desk-chair", color: "ink" },
-  H: { name: "cube bookshelf", sprite: "bookshelf", color: "butter", tasks: ["water-plant-droop", "water-plant", "check-plant", "sort-records", "sort-records-year", "sort-records-fav", "sort-records-color", "swap-plant-shelf", "swap-worn"] },
-  N: { name: "nightstand", sprite: "nightstand", color: "tangerine", tasks: ["charge-phone", "order-takeout", "swap-art-bed"] },
+  H: { name: "cube bookshelf", sprite: "bookshelf", color: "butter", slot: "furniture-bookshelf", tasks: ["water-plant-droop", "water-plant", "check-plant", "sort-records", "sort-records-year", "sort-records-fav", "sort-records-color", "swap-plant-shelf", "swap-worn", "swap-furniture-bookshelf"] },
+  N: { name: "nightstand", sprite: "nightstand", color: "tangerine", slot: "furniture-nightstand", tasks: ["charge-phone", "order-takeout", "swap-art-bed", "swap-furniture-nightstand"] },
   B: {
     name: "queen bed",
     sprite: "bed-made",
@@ -152,7 +152,7 @@ const MAIN: Record<string, ObjectDef> = {
   // so either window's task changes both. The plain `window` sprite was deleted in issue 101.
   w: WINDOW_BLINDS,
   W: WINDOW_BLINDS,
-  S: { name: "sofa", sprite: "sofa-td", color: "brick", tasks: ["doomscroll", "contemplate", "work-sofa", "nap", "admire-art", "swap-rug-floor"] },
+  S: { name: "sofa", sprite: "sofa-td", color: "brick", slot: "furniture-sofa", tasks: ["doomscroll", "contemplate", "work-sofa", "nap", "admire-art", "swap-rug-floor", "swap-furniture-sofa"] },
   G: {
     name: "guitar",
     sprite: "guitar",

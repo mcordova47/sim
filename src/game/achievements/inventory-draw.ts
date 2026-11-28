@@ -23,7 +23,8 @@ const PAD = 4;
 const SPRITE_SCALE = 2;
 // The entry box draws things at 2x; one wider than a silkscreen (48) is drawn at its own size, and one wider than 96 (the rugs,
 // 128 and 112 wide, issue 166) at half size, so the text beside it still has room on the narrow view.
-const entryScale = (item: { w: number }): number => (item.w > 96 ? 0.5 : item.w > 48 ? 1 : SPRITE_SCALE);
+// One taller than 32 (the cube bookshelf, 16x64, issue 192) is drawn at its own size too, so it fits the box.
+const entryScale = (item: { w: number; h: number }): number => (item.w > 96 ? 0.5 : item.w > 48 || item.h > 32 ? 1 : SPRITE_SCALE);
 // The silhouette of something seen in an ad and not taken, and the two lines of its entry.
 const SHAPE = COLOR.ink;
 export const SILHOUETTE_NAME = "???";

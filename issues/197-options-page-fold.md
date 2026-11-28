@@ -8,6 +8,7 @@ depends_on: []
 summary: "The art options page is long: collapse the groups that are decided or shipped, and keep the open ones in front."
 kind: chore
 changelog: none
+needs: [{who: marc, kind: try, why: "Open the folded options page: cd ~/Dev/repos/mcordova47/sim-worktrees/197-options-fold && npm run tools -- options; click a line under Gone through to unfold; then say 'merge 197'", since: 2026-11-27}]
 ---
 
 ## Goal

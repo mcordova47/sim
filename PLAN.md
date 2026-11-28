@@ -268,8 +268,8 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 199 | [Slot visuals](issues/199-outfit-slot-visuals.md) | marc + claude | done | 181 |
 | 200 | [Outfit sockets](issues/200-outfit-slot-sockets.md) | marc + claude | done | 199 |
 | 201 | [Ship alebrijes](issues/201-ship-alebrijes.md) | marc + claude | done | 198 |
-| 202 | [Sleeping alebrijes](issues/202-alebrije-sleepers.md) | marc + claude | todo | 201 |
-| 203 | [Polish sleepers and howler](issues/203-alebrije-picks-polish.md) | marc + claude | todo | 202 |
+| 202 | [Sleeping alebrijes](issues/202-alebrije-sleepers.md) | marc + claude | done | 201 |
+| 203 | [Polish sleepers and howler](issues/203-alebrije-picks-polish.md) | marc + claude | done | 202 |
 <!-- issues:table:end -->
 
 ## Order of work

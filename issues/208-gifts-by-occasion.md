@@ -2,7 +2,7 @@
 id: "208"
 title: "Fewer gifts, tied to occasions in a game year"
 short: "Gifts by occasion"
-status: done
+status: review
 owner: marc + claude
 depends_on: []
 summary: "One gift about a month, on a real-month calendar: the April birthday on day zero and the four sky days; encounters unchanged."
@@ -11,11 +11,7 @@ changelog: none
 unverified:
   - "How the pacing feels when played (twelve gifts a year, about one every 4.5 to 6 hours of play): nobody has played it; the design rests on the measured 9 to 12 minute game day."
   - "Round 5 review: the dialog wording of the mockups (deadpan lines, drafts for the text pass, issue 037) is a taste call nobody has played or read in the game."
-needs:
-  - who: marc
-    kind: decide
-    why: "Five open decisions (d7, d4, d5, d6, d8) after the redesign, each with a recommended default; answer in that order."
-    since: 2026-11-28
+needs: []
 decisions:
   - id: d1
     who: marc
@@ -59,7 +55,10 @@ decisions:
       - "one item each, twelve a year"
       - "the birthday two items, the others one, thirteen a year"
     recommendation: "one item each, twelve a year"
-    status: open
+    status: answered
+    answer: "one item each, twelve a year"
+    by: marc
+    on: 2026-11-28
   - id: d5
     who: marc
     q: "The three achievement gifts (Green Thumb, Desk Job, Record Keeper) are small acknowledgements, not on a schedule. Keep them, or let them go to the pool and the occasion lists?"
@@ -67,7 +66,10 @@ decisions:
       - "keep them as they are"
       - "retire them too: those three items come only from the pool and the occasions"
     recommendation: "keep them as they are"
-    status: open
+    status: answered
+    answer: "keep them as they are"
+    by: marc
+    on: 2026-11-28
   - id: d6
     who: marc
     q: "Old saves: retire the day-based gift checkpoints (days 1 to 108) for everyone, so their items come only from the occasions and the pool (nothing owned is lost)?"
@@ -75,7 +77,10 @@ decisions:
       - "yes, retire them for everyone"
       - "no, keep the old days running for saves that already started"
     recommendation: "yes, retire them for everyone"
-    status: open
+    status: answered
+    answer: "yes, retire them for everyone"
+    by: marc
+    on: 2026-11-28
   - id: d7
     who: marc
     q: "The seven months without a sky day or the birthday (May, July, August, October, November, January, February) each bring a plain box on the 20th. Name them, or keep them plain?"
@@ -84,7 +89,10 @@ decisions:
       - "name the month in the line (a real month name, no holiday)"
       - "invented names for each box (say which)"
     recommendation: "plain: a short unnamed line, nothing about the month"
-    status: open
+    status: answered
+    answer: "the plain boxes read as a package from someone: mom, brother, sister, a friend, a partner (a generic relation, no names); the sender changes from box to box"
+    by: marc
+    on: 2026-11-28
   - id: d8
     who: marc
     q: "Day zero is the birthday, in April. Which date (it is never shown in the game; it only sets the day numbers)?"
@@ -92,7 +100,10 @@ decisions:
       - "12 April"
       - "another April date (say which)"
     recommendation: "12 April"
-    status: open
+    status: answered
+    answer: "12 April"
+    by: planner
+    on: 2026-11-28
 ---
 
 ## Goal
@@ -151,3 +162,4 @@ Today gifts are delivery checkpoints (`src/game/delivery-checkpoints.ts`, docs/d
     - [ ] Section 6 "the first two game days (about 24 real minutes)" is 18 to 24 minutes with sleep.
   - For the planner: main's d4 wording and recommendation (birthday 2 items, the others 1) differ from this branch's reworded d4 (one each, matching the one-a-month rate); reconcile when mirroring. Update row 208 in PLAN.md (only the planner edits it).
   - Not verifiable by anyone yet: how the pacing feels when played (still in unverified:).
+- 2026-11-28 (claude): round 5, all decisions answered on main. Copied main's needs and decisions blocks into this file unchanged. d7: the seven plain boxes read as a package from mom, brother, sister, a friend or a partner (a relation, no names, nothing about the player's family), in a fixed order by running box count (n mod 5), so the sender shifts from box to box and year to year; mockup lines revised ("A PACKAGE FROM YOUR MOM." then OPENED). d4 one item each, d5 keep achievement gifts, d8 12 April; section 12 now records the answers. Note: main's d6 still reads open there; the note assumes the recommended yes. Status review.

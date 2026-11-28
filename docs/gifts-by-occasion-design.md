@@ -1,6 +1,6 @@
 # Gifts by occasion (design note, issue 208)
 
-Status: design only, no code changed. Marc (2026-11-28): the gifts arrive too quickly. He wants far fewer: **one gift about once a month** (12 in a 365-day game year, one about every 30 game days), with day zero the player's birthday, the two solstices and the two equinoxes among the twelve, and the birthday month April. **Random encounters stay exactly as they are and remain the main way items arrive.** Decisions already answered are in `issues/208-gifts-by-occasion.md` on main (d1, d2 and d3); the ones still open (d4 to d8) each have a recommended default, and this note builds on the defaults and says what changes if an answer differs.
+Status: design only, no code changed. Marc (2026-11-28): the gifts arrive too quickly. He wants far fewer: **one gift about once a month** (12 in a 365-day game year, one about every 30 game days), with day zero the player's birthday, the two solstices and the two equinoxes among the twelve, and the birthday month April. **Random encounters stay exactly as they are and remain the main way items arrive.** All eight decisions (d1 to d8) are answered in `issues/208-gifts-by-occasion.md` on main; this note records them (section 12).
 
 This note is self-contained. Related reading: `docs/decor.md` ("What stage 3a built", the checkpoints), `docs/random-encounters.md` (sections 3 and 16), `src/game/delivery-checkpoints.ts`, `src/game/deliveries.ts`, `src/game/encounter-ladder.ts`.
 
@@ -47,19 +47,19 @@ Day numbers count from the first morning (day 0 = 12 April). Real months, 365 da
 
 (I checked the day numbers with a date calculation: 12 April of one year to 12 April of the next, with no leap day, is 365 days.) Year 2 repeats the same days plus 365 (the next spring equinox is day 707). The first gift after the birthday arrives a good five and a half to seven and a half hours in, and the first five gifts come in the first 20 to 26 hours.
 
-**Naming the seven plain boxes (decision d7).** Recommended: **no names**. Each plain box has a short, warm, unnamed line (for example "A BOX CAME. SOMEONE WAS THINKING OF YOU."), a few lines in rotation, and says nothing about a month. Reason: an unnamed box carries no calendar into the world, nothing to count, nothing to be late for. The alternative is to name the month in the line ("IT IS MAY. A BOX CAME."); real month names are only months, not holidays, so that is allowed, but it puts a calendar in front of the player. The occasions with sky names say so in their line (section 7), which is already a hint of a year, so I would keep the plain boxes plain.
+**The seven plain boxes (decision d7, answered by Marc).** Each plain box reads as a package **from someone generic**: a relation, never a name, and never a remark about the player's family (the game does not know who the player has). The five senders are **mom, brother, sister, a friend and a partner**, and the sender changes from box to box in a **fixed order**: the plain boxes of the whole game are counted 0, 1, 2, ... (box 1 to 7 of year 0 are 0 to 6, box 1 of year 1 is 7, and so on) and box number n is from sender `n mod 5` in the order mom, brother, sister, friend, partner. So year 0 runs mom, brother, sister, friend, partner, mom, brother; year 1 picks up at sister, and the senders shift each year, so no box is tied to a month. Nothing says a month, and the line is the sender and nothing else. Reason: it is quiet and plain, carries no calendar into the world, and gives the boxes a little warmth without a story to follow.
 
 **Other year lengths** are not an option now (d3 is 365). If the birthday date (d8) changes, only the day numbers shift; the lists and the 20th-of-the-month rule stay.
 
 ## 4. How many gifts, and the lists
 
-Each occasion gives **one item** (decision d4's default; 12 a year). Each list is read in order, "the first item you do not own". If d4 is answered "the birthday two items", the birthday gives two (13 a year) and the day-zero box holds two (the Robin print and the concert poster).
+Each occasion gives **one item** (d4, answered; 12 a year). Each list is read in order, "the first item you do not own". (d4 chose one item each; the alternative, the birthday two items, was not taken.)
 
 How long the lists last at one item per occasion (the plain boxes share one list and use it seven times a year): Birthday 8 items (8 years), Spring equinox 7, Summer solstice 6, Autumn equinox 3, Winter solstice 6, Monthly box 13 (a bit under 2 years). When a list is empty (you own everything on it, for example from ads), that occasion gives nothing, quietly, and does not retry. The autumn list is the shortest because there are only three harvest-ish things to give; items added later join a list (there is no cap), and the occasion is calm to leave empty.
 
 ## 5. How the 46 existing checkpoints map
 
-Rule (d6's default): **every day-based checkpoint is retired** (stops firing; its `gift-day-N` id stays in saves, see section 9), and its item moves onto an occasion list. **All the items stay reachable through the encounter pool**, which is unchanged (checked: every item below is in `LADDER`). So the answer to "which stay as gifts, which move to the pool" is: **43 of the old day gifts become occasion gifts (on a list, reached in order, one per occasion), and in practice the lists are long enough that most of those 43 are met through the pool first**; the three achievement gifts stay as they are (d5's default); nothing becomes browse-only, nothing is removed, and nothing you own is lost. The items that never had a checkpoint (the other eight rugs, famous paintings, the thirteen newer alebrijes, low plants, furniture) stay pool-only, as before.
+Rule (d6): **every day-based checkpoint is retired** (stops firing; its `gift-day-N` id stays in saves, see section 9), and its item moves onto an occasion list. **All the items stay reachable through the encounter pool**, which is unchanged (checked: every item below is in `LADDER`). So the answer to "which stay as gifts, which move to the pool" is: **43 of the old day gifts become occasion gifts (on a list, reached in order, one per occasion), and in practice the lists are long enough that most of those 43 are met through the pool first**; the three achievement gifts stay as they are (d5); nothing becomes browse-only, nothing is removed, and nothing you own is lost. The items that never had a checkpoint (the other eight rugs, famous paintings, the thirteen newer alebrijes, low plants, furniture) stay pool-only, as before.
 
 | Old checkpoint id | Old trigger | Item | New home (position in its list) |
 |---|---|---|---|
@@ -130,7 +130,7 @@ A fresh game's first hours rest on the starting set, the day-zero box, the first
 - **The encounters, from game day 2.** They follow what you do (a doomscroll or Answer emails): 22 percent per eligible completion, at most 2 a game day, a 90-second cooldown. The upper bound is about 10 to 13 offers per real hour; the real rate is lower (the 22 percent roll, repeats once you own things, failed buys). The window is the next 5 items you lack along the ladder, and the ladder starts with the same paintings, lamps and plant the first gifts were (`art-robin`, the poster, the warm lamp, dried flowers, the snow wagon), with the easy ones failing only 1 time in 10. Because the window slides by what you own, **dropping the early day gifts leaves no hole**: the ads fill it.
 - **The gifts in the first day or so of play:** the birthday box, then a plain box at 5.7 to 7.6 hours (the French press, an easy and welcome thing), then the summer solstice at 10.5 to 14 hours, and so on, plus the three achievement gifts when you earn them. That is a steady, unhurried trickle, not an empty stretch.
 
-What to watch in play, not build now: a player who never does the two tasks that trigger encounters (doomscroll, Answer emails) sees only the monthly gift for a long time. That is consistent with "once a month". If Marc finds it too quiet after trying it, the cheap lever is a birthday of two items (d4), not a change to the encounters.
+What to watch in play, not build now: a player who never does the two tasks that trigger encounters (doomscroll, Answer emails) sees only the monthly gift for a long time. That is consistent with "once a month". If Marc finds it too quiet after trying it, the cheap lever is a second item on the birthday (a change to d4), not a change to the encounters.
 
 ## 7. What the player sees
 
@@ -150,14 +150,14 @@ OPENED: ROBIN PRINT
 
 (Wording is a draft for the text pass, issue 037, in the game's deadpan voice; all caps like every dialog line.) The next birthday, on day 365, says `IT IS YOUR BIRTHDAY AGAIN. THERE IS A BOX.` and gives the next Birthday item you do not own.
 
-**A plain box, May (day 38).** A package arrives a minute after the day starts. Opening it:
+**A plain box, May (day 38).** A package arrives a minute after the day starts. Opening it (the first plain box of the game is from mom in the fixed order):
 
 ```
-A BOX CAME. SOMEONE WAS THINKING OF YOU.
+A PACKAGE FROM YOUR MOM.
 OPENED: FRENCH PRESS
 ```
 
-Two more plain lines to rotate (drafts): `A BOX CAME FOR NO REASON AT ALL.` and `SOMEONE CLEANED OUT A CLOSET. YOU BENEFIT.`
+The other senders read `A PACKAGE FROM YOUR BROTHER.`, `A PACKAGE FROM YOUR SISTER.`, `A PACKAGE FROM A FRIEND.` and `A PACKAGE FROM YOUR PARTNER.` (drafts for the text pass). The line says nothing more: no comment on the gift or the sender, so it fits any player.
 
 **A sky day, the summer solstice (day 70).**
 
@@ -174,7 +174,7 @@ Between occasions the pool works from game day 2 on, exactly as it does now.
 
 - **No scarcity, no pressure, no grade.** An occasion is a present, not a goal; nothing is done to earn it, and nothing counts or shows items or occasions.
 - **Nothing missable forever.** An occasion fires when its game day is reached; the clock only moves forward, and a skipped day is still reached. An absent player finds the package waiting. An item an occasion would give that the player already has (for example bought from an ad) is skipped and the next on the list is given, so nothing is wasted.
-- **No calendar nagging.** The calendar of section 3 lives only in this note and in the data file. **No month, date, year, season name, "next occasion" or countdown is ever shown** (HUD, list, hint or menu). The only trace is one sentence when a box is opened, and with the recommended d7 the plain boxes name nothing at all. A player may never learn there is a year.
+- **No calendar nagging.** The calendar of section 3 lives only in this note and in the data file. **No month, date, year, season name, "next occasion" or countdown is ever shown** (HUD, list, hint or menu). The only trace is one sentence when a box is opened, and the plain boxes name only a sender, never a month. A player may never learn there is a year.
 - **Not a reason to wait.** An ad can sell any of these items at any time, so no one has to wait for an occasion to get something.
 - **No loss.** Nothing is taken, replaced or reset by an occasion.
 
@@ -197,7 +197,7 @@ One new, small data file (for example `src/game/occasions.ts`) next to `delivery
 export const YEAR_DAYS = 365;
 export const OCCASIONS = [
   { id: "birthday", day: 0, count: 1, list: "birthday", line: "IT IS YOUR BIRTHDAY. NOBODY MADE A BIG DEAL OF IT." },
-  { id: "box-1", day: 38, count: 1, list: "monthly", lines: ["A BOX CAME. SOMEONE WAS THINKING OF YOU.", ...] },
+  { id: "box-1", day: 38, count: 1, list: "monthly", sender: true },  // line is "A PACKAGE FROM <sender>.", sender chosen by the running box count
   { id: "summer-solstice", day: 70, count: 1, list: "summer", line: "THE LONGEST DAY. SOMEONE SENT SOMETHING LIGHT." },
   // ... days 99, 130, 163, 191, 222, 253, 283, 314, 342 as in the table of section 3
 ];
@@ -219,15 +219,14 @@ export const LISTS = { birthday: ["art-robin", ...], monthly: ["coffee-french-pr
 
 Stages A and B can be one issue; C and D another. Each stage can merge to main without breaking a game (until B lands, the day checkpoints still run). Stage B is the only one that changes what a player gets.
 
-## 12. Open decisions (in the issue file, in the order Marc should answer them)
+## 12. Decisions (all answered on main)
 
-d1 (gifts about once a month, the birthday and the four sky days among them), d2 (no real holiday by name) and d3 (365 days) are answered, and Marc chose April for the birthday month. Still open:
-
-1. **d7, how the seven plain boxes are named.** Default: no names, a short plain line. Alternative: name the month in the line.
-2. **d4, gifts per occasion.** Default: one item each (12 a year). Alternative: the birthday two items (13 a year, a fuller day zero).
-3. **d5, the three achievement gifts.** Default: keep as they are (the only ones tied to what you did).
-4. **d6, retire the day checkpoints for everyone.** Default: yes.
-5. **d8, the birthday's date in April.** Default: 12 April (invisible in the game; it only sets the day numbers).
+- **d1:** gifts about once a month (12 in a 365-day year); the birthday and the two solstices and two equinoxes are among them; random encounters unchanged. **d2:** no real holiday by name. **d3:** 365 game days.
+- **d4:** one item each, twelve a year.
+- **d5:** keep the three achievement gifts as they are.
+- **d6:** retire the day checkpoints for everyone (see main's issue file for its status; the note assumes yes, which is the recommended default).
+- **d7:** the seven plain boxes read as a package from a generic relation (mom, brother, sister, a friend, a partner), the sender changing in a fixed order (section 3).
+- **d8:** day zero is 12 April.
 
 ## 13. Not built, not decided
 

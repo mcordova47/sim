@@ -20,7 +20,10 @@ decisions:
       - "all four"
       - "none of these: I will look up inspo"
     recommendation: "A, B and D: C (cane) reads as a flat strip at this size"
-    status: open
+    status: answered
+    answer: "all four nightstands (A, B, C, D); the trunk (D) looks like it is on its side: redo it with the perspective adjusted to a diagonal view from above (the front on the north strip, the lid as the top surface)"
+    by: marc
+    on: 2026-11-28
   - id: d2
     who: marc
     q: "Which desks? Group Desk: A white laminate on steel legs, B dark walnut, C teal with a drawer, D pale pine on trestle legs."
@@ -29,7 +32,10 @@ decisions:
       - "A, B and D"
       - "none of these: I will look up inspo"
     recommendation: "all four (they differ most in colour and legs, and all keep the laptop, the two corners and the knee space)"
-    status: open
+    status: answered
+    answer: "all four desks (A, B, C, D)"
+    by: marc
+    on: 2026-11-28
   - id: d3
     who: marc
     q: "Which sofas? Group Sofa: A teal velvet, B dusk-blue Chesterfield, C cream linen with a knit throw, D mustard corduroy daybed."
@@ -55,6 +61,14 @@ decisions:
       - "leave it: two pages"
       - "a fourth row on the wide view"
     recommendation: "leave it: two pages (nothing is lost, and the page already pages)"
+    status: open
+  - id: d6
+    who: marc
+    q: "Furniture (192, d6): the sofa colours: Marc likes the sofa shapes but not all the colours (teal is not liked for a whole sofa, the mustard daybed colour and the cream sofa's throw colour are not liked). What next?"
+    options:
+      - "show colour and pattern swatches on the sofa forms to choose from (teal as an accent such as cushions or trim), recolour the daybed and the throw, and add an old analyst-style couch (a long reclined couch with a raised head end)"
+      - "recolour the existing four only"
+    recommendation: "show colour and pattern swatches on the sofa forms to choose from (teal as an accent such as cushions or trim), recolour the daybed and the throw, and add an old analyst-style couch (a long reclined couch with a raised head end)"
     status: open
 needs: [{who: marc, kind: try, why: "Browse the 16 furniture candidates: cd ~/Dev/repos/mcordova47/sim-worktrees/192-furniture-pieces && npm run tools -- options (open groups); pick per piece (the agent recommends nightstand A, B, D; desk all four; sofa A, B, D; bookshelf A, B, D) or say 'go with your recommendations'; also whether THINGS stays at two pages", since: 2026-11-27}]
 ---

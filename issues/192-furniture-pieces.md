@@ -27,6 +27,15 @@ decisions:
       - "none of these: I will look up inspo"
     recommendation: "all four (they differ most in colour and legs, and all keep the laptop, the two corners and the knee space)"
     status: open
+  - id: d3
+    who: marc
+    q: "Which sofas? Group Sofa: A teal velvet, B dusk-blue Chesterfield, C cream linen with a knit throw, D mustard corduroy daybed."
+    options:
+      - "A, B and D"
+      - "all four"
+      - "none of these: I will look up inspo"
+    recommendation: "A, B and D (C is pale and the closest to the floor tone; D is loud but clear)"
+    status: open
 ---
 
 ## Goal

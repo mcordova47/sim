@@ -469,7 +469,7 @@
       "title": "Record stand (issue 172)",
       "kind": "furniture",
       "state": "shipped",
-      "picked": "A, B, C, D, E and E2 are in the game as items, and a gramophone; the other gramophone drawings are kept here (issue 172).",
+      "picked": "A, B, C, D, E and E2 are in the game as items; the gramophone drawings did not read and are kept here (issue 172).",
       "piece": "record-stand",
       "crop": {
         "x": 96,

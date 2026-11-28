@@ -260,7 +260,7 @@ summary{cursor:pointer;padding:10px 0;display:flex;flex-wrap:wrap;gap:4px 12px;a
 .tag.chosen,.tag.decided{background:#f2a7c0}.tag.shipped{background:#5fae6b}
 .card>img{max-width:100%;height:auto}
 </style><main><h1>${esc(config.title)}</h1>
-<p>Candidates to pick from; a badge says which ones are already in the game (IN THE GAME) or were picked (CHOSEN). Each is shown large (8x) on a checkerboard, at its real size (1x), and in a small scene. For outfits only the standing-facing-down frame is drawn so far. Tell the planner the letters you like, for example "bag D, casual B, out A, pajamas C".</p>
+<p>Candidates to pick from when a group is open; a badge says which ones are already in the game (IN THE GAME) or were picked (CHOSEN). Each is shown large (8x) on a checkerboard, at its real size (1x), and in a small scene. For outfits only the standing-facing-down frame is drawn so far. Tell the planner the letters you like, for example "bag D, casual B, out A, pajamas C".</p>
 ${toc}
 ${sections}</main>`;
 

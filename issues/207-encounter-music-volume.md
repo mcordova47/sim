@@ -2,7 +2,7 @@
 id: "207"
 title: "Balance the random-encounter fight music volume"
 short: "Encounter music volume"
-status: review
+status: done
 owner: marc + claude
 depends_on: []
 summary: "The fight music in random encounters is much quieter than the other music; measure and balance it."
@@ -52,3 +52,9 @@ Marc's bug note: "The random encounter fight music is pretty low compared to the
     - [ ] `docs/random-encounters.md` line 464 still says `ENCOUNTERS.music.gain` (0.35 ... "it is half the record's level"). Same update.
     - Optional, not blocking: the guitar groove and demo tracks were not measured (already in `unverified`).
 - 2026-11-28 (claude): review round 1 asked for two stale docs: docs/music.md and docs/random-encounters.md now say gain 0.9. Status back to review.
+- 2026-11-28 (reviewer, fresh agent, round 2): Review. Verdict: APPROVE.
+  - Round 1 items: PASS. `docs/music.md` (`gain` row) and `docs/random-encounters.md` (line 464) now say 0.9, as a bus level of its own, raised from 0.35 in issue 207, level with the records in RMS. Checked in commit 575624f; it touches only those two docs and this file.
+  - Grep for other stale references to the old gain (0.35, "half the record", "quieter", "tuned quieter") across docs, src and the config: none left that describe the current state. The `config.ts` comment and `loudness.test.ts` are current. Two non-blocking leftovers, deliberately not changed: `docs/encounter-music-design.md` line 17 ("tuned quieter than the record, suggest 0.5 of `musicLevel`") is the original design-time suggestion in a historical design doc, and `LAB_ENCOUNTER.defaultGain` (`musicLevel * 0.5`) is the music lab's own stand-in, which the log already says was left alone. The `0.35` hits in `SOUND.master`, `resultFade` and lab-text tests are unrelated numbers.
+  - Re-ran: `npm run build` passes; `npm test` passes (188 files, 4473 tests, 1 skipped); `npm run issues:check -- --validate` passes (243 valid, only length warnings on other issues). Round 1's re-measure of the levels (fight -40.9 RMS vs records mean -41.1, no clip, limiter never engages) stands; the code has not changed since.
+  - Scope: only config.ts, the two sound files, the two docs and this issue file differ from main. No PLAN.md or other issue edits.
+  - By ear stays UNVERIFIED (front matter); the `needs` entry for Marc to listen stays.

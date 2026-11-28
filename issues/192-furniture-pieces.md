@@ -11,7 +11,7 @@ unverified:
   - "The swap lists with a real nightstand or desk (not a placeholder) in the running game by hand: the reviewer drove it with a headless Chrome by key events, and only the unit tests place the real items."
   - "How the swaps and the poses feel with a real keyboard or a real phone (stills only: no animation, timing or touch feel)."
   - "The sofa swatches and the analyst's couch on the options page in a browser by Marc's eye: I looked at composed images and screenshots of the page."
-changelog: "Four new nightstands and four new desks can turn up in the shops and replace the old ones."
+changelog: "Four new nightstands, four desks and fourteen sofas can turn up in the shops and replace the old ones."
 decisions:
   - id: d1
     who: marc
@@ -45,7 +45,10 @@ decisions:
       - "all four"
       - "none of these: I will look up inspo"
     recommendation: "A, B and D (C is pale and the closest to the floor tone; D is loud but clear)"
-    status: open
+    status: answered
+    answer: "superseded by d6: swatches, then fourteen picks"
+    by: marc
+    on: 2026-11-28
   - id: d4
     who: marc
     q: "Which cube bookshelves? Group Cube bookshelf: A white, B dark walnut, C black frame with a light top, D dusk blue."
@@ -115,3 +118,4 @@ Step N of `docs/decor-expansion-design.md` (section 8), with Marc's answer (furn
   - SAW (the running game, vite dev server on port 5293 from the worktree, `?own=` the eight ids, headless Chrome driven by key events, focus emulation on, 3x): at the desk the prompt is 'Change desk' (7/7); the list shows WHITE, WALNUT, TEAL and PINE DESK and 'STANDING DESK GOES TO THE INVENTORY'; Down previews each in the room, E puts the pine desk up ('IN PLACE'); then 'Answer emails' plays the typing pose over it: the chair and the player sit under the pine desk's own front, no old desk pixels show. At the nightstand the prompts are 'Charge your phone' 1/3 and 'Change nightstand' 3/3; the list shows CRATE, TEAL, CANE and TRUNK NIGHTSTAND; the trunk goes up and the phone charger and the player at the task spot sit by the trunk with the phone on its lid. Only the pine desk and the trunk were played end to end; the other six were seen in the preview and in composed images.
   - Scope: the stage touches only this issue's files plus the merge from main (issue 199 file, docs/ideas.md). No `reference-photos/` content or personal details found. Unverified: feel and touch (real keyboard or phone), the swatches and couch by Marc's eye, and the other six items played in the game (only previewed).
   - Waiting on Marc (not for the author): the sofa pick from 'Sofa colours and patterns' and the couch E to E4 (d6, d3), the bookshelves (d4), THINGS pages (d5). Tell the planner the PLAN.md table needs updating when this merges.
+- 2026-11-28 (claude): Marc's sofa picks (d6): A4, A9, B1, B2, B3, B12, B14, C5, C6, C10, D1, D3, D11 and E4. Shipped all 14 as items (`furniture-sofa-<name>` in `FURNITURE_ITEMS`, each its swatch sprite promoted unchanged at 96x32 as `art/src/sofa-<name>.sprite`, FROM: A PACKAGE, no checkpoint, ladder tiers in `encounter-ladder.ts`): fern-velvet (A4, easy), plaid-velvet (A9, hard), chesterfield-blue (B1), chesterfield-plum (B2), chesterfield-brick (B3), chesterfield-cord (B12, hard: tan corduroy), chesterfield-piped (B14, hard: dusk blue with teal piping), linen-slate (C5, easy), linen-putty (C6, easy), linen-striped (C10), daybed-blue (D1), daybed-brick (D3), daybed-floral (D11, hard), analyst-slate (E4, hard). Names FERN VELVET SOFA, PLAID VELVET SOFA, DUSK BLUE CHESTERFIELD, PLUM CHESTERFIELD, BRICK CHESTERFIELD, CORDUROY CHESTERFIELD, TEAL-PIPED CHESTERFIELD, SLATE LINEN SOFA, PUTTY LINEN SOFA, STRIPED LINEN SOFA, BLUE DAYBED, BRICK DAYBED, FLORAL DAYBED, SLATE ANALYST'S COUCH; notes in docs/text-review.md ("A NAP IS ALLOWED" replaced a first note with "DOWN" that the inventory's no-counts test caught). Tests: all 14 distinct from each other and the old sofa; each seat under the poses (x 49 to 77, rows 3 to 12) has no ink, gap, arm or button (a seam only at x 47 to 48); swap and save round trips; ladder and shop; solids and task spots unchanged; the THINGS tests that own every item (about 80 things, wide and narrow, paging) pass. The ad card fits a product with `productFit`, which already handles the 128x64 rugs, so a 96x32 sofa is scaled to fit; the THINGS entry draws a 96-wide thing at 1x and the cell scales it down. What I saw in the room with the poses at 5x: the slate analyst's couch under the read pose (the person on the long cushion, the book beside, the tufted head end and the bolster clear), the floral daybed under the sit pose (the person on the pattern, readable) and the 14 together at 1x (all different at a glance; the brown-free set contrasts with the floor). The bookshelves (d4) and the THINGS page rows (d5) stay open; status stays review for that.

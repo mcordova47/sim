@@ -658,7 +658,7 @@
       "id": "sofa",
       "title": "Sofa (issue 192)",
       "kind": "furniture",
-      "state": "open",
+      "state": "shipped",
       "piece": "sofa-td",
       "poses": [
         "sit-sofa",
@@ -747,13 +747,14 @@
           "file": "sofa/sofa-e4",
           "label": "The analyst's couch in slate-grey fabric."
         }
-      ]
+      ],
+      "picked": "Fourteen sofas are in the game (issue 192): A4, A9, B1, B2, B3, B12, B14, C5, C6, C10, D1, D3, D11 and E4 (the slate analyst's couch)."
     },
     {
       "id": "sofa-colours",
       "title": "Sofa colours and patterns (issue 192)",
       "kind": "swatches",
-      "state": "open",
+      "state": "shipped",
       "blurb": "The four sofa forms of the Sofa group (A velvet, B Chesterfield, C linen, D daybed) in the same fifteen colours and patterns, each shown at 2x over the floor. A variant is its form letter and number, for example B3 is the Chesterfield in brick red. Numbers 1 to 8 are solid colours that suit a sofa (dusk blue, plum, brick red, fern green, slate grey, putty, tan leather, brown leather), 9 to 12 are patterns (plaid, stripes, a small floral, corduroy ribs) and 13 to 15 use teal only as an accent (a teal cushion pair, teal piping, teal legs). Tell the planner the ones you like, for example 'sofa B3, A13 and D8'. None of these is in the game.",
       "forms": [
         {
@@ -1080,7 +1081,8 @@
             }
           ]
         }
-      ]
+      ],
+      "picked": "Fourteen sofas are in the game (issue 192): A4, A9, B1, B2, B3, B12, B14, C5, C6, C10, D1, D3, D11 and E4 (the slate analyst's couch)."
     },
     {
       "id": "bookshelf",

@@ -100,20 +100,21 @@ describe("the four pieces and what finds them", () => {
     expect(onPiece(props.find((q) => q.slot === "trinket-desk"))).toBe("desk");
   });
 
-  it("only the nightstands and the desks ship (Marc's picks, d1 and d2): eight items, no sofa or bookshelf item, no new gift", () => {
+  it("the nightstands, the desks and the sofas ship (Marc's picks, d1, d2 and d6): 8 + 14 items, no bookshelf item (d4 is open), no new gift", () => {
     const ids = FURNITURE_ITEMS.map((i) => i.id).filter((i) => !i.startsWith("furniture-record-stand"));
-    expect(ids).toEqual([
+    expect(ids.filter((i) => !i.startsWith("furniture-sofa-"))).toEqual([
       "furniture-nightstand-crates", "furniture-nightstand-midcentury", "furniture-nightstand-cane", "furniture-nightstand-trunk",
       "furniture-desk-white", "furniture-desk-walnut", "furniture-desk-teal", "furniture-desk-pine",
     ]);
     expect(GIFT_ITEMS.some((i) => i.kind === "furniture")).toBe(false);
-    expect(FURNITURE_ITEMS.some((i) => i.slots?.some((s) => s === "furniture-sofa" || s === "furniture-bookshelf"))).toBe(false);
+    expect(ids.filter((i) => i.startsWith("furniture-sofa-"))).toHaveLength(14);
+    expect(FURNITURE_ITEMS.some((i) => i.slots?.some((s) => s === "furniture-bookshelf"))).toBe(false);
   });
 });
 
-const SHIPPED = FURNITURE_ITEMS.filter((i) => i.slots?.some((s) => s === "furniture-nightstand" || s === "furniture-desk"));
+const SHIPPED = FURNITURE_ITEMS.filter((i) => i.slots?.some((s) => s === "furniture-nightstand" || s === "furniture-desk" || s === "furniture-sofa"));
 
-describe("the shipped nightstands and desks", () => {
+describe("the shipped nightstands, desks and sofas", () => {
   it.each(SHIPPED)("$id is a real item of the slot's exact size with its own sprite, a note and a source", (item) => {
     const slot = DECOR_SLOTS.find((s) => s.id === item.slots![0])!;
     expect(item).toMatchObject({ kind: "furniture", from: "A PACKAGE", w: slot.area.w, h: slot.area.h });
@@ -130,8 +131,8 @@ describe("the shipped nightstands and desks", () => {
   });
 
   it("names and sprites are all different, and nobody owns one in a fresh game", () => {
-    expect(new Set(SHIPPED.map((i) => i.name)).size).toBe(8);
-    expect(new Set(SHIPPED.map((i) => i.sprite)).size).toBe(8);
+    expect(new Set(SHIPPED.map((i) => i.name)).size).toBe(22);
+    expect(new Set(SHIPPED.map((i) => i.sprite)).size).toBe(22);
     expect(SHIPPED.some((i) => new Decor().owns(i.id))).toBe(false);
   });
 
@@ -160,7 +161,7 @@ describe("the shipped nightstands and desks", () => {
 
   it("the solids do not depend on the decor: the level's solid tiles are the pieces' tiles, which a swap never changes", () => {
     const solid = new Set(main.solids.map((s) => `${s.x},${s.y}`));
-    for (const sprite of ["nightstand", "desk"]) {
+    for (const sprite of ["nightstand", "desk", "sofa-td"]) {
       const piece = main.pieces.find((p) => p.sprite === sprite)!;
       for (const t of piece.tiles) expect(solid.has(`${t.col * 16},${t.row * 16}`) || main.solids.some((s) => s.x <= t.col * 16 && s.y <= t.row * 16 && s.x + s.w > t.col * 16 && s.y + s.h > t.row * 16), `${sprite} ${t.col},${t.row}`).toBe(true);
     }
@@ -171,5 +172,25 @@ describe("the shipped nightstands and desks", () => {
     for (const item of SHIPPED) expect(pool.map((i) => i.id)).toContain(item.id);
     const line = LINES.find((l) => l.kinds.includes("furniture"))!;
     expect(drawLineAd(line, { items: pool, has: () => false }, () => 0.99)).toBeTruthy();
+  });
+});
+
+describe("the shipped sofas under the sit and read poses", () => {
+  const sofas = SHIPPED.filter((i) => i.slots![0] === "furniture-sofa");
+  const rows = (sprite: string) => sources[`/art/src/${sprite}.sprite`].split("\n").filter((l) => /^[.0-9a-m]+$/.test(l) && l.length === 96);
+
+  it("are 14 sofas of 96x32, every one different from the others and from the old sofa", () => {
+    expect(sofas).toHaveLength(14);
+    const all = [...sofas.map((i) => rows(i.sprite).join("")), rows("sofa-td").join("")];
+    for (const r of all) expect(r.length).toBe(96 * 32);
+    expect(new Set(all).size).toBe(15);
+  });
+
+  it.each(sofas)("$id: the seat under the poses (x 49 to 77, rows 3 to 12) is plain cushion: no ink, no gap, no arm, no button (a seam is only ever at x 47 to 48)", (item) => {
+    const r = rows(item.sprite);
+    for (let y = 3; y <= 12; y++) for (let x = 49; x <= 77; x++) expect(r[y][x], `${item.sprite} ${x},${y}`).not.toMatch(/[1.]/);
+    // The sit pose (x 61 to 76, rows 0 to 15) and the read pose (x 45 to 76) land inside the sofa's own footprint.
+    expect(POSES["sit-sofa"].at.x + POSES["sit-sofa"].size.w).toBeLessThanOrEqual(96);
+    expect(POSES["read-sofa"].at.x + POSES["read-sofa"].size.w).toBeLessThanOrEqual(96);
   });
 });

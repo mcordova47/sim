@@ -95,6 +95,21 @@ export const LADDER: readonly LadderEntry[] = [
   ["furniture-desk-teal"],
   ["furniture-nightstand-trunk", "hard"],
   ["furniture-desk-pine", "hard"],
+  // The sofas (issue 192, Marc picked fourteen): plain colours easy or normal, the patterned and the couch hard.
+  ["furniture-sofa-fern-velvet", "easy"],
+  ["furniture-sofa-plaid-velvet", "hard"],
+  ["furniture-sofa-chesterfield-blue"],
+  ["furniture-sofa-chesterfield-plum"],
+  ["furniture-sofa-chesterfield-brick"],
+  ["furniture-sofa-chesterfield-cord", "hard"],
+  ["furniture-sofa-chesterfield-piped", "hard"],
+  ["furniture-sofa-linen-slate", "easy"],
+  ["furniture-sofa-linen-putty", "easy"],
+  ["furniture-sofa-linen-striped"],
+  ["furniture-sofa-daybed-blue"],
+  ["furniture-sofa-daybed-brick"],
+  ["furniture-sofa-daybed-floral", "hard"],
+  ["furniture-sofa-analyst-slate", "hard"],
 ];
 
 const rank = new Map(LADDER.map(([id], i) => [id, i]));

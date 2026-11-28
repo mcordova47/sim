@@ -583,3 +583,17 @@ The four cube bookshelves Marc picked (all four). Wired in `src/game/decor-data.
 - WALNUT BOOKSHELF: DARK WOOD AND DEEP CUBBIES. THE BOOKS APPRECIATE THE QUIET. - 
 - FRAMED BOOKSHELF: BLACK METAL AND A WOOD TOP. A SHELF THAT MEANS BUSINESS. - 
 - DUSK BLUE BOOKSHELF: DUSK BLUE, SO THE PLANT STANDS OUT. THE PLANT KNOWS IT. - 
+
+## Occasion lines (issue 209)
+The line said once, as one page, when an occasion's box is opened, before the OPENED line. Drafts in the game's deadpan voice (Marc approved the plain shape in issue 208). Wired in `src/game/occasions.ts`. A plain box names a sender and nothing else, in a fixed order: mom, brother, sister, a friend, a partner. Nothing assumes the player has a mom or a partner beyond that plain line. Marc to mark: keep / soften / rewrite.
+- IT IS YOUR BIRTHDAY. NOBODY MADE A BIG DEAL OF IT. THERE WAS A BOX, THOUGH. - 
+- IT IS YOUR BIRTHDAY AGAIN. THERE IS A BOX. (from the second year on) - 
+- A PACKAGE FROM YOUR MOM. - 
+- A PACKAGE FROM YOUR BROTHER. - 
+- A PACKAGE FROM YOUR SISTER. - 
+- A PACKAGE FROM A FRIEND. - 
+- A PACKAGE FROM YOUR PARTNER. - 
+- THE LONGEST DAY. SOMEONE SENT SOMETHING LIGHT. - 
+- THE DAYS ARE GETTING SHORTER. SOMEONE SENT SOMETHING WARM. - 
+- THE LONGEST NIGHT. SOMEONE SENT A LIGHT. - 
+- THE DAY AND THE NIGHT CAME OUT EVEN. SOMEONE SENT A PLANT. - 

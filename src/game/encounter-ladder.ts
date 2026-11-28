@@ -86,6 +86,15 @@ export const LADDER: readonly LadderEntry[] = [
   ["furniture-record-stand-lidded"],
   ["furniture-record-stand-suitcase-pink", "hard"],
   ["furniture-record-stand-suitcase-teal", "hard"],
+  // The nightstands and the desks (issue 192, Marc: all four of each): no gift, the furniture shop. Plain and cheap first, the odd ones last.
+  ["furniture-nightstand-crates", "easy"],
+  ["furniture-desk-white", "easy"],
+  ["furniture-nightstand-midcentury"],
+  ["furniture-desk-walnut"],
+  ["furniture-nightstand-cane"],
+  ["furniture-desk-teal"],
+  ["furniture-nightstand-trunk", "hard"],
+  ["furniture-desk-pine", "hard"],
 ];
 
 const rank = new Map(LADDER.map(([id], i) => [id, i]));

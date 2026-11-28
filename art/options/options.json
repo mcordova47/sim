@@ -560,7 +560,7 @@
       "id": "nightstand",
       "title": "Nightstand (issue 192)",
       "kind": "furniture",
-      "state": "open",
+      "state": "shipped",
       "piece": "nightstand",
       "crop": {
         "x": 192,
@@ -583,30 +583,35 @@
         {
           "letter": "A",
           "file": "nightstand/nightstand-a-crates",
-          "label": "Two apple crates under a pine plank: books standing in the left one, a basket with a blush cloth in the right one."
+          "label": "Two apple crates under a pine plank: books standing in the left one, a basket with a blush cloth in the right one.",
+          "shipped": true
         },
         {
           "letter": "B",
           "file": "nightstand/nightstand-b-midcentury",
-          "label": "A painted mid-century cabinet: teal drawers with butter knobs, an oak top, slim tapered legs."
+          "label": "A painted mid-century cabinet: teal drawers with butter knobs, an oak top, slim tapered legs.",
+          "shipped": true
         },
         {
           "letter": "C",
           "file": "nightstand/nightstand-c-cane",
-          "label": "A cabinet with woven cane doors (a cream and tan weave), an oak frame, brick knobs and a plinth."
+          "label": "A cabinet with woven cane doors (a cream and tan weave), an oak frame, brick knobs and a plinth.",
+          "shipped": true
         },
         {
           "letter": "D",
           "file": "nightstand/nightstand-d-trunk",
-          "label": "A steamer trunk: dusk-blue body, tan straps with brass studs, a brass latch plate and little feet."
+          "label": "A steamer trunk seen from above like the sofa and the record stand: the rounded lid fills the sprite, a thin front strip at the top has two brass latches, tan straps with studs run over the lid to the back edge at the bottom. (Redrawn on 2026-11-28: the first drawing read as a trunk on its side.)",
+          "shipped": true
         }
-      ]
+      ],
+      "picked": "All four are in the game (issue 192, Marc: all four; the trunk was redrawn from above first)."
     },
     {
       "id": "desk",
       "title": "Desk (issue 192)",
       "kind": "furniture",
-      "state": "open",
+      "state": "shipped",
       "piece": "desk",
       "pose": "type-desk",
       "crop": {
@@ -625,24 +630,29 @@
         {
           "letter": "A",
           "file": "desk/desk-a-white-steel",
-          "label": "A white laminate desk on steel adjustable legs, each with a telescoping joint, a thin grey apron."
+          "label": "A white laminate desk on steel adjustable legs, each with a telescoping joint, a thin grey apron.",
+          "shipped": true
         },
         {
           "letter": "B",
           "file": "desk/desk-b-walnut",
-          "label": "A dark walnut desk with a long-grain top and a deep apron, on thin dusk-blue rod legs."
+          "label": "A dark walnut desk with a long-grain top and a deep apron, on thin dusk-blue rod legs.",
+          "shipped": true
         },
         {
           "letter": "C",
           "file": "desk/desk-c-teal-drawer",
-          "label": "A teal painted desk with one drawer in the apron (a butter pull) and tapered tan legs."
+          "label": "A teal painted desk with one drawer in the apron (a butter pull) and tapered tan legs.",
+          "shipped": true
         },
         {
           "letter": "D",
           "file": "desk/desk-d-trestle",
-          "label": "A pale pine plank top (two seams) on two wooden trestle ends, each two posts with a crossbar."
+          "label": "A pale pine plank top (two seams) on two wooden trestle ends, each two posts with a crossbar.",
+          "shipped": true
         }
-      ]
+      ],
+      "picked": "All four are in the game (issue 192, Marc: all four)."
     },
     {
       "id": "sofa",
@@ -661,7 +671,7 @@
         "h": 56
       },
       "seen": "the guitar stand and the lamp table at its ends and the front wall below",
-      "blurb": "Replacement sofas: 96x32 at cols 2 to 7, rows 5 to 6, against the south wall, so they are drawn like the sofa now, from behind and above: the front faces north (the top of the sprite, where the cushions are), the backrest panel and the back rail are on the near edge, the arms at both ends and the feet below. Each keeps the two seat cushions where the poses draw the player (sitting at x 61, reading at x 45 with the book to its left, so the seat from x 45 to 77 is plain cushion with no seam through it, no arm and no button) and keeps its name and sprite name in the game, so the poses and the nap, doomscroll and Work tasks find it as before. The second and third crops of each card show the sitting and reading poses playing. None of these is in the game: say the letter and the one you pick becomes the item that arrives as a delivery.",
+      "blurb": "Replacement sofas: 96x32 at cols 2 to 7, rows 5 to 6, against the south wall, so they are drawn like the sofa now, from behind and above: the front faces north (the top of the sprite, where the cushions are), the backrest panel and the back rail are on the near edge, the arms at both ends and the feet below. Each keeps the two seat cushions where the poses draw the player (sitting at x 61, reading at x 45 with the book to its left, so the seat from x 45 to 77 is plain cushion with no seam through it, no arm and no button) and keeps its name and sprite name in the game, so the poses and the nap, doomscroll and Work tasks find it as before. The second and third crops of each card show the sitting and reading poses playing. Marc (2026-11-28) likes the shapes but not all the colours: teal is not liked for a whole sofa (as an accent it is: cushions, piping, legs), nor the mustard daybed or the cream sofa's throw. So the daybed (D) and the throw on the cream sofa (C) are recoloured (C to C4, D to D4), there is a new old analyst-style couch (E to E4), and a separate group below, Sofa colours, shows each form in fifteen colours and patterns to choose from. None of these is in the game: say the letter and the one you pick becomes the item that arrives as a delivery.",
       "current": {
         "src": "art/src/sofa-td.sprite",
         "label": "The sofa now: a brick-red patterned sofa with oak arms and an oak back rail."
@@ -670,7 +680,7 @@
         {
           "letter": "A",
           "file": "sofa/sofa-a-teal",
-          "label": "A teal velvet sofa with a channelled back, slim oak arms and four tapered tan legs."
+          "label": "A teal velvet sofa with a channelled back, slim oak arms and four tapered tan legs. (Marc: teal for a whole sofa is not liked; see the colours group.)"
         },
         {
           "letter": "B",
@@ -679,13 +689,396 @@
         },
         {
           "letter": "C",
-          "file": "sofa/sofa-c-linen-throw",
-          "label": "A cream linen sofa with oak arms, short oak legs and a chunky striped knit throw over the right arm."
+          "file": "sofa/sofa-c1",
+          "label": "A cream linen sofa with oak arms and a fern green and cream striped knit throw over the right arm."
+        },
+        {
+          "letter": "C2",
+          "file": "sofa/sofa-c2",
+          "label": "The cream linen sofa with a dusk blue and mist striped throw."
+        },
+        {
+          "letter": "C3",
+          "file": "sofa/sofa-c3",
+          "label": "The cream linen sofa with a plum and blush striped throw."
+        },
+        {
+          "letter": "C4",
+          "file": "sofa/sofa-c4",
+          "label": "The cream linen sofa with a brick and cream striped throw."
         },
         {
           "letter": "D",
-          "file": "sofa/sofa-d-corduroy",
-          "label": "A mustard corduroy daybed: one long ribbed cushion with no seam, a low oak frame and a deep oak rail."
+          "file": "sofa/sofa-d1",
+          "label": "A dusk blue corduroy daybed: one long ribbed cushion with no seam, a low oak frame and a deep oak rail."
+        },
+        {
+          "letter": "D2",
+          "file": "sofa/sofa-d2",
+          "label": "The daybed in fern green corduroy."
+        },
+        {
+          "letter": "D3",
+          "file": "sofa/sofa-d3",
+          "label": "The daybed in brick red corduroy."
+        },
+        {
+          "letter": "D4",
+          "file": "sofa/sofa-d4",
+          "label": "The daybed in tan corduroy."
+        },
+        {
+          "letter": "E",
+          "file": "sofa/sofa-e1",
+          "label": "An old analyst-style couch in brown leather: a long reclined seat, a raised tufted head end on the left, a rolled bolster on the right, short wooden legs. Brown on the oak floor is the lowest contrast of the four colours."
+        },
+        {
+          "letter": "E2",
+          "file": "sofa/sofa-e2",
+          "label": "The analyst's couch in tan leather."
+        },
+        {
+          "letter": "E3",
+          "file": "sofa/sofa-e3",
+          "label": "The analyst's couch in oxblood-red leather."
+        },
+        {
+          "letter": "E4",
+          "file": "sofa/sofa-e4",
+          "label": "The analyst's couch in slate-grey fabric."
+        }
+      ]
+    },
+    {
+      "id": "sofa-colours",
+      "title": "Sofa colours and patterns (issue 192)",
+      "kind": "swatches",
+      "state": "open",
+      "blurb": "The four sofa forms of the Sofa group (A velvet, B Chesterfield, C linen, D daybed) in the same fifteen colours and patterns, each shown at 2x over the floor. A variant is its form letter and number, for example B3 is the Chesterfield in brick red. Numbers 1 to 8 are solid colours that suit a sofa (dusk blue, plum, brick red, fern green, slate grey, putty, tan leather, brown leather), 9 to 12 are patterns (plaid, stripes, a small floral, corduroy ribs) and 13 to 15 use teal only as an accent (a teal cushion pair, teal piping, teal legs). Tell the planner the ones you like, for example 'sofa B3, A13 and D8'. None of these is in the game.",
+      "forms": [
+        {
+          "letter": "A",
+          "label": "Velvet (slim oak arms, channelled back, tapered legs)",
+          "variants": [
+            {
+              "id": "A1",
+              "file": "sofa/swatch/sofa-a1",
+              "label": "dusk blue"
+            },
+            {
+              "id": "A2",
+              "file": "sofa/swatch/sofa-a2",
+              "label": "plum"
+            },
+            {
+              "id": "A3",
+              "file": "sofa/swatch/sofa-a3",
+              "label": "brick red"
+            },
+            {
+              "id": "A4",
+              "file": "sofa/swatch/sofa-a4",
+              "label": "fern green"
+            },
+            {
+              "id": "A5",
+              "file": "sofa/swatch/sofa-a5",
+              "label": "slate grey"
+            },
+            {
+              "id": "A6",
+              "file": "sofa/swatch/sofa-a6",
+              "label": "putty"
+            },
+            {
+              "id": "A7",
+              "file": "sofa/swatch/sofa-a7",
+              "label": "tan leather"
+            },
+            {
+              "id": "A8",
+              "file": "sofa/swatch/sofa-a8",
+              "label": "brown leather"
+            },
+            {
+              "id": "A9",
+              "file": "sofa/swatch/sofa-a9",
+              "label": "plaid (brick with green and butter lines)"
+            },
+            {
+              "id": "A10",
+              "file": "sofa/swatch/sofa-a10",
+              "label": "stripes (cream and dusk blue)"
+            },
+            {
+              "id": "A11",
+              "file": "sofa/swatch/sofa-a11",
+              "label": "small floral (blush and butter on putty)"
+            },
+            {
+              "id": "A12",
+              "file": "sofa/swatch/sofa-a12",
+              "label": "corduroy ribs (tan)"
+            },
+            {
+              "id": "A13",
+              "file": "sofa/swatch/sofa-a13",
+              "label": "putty with a teal cushion pair"
+            },
+            {
+              "id": "A14",
+              "file": "sofa/swatch/sofa-a14",
+              "label": "dusk blue with teal piping"
+            },
+            {
+              "id": "A15",
+              "file": "sofa/swatch/sofa-a15",
+              "label": "tan leather on teal legs"
+            }
+          ]
+        },
+        {
+          "letter": "B",
+          "label": "Chesterfield (rolled arms, buttoned back, bun feet)",
+          "variants": [
+            {
+              "id": "B1",
+              "file": "sofa/swatch/sofa-b1",
+              "label": "dusk blue"
+            },
+            {
+              "id": "B2",
+              "file": "sofa/swatch/sofa-b2",
+              "label": "plum"
+            },
+            {
+              "id": "B3",
+              "file": "sofa/swatch/sofa-b3",
+              "label": "brick red"
+            },
+            {
+              "id": "B4",
+              "file": "sofa/swatch/sofa-b4",
+              "label": "fern green"
+            },
+            {
+              "id": "B5",
+              "file": "sofa/swatch/sofa-b5",
+              "label": "slate grey"
+            },
+            {
+              "id": "B6",
+              "file": "sofa/swatch/sofa-b6",
+              "label": "putty"
+            },
+            {
+              "id": "B7",
+              "file": "sofa/swatch/sofa-b7",
+              "label": "tan leather"
+            },
+            {
+              "id": "B8",
+              "file": "sofa/swatch/sofa-b8",
+              "label": "brown leather"
+            },
+            {
+              "id": "B9",
+              "file": "sofa/swatch/sofa-b9",
+              "label": "plaid (brick with green and butter lines)"
+            },
+            {
+              "id": "B10",
+              "file": "sofa/swatch/sofa-b10",
+              "label": "stripes (cream and dusk blue)"
+            },
+            {
+              "id": "B11",
+              "file": "sofa/swatch/sofa-b11",
+              "label": "small floral (blush and butter on putty)"
+            },
+            {
+              "id": "B12",
+              "file": "sofa/swatch/sofa-b12",
+              "label": "corduroy ribs (tan)"
+            },
+            {
+              "id": "B13",
+              "file": "sofa/swatch/sofa-b13",
+              "label": "putty with a teal cushion pair"
+            },
+            {
+              "id": "B14",
+              "file": "sofa/swatch/sofa-b14",
+              "label": "dusk blue with teal piping"
+            },
+            {
+              "id": "B15",
+              "file": "sofa/swatch/sofa-b15",
+              "label": "tan leather on teal legs"
+            }
+          ]
+        },
+        {
+          "letter": "C",
+          "label": "Linen (oak arms, short legs)",
+          "variants": [
+            {
+              "id": "C1",
+              "file": "sofa/swatch/sofa-c1",
+              "label": "dusk blue"
+            },
+            {
+              "id": "C2",
+              "file": "sofa/swatch/sofa-c2",
+              "label": "plum"
+            },
+            {
+              "id": "C3",
+              "file": "sofa/swatch/sofa-c3",
+              "label": "brick red"
+            },
+            {
+              "id": "C4",
+              "file": "sofa/swatch/sofa-c4",
+              "label": "fern green"
+            },
+            {
+              "id": "C5",
+              "file": "sofa/swatch/sofa-c5",
+              "label": "slate grey"
+            },
+            {
+              "id": "C6",
+              "file": "sofa/swatch/sofa-c6",
+              "label": "putty"
+            },
+            {
+              "id": "C7",
+              "file": "sofa/swatch/sofa-c7",
+              "label": "tan leather"
+            },
+            {
+              "id": "C8",
+              "file": "sofa/swatch/sofa-c8",
+              "label": "brown leather"
+            },
+            {
+              "id": "C9",
+              "file": "sofa/swatch/sofa-c9",
+              "label": "plaid (brick with green and butter lines)"
+            },
+            {
+              "id": "C10",
+              "file": "sofa/swatch/sofa-c10",
+              "label": "stripes (cream and dusk blue)"
+            },
+            {
+              "id": "C11",
+              "file": "sofa/swatch/sofa-c11",
+              "label": "small floral (blush and butter on putty)"
+            },
+            {
+              "id": "C12",
+              "file": "sofa/swatch/sofa-c12",
+              "label": "corduroy ribs (tan)"
+            },
+            {
+              "id": "C13",
+              "file": "sofa/swatch/sofa-c13",
+              "label": "putty with a teal cushion pair"
+            },
+            {
+              "id": "C14",
+              "file": "sofa/swatch/sofa-c14",
+              "label": "dusk blue with teal piping"
+            },
+            {
+              "id": "C15",
+              "file": "sofa/swatch/sofa-c15",
+              "label": "tan leather on teal legs"
+            }
+          ]
+        },
+        {
+          "letter": "D",
+          "label": "Daybed (one long ribbed cushion, low oak frame)",
+          "variants": [
+            {
+              "id": "D1",
+              "file": "sofa/swatch/sofa-d1",
+              "label": "dusk blue"
+            },
+            {
+              "id": "D2",
+              "file": "sofa/swatch/sofa-d2",
+              "label": "plum"
+            },
+            {
+              "id": "D3",
+              "file": "sofa/swatch/sofa-d3",
+              "label": "brick red"
+            },
+            {
+              "id": "D4",
+              "file": "sofa/swatch/sofa-d4",
+              "label": "fern green"
+            },
+            {
+              "id": "D5",
+              "file": "sofa/swatch/sofa-d5",
+              "label": "slate grey"
+            },
+            {
+              "id": "D6",
+              "file": "sofa/swatch/sofa-d6",
+              "label": "putty"
+            },
+            {
+              "id": "D7",
+              "file": "sofa/swatch/sofa-d7",
+              "label": "tan leather"
+            },
+            {
+              "id": "D8",
+              "file": "sofa/swatch/sofa-d8",
+              "label": "brown leather"
+            },
+            {
+              "id": "D9",
+              "file": "sofa/swatch/sofa-d9",
+              "label": "plaid (brick with green and butter lines)"
+            },
+            {
+              "id": "D10",
+              "file": "sofa/swatch/sofa-d10",
+              "label": "stripes (cream and dusk blue)"
+            },
+            {
+              "id": "D11",
+              "file": "sofa/swatch/sofa-d11",
+              "label": "small floral (blush and butter on putty)"
+            },
+            {
+              "id": "D12",
+              "file": "sofa/swatch/sofa-d12",
+              "label": "corduroy ribs (tan)"
+            },
+            {
+              "id": "D13",
+              "file": "sofa/swatch/sofa-d13",
+              "label": "putty with a teal cushion pair"
+            },
+            {
+              "id": "D14",
+              "file": "sofa/swatch/sofa-d14",
+              "label": "dusk blue with teal piping"
+            },
+            {
+              "id": "D15",
+              "file": "sofa/swatch/sofa-d15",
+              "label": "tan leather on teal legs"
+            }
+          ]
         }
       ]
     },

@@ -300,6 +300,16 @@ export const FURNITURE_ITEMS: DecorItem[] = [
   { id: "furniture-record-stand-lidded", name: "LIDDED RECORD CABINET", kind: "furniture", sprite: "record-stand-lidded", w: 16, h: 16, color: "dusk", how: "gift", from: "A PACKAGE", note: "THE LID KEEPS THE DUST OUT. THE DUST HAS NOTICED.", slots: ["furniture-record-stand"] },
   { id: "furniture-record-stand-suitcase-pink", name: "PINK SUITCASE PLAYER", kind: "furniture", sprite: "record-stand-suitcase-pink", w: 16, h: 16, color: "brick", how: "gift", from: "A PACKAGE", note: "PORTABLE, IN THEORY. THE ROOM IS ITS WHOLE TRIP.", slots: ["furniture-record-stand"] },
   { id: "furniture-record-stand-suitcase-teal", name: "TEAL SUITCASE PLAYER", kind: "furniture", sprite: "record-stand-suitcase-teal", w: 16, h: 16, color: "mist", how: "gift", from: "A PACKAGE", note: "IT KEEPS A RECORD HANDY FOR A PARTY. THERE IS NO PARTY.", slots: ["furniture-record-stand"] },
+  // Nightstands (issue 192, Marc: all four). Replacement furniture for `furniture-nightstand`; no checkpoint, they come through the furniture shop.
+  { id: "furniture-nightstand-crates", name: "CRATE NIGHTSTAND", kind: "furniture", sprite: "nightstand-crates", w: 48, h: 16, color: "paper", how: "gift", from: "A PACKAGE", note: "TWO CRATES AND A PLANK. THE PLANK DOES MOST OF THE WORK.", slots: ["furniture-nightstand"] },
+  { id: "furniture-nightstand-midcentury", name: "TEAL NIGHTSTAND", kind: "furniture", sprite: "nightstand-midcentury", w: 48, h: 16, color: "mist", how: "gift", from: "A PACKAGE", note: "THE LEGS ARE SLIM ON PURPOSE. THE DRAWERS ARE NOT.", slots: ["furniture-nightstand"] },
+  { id: "furniture-nightstand-cane", name: "CANE NIGHTSTAND", kind: "furniture", sprite: "nightstand-cane", w: 48, h: 16, color: "butter", how: "gift", from: "A PACKAGE", note: "THE WEAVE IS FOR LOOKING AT. THE DOORS STILL OPEN.", slots: ["furniture-nightstand"] },
+  { id: "furniture-nightstand-trunk", name: "TRUNK NIGHTSTAND", kind: "furniture", sprite: "nightstand-trunk", w: 48, h: 16, color: "dusk", how: "gift", from: "A PACKAGE", note: "IT HAS BEEN SOMEWHERE. IT WILL NOT SAY WHERE.", slots: ["furniture-nightstand"] },
+  // Desks (issue 192, Marc: all four). Each keeps the laptop where it is, both corners bare and the knee space open; the typing pose no longer carries a desk edge.
+  { id: "furniture-desk-white", name: "WHITE DESK", kind: "furniture", sprite: "desk-white", w: 64, h: 32, color: "paper", how: "gift", from: "A PACKAGE", note: "IT IS SO CLEAN. GIVE IT A WEEK.", slots: ["furniture-desk"] },
+  { id: "furniture-desk-walnut", name: "WALNUT DESK", kind: "furniture", sprite: "desk-walnut", w: 64, h: 32, color: "slate", how: "gift", from: "A PACKAGE", note: "DARK, HEAVY AND SERIOUS. THE LAPTOP FEELS UNDERDRESSED.", slots: ["furniture-desk"] },
+  { id: "furniture-desk-teal", name: "TEAL DESK", kind: "furniture", sprite: "desk-teal", w: 64, h: 32, color: "mist", how: "gift", from: "A PACKAGE", note: "THE DRAWER HOLDS ONE GOOD PEN. IT IS NOT THERE FOR YOU.", slots: ["furniture-desk"] },
+  { id: "furniture-desk-pine", name: "PINE DESK", kind: "furniture", sprite: "desk-pine", w: 64, h: 32, color: "butter", how: "gift", from: "A PACKAGE", note: "YOU CAN COUNT THE PLANKS. SOMEONE SANDED EACH ONE.", slots: ["furniture-desk"] },
 ];
 
 // TEST items (issue 062 stage 2): borrowed sprites, so the swap can be tried and

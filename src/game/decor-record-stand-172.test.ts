@@ -3,7 +3,9 @@ import { unsupportedChars } from "../render/font";
 import { APARTMENT } from "./apartment";
 import { PARTICLES } from "./config";
 import { Decor, fits, validateDecorData } from "./decor";
-import { DECOR_DATA, DECOR_ITEMS, DECOR_SLOTS, FURNITURE_ITEMS, GIFT_ITEMS, NOTE_MAX } from "./decor-data";
+import { DECOR_DATA, DECOR_ITEMS, DECOR_SLOTS, FURNITURE_ITEMS as ALL_FURNITURE_ITEMS, GIFT_ITEMS, NOTE_MAX } from "./decor-data";
+// Issue 192 added nightstands and desks to the same list: this file is about the stands.
+const FURNITURE_ITEMS = ALL_FURNITURE_ITEMS.filter((i) => i.slots?.includes("furniture-record-stand"));
 import { itemPool, drawLineAd } from "./encounter-draw";
 import { LINES } from "./encounter-lines";
 import { CHECKPOINTS } from "./delivery-checkpoints";
@@ -109,7 +111,7 @@ describe("the six record stands (Marc picked all of them)", () => {
 
   it("join the random-encounter pool through a furniture shop, which can show every one of them", () => {
     const pool = itemPool(DECOR_DATA.items);
-    expect(pool.filter((i) => i.kind === "furniture").map((i) => i.id)).toEqual(IDS);
+    expect(pool.filter((i) => i.kind === "furniture" && i.id.startsWith("furniture-record-stand")).map((i) => i.id)).toEqual(IDS);
     const line = LINES.find((l) => l.kinds.includes("furniture"))!;
     expect(line.id).toBe("line-furniture");
     const ad = drawLineAd(line, { items: pool.filter((i) => i.kind === "furniture"), has: () => false }, () => 0)!;

@@ -5,6 +5,11 @@ import { Decor, fits, validateDecorData } from "./decor";
 import { DECOR_DATA, DECOR_ITEMS, DECOR_SLOTS, FURNITURE_ITEMS, GIFT_ITEMS, NOTE_MAX } from "./decor-data";
 import { POSES } from "./poses";
 import { taskSpots } from "./plan-checks";
+import { itemPool, drawLineAd } from "./encounter-draw";
+import { LINES } from "./encounter-lines";
+import { CHECKPOINTS } from "./delivery-checkpoints";
+const sources = import.meta.glob("/art/src/*.sprite", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+const spriteFiles = import.meta.glob("/public/sprites/*.png", { query: "?url" });
 import { TASKS } from "./tasks";
 
 // Issue 192: the nightstand, the desk, the sofa and the cube bookshelf are furniture slots like the record stand (issue 172). Each piece keeps its
@@ -95,9 +100,76 @@ describe("the four pieces and what finds them", () => {
     expect(onPiece(props.find((q) => q.slot === "trinket-desk"))).toBe("desk");
   });
 
-  it("no replacement design ships yet: no furniture item for these slots beyond the old pieces and the placeholders, and no new gift", () => {
-    const ids = FURNITURE_ITEMS.map((i) => i.id);
-    expect(ids.filter((i) => /nightstand|desk|sofa|bookshelf/.test(i))).toEqual([]);
+  it("only the nightstands and the desks ship (Marc's picks, d1 and d2): eight items, no sofa or bookshelf item, no new gift", () => {
+    const ids = FURNITURE_ITEMS.map((i) => i.id).filter((i) => !i.startsWith("furniture-record-stand"));
+    expect(ids).toEqual([
+      "furniture-nightstand-crates", "furniture-nightstand-midcentury", "furniture-nightstand-cane", "furniture-nightstand-trunk",
+      "furniture-desk-white", "furniture-desk-walnut", "furniture-desk-teal", "furniture-desk-pine",
+    ]);
     expect(GIFT_ITEMS.some((i) => i.kind === "furniture")).toBe(false);
+    expect(FURNITURE_ITEMS.some((i) => i.slots?.some((s) => s === "furniture-sofa" || s === "furniture-bookshelf"))).toBe(false);
+  });
+});
+
+const SHIPPED = FURNITURE_ITEMS.filter((i) => i.slots?.some((s) => s === "furniture-nightstand" || s === "furniture-desk"));
+
+describe("the shipped nightstands and desks", () => {
+  it.each(SHIPPED)("$id is a real item of the slot's exact size with its own sprite, a note and a source", (item) => {
+    const slot = DECOR_SLOTS.find((s) => s.id === item.slots![0])!;
+    expect(item).toMatchObject({ kind: "furniture", from: "A PACKAGE", w: slot.area.w, h: slot.area.h });
+    expect(fits(slot, item)).toBe(true);
+    expect(item.note!.length).toBeLessThanOrEqual(NOTE_MAX);
+    expect(unsupportedChars(item.name + item.note!)).toEqual([]);
+    expect(item.tags).toBeUndefined();
+    const src = sources[`/art/src/${item.sprite}.sprite`];
+    expect(src, item.sprite).toBeTruthy();
+    expect(src.includes(`size: ${item.w}x${item.h}`), item.sprite).toBe(true);
+    expect(`/public/sprites/${item.sprite}.png` in spriteFiles, item.sprite).toBe(true);
+    expect(JSON.stringify(CHECKPOINTS).includes(item.id)).toBe(false);
+    expect(GIFT_ITEMS.includes(item)).toBe(false);
+  });
+
+  it("names and sprites are all different, and nobody owns one in a fresh game", () => {
+    expect(new Set(SHIPPED.map((i) => i.name)).size).toBe(8);
+    expect(new Set(SHIPPED.map((i) => i.sprite)).size).toBe(8);
+    expect(SHIPPED.some((i) => new Decor().owns(i.id))).toBe(false);
+  });
+
+  it("each swaps in, the old piece goes to the inventory and comes back, and the piece keeps its name, sprite name, tiles and task spots (the solids)", () => {
+    const before = main.pieces.map((p) => JSON.stringify([p.name, p.sprite, p.bounds, p.tiles]));
+    const spots = JSON.stringify(taskSpots(main).filter((s) => !s.id.startsWith("swap-")));
+    for (const item of SHIPPED) {
+      const slotId = item.slots![0];
+      const old = DECOR_SLOTS.find((s) => s.id === slotId)!.default!;
+      const d = new Decor();
+      d.own(item.id);
+      expect(d.canChange(slotId), item.id).toBe(true);
+      d.place(slotId, item.id);
+      expect(d.heldIn(slotId)?.id).toBe(item.id);
+      expect(d.inventory().map((i) => i.id)).toContain(old);
+      const again = new Decor();
+      again.load(JSON.parse(JSON.stringify(d.toJSON())));
+      expect(again.heldIn(slotId)?.id, item.id).toBe(item.id);
+      expect(d.lookAt(slotId, {} as never)?.sprite).toBe(item.sprite);
+      d.place(slotId, old);
+      expect(d.inventory().map((i) => i.id)).not.toContain(old);
+    }
+    expect(main.pieces.map((p) => JSON.stringify([p.name, p.sprite, p.bounds, p.tiles]))).toEqual(before);
+    expect(JSON.stringify(taskSpots(main).filter((s) => !s.id.startsWith("swap-")))).toBe(spots);
+  });
+
+  it("the solids do not depend on the decor: the level's solid tiles are the pieces' tiles, which a swap never changes", () => {
+    const solid = new Set(main.solids.map((s) => `${s.x},${s.y}`));
+    for (const sprite of ["nightstand", "desk"]) {
+      const piece = main.pieces.find((p) => p.sprite === sprite)!;
+      for (const t of piece.tiles) expect(solid.has(`${t.col * 16},${t.row * 16}`) || main.solids.some((s) => s.x <= t.col * 16 && s.y <= t.row * 16 && s.x + s.w > t.col * 16 && s.y + s.h > t.row * 16), `${sprite} ${t.col},${t.row}`).toBe(true);
+    }
+  });
+
+  it("join the furniture shop and the ladder, so the shop can show every one of them", () => {
+    const pool = itemPool(DECOR_DATA.items).filter((i) => i.kind === "furniture");
+    for (const item of SHIPPED) expect(pool.map((i) => i.id)).toContain(item.id);
+    const line = LINES.find((l) => l.kinds.includes("furniture"))!;
+    expect(drawLineAd(line, { items: pool, has: () => false }, () => 0.99)).toBeTruthy();
   });
 });

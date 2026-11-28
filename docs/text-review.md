@@ -522,3 +522,14 @@ The four old pieces as things you start with, and the swap wording. No replaceme
 - Source on all four: FROM: ALREADY HERE (the usual starting-thing line) - 
 - Slot names and where (swap list): NIGHTSTAND, BY THE BED; DESK, AT THE FAR WALL; SOFA, AGAINST THE FRONT WALL; BOOKSHELF, IN THE MIDDLE OF THE ROOM - 
 - Prompts at the pieces: Change nightstand / Change desk / Change sofa / Change bookshelf - 
+
+## Nightstands and desks (issue 192, shipped)
+The eight replacement pieces Marc picked (all four of each). Wired in `src/game/decor-data.ts` (`FURNITURE_ITEMS`). Source on all eight: FROM: A PACKAGE. Marc to mark: keep / soften / rewrite.
+- CRATE NIGHTSTAND: TWO CRATES AND A PLANK. THE PLANK DOES MOST OF THE WORK. - 
+- TEAL NIGHTSTAND: THE LEGS ARE SLIM ON PURPOSE. THE DRAWERS ARE NOT. - 
+- CANE NIGHTSTAND: THE WEAVE IS FOR LOOKING AT. THE DOORS STILL OPEN. - 
+- TRUNK NIGHTSTAND: IT HAS BEEN SOMEWHERE. IT WILL NOT SAY WHERE. - 
+- WHITE DESK: IT IS SO CLEAN. GIVE IT A WEEK. - 
+- WALNUT DESK: DARK, HEAVY AND SERIOUS. THE LAPTOP FEELS UNDERDRESSED. - 
+- TEAL DESK: THE DRAWER HOLDS ONE GOOD PEN. IT IS NOT THERE FOR YOU. - 
+- PINE DESK: YOU CAN COUNT THE PLANKS. SOMEONE SANDED EACH ONE. - 

@@ -2,7 +2,7 @@
 id: "198"
 title: "More alebrijes: rough close-up drafts in a couple of poses"
 short: "Alebrije drafts"
-status: review
+status: done
 owner: marc + claude
 depends_on: ["185"]
 summary: "Rough 48x48 drafts of eleven new alebrijes in two poses each, on the options page, for Marc to pick from."
@@ -40,3 +40,5 @@ Marc (2026-11-27): he likes the alebrijes as trinkets and chose from the idea li
     - [ ] In `art/options/options.json`, add a plain warning to the labels of 12A, 12B (they read as a sheep unless you know it is a goat; the horn and the tail carry it) and 16B (from above it reads as an ordinary turtle; the cactus is not visible in this pose). Optional: say the same for 8A (wings are flat slabs). No sprite needs to be redrawn.
     - [ ] Merge note for the planner, no work for the author: scripts/options.mjs conflicts with main on the CSS line, keep main's lines and append the `.sheet...` rules from the branch.
 - 2026-11-27 (agent, round 2): fixed the review's checklist item: added a plain 'Depends on detail' warning to the labels of 12A, 12B, 16B, 8A and 14A in art/options/options.json. [x] label warning. Nothing else changed.
+- 2026-11-27 (review, claude, round 2): independent re-review. Verdict: APPROVE. Own checks: `git diff 99575c4 HEAD` is only art/options/options.json (5 label lines) and this issue file; no sprites, scripts, items, pool or src touched. Labels of 12A, 12B, 16B (required) and 8A, 14A (optional) now carry a 'Depends on detail: ...' warning, each saying plainly what carries the idea: criterion 1b PASS. `npm run sprites` leaves git clean, `npm run build` passes, `npm run tools -- options` builds (git still clean), `npm run issues:check -- --validate` passes (233 valid). I did not rerun `npm test` (no code changed since round 1). Minor nit, not blocking: the warning is joined to the description with a space and no full stop (`...painted with petals Depends on detail: ...`), so it reads run-on on the page; a follow-up can fix the punctuation. Merge note for the planner stands: scripts/options.mjs conflicts with main on the CSS line, keep main's lines and append the `.sheet...` rules from the branch. PLAN.md table needs updating (planner only).
+  - [x] label warning

@@ -8,7 +8,7 @@ depends_on: ["185"]
 summary: "Rough 48x48 drafts of eleven new alebrijes in two poses each, on the options page, for Marc to pick from."
 kind: design
 changelog: none
-needs: []
+needs: [{who: marc, kind: try, why: "Browse the new alebrije poses (37 drafts; 4B, 11B, 17B are favourites): cd ~/Dev/repos/mcordova47/sim-worktrees/198-alebrije-drafts && npm run tools -- options (the last group); say which creatures and poses to polish; 'looks great' merges the drafts page", since: 2026-11-28}]
 ---
 
 ## Goal

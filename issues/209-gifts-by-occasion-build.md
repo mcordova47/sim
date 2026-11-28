@@ -20,6 +20,7 @@ decisions:
     answer: "one page, as built"
     by: planner
     on: 2026-11-28
+needs: [{who: marc, kind: try, why: "Try the gifts by occasion: cd ~/Dev/repos/mcordova47/sim-worktrees/209-gifts-by-occasion-build && npm run dev, then open /?days=37 (first plain box, from mom), /?days=69 (summer solstice), /?days=365 (second birthday); a box arrives about a minute after loading by the door, stand above it facing down, press E; fresh game (no days) for the first birthday", since: 2026-11-28}]
 ---
 
 ## Goal

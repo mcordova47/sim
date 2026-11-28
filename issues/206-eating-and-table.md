@@ -2,7 +2,7 @@
 id: "206"
 title: "Eating: show a plate only when it makes sense, and only offer eating with food on the table"
 short: "Eating and the table"
-status: done
+status: review
 owner: marc + claude
 depends_on: []
 summary: "Eating is only offered when there is food on the table, and the plate prop no longer looks odd over existing food."
@@ -37,3 +37,4 @@ Marc's bug notes: (a) "When eating, there is a green bar on the table, maybe a p
   - Scope: only the issue's files plus art/PNGs, tests and tasks.ts; no PLAN.md, other issues or reference-photos touched.
   - Not verified: browser play (see `unverified`).
   - Follow-up for the planner, not a failure: `docs/tasks.md` line 9 and `docs/state.md` line 44 still say Eat dinner is allowed with no plate; they are now wrong.
+- 2026-11-28 (claude, after Marc tried it): Cook and Reheat were allowed with a plate already out. Now both require `plate` 0 (reason FOOD ALREADY ON THE TABLE, after the takeout check so TAKEOUT IS WAITING still wins). Takeout box: not the same gap; `game.ts` already leaves the meal in the box while a plate is out (THERE IS A PLATE ON THE TABLE. THE TAKEOUT CAN WAIT.), so nothing doubles; left alone. No dead end: plate out offers Eat dinner, no plate offers Cook and Reheat. With more than 8 dirty dishes and a plate out, Cook, Reheat and Eat dinner are all refused (NO CLEAN PLATES), so the table offers coffee and the rest; washing up at the sink clears it (same as before for cooking). Docs updated: `docs/tasks.md` line 9 and the plates row, `docs/state.md` line 44. Test added in `blinds-and-plate.test.ts`.

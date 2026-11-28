@@ -184,4 +184,18 @@ describe("eating with food on the table (issue 206)", () => {
     expect(game.state.get("plate")).toBe(0);
     expect(game.interaction.unavailableReason(eat)).toBe("NO FOOD ON THE TABLE");
   });
+
+  it("Cook and Reheat are refused while a meal is out, and Eat dinner is offered (no dead end)", () => {
+    const game = onlyGame("reheat", "eat-dinner");
+    const everyItem = Object.values(rooms).flatMap((r) => r.interactables);
+    const by = (id: string) => everyItem.find((i) => i.id === id)!;
+    expect(game.interaction.canStart(by("reheat"))).toBe(true);
+    expect(game.interaction.canStart(by("cook"))).toBe(true);
+    game.state.applyEffects([{ var: "plate", set: 1 }]);
+    for (const id of ["reheat", "cook"]) expect(game.interaction.unavailableReason(by(id)), id).toBe("FOOD ALREADY ON THE TABLE");
+    expect(game.interaction.canStart(by("eat-dinner"))).toBe(true);
+    // Eating clears it, so cooking is possible again.
+    runTask(game, "eat-dinner");
+    expect(game.interaction.canStart(by("cook"))).toBe(true);
+  });
 });

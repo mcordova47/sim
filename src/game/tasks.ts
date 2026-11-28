@@ -98,6 +98,8 @@ const NO_CLEAN_PLATES = { var: "dishes", max: 8, reason: "NO CLEAN PLATES" };
 const NO_TAKEOUT = { var: "takeout", max: 0, reason: "TAKEOUT IS WAITING" };
 // Issue 206: Eat dinner needs a meal on the table. The `plate` variable is that meal: reheating or cooking puts
 // it there, and a takeout meal sets it too (Eat takeout has its own task).
+// ...and Reheat and Cook are refused while a meal is already out, so a second one never doubles up.
+const NO_FOOD_YET = { var: "plate", max: 0, reason: "FOOD ALREADY ON THE TABLE" };
 const FOOD_ON_TABLE = { var: "plate", min: 1, reason: "NO FOOD ON THE TABLE" };
 
 // One step of the record cycle: it is this ordering's turn when `recordSort`
@@ -223,9 +225,9 @@ const STATE_RULES: Record<string, Partial<Task>> = {
       ],
     },
   },
-  reheat: { requires: [NO_CLEAN_PLATES, NO_TAKEOUT], effects: [dirty(1), { var: "plate", set: 1 }, { var: "energy", add: 8 }, { var: "mood", add: 2 }] },
+  reheat: { requires: [NO_CLEAN_PLATES, NO_TAKEOUT, NO_FOOD_YET], effects: [dirty(1), { var: "plate", set: 1 }, { var: "energy", add: 8 }, { var: "mood", add: 2 }] },
   "eat-dinner": { requires: [NO_CLEAN_PLATES, NO_TAKEOUT, FOOD_ON_TABLE], effects: [dirty(2), { var: "plate", set: 0 }, { var: "energy", add: 15 }, { var: "mood", add: 6 }] },
-  cook: { requires: [NO_CLEAN_PLATES, NO_TAKEOUT], effects: [dirty(2), { var: "plate", set: 1 }, { var: "energy", add: 5 }, { var: "mood", add: 4 }] },
+  cook: { requires: [NO_CLEAN_PLATES, NO_TAKEOUT, NO_FOOD_YET], effects: [dirty(2), { var: "plate", set: 1 }, { var: "energy", add: 5 }, { var: "mood", add: 4 }] },
   // Issue 153. Ordering sets `takeoutOrdered` and the game queues the meal (game.ts); one at a time,
   // and not while one is on the table. Eating pays less than cooking and leaves no dishes, only a
   // box to flatten and recycle. Both are gated by state, so no cooldown.

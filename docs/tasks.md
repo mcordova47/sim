@@ -6,7 +6,7 @@ Where the original task list is in `src/game/tasks.ts`; this lists what issue 03
 | State | Tasks | How it alternates |
 |---|---|---|
 | `blinds` (0 closed, 1 open) | Open blinds, Close blinds | each requires the other state; both east windows (issue 065) follow `blinds` and offer the task that applies, so either one changes both |
-| `plate` (0 none, 1 on the table) | Reheat leftovers, Cook dinner (set it), Eat dinner (clears it) | not an alternation: Eat dinner is still allowed with no plate out (it just leaves it at 0). Sleeping does not clear it. The table draws `table-plate` at 1, `table` (bare wood) at 0 |
+| `plate` (0 none, 1 on the table) | Reheat leftovers, Cook dinner (set it), Eat dinner (clears it) | an alternation since issue 206: Reheat and Cook are refused with FOOD ALREADY ON THE TABLE while it is 1, and Eat dinner is refused with NO FOOD ON THE TABLE while it is 0 (eating clears it, so the cycle is cook or reheat, then eat). Sleeping does not clear it. The table draws `table-plate` at 1, `table` (bare wood) at 0 |
 | `takeout` (0 none, 1 on the table), `takeoutOrdered` (derived) | Order takeout, Eat takeout; Reheat, Cook and Eat dinner wait while `takeout` is 1 | issue 153. Ordering (nightstand) sets `takeoutOrdered`, which the game turns into a meal in the delivery queue (about 2 game hours, `DELIVERIES.mealDelayHours`) and then keeps in step with it (1 from the order until the box is opened). Order takeout is refused with THE TAKEOUT IS ON ITS WAY, or TAKEOUT IS WAITING while one is on the table. Opening the box puts the meal and the plate on the table (`takeout` 1, `plate` 1; a plate already there keeps the meal in the box); Eat takeout clears both and sets `boxes` to 1. Cook, Reheat and Eat dinner are refused with TAKEOUT IS WAITING |
 | `mug` (0 empty, 1 full) | Make pour-over coffee (or stovetop, issue 168), Drink coffee | making needs an empty mug, drinking a full one |
 | `recordSort` (0 to 3, wraps) | Alphabetize, Arrange by year, Rank by favorites, Arrange by color | automatic: each ordering needs its turn, finishing moves it on; after color it is alphabetical again. No menu |
@@ -126,7 +126,7 @@ A time cooldown is only there where nothing else stops you doing a task again at
 | `mirror-*` | the hour or being worn out | 60 | the hour still holds for a while |
 | `contemplate` | none | 30 | repeatable |
 | `side-project-game` | energy at least 10 | 90 | repeatable |
-| `reheat`, `eat-dinner`, `cook` | clean plates (at most 8 dirty) | 10 (default) | the plates only limit how many in a row; nothing else stops repeats |
+| `reheat`, `eat-dinner`, `cook` | clean plates (at most 8 dirty); plus the `plate` rule above (issue 206) | 10 (default) | the plates only limit how many in a row; nothing else stops repeats |
 | `take-trash`, `doomscroll`, `guitar`, `journal`, `fridge-stare`, `humidifier`, `brush-teeth`, `sit`, `shower` | none | 10 (default) | nothing stops spamming |
 
 ## What issue 177 built: the in-room shower scene

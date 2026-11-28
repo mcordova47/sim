@@ -1,3 +1,4 @@
+import { occasionLine } from "./occasions";
 import { NO_INPUT, type Controls } from "../input/controls";
 import { targetAt, type TapTarget } from "../input/tap";
 import { Camera } from "../render/camera";
@@ -496,13 +497,15 @@ export class Game {
   private collectDeliveries(onClosed?: () => void): void {
     // The takeout goes on the table, so it waits in the box while a plate is still there (issue 153).
     const tableFree = !this.state.has("plate") || this.state.get("plate") === 0;
-    const { items: got, meal } = this.deliveries.open(tableFree);
+    const { items: got, meal, occasions } = this.deliveries.open(tableFree);
     const mealHeld = !meal && this.deliveries.mealWaiting;
     if (meal && this.state.has("takeout")) this.state.applyEffects([{ var: "takeout", set: 1 }, { var: "plate", set: 1 }]);
     this.syncParcel();
     // The new package's box joins the pile, so there is always something to flatten (issue 066).
     if (got.length > 0 && this.state.has("boxes")) this.state.applyEffects([{ var: "boxes", set: 1 }]);
-    const lines = got.map((id) => `OPENED: ${this.decor.item(id)?.name ?? "A PACKAGE"}`);
+    // An occasion's line first, once, as one page (issue 209).
+    const lines = (occasions ?? []).map((o) => occasionLine(o)).filter((l): l is string => l !== undefined);
+    lines.push(...got.map((id) => `OPENED: ${this.decor.item(id)?.name ?? "A PACKAGE"}`));
     if (meal) lines.push("OPENED: TAKEOUT. IT IS ON THE TABLE.");
     if (mealHeld) lines.push("THERE IS A PLATE ON THE TABLE. THE TAKEOUT CAN WAIT.");
     if (lines.length === 0) {

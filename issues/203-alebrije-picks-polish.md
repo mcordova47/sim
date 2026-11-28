@@ -5,7 +5,7 @@ short: "Polish sleepers and howler"
 status: todo
 owner: marc + claude
 depends_on: ["202"]
-summary: "Polished drafts of Marc's round 2 picks (S2A dragon-cat, S9A coil dragon, a snake from S9B's shape, a howler: H2A body with H4A colour and tail) on the options page."
+summary: "Polished versions of Marc's round 2 picks: dragon-cat, coil dragon, a snake, a sitting wolf howler."
 kind: design
 changelog: none
 ---

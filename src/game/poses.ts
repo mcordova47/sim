@@ -96,4 +96,8 @@ export type HeldItem = (typeof HELD_ITEMS)[number];
 // else the player is doing, unless a task shows its own.
 export const CARRIED = { var: "mug", item: "mug" } as const;
 
+// Items held out in front of a player who faces away from the camera (issue 205). The overlay on the body would read as stuck
+// to their back, so it is drawn before the player instead, `lift` pixels higher, as if resting on the desk they face.
+export const HELD_AHEAD: Partial<Record<string, { facing: string; lift: number }>> = { book: { facing: "up", lift: 12 } };
+
 export const heldSprite = (item: string, facing: string) => `held-${item}-${facing}`;

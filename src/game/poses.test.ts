@@ -9,6 +9,7 @@ import { HELD_ITEMS, POSES } from "./poses";
 import { POSE_SPRITES } from "../render/player-sprite";
 import { TASKS } from "./tasks";
 import { TILE } from "./config";
+import { taskSpots } from "./plan-checks";
 
 const dt = 1 / 60;
 const press = { ...NO_INPUT, interactPressed: true };
@@ -175,6 +176,34 @@ describe("doing poses", () => {
 });
 
 describe("held items", () => {
+  // Issue 205: the player writes facing the desk, back to us, so the journal is drawn before them (in front of them in the
+  // world), above their head, not over their back.
+  it("draws the journal before the player, ahead of them, at every spot it can be written", () => {
+    const spots = taskSpots(APARTMENT.rooms.main).filter((s) => s.id === "journal");
+    expect(spots.length).toBeGreaterThan(0);
+    for (const spot of spots) {
+      const sprites = new Recorder();
+      const game = setup(sprites);
+      const p = game.player;
+      p.col = spot.stand.col;
+      p.row = spot.stand.row;
+      p.x = p.prevX = p.col * TILE;
+      p.y = p.prevY = p.row * TILE;
+      p.facing = spot.face;
+      game.update(dt, NO_INPUT);
+      for (let i = 0; i < 5 && game.interaction.nearby?.id !== "journal"; i++) game.update(dt, { ...NO_INPUT, keys: ["KeyQ"] });
+      game.update(dt, press);
+      expect(game.interaction.active?.item.id).toBe("journal");
+      frame(game, sprites);
+      const names = sprites.names();
+      expect(names.indexOf("held-book-up"), `${spot.stand.col},${spot.stand.row}`).toBeGreaterThanOrEqual(0);
+      expect(names.indexOf("held-book-up")).toBeLessThan(names.indexOf("player-idle-up"));
+      const [[, bookY]] = sprites.at("held-book-up");
+      const [[, playerY]] = sprites.at("player-idle-up");
+      expect(bookY).toBeLessThan(playerY);
+    }
+  });
+
   it("shows the running task's item over the player when there is no pose", () => {
     const sprites = new Recorder();
     const game = setup(sprites, { bedMade: 1 });

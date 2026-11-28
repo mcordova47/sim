@@ -32,7 +32,7 @@ import { validateLevel, type Door, type Level, type Piece } from "./level";
 import { outfitFromItem, outfitPoseSprite, outfitPrefix, type OutfitSlotId } from "./outfits";
 import { Player } from "./player";
 import { settlePlant } from "./plant";
-import { CARRIED, POSES, breathBand, heldSprite, type PoseDef } from "./poses";
+import { CARRIED, HELD_AHEAD, POSES, breathBand, heldSprite, type PoseDef } from "./poses";
 import { ApartmentState } from "./state";
 import { STATE_VARS } from "./state-vars";
 import type { SleepScene } from "./sleep";
@@ -1149,11 +1149,15 @@ export class Game {
       playerFrame(player.facing, player.stepping, player.stepsTaken, has, prefix);
     if (prefix !== outfitPrefix(0)) painter.available(step(() => true).name);
     const frame = step((n) => painter.has(n));
-    const drawn = painter.draw(ctx, frame.name, actor.x, actor.y, frame.flip);
     // What is in their hands: the running task's item, else a coffee they are carrying.
     const held =
       this.interaction.active?.item.held ?? (this.state.get(CARRIED.var) >= 1 ? CARRIED.item : null);
-    if (held) painter.draw(ctx, heldSprite(held, player.facing), actor.x, actor.y);
+    // Facing away from us, an item held ahead of them is behind their body: draw it first (issue 205).
+    const ahead = held ? HELD_AHEAD[held] : undefined;
+    const behind = ahead !== undefined && ahead.facing === player.facing;
+    if (held && behind) painter.draw(ctx, heldSprite(held, player.facing), actor.x, actor.y - ahead.lift);
+    const drawn = painter.draw(ctx, frame.name, actor.x, actor.y, frame.flip);
+    if (held && !behind) painter.draw(ctx, heldSprite(held, player.facing), actor.x, actor.y);
     if (drawn) return;
     ctx.fillStyle = COLOR.brick;
     ctx.fillRect(actor.x, actor.y, actor.w, actor.h);

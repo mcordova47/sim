@@ -33,7 +33,10 @@ decisions:
       - "no, only the invented occasions"
       - "yes (say which)"
     recommendation: "no, only the invented occasions"
-    status: open
+    status: answered
+    answer: "no, only the invented occasions"
+    by: planner
+    on: 2026-11-28
   - id: d3
     who: marc
     q: "How long is a game year?"

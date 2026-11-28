@@ -2,7 +2,7 @@
 id: "198"
 title: "More alebrijes: rough close-up drafts in a couple of poses"
 short: "Alebrije drafts"
-status: done
+status: review
 owner: marc + claude
 depends_on: ["185"]
 summary: "Rough 48x48 drafts of eleven new alebrijes in two poses each, on the options page, for Marc to pick from."
@@ -42,3 +42,5 @@ Marc (2026-11-27): he likes the alebrijes as trinkets and chose from the idea li
 - 2026-11-27 (agent, round 2): fixed the review's checklist item: added a plain 'Depends on detail' warning to the labels of 12A, 12B, 16B, 8A and 14A in art/options/options.json. [x] label warning. Nothing else changed.
 - 2026-11-27 (review, claude, round 2): independent re-review. Verdict: APPROVE. Own checks: `git diff 99575c4 HEAD` is only art/options/options.json (5 label lines) and this issue file; no sprites, scripts, items, pool or src touched. Labels of 12A, 12B, 16B (required) and 8A, 14A (optional) now carry a 'Depends on detail: ...' warning, each saying plainly what carries the idea: criterion 1b PASS. `npm run sprites` leaves git clean, `npm run build` passes, `npm run tools -- options` builds (git still clean), `npm run issues:check -- --validate` passes (233 valid). I did not rerun `npm test` (no code changed since round 1). Minor nit, not blocking: the warning is joined to the description with a space and no full stop (`...painted with petals Depends on detail: ...`), so it reads run-on on the page; a follow-up can fix the punctuation. Merge note for the planner stands: scripts/options.mjs conflicts with main on the CSS line, keep main's lines and append the `.sheet...` rules from the branch. PLAN.md table needs updating (planner only).
   - [x] label warning
+- 2026-11-28 (agent, round 3, Marc's feedback): Marc likes 4B, 11B and 17B: marked favourites (a FAVOURITE badge on their cards and a green outline on the contact sheet; sprites unchanged). He asked for more poses of 1, 5, 8, 12 and 18. Looked at the new reference photos, read-only, for pose and proportion ideas only; nothing copied. Added 15 drafts (C, D, E): 1C asleep, 1D looking back, 1E crowing on its haunches; 5C leaf ears three-quarter, 5D leaping, 5E asleep; 8C asleep, 8D play bow, 8E walking with wings closed; 12C asleep, 12D leaping, 12E rearing on a fish tail; 18C play bow, 18D howling, 18E trotting looking back. No extra pose for 4, 11 and 17 (he likes their B poses). Same generator, 37 sprites now; group state stays open; the page (contact sheet, silhouette check, cards) lists all 37.
+- Seen at 4x and on the page: read best 1D, 1E, 5D, 5E, 8E, 12D, 18C, 18D, 18E, 1C; weaker 5C (the ears carry it, the face is tiny), 8D (wing blocks), 12E (a snowman until the fin shows), 8C (small). Those carry a 'Depends on detail' note where it applies.

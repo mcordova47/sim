@@ -297,4 +297,166 @@ make("d18b-dog-lying", "Draft 18B, a dog lying down in profile, head up, painted
   c.E(18, 35, 5, 3, "k");
   c.pat("c", (x, y) => ((x * 3 + y * 2) % 11 === 0 ? "d" : null));
 });
+// ---- round 2: more poses for 1, 5, 8, 12 and 18 (Marc, 2026-11-28)
+make("d01c-rooster-lizard-asleep", "Draft 1C, rooster-lizard curled up asleep, tail round the front.", (c) => {
+  c.part(() => { c.L(8, 38, 24, 43, "f", 4); c.L(24, 43, 40, 40, "f", 4); c.L(40, 40, 42, 33, "f", 3); });
+  c.part(() => c.E(24, 34, 16, 9, "f"));
+  for (let x = 20; x < 40; x += 4) c.P([[x, 27], [x + 2, 21], [x + 4, 27]], "g");
+  c.part(() => c.E(13, 30, 7, 6, "f"));
+  c.part(() => c.P([[8, 29], [1, 32], [8, 34]], "d"));
+  c.E(16, 23, 2, 3, "b"); c.E(13, 24, 2, 3, "b"); c.E(10, 25, 2, 2, "b"); c.E(7, 36, 2, 3, "b");
+  c.R(11, 28, 3, 1, "1");
+  c.pat("f", zig("b"));
+});
+make("d01d-rooster-lizard-look-back", "Draft 1D, rooster-lizard walking, head turned to look back over its shoulder.", (c) => {
+  c.part(() => { c.L(14, 32, 8, 29, "f", 4); c.L(8, 29, 6, 23, "f", 3); c.P([[3, 22], [6, 15], [9, 22], [6, 24]], "b"); });
+  legs(c, [16, 21, 31, 36], 35, 9, "e");
+  c.part(() => c.E(26, 31, 13, 6, "f"));
+  c.part(() => c.E(37, 25, 4, 8, "f"));
+  c.part(() => c.E(33, 15, 6, 5, "f"));
+  c.part(() => c.P([[28, 14], [21, 17], [28, 19]], "d"));
+  c.E(31, 9, 2, 3, "b"); c.E(34, 8, 2, 3, "b"); c.E(37, 10, 2, 2, "b"); c.E(29, 21, 2, 3, "b");
+  c.eye(32, 13);
+  for (let x = 17; x < 34; x += 4) c.P([[x, 26], [x + 2, 22], [x + 4, 26]], "g");
+  c.pat("f", zig("b"));
+});
+make("d01e-rooster-lizard-crowing-sit", "Draft 1E, rooster-lizard sitting up on its haunches, beak thrown back to crow, tail a fan.", (c) => {
+  c.part(() => c.P([[14, 40], [2, 36], [1, 24], [6, 28], [8, 17], [14, 30], [19, 36]], "g"));
+  c.part(() => c.E(26, 35, 9, 9, "f"));
+  c.part(() => c.E(19, 39, 6, 5, "f"));
+  legs(c, [30], 34, 10, "f");
+  c.part(() => c.L(29, 28, 34, 15, "f", 7));
+  c.part(() => c.E(35, 11, 5, 4, "f"));
+  c.part(() => c.P([[38, 9], [46, 2], [43, 12]], "d"));
+  c.E(31, 7, 2, 3, "b"); c.E(34, 5, 2, 3, "b"); c.E(36, 16, 2, 3, "b");
+  c.eye(33, 9);
+  c.pat("f", zig("b")); c.pat("g", zig("d", 4, 5));
+});
+
+make("d05c-rabbit-leaf-ears", "Draft 5C, rabbit sitting, three-quarter front, huge leaf-shaped ears with veins, small antlers, vines.", (c) => {
+  c.part(() => c.E(24, 38, 9, 7, "6"));
+  c.part(() => c.E(24, 26, 7, 6, "6"));
+  c.part(() => c.P([[17, 24], [11, 8], [14, 2], [21, 14], [22, 22]], "h")); c.part(() => c.P([[17, 22], [14, 9], [15, 5], [20, 15]], "g"));
+  c.part(() => c.P([[31, 24], [37, 8], [34, 2], [27, 14], [26, 22]], "h")); c.part(() => c.P([[31, 22], [34, 9], [33, 5], [28, 15]], "g"));
+  c.L(23, 20, 22, 14, "d", 2); c.L(22, 16, 18, 13, "d"); c.L(25, 20, 26, 14, "d", 2); c.L(26, 16, 30, 13, "d");
+  c.eye(19, 24, true); c.eye(25, 24, true); c.R(23, 29, 3, 2, "g");
+  c.R(18, 42, 4, 3, "k"); c.R(26, 42, 4, 3, "k");
+  c.pat("g", (x, y) => ((x + y) % 4 === 0 ? "d" : null));
+  vine(c, 16, 35, 32, 44, "f", "e", 2, 8); vine(c, 32, 33, 18, 42, "f", "e", 2, 7);
+});
+make("d05d-rabbit-leap", "Draft 5D, rabbit with antlers leaping, ears flying back, vines trailing.", (c) => {
+  c.part(() => { c.L(14, 32, 5, 41, "6", 4); c.R(2, 40, 6, 3, "a"); });
+  c.part(() => { c.L(34, 27, 44, 31, "6", 3); c.R(42, 30, 4, 3, "a"); });
+  c.part(() => c.L(13, 32, 34, 25, "6", 9));
+  c.part(() => c.E(9, 31, 3, 3, "k"));
+  c.part(() => c.E(38, 21, 5, 5, "6"));
+  c.part(() => c.P([[34, 18], [18, 8], [17, 13], [33, 22]], "6")); c.L(31, 18, 22, 11, "k", 1);
+  c.part(() => c.P([[36, 16], [24, 3], [21, 7], [34, 20]], "6")); c.L(32, 15, 25, 6, "k", 1);
+  c.L(40, 16, 43, 9, "d", 2); c.L(42, 11, 46, 10, "d"); c.L(42, 12, 39, 8, "d");
+  c.eye(38, 19); c.E(43, 24, 1.5, 1.5, "k");
+  vine(c, 14, 36, 36, 29, "f", "e", 2, 8);
+});
+make("d05e-rabbit-asleep", "Draft 5E, rabbit with antlers asleep in a loaf, ears folded back, vines round it.", (c) => {
+  c.part(() => c.E(24, 36, 17, 9, "6"));
+  c.part(() => c.E(8, 38, 3, 3, "k"));
+  c.part(() => c.E(36, 34, 6, 6, "6"));
+  c.part(() => c.P([[33, 30], [16, 25], [15, 29], [31, 34]], "6")); c.L(30, 30, 19, 27, "k", 1);
+  c.L(37, 29, 37, 20, "d", 2); c.L(37, 23, 42, 20, "d"); c.L(37, 23, 32, 19, "d"); c.L(32, 19, 31, 15, "d");
+  c.R(36, 33, 4, 1, "1"); c.E(41, 36, 1.5, 1.5, "k");
+  vine(c, 8, 42, 40, 38, "f", "e", 2, 8); vine(c, 14, 30, 30, 44, "f", "e", 2, 7);
+});
+
+make("d08c-butterfly-lion-asleep", "Draft 8C, butterfly-lion asleep, the two wings folded over its back like a blanket.", (c) => {
+  c.part(() => { c.L(8, 41, 3, 38, "d", 2); c.E(2, 36, 3, 3, "c"); });
+  c.part(() => c.E(22, 38, 15, 6, "d"));
+  c.part(() => c.P([[7, 40], [9, 32], [18, 27], [26, 31], [26, 41]], "j"));
+  c.part(() => c.P([[19, 41], [20, 31], [28, 27], [34, 32], [32, 41]], "h"));
+  petals(c, 15, 34, 5, 3, "k"); petals(c, 27, 34, 5, 3, "d");
+  c.part(() => c.E(37, 36, 7, 7, "c")); c.part(() => c.E(38, 38, 5, 5, "d"));
+  c.R(36, 37, 3, 1, "1"); c.px(42, 39, "1");
+});
+make("d08d-butterfly-lion-play-bow", "Draft 8D, butterfly-lion in a play bow, rump and tail up, wings half open.", (c) => {
+  c.part(() => c.P([[14, 26], [4, 14], [8, 8], [16, 10], [24, 22]], "j"));
+  c.part(() => c.P([[22, 28], [22, 14], [28, 8], [35, 12], [33, 28]], "h"));
+  petals(c, 12, 15, 5, 3, "k"); petals(c, 29, 16, 5, 3, "d");
+  c.part(() => { c.L(10, 30, 4, 26, "d", 2); });
+  c.part(() => { c.L(9, 31, 8, 43, "d", 4); c.R(6, 43, 6, 2, "c"); c.L(16, 33, 15, 43, "d", 4); c.R(13, 43, 6, 2, "c"); });
+  c.part(() => c.L(12, 29, 32, 36, "d", 9));
+  c.part(() => { c.L(30, 38, 40, 43, "d", 3); c.R(38, 42, 5, 3, "c"); });
+  c.L(8, 28, 6, 16, "d", 2); c.E(5, 13, 3, 3, "c");
+  c.part(() => c.E(38, 32, 6, 6, "c")); c.part(() => c.E(41, 35, 4, 4, "d")); c.eye(38, 31); c.px(45, 36, "1");
+});
+make("d08e-butterfly-lion-wings-closed", "Draft 8E, butterfly-lion walking, face turned to you, wings held up together like a resting butterfly.", (c) => {
+  c.part(() => { c.L(11, 34, 6, 30, "d", 2); c.E(5, 28, 3, 3, "c"); });
+  legs(c, [14, 18, 27, 31], 36, 8, "d", "c");
+  c.part(() => c.E(22, 34, 11, 5, "d"));
+  c.part(() => c.P([[10, 32], [10, 14], [13, 4], [20, 2], [23, 12], [24, 32]], "j"));
+  c.part(() => c.P([[18, 32], [21, 10], [27, 3], [33, 5], [33, 14], [29, 32]], "h"));
+  petals(c, 16, 12, 5, 4, "k"); petals(c, 27, 12, 5, 4, "d"); petals(c, 18, 24, 5, 3, "d"); petals(c, 26, 24, 5, 3, "k");
+  c.part(() => c.E(37, 30, 7, 7, "c")); c.part(() => c.E(37, 32, 5, 5, "d"));
+  c.eye(33, 29); c.eye(38, 29); c.R(36, 34, 3, 2, "b");
+});
+
+make("d12c-goat-fish-tail-asleep", "Draft 12C, goat asleep in a loaf, the fish tail curled round its feet.", (c) => {
+  c.part(() => { c.L(8, 40, 18, 44, "g", 3); c.L(18, 44, 34, 44, "g", 3); c.P([[33, 44], [38, 38], [46, 38], [43, 41], [46, 45], [38, 45]], "i"); });
+  c.part(() => c.E(21, 35, 14, 8, "6"));
+  c.part(() => c.E(35, 33, 5, 5, "6")); c.part(() => c.E(40, 36, 4, 3, "6"));
+  c.L(34, 29, 30, 22, "d", 2); c.L(30, 22, 25, 21, "d", 2); c.L(36, 29, 38, 22, "d", 2);
+  c.R(34, 33, 3, 1, "1"); c.px(43, 36, "1");
+  c.pat("6", wave("g", 8, 1.5, 7));
+});
+make("d12d-goat-fish-tail-leap", "Draft 12D, goat leaping, legs out, the fish tail trailing behind it like a swimmer's.", (c) => {
+  c.part(() => { c.L(14, 30, 7, 24, "g", 4); c.P([[7, 24], [1, 16], [7, 15], [8, 9], [13, 16], [14, 22]], "i"); });
+  c.part(() => { c.L(14, 31, 6, 38, "6", 3); c.R(3, 38, 4, 2, "7"); });
+  c.part(() => { c.L(33, 27, 43, 31, "6", 3); c.R(42, 31, 4, 2, "7"); });
+  c.part(() => c.L(13, 31, 33, 25, "6", 9));
+  c.part(() => c.E(38, 20, 5, 5, "6")); c.part(() => c.E(43, 22, 3, 3, "6"));
+  c.L(36, 16, 32, 8, "d", 2); c.L(32, 8, 28, 8, "d", 1); c.L(39, 15, 41, 8, "d", 2);
+  c.R(41, 26, 2, 3, "6"); c.eye(37, 18);
+  c.pat("6", wave("g", 8, 1.5, 7));
+});
+make("d12e-goat-fish-tail-rearing", "Draft 12E, goat rearing up with raised hooves, its lower half a fish tail curling out to a fin.", (c) => {
+  c.part(() => { c.L(23, 28, 23, 36, "g", 8); c.L(23, 36, 29, 41, "g", 6); c.P([[29, 42], [38, 34], [37, 43], [46, 42], [32, 46]], "i"); });
+  c.part(() => { c.L(18, 19, 11, 12, "6", 3); c.R(8, 9, 4, 3, "7"); });
+  c.part(() => { c.L(28, 19, 35, 12, "6", 3); c.R(34, 9, 4, 3, "7"); });
+  c.part(() => c.E(23, 21, 7, 9, "6"));
+  c.part(() => c.E(23, 10, 5, 5, "6"));
+  c.part(() => c.P([[18, 8], [11, 4], [13, 0], [19, 5]], "d")); c.part(() => c.P([[28, 8], [35, 4], [33, 0], [27, 5]], "d"));
+  c.P([[21, 14], [23, 20], [25, 14]], "6"); c.eye(19, 9); c.eye(24, 9);
+  c.pat("6", wave("g", 8, 1.5, 7)); c.pat("g", (x, y) => ((x + y) % 4 === 0 ? "i" : null));
+});
+
+make("d18c-dog-play-bow", "Draft 18C, dog in a play bow: front low, rump and tail up, ears pricked.", (c) => {
+  c.part(() => { c.L(8, 24, 5, 10, "c", 3); c.E(5, 8, 2, 3, "a"); });
+  c.part(() => { c.L(11, 28, 9, 43, "c", 4); c.R(7, 43, 6, 2, "a"); });
+  c.part(() => c.L(12, 25, 30, 35, "c", 9));
+  c.part(() => { c.L(29, 38, 39, 42, "c", 3); c.R(38, 41, 5, 3, "a"); });
+  c.part(() => c.E(37, 33, 6, 5, "c")); c.part(() => c.E(43, 37, 3, 2.5, "a")); c.px(46, 36, "1");
+  c.part(() => c.P([[33, 28], [35, 20], [39, 28]], "8")); c.part(() => c.P([[38, 28], [42, 21], [42, 30]], "8"));
+  c.eye(36, 31);
+  c.E(18, 28, 4, 3, "k"); c.E(26, 34, 3, 2, "d");
+  dots(c, [[15, 31], [22, 31], [14, 26], [19, 25], [26, 29], [30, 31], [12, 38], [10, 34]]);
+});
+make("d18d-dog-howl", "Draft 18D, dog sitting up with its head thrown back, howling.", (c) => {
+  c.part(() => { c.L(12, 41, 4, 38, "c", 4); c.L(4, 38, 3, 31, "c", 3); c.L(3, 31, 5, 26, "c", 2); });
+  c.part(() => c.E(19, 36, 9, 8, "c"));
+  c.part(() => c.E(15, 41, 7, 3, "c"));
+  c.part(() => { c.R(26, 33, 4, 11, "c"); c.R(25, 43, 6, 2, "a"); });
+  c.part(() => c.L(27, 30, 33, 19, "c", 6));
+  c.part(() => c.E(34, 14, 5, 4, "c"));
+  c.part(() => c.P([[37, 14], [46, 8], [44, 16]], "a")); c.px(46, 8, "1");
+  c.part(() => c.P([[29, 15], [29, 7], [34, 12]], "8"));
+  c.eye(33, 12);
+  c.E(17, 36, 4, 4, "k"); dots(c, [[22, 33], [13, 38], [19, 41], [27, 28], [30, 25], [24, 38], [10, 35]]);
+});
+make("d18e-dog-trot-look-back", "Draft 18E, dog trotting with its head turned back to look at you.", (c) => {
+  c.part(() => { c.L(14, 30, 9, 24, "c", 3); c.L(9, 24, 10, 17, "c", 3); });
+  legs(c, [15, 19, 29, 34], 34, 10, "c", "a");
+  c.part(() => c.E(24, 31, 12, 6, "c"));
+  c.part(() => c.L(34, 28, 34, 20, "c", 6));
+  c.part(() => c.E(31, 15, 6, 5, "c")); c.part(() => c.E(25, 17, 4, 3, "a")); c.px(22, 16, "1");
+  c.part(() => c.P([[32, 10], [38, 8], [37, 18]], "8"));
+  c.eye(29, 13);
+  c.E(20, 30, 4, 3, "k"); c.E(29, 32, 2.5, 2.5, "d"); dots(c, [[14, 31], [24, 27], [26, 33], [17, 34], [34, 24], [33, 30]]);
+});
 console.log(out.length, "sprites written");

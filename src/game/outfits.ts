@@ -4,7 +4,7 @@
 // `<prefix>-<state>-<direction>`. The variable is derived from the decor slot
 // `worn` (issue 152, `outfitFromItem`); nothing else writes it.
 //
-// An outfit is a line of data (issue 156): an id, a name, a style and a sprite prefix. Many
+// An outfit is a line of data (issue 156): an id, a name, a style, a sprite prefix and a main colour (issue 200). Many
 // outfits may share a style. Since issue 175 the style decides which outfit slot (below) the outfit can be
 // equipped in; nothing ranks outfits, and the game never says one suits a place or a time more than another.
 // To add an outfit: a line here (at the END, since `outfit` saves the index), its 12 sprites
@@ -18,27 +18,31 @@ export interface OutfitDef {
   name: string;
   style: OutfitStyle;
   prefix: string;
+  // The outfit's main colour, a palette colour name (art/palette.json): the orb in the OUTFITS page's slot socket
+  // (issue 200). Required, so a new outfit cannot be added without one; scripts/outfit-main.test.mjs checks it
+  // against art/outfits.json and the sprite.
+  main: string;
 }
 
 // The four outfits of issues 045 and 152 keep their places, so a saved `outfit` number means what it did.
 export const OUTFITS: readonly OutfitDef[] = [
-  { id: "home", name: "EVERYDAY CLOTHES", style: "home", prefix: "player" },
-  { id: "casual", name: "CASUAL CLOTHES", style: "casual", prefix: "player-casual" },
-  { id: "out", name: "GOING OUT CLOTHES", style: "out", prefix: "player-out" },
-  { id: "pajamas", name: "PAJAMAS", style: "pajamas", prefix: "player-pajamas" },
+  { id: "home", name: "EVERYDAY CLOTHES", style: "home", prefix: "player", main: "denim" },
+  { id: "casual", name: "CASUAL CLOTHES", style: "casual", prefix: "player-casual", main: "fern" },
+  { id: "out", name: "GOING OUT CLOTHES", style: "out", prefix: "player-out", main: "brick" },
+  { id: "pajamas", name: "PAJAMAS", style: "pajamas", prefix: "player-pajamas", main: "teal" },
   // Issue 158: the first generated outfit (art/outfits.json, scripts/outfits.mjs).
-  { id: "casual-cardigan", name: "CARDIGAN AND TEE", style: "casual", prefix: "player-casual-cardigan" },
+  { id: "casual-cardigan", name: "CARDIGAN AND TEE", style: "casual", prefix: "player-casual-cardigan", main: "fern" },
   // Issue 159: the chosen outfits, generated from art/outfits.json (the robe has hem rows over the legs).
-  { id: "casual-hoodie", name: "GREY HOODIE", style: "casual", prefix: "player-casual-hoodie" },
-  { id: "casual-denim-jacket", name: "DENIM JACKET AND TEE", style: "casual", prefix: "player-casual-denim-jacket" },
-  { id: "out-jacket-scarf", name: "JACKET AND SCARF", style: "out", prefix: "player-out-jacket-scarf" },
-  { id: "out-button-up", name: "BUTTON-UP SHIRT", style: "out", prefix: "player-out-button-up" },
-  { id: "out-blazer", name: "BLAZER AND TEE", style: "out", prefix: "player-out-blazer" },
-  { id: "out-peacoat", name: "PEACOAT", style: "out", prefix: "player-out-peacoat" },
-  { id: "pajamas-striped", name: "STRIPED PAJAMAS", style: "pajamas", prefix: "player-pajamas-striped" },
-  { id: "pajamas-robe", name: "BATHROBE", style: "robe", prefix: "player-pajamas-robe" },
+  { id: "casual-hoodie", name: "GREY HOODIE", style: "casual", prefix: "player-casual-hoodie", main: "putty" },
+  { id: "casual-denim-jacket", name: "DENIM JACKET AND TEE", style: "casual", prefix: "player-casual-denim-jacket", main: "denim" },
+  { id: "out-jacket-scarf", name: "JACKET AND SCARF", style: "out", prefix: "player-out-jacket-scarf", main: "dusk" },
+  { id: "out-button-up", name: "BUTTON-UP SHIRT", style: "out", prefix: "player-out-button-up", main: "sky" },
+  { id: "out-blazer", name: "BLAZER AND TEE", style: "out", prefix: "player-out-blazer", main: "taupe" },
+  { id: "out-peacoat", name: "PEACOAT", style: "out", prefix: "player-out-peacoat", main: "slate" },
+  { id: "pajamas-striped", name: "STRIPED PAJAMAS", style: "pajamas", prefix: "player-pajamas-striped", main: "sky" },
+  { id: "pajamas-robe", name: "BATHROBE", style: "robe", prefix: "player-pajamas-robe", main: "paper" },
   // Issue 184: the bath towel, owned from the start, so the ROBE slot is never empty (and a shower ends in a towel).
-  { id: "towel", name: "BATH TOWEL", style: "robe", prefix: "player-towel" },
+  { id: "towel", name: "BATH TOWEL", style: "robe", prefix: "player-towel", main: "sky" },
 ];
 
 // Outfit slots (issue 175, docs/outfit-slots-design.md): a preference list over the worn outfit. Each slot takes

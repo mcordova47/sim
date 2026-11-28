@@ -10,7 +10,7 @@ import { STATE_VARS } from "./state-vars";
 // use a made-up list of ten so nothing depends on art that is not drawn yet.
 
 const STYLES: OutfitStyle[] = ["home", "casual", "casual", "casual", "out", "out", "out", "pajamas", "pajamas", "pajamas"];
-const MANY: OutfitDef[] = STYLES.map((style, i) => ({ id: `t${i}`, name: `TEST OUTFIT ${i}`, style, prefix: i === 0 ? "player" : `player-t${i}` }));
+const MANY: OutfitDef[] = STYLES.map((style, i) => ({ id: `t${i}`, name: `TEST OUTFIT ${i}`, style, prefix: i === 0 ? "player" : `player-t${i}`, main: "denim" }));
 
 describe("outfit data", () => {
   it("has a unique id, name and prefix for each outfit, a known style, and the first four in their old places", () => {
@@ -53,8 +53,8 @@ describe("many outfits", () => {
   });
 
   it("only name a style; nothing in the shipped list ranks one outfit over another", () => {
-    // The only field of an outfit that is not a name or a file is `style`, and it is not a number.
-    for (const o of OUTFITS) expect(Object.keys(o).sort()).toEqual(["id", "name", "prefix", "style"]);
+    // The only field of an outfit that is not a name or a file is `style`, and it is not a number (and `main`, a colour name, issue 200).
+    for (const o of OUTFITS) expect(Object.keys(o).sort()).toEqual(["id", "main", "name", "prefix", "style"]);
   });
 });
 

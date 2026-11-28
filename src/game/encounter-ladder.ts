@@ -89,6 +89,11 @@ export const LADDER: readonly LadderEntry[] = [
   ["trinket-alebrije-rabbit-antler", "hard"],
   ["trinket-alebrije-peacock", "hard"],
   ["trinket-alebrije-bat-dragon", "hard"],
+  // Four low plants for the bowl (issue 188), no gift: the plant shop. The common small ones are easy, the bonsai (a whole tree) is hard.
+  ["plant-succulent", "easy"],
+  ["plant-cactus", "easy"],
+  ["plant-moss"],
+  ["plant-bonsai", "hard"],
   // The record stands (issue 172, Marc: keep them all): no gift, they come through the furniture shop.
   ["furniture-record-stand-crate", "easy"],
   ["furniture-record-stand-wire", "easy"],

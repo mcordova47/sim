@@ -2,12 +2,30 @@
 id: "209"
 title: "Build gifts by occasion: twelve a year"
 short: "Build gifts by occasion"
-status: todo
+status: review
 owner: marc + claude
 depends_on: ["208"]
 summary: "Replace the day-by-day gift checkpoints with twelve occasions a year, starting with a birthday on day zero."
 kind: build
 changelog: "Gifts now arrive about once a month for occasions (a birthday, the solstices and equinoxes, and plain packages), instead of every few days."
+unverified:
+  - "How the pacing feels when played: twelve gifts a year, about one every 4.5 to 6 hours of play; nobody has played a year."
+  - "The deadpan occasion lines are drafts for the text pass; nobody has read them in a long play session."
+  - "The dev-server frames were taken in headless Chrome by driving the keys; no touch screen or phone-width check of the longer birthday line."
+needs:
+  - who: marc
+    kind: decide
+    why: "The birthday line is one dialog page of two sentences (the approved mockup showed them on two lines); say if you want two pages instead."
+    since: 2026-11-29
+decisions:
+  - id: d1
+    who: marc
+    q: "Should the birthday line be one dialog page ('IT IS YOUR BIRTHDAY. NOBODY MADE A BIG DEAL OF IT. THERE WAS A BOX, THOUGH.') or two pages (the first sentence pair, then 'THERE WAS A BOX, THOUGH.')?"
+    options:
+      - "one page, as the build says"
+      - "two pages, one per line of the mockup"
+    recommendation: "one page, as the build says"
+    status: open
 ---
 
 ## Goal
@@ -22,3 +40,14 @@ Build the design Marc approved in issue 208 (docs/gifts-by-occasion-design.md; e
 
 ## Progress log
 - 2026-11-29 (planner): filed on main after Marc approved the design and said yes to the build.
+- 2026-11-29 (claude): started in the worktree on branch issue/209-gifts-by-occasion-build. Plan: stage A `occasions.ts` and its tests; stage B `Deliveries` occasions, caught-up rule, pruning, occasion id on pending and waiting entries, retire the day checkpoints; stage C the opening line in `collectDeliveries`; stage D docs and the dev check.
+- 2026-11-29 (claude): built, status review.
+  - Stage A: `src/game/occasions.ts` (year length 365, the twelve occasions, six lists, senders, `occasionKey`, `occasionLine`); `src/game/occasions.test.ts` (calendar shape, 43 listed items plus 3 achievement gifts cover all 46 old items, none repeats, lines carry no month or digit).
+  - Stage B: `Deliveries.checkOccasions(days)` (called from the achievements `check`, beside `deliveries.check`): looks only at this year's occasions, delivers the first unowned item of the latest reached one, marks earlier reached ones fired with nothing given, drops fired ids of past years, holds the latest back (not fired) if the queue is full, withdraws a not-yet-arrived box of an older occasion. The occasion id rides on `Pending.occasion` and in a new optional save field `waitingFrom` (item id to occasion id); `open()` returns `occasions` (only when there are some, so existing callers and tests are unchanged); `parseDeliveries` reads both tolerantly and the sync merge (`sync/merge.ts`) carries `waitingFrom`. Day checkpoints are `retired: true` (the list `CHECKPOINTS` is unchanged as ordering data, and `sync/gen.ts` still uses its ids); the three achievement gifts still fire. Tests that fired day gifts rewritten: `checkpoints-stage-a.test.ts` (birthday, 40 days of play, fuzz now over occasions and achievements), `decor-plants-147.test.ts`; `deliveries.test.ts` and `achievements/feature.test.ts` set `occasions = []` in their setup because they are about the queue and saving, not occasions. The other 12 files that import `CHECKPOINTS` pass unchanged.
+  - Stage C: `collectDeliveries` in `game.ts` says each opened occasion's line once, as one page, before the OPENED lines.
+  - Stage D: pointers in `docs/decor.md` and `docs/random-encounters.md`; the lines in `docs/text-review.md`; dev `?days=N` (`decor-dev.ts`) first drops an unarrived occasion box so the jump gives the day's box only.
+  - Found while checking: with `?days=37` the birthday box was already queued when the game loaded, and the jump delivered it too; fixed in `decor-dev.ts` and by the withdraw rule above.
+  - Not changed: encounters (`ENCOUNTERS`), the ladder, the golden frame (the room is unchanged; golden test passes).
+  - The old saves (section 9) tested in `occasions.test.ts`: day 83 gives one box (summer solstice), day 40 gives the first plain box, day 0 gives the birthday, day 400 gives the second birthday and drops year 0's ids, owned items stay owned, `gift-day-*` ids stay.
+  - Checks run: `npx tsc --noEmit`, `npm test` (190 files, 4500 tests pass), `npm run build`, `npm run sprites` (no change), `npm run check:dist`. Dev frames (headless Chrome driving the keys, vite dev server): `?days=37` shows A PACKAGE FROM YOUR MOM. then OPENED: FRENCH PRESS; `?days=69` shows THE LONGEST DAY. SOMEONE SENT SOMETHING LIGHT. then OPENED: CASUAL CLOTHES; `?days=365` shows IT IS YOUR BIRTHDAY AGAIN. THERE IS A BOX. (then the Robin print on a fresh game); a fresh game with no `?days` shows, a minute in, the box at the door, then IT IS YOUR BIRTHDAY. NOBODY MADE A BIG DEAL OF IT. THERE WAS A BOX, THOUGH. on one page (two lines, fits), then OPENED: ROBIN PRINT. No month, date or year appears in any frame, and no calendar or countdown exists.
+  - Open: the birthday line is one page of two sentences; recorded as decision d1 above.

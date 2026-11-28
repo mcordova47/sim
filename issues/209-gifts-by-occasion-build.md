@@ -8,6 +8,15 @@ depends_on: ["208"]
 summary: "Replace the day-by-day gift checkpoints with twelve occasions a year, starting with a birthday on day zero."
 kind: build
 changelog: "Gifts now arrive about once a month for occasions (a birthday, the solstices and equinoxes, and plain packages), instead of every few days."
+decisions:
+  - id: d1
+    who: marc
+    q: "Is the birthday line one dialog page (two sentences, as built) or two pages, one per line of the approved mockup?"
+    options:
+      - "one page, as built"
+      - "two pages"
+    recommendation: "one page, as built"
+    status: open
 ---
 
 ## Goal

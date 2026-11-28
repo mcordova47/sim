@@ -17,7 +17,8 @@ decisions:
       - "the jaw harp"
       - "none for now"
     recommendation: "the kalimba (its notes map to a small row of keys, a calm sound)"
-    status: dropped
+    status: answered
+    answer: kalimba
     by: marc
     on: 2026-11-28
 ---

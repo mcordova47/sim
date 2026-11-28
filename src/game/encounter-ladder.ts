@@ -79,6 +79,16 @@ export const LADDER: readonly LadderEntry[] = [
   ["instrument-jaw-harp"],
   ["rug-bed-vintage", "hard"],
   ["trinket-alebrije-cat", "hard"],
+  // Nine more alebrijes (issue 201), after the existing trinkets, no gift: the peacock and the bat-dragon (the big, busy ones) are hard.
+  ["trinket-alebrije-dog"],
+  ["trinket-alebrije-frog-turtle", "easy"],
+  ["trinket-alebrije-rooster-lizard"],
+  ["trinket-alebrije-goat"],
+  ["trinket-alebrije-rabbit-leaf"],
+  ["trinket-alebrije-lion", "hard"],
+  ["trinket-alebrije-rabbit-antler", "hard"],
+  ["trinket-alebrije-peacock", "hard"],
+  ["trinket-alebrije-bat-dragon", "hard"],
   // The record stands (issue 172, Marc: keep them all): no gift, they come through the furniture shop.
   ["furniture-record-stand-crate", "easy"],
   ["furniture-record-stand-wire", "easy"],

@@ -448,6 +448,18 @@ New items for the desk's right corner (slot `trinket-desk`, swap task "Display t
 - KALIMBA: EVERY TINE IS A NICE NOTE. IT IS HARD TO PLAY WRONG. -
 - JAW HARP: A SPRING IN A FRAME. THE SOUND IS A SMALL BOING. -
 
+## Nine more alebrijes (issue 201)
+Names and drafts of notes for the nine new alebrije trinkets (drafts: Marc writes his own favourites later). FROM: A PACKAGE. The prompt reads Examine alebrije dog / alebrije peacock / alebrije goat / bat dragon / alebrije lion / leaf rabbit / jackalope / frog turtle / rooster lizard. The longer names drop ALEBRIJE because the Examine card has room for about 17 letters of name beside FROM.
+- ALEBRIJE DOG: IT BOWS TO INVITE YOU. IT HAS BEEN BOWING SINCE MORNING. -
+- ALEBRIJE PEACOCK: ITS TAIL IS COVERED IN EYES. IT HAS SEEN YOU PUT OFF THE DISHES. -
+- ALEBRIJE GOAT: PART GOAT, PART FISH. IT CANNOT DECIDE WHETHER TO CLIMB OR SWIM. -
+- BAT DRAGON: IT SPREADS ITS WINGS TO LOOK BIGGER. IT WORKS. -
+- ALEBRIJE LION: A LION WITH BUTTERFLY WINGS. IT STEPS LIGHTLY OUT OF POLITENESS. -
+- LEAF RABBIT: ITS EARS ARE LEAVES. IT HEARS YOU WATERING THE PLANTS. -
+- JACKALOPE: A RABBIT WITH ANTLERS, MID-LEAP. YOU SAW NOTHING UNUSUAL. -
+- FROG TURTLE: IT CARRIES A GARDEN. THE GARDEN IS NOT CONSULTED. -
+- ROOSTER LIZARD: IT SAW YOU. IT PRETENDED NOT TO. -
+
 ## Examine a trinket (issue 185)
 The prompt at a displayed trinket and the close-up card. The card shows the item's own name, its `FROM:` line and its note (all reviewed above), so the only new words are the prompt and the `FROM:` label. Wired in `src/game/tasks.ts` (`EXAMINES`), `src/game/decor-data.ts` (`taskName`) and `src/game/activities/examine.ts`. Marc to mark: keep / soften / rewrite.
 - Prompt and name (the word follows the item, no "the"): Examine trinket, shown as Examine alebrije owl / Examine alebrije cat / Examine little telescope / Examine finger skateboard / Examine painted goose egg / Examine worry doll / Examine raccoon in a can / Examine harmonica / Examine kalimba / Examine jaw harp -

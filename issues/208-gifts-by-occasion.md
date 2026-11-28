@@ -23,7 +23,7 @@ decisions:
       - "other names (say which)"
     recommendation: "five: birthday, First Snow, Friend's Visit, Move-In Anniversary, First Warm Day"
     status: answered
-    answer: "the two solstices, the two equinoxes and your birthday (day zero); random encounters unchanged, gifts very rare: about five per 365-day year"
+    answer: "gifts about once a month (12 per 365-day year, one about every 30 game days); your birthday (day zero) and the two solstices and two equinoxes are among them; random encounters unchanged (Marc, changed from 'about five a year' on 2026-11-28)"
     by: marc
     on: 2026-11-28
   - id: d2

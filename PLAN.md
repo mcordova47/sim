@@ -258,13 +258,15 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 189 | [Floor trees](issues/189-floor-trees.md) | marc + claude | todo | 172, 182 |
 | 190 | [Live low plants](issues/190-live-low-plants.md) | marc + claude | todo | 188, 171 |
 | 191 | [Coffee second batch](issues/191-coffee-second-batch.md) | marc + claude | todo | 168 |
-| 192 | [Furniture pieces](issues/192-furniture-pieces.md) | marc + claude | todo | 172 |
+| 192 | [Furniture pieces](issues/192-furniture-pieces.md) | marc + claude | done | 172 |
 | 193 | [Item looks by state](issues/193-item-looks-by-state.md) | marc + claude | todo | |
 | 194 | [Table and bed](issues/194-furniture-table-bed.md) | marc + claude | todo | 193, 192 |
 | 195 | [Swappable guitars](issues/195-guitar-swap.md) | marc + claude | todo | 193 |
 | 196 | [Playable instruments design](issues/196-playable-instruments.md) | marc + claude | todo | |
 | 197 | [Options page folds](issues/197-options-page-fold.md) | marc + claude | done | |
 | 198 | [Alebrije drafts](issues/198-alebrije-drafts.md) | marc + claude | todo | 185 |
+| 199 | [Slot visuals](issues/199-outfit-slot-visuals.md) | marc + claude | done | 181 |
+| 200 | [Outfit sockets](issues/200-outfit-slot-sockets.md) | marc + claude | todo | 199 |
 <!-- issues:table:end -->
 
 ## Order of work

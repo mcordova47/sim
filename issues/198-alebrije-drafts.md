@@ -13,7 +13,7 @@ unverified:
   - "Review 2026-11-27: whether the merge with main (issue 197) resolves cleanly in the real repo: tested only in a throwaway clone under /private/tmp, where scripts/options.mjs conflicted on the CSS line and I resolved it by keeping both."
   - "How the page looks in a real browser window beyond one headless Chrome screenshot of the new section."
   - "Whether the in-room reductions would be drawn the same way by hand: they are automatic and only a silhouette check."
-needs: [{who: marc, kind: try, why: "Browse the alebrije drafts: cd ~/Dev/repos/mcordova47/sim-worktrees/198-alebrije-drafts && npm run tools -- options (the last group); say which creatures and poses to polish, for example '17A, 1B and 3A'", since: 2026-11-27}]
+needs: [{who: marc, kind: try, why: "Browse the new alebrije poses (37 drafts; 4B, 11B, 17B are favourites): cd ~/Dev/repos/mcordova47/sim-worktrees/198-alebrije-drafts && npm run tools -- options (the last group); say which creatures and poses to polish; 'looks great' merges the drafts page", since: 2026-11-28}]
 ---
 
 ## Goal

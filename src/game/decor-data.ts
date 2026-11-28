@@ -178,6 +178,13 @@ export const DECOR_SLOTS: DecorSlot[] = [
   // The record stand (issue 172, the first replacement furniture): the same 16x16 on the same piece, which keeps its sprite and object
   // name so the record-play task and the notes emitter still find it. The old stand goes to the inventory when a new one is placed.
   { id: "furniture-record-stand", where: "NEXT TO THE SOFA", room: "main", name: "RECORD STAND", area: { x: 144, y: 112, w: 16, h: 16 }, kinds: ["furniture"], default: "furniture-record-stand-old", object: "record stand" },
+  // The other four single-sprite furniture pieces (issue 192), the same pattern: each piece keeps its sprite and object name (poses, task spots, the
+  // phone, the desk's laptop and the pots find it by those) and the solids do not change. The current piece is the owned default; a replacement is
+  // an item of kind `furniture` of the same size that names the slot. Replacement designs arrive after Marc picks them from the options page.
+  { id: "furniture-nightstand", where: "BY THE BED", room: "main", name: "NIGHTSTAND", area: { x: 224, y: 16, w: 48, h: 16 }, kinds: ["furniture"], default: "furniture-nightstand-old", object: "nightstand" },
+  { id: "furniture-desk", where: "AT THE FAR WALL", room: "main", name: "DESK", area: { x: 96, y: 16, w: 64, h: 32 }, kinds: ["furniture"], default: "furniture-desk-old", object: "standing desk" },
+  { id: "furniture-sofa", where: "AGAINST THE FRONT WALL", room: "main", name: "SOFA", area: { x: 32, y: 80, w: 96, h: 32 }, kinds: ["furniture"], default: "furniture-sofa-old", object: "sofa" },
+  { id: "furniture-bookshelf", where: "IN THE MIDDLE OF THE ROOM", room: "main", name: "BOOKSHELF", area: { x: 160, y: 16, w: 16, h: 64 }, kinds: ["furniture"], default: "furniture-bookshelf-old", object: "cube bookshelf" },
   // The two coffee stations (issue 168): the pour-over cone on the dining table (today's look), and a burner on the stove that starts empty.
   // Each apparatus fits one of them (its item's `slots`). The make-coffee task is offered where an apparatus sits.
   { id: "coffee-table", where: "ON THE TABLE", room: "main", name: "COFFEE ON THE TABLE", area: { x: 62, y: 18, w: 16, h: 16 }, kinds: ["coffee"], default: "coffee-pourover", object: "dining table" },
@@ -201,6 +208,10 @@ export const DECOR_ITEMS: DecorItem[] = [
   { id: "outfit-towel", name: "BATH TOWEL", kind: "outfit", empty: true, sprite: "player-towel-idle-down", w: 16, h: 16, color: "mist", how: "start", from: "ALREADY HERE", note: "BIG, SOFT AND ONLY A LITTLE DAMP." },
   { id: "pantry-bins", name: "CLEAR BINS", kind: "pantry", sprite: "pantry", w: 16, h: 32, color: "mist", how: "start", from: "ALREADY HERE", note: "YOU GUESS THESE WILL DO AS A PANTRY, FOR NOW." },
   { id: "furniture-record-stand-old", name: "RECORD STAND", kind: "furniture", sprite: "record-stand", w: 16, h: 16, color: "paper", how: "start", from: "ALREADY HERE", note: "IT HOLDS THE RECORDS. THE RECORDS HOLD YOU.", slots: ["furniture-record-stand"] },
+  { id: "furniture-nightstand-old", name: "NIGHTSTAND", kind: "furniture", sprite: "nightstand", w: 48, h: 16, color: "tangerine", how: "start", from: "ALREADY HERE", note: "IT HOLDS THE PHONE AND THE DAY'S LAST THOUGHT.", slots: ["furniture-nightstand"] },
+  { id: "furniture-desk-old", name: "STANDING DESK", kind: "furniture", sprite: "desk", w: 64, h: 32, color: "butter", how: "start", from: "ALREADY HERE", note: "YOU STAND AT IT ABOUT AS OFTEN AS YOU SAID YOU WOULD.", slots: ["furniture-desk"] },
+  { id: "furniture-sofa-old", name: "SOFA", kind: "furniture", sprite: "sofa-td", w: 96, h: 32, color: "brick", how: "start", from: "ALREADY HERE", note: "IT HAS SEEN YOU AT YOUR BEST. AND AT THE OTHER TIMES.", slots: ["furniture-sofa"] },
+  { id: "furniture-bookshelf-old", name: "CUBE BOOKSHELF", kind: "furniture", sprite: "bookshelf", w: 16, h: 64, color: "butter", how: "start", from: "ALREADY HERE", note: "A DIVIDER THAT ALSO HOLDS THINGS. IT TAKES BOTH JOBS SERIOUSLY.", slots: ["furniture-bookshelf"] },
   { id: "coffee-pourover", name: "POUR-OVER CONE", kind: "coffee", sprite: "coffee-pourover", taskName: "pour-over", slots: ["coffee-table"], w: 16, h: 16, color: "paper", how: "start", from: "ALREADY HERE", note: "THE SLOW WAY. YOU SAY IT'S FOR THE FLAVOR." },
 ];
 
@@ -289,6 +300,36 @@ export const FURNITURE_ITEMS: DecorItem[] = [
   { id: "furniture-record-stand-lidded", name: "LIDDED RECORD CABINET", kind: "furniture", sprite: "record-stand-lidded", w: 16, h: 16, color: "dusk", how: "gift", from: "A PACKAGE", note: "THE LID KEEPS THE DUST OUT. THE DUST HAS NOTICED.", slots: ["furniture-record-stand"] },
   { id: "furniture-record-stand-suitcase-pink", name: "PINK SUITCASE PLAYER", kind: "furniture", sprite: "record-stand-suitcase-pink", w: 16, h: 16, color: "brick", how: "gift", from: "A PACKAGE", note: "PORTABLE, IN THEORY. THE ROOM IS ITS WHOLE TRIP.", slots: ["furniture-record-stand"] },
   { id: "furniture-record-stand-suitcase-teal", name: "TEAL SUITCASE PLAYER", kind: "furniture", sprite: "record-stand-suitcase-teal", w: 16, h: 16, color: "mist", how: "gift", from: "A PACKAGE", note: "IT KEEPS A RECORD HANDY FOR A PARTY. THERE IS NO PARTY.", slots: ["furniture-record-stand"] },
+  // Nightstands (issue 192, Marc: all four). Replacement furniture for `furniture-nightstand`; no checkpoint, they come through the furniture shop.
+  { id: "furniture-nightstand-crates", name: "CRATE NIGHTSTAND", kind: "furniture", sprite: "nightstand-crates", w: 48, h: 16, color: "paper", how: "gift", from: "A PACKAGE", note: "TWO CRATES AND A PLANK. THE PLANK DOES MOST OF THE WORK.", slots: ["furniture-nightstand"] },
+  { id: "furniture-nightstand-midcentury", name: "TEAL NIGHTSTAND", kind: "furniture", sprite: "nightstand-midcentury", w: 48, h: 16, color: "mist", how: "gift", from: "A PACKAGE", note: "THE LEGS ARE SLIM ON PURPOSE. THE DRAWERS ARE NOT.", slots: ["furniture-nightstand"] },
+  { id: "furniture-nightstand-cane", name: "CANE NIGHTSTAND", kind: "furniture", sprite: "nightstand-cane", w: 48, h: 16, color: "butter", how: "gift", from: "A PACKAGE", note: "THE WEAVE IS FOR LOOKING AT. THE DOORS STILL OPEN.", slots: ["furniture-nightstand"] },
+  { id: "furniture-nightstand-trunk", name: "TRUNK NIGHTSTAND", kind: "furniture", sprite: "nightstand-trunk", w: 48, h: 16, color: "dusk", how: "gift", from: "A PACKAGE", note: "IT HAS BEEN SOMEWHERE. IT WILL NOT SAY WHERE.", slots: ["furniture-nightstand"] },
+  // Desks (issue 192, Marc: all four). Each keeps the laptop where it is, both corners bare and the knee space open; the typing pose no longer carries a desk edge.
+  { id: "furniture-desk-white", name: "WHITE DESK", kind: "furniture", sprite: "desk-white", w: 64, h: 32, color: "paper", how: "gift", from: "A PACKAGE", note: "IT IS SO CLEAN. GIVE IT A WEEK.", slots: ["furniture-desk"] },
+  { id: "furniture-desk-walnut", name: "WALNUT DESK", kind: "furniture", sprite: "desk-walnut", w: 64, h: 32, color: "slate", how: "gift", from: "A PACKAGE", note: "DARK, HEAVY AND SERIOUS. THE LAPTOP FEELS UNDERDRESSED.", slots: ["furniture-desk"] },
+  { id: "furniture-desk-teal", name: "TEAL DESK", kind: "furniture", sprite: "desk-teal", w: 64, h: 32, color: "mist", how: "gift", from: "A PACKAGE", note: "THE DRAWER HOLDS ONE GOOD PEN. IT IS NOT THERE FOR YOU.", slots: ["furniture-desk"] },
+  { id: "furniture-desk-pine", name: "PINE DESK", kind: "furniture", sprite: "desk-pine", w: 64, h: 32, color: "butter", how: "gift", from: "A PACKAGE", note: "YOU CAN COUNT THE PLANKS. SOMEONE SANDED EACH ONE.", slots: ["furniture-desk"] },
+  // Sofas (issue 192, Marc picked fourteen from the swatch sheet: A4, A9, B1, B2, B3, B12, B14, C5, C6, C10, D1, D3, D11 and E4). Each is the swatch promoted unchanged at 96x32.
+  { id: "furniture-sofa-fern-velvet", name: "FERN VELVET SOFA", kind: "furniture", sprite: "sofa-fern-velvet", w: 96, h: 32, color: "leaf", how: "gift", from: "A PACKAGE", note: "IT IS THE COLOUR OF A HOUSEPLANT. THE HOUSEPLANTS ARE UNBOTHERED.", slots: ["furniture-sofa"] },
+  { id: "furniture-sofa-plaid-velvet", name: "PLAID VELVET SOFA", kind: "furniture", sprite: "sofa-plaid-velvet", w: 96, h: 32, color: "brick", how: "gift", from: "A PACKAGE", note: "THE PLAID MATCHES NOTHING. IT DOES NOT TRY TO.", slots: ["furniture-sofa"] },
+  { id: "furniture-sofa-chesterfield-blue", name: "DUSK BLUE CHESTERFIELD", kind: "furniture", sprite: "sofa-chesterfield-blue", w: 96, h: 32, color: "dusk", how: "gift", from: "A PACKAGE", note: "BUTTONED AND SERIOUS. IT SITS UP STRAIGHT FOR YOU.", slots: ["furniture-sofa"] },
+  { id: "furniture-sofa-chesterfield-plum", name: "PLUM CHESTERFIELD", kind: "furniture", sprite: "sofa-chesterfield-plum", w: 96, h: 32, color: "dusk", how: "gift", from: "A PACKAGE", note: "A DEEP PLUM, WITH BUTTONS. IT FEELS LIKE A GOOD DECISION.", slots: ["furniture-sofa"] },
+  { id: "furniture-sofa-chesterfield-brick", name: "BRICK CHESTERFIELD", kind: "furniture", sprite: "sofa-chesterfield-brick", w: 96, h: 32, color: "brick", how: "gift", from: "A PACKAGE", note: "BRICK RED AND BUTTONED. BOLD, AND STILL SOMEHOW PRACTICAL.", slots: ["furniture-sofa"] },
+  { id: "furniture-sofa-chesterfield-cord", name: "CORDUROY CHESTERFIELD", kind: "furniture", sprite: "sofa-chesterfield-cord", w: 96, h: 32, color: "butter", how: "gift", from: "A PACKAGE", note: "THE RIBS ARE SOFT. THE BUTTONS ARE SERIOUS. IT WORKS.", slots: ["furniture-sofa"] },
+  { id: "furniture-sofa-chesterfield-piped", name: "TEAL-PIPED CHESTERFIELD", kind: "furniture", sprite: "sofa-chesterfield-piped", w: 96, h: 32, color: "dusk", how: "gift", from: "A PACKAGE", note: "DUSK BLUE WITH A THIN TEAL LINE. IT ALMOST MATCHES THE DESK.", slots: ["furniture-sofa"] },
+  { id: "furniture-sofa-linen-slate", name: "SLATE LINEN SOFA", kind: "furniture", sprite: "sofa-linen-slate", w: 96, h: 32, color: "slate", how: "gift", from: "A PACKAGE", note: "IT HIDES A CRUMB WELL. THAT WAS THE WHOLE POINT.", slots: ["furniture-sofa"] },
+  { id: "furniture-sofa-linen-putty", name: "PUTTY LINEN SOFA", kind: "furniture", sprite: "sofa-linen-putty", w: 96, h: 32, color: "paper", how: "gift", from: "A PACKAGE", note: "IT GOES WITH EVERYTHING AND SAYS NOTHING.", slots: ["furniture-sofa"] },
+  { id: "furniture-sofa-linen-striped", name: "STRIPED LINEN SOFA", kind: "furniture", sprite: "sofa-linen-striped", w: 96, h: 32, color: "mist", how: "gift", from: "A PACKAGE", note: "CREAM AND BLUE STRIPES. IT LOOKS LIKE IT HAS A SCHEDULE.", slots: ["furniture-sofa"] },
+  { id: "furniture-sofa-daybed-blue", name: "BLUE DAYBED", kind: "furniture", sprite: "sofa-daybed-blue", w: 96, h: 32, color: "dusk", how: "gift", from: "A PACKAGE", note: "ONE LONG BLUE CUSHION. A NAP IS ALLOWED.", slots: ["furniture-sofa"] },
+  { id: "furniture-sofa-daybed-brick", name: "BRICK DAYBED", kind: "furniture", sprite: "sofa-daybed-brick", w: 96, h: 32, color: "brick", how: "gift", from: "A PACKAGE", note: "ONE LONG RED CUSHION. IT HAS NO OPINION ABOUT NAPS.", slots: ["furniture-sofa"] },
+  { id: "furniture-sofa-daybed-floral", name: "FLORAL DAYBED", kind: "furniture", sprite: "sofa-daybed-floral", w: 96, h: 32, color: "paper", how: "gift", from: "A PACKAGE", note: "SMALL FLOWERS ON A LONG CUSHION. YOU DID NOT PICK THEM.", slots: ["furniture-sofa"] },
+  { id: "furniture-sofa-analyst-slate", name: "SLATE ANALYST'S COUCH", kind: "furniture", sprite: "sofa-analyst-slate", w: 96, h: 32, color: "slate", how: "gift", from: "A PACKAGE", note: "LIE BACK AND TELL IT EVERYTHING. IT TAKES NO NOTES.", slots: ["furniture-sofa"] },
+  // Bookshelves (issue 192, Marc picked all four): the top stays bare for the three pot props and the books and band are kept.
+  { id: "furniture-bookshelf-white", name: "WHITE BOOKSHELF", kind: "furniture", sprite: "bookshelf-white", w: 16, h: 64, color: "paper", how: "gift", from: "A PACKAGE", note: "WHITE AND SQUARE. THE BOOKS LOOK MORE SERIOUS ON IT.", slots: ["furniture-bookshelf"] },
+  { id: "furniture-bookshelf-walnut", name: "WALNUT BOOKSHELF", kind: "furniture", sprite: "bookshelf-walnut", w: 16, h: 64, color: "slate", how: "gift", from: "A PACKAGE", note: "DARK WOOD AND DEEP CUBBIES. THE BOOKS APPRECIATE THE QUIET.", slots: ["furniture-bookshelf"] },
+  { id: "furniture-bookshelf-frame", name: "FRAMED BOOKSHELF", kind: "furniture", sprite: "bookshelf-frame", w: 16, h: 64, color: "ink", how: "gift", from: "A PACKAGE", note: "BLACK METAL AND A WOOD TOP. A SHELF THAT MEANS BUSINESS.", slots: ["furniture-bookshelf"] },
+  { id: "furniture-bookshelf-dusk", name: "DUSK BLUE BOOKSHELF", kind: "furniture", sprite: "bookshelf-dusk", w: 16, h: 64, color: "dusk", how: "gift", from: "A PACKAGE", note: "DUSK BLUE, SO THE PLANT STANDS OUT. THE PLANT KNOWS IT.", slots: ["furniture-bookshelf"] },
 ];
 
 // TEST items (issue 062 stage 2): borrowed sprites, so the swap can be tried and
@@ -307,6 +348,14 @@ export const TEST_ITEMS: DecorItem[] = [
 
 // A placeholder for the slot, not obtainable (issue 172): it only lets the swap be tried; it borrows the stool's sprite. Marc picks the real stand later.
 TEST_ITEMS.push({ id: "furniture-test-stand", name: "TEST RECORD STAND", kind: "furniture", sprite: "stool", w: 16, h: 16, color: "butter", tags: ["test"], slots: ["furniture-record-stand"] });
+
+// Placeholders for the four pieces of issue 192, not obtainable: they borrow other sprites of the same size so each swap can be tried in tests and with `?own=test` in the dev server. Marc picks the real designs from the options page first.
+TEST_ITEMS.push(
+  { id: "furniture-test-nightstand", name: "TEST NIGHTSTAND", kind: "furniture", sprite: "painting-wide", w: 48, h: 16, color: "butter", tags: ["test"], slots: ["furniture-nightstand"] },
+  { id: "furniture-test-desk", name: "TEST DESK", kind: "furniture", sprite: "table", w: 64, h: 32, color: "butter", tags: ["test"], slots: ["furniture-desk"] },
+  { id: "furniture-test-sofa", name: "TEST SOFA", kind: "furniture", sprite: "sp-sofa-back", w: 96, h: 32, color: "butter", tags: ["test"], slots: ["furniture-sofa"] },
+  { id: "furniture-test-bookshelf", name: "TEST BOOKSHELF", kind: "furniture", sprite: "view-bookshelf", w: 16, h: 64, color: "butter", tags: ["test"], slots: ["furniture-bookshelf"] },
+);
 
 export const isTestItem = (item: DecorItem): boolean => item.tags?.includes("test") === true;
 

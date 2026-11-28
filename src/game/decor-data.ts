@@ -379,7 +379,17 @@ export const ALEBRIJE_ITEMS: DecorItem[] = [
   { id: "trinket-alebrije-rooster-lizard", name: "ROOSTER LIZARD", kind: "trinket", sprite: "trinket-alebrije-rooster-lizard", taskName: "rooster lizard", w: 16, h: 16, color: "leaf", how: "gift", from: "A PACKAGE", note: "IT SAW YOU. IT PRETENDED NOT TO." },
 ];
 
-export const DECOR_DATA: DecorData = { slots: DECOR_SLOTS, items: [...DECOR_ITEMS, ...GIFT_ITEMS, ...FURNITURE_ITEMS, ...ALEBRIJE_ITEMS, ...TEST_ITEMS], families: FAMILIES };
+// Four low plants for the bowl (issue 188, stage B of docs/plant-pots-design.md): still items of `plantKind: "low"`, so only the `pot-bowl` slot takes
+// them. Like the alebrijes they have no gift day: they come through the random-encounter pool (the plant shop, `line-plants`) in the ladder's order.
+// Still for now: they use none of the plant care variables; a later stage (issue 190) may make them live, very slow and never punished.
+export const LOW_PLANT_ITEMS: DecorItem[] = [
+  { id: "plant-moss", name: "MOSS POT", kind: "plant", plantKind: "low", sprite: "plant-moss", w: 16, h: 16, color: "leaf", how: "gift", from: "A PACKAGE", note: "A GREEN HILL WITH ONE MUSHROOM. IT ASKS FOR NOTHING AND GETS IT." },
+  { id: "plant-succulent", name: "SUCCULENT", kind: "plant", plantKind: "low", sprite: "plant-succulent", w: 16, h: 16, color: "leaf", how: "gift", from: "A PACKAGE", note: "IT SAVES WATER FOR A RAINY DAY. THE DAY IS NOT SCHEDULED." },
+  { id: "plant-cactus", name: "CACTUS", kind: "plant", plantKind: "low", sprite: "plant-cactus", w: 16, h: 16, color: "leaf", how: "gift", from: "A PACKAGE", note: "ONE FLOWER AND A HARD LIMIT ON HUGS. YOU RESPECT BOTH." },
+  { id: "plant-bonsai", name: "SMALL BONSAI", kind: "plant", plantKind: "low", sprite: "plant-bonsai", w: 16, h: 16, color: "leaf", how: "gift", from: "A PACKAGE", note: "A TREE THAT AGREED TO FIT. IT STILL THINKS ABOUT THE FOREST." },
+];
+
+export const DECOR_DATA: DecorData = { slots: DECOR_SLOTS, items: [...DECOR_ITEMS, ...GIFT_ITEMS, ...FURNITURE_ITEMS, ...ALEBRIJE_ITEMS, ...LOW_PLANT_ITEMS, ...TEST_ITEMS], families: FAMILIES };
 
 // Every sprite name an item can ask for, so they are loaded before the first frame.
 export function itemSprites(item: DecorItem, families: DecorData["families"] = FAMILIES): string[] {

@@ -460,6 +460,13 @@ Names and drafts of notes for the nine new alebrije trinkets (drafts: Marc write
 - FROG TURTLE: IT CARRIES A GARDEN. THE GARDEN IS NOT CONSULTED. -
 - ROOSTER LIZARD: IT SAW YOU. IT PRETENDED NOT TO. -
 
+## Four low plants for the bowl (issue 188)
+Names and drafts of notes for the four low plants (drafts: Marc writes his own favourites later). FROM: A PACKAGE. No gift day: they come through the plant shop's ads. Wired in `src/game/decor-data.ts` (`LOW_PLANT_ITEMS`). Marc to mark: keep / soften / rewrite.
+- MOSS POT: A GREEN HILL WITH ONE MUSHROOM. IT ASKS FOR NOTHING AND GETS IT. -
+- SUCCULENT: IT SAVES WATER FOR A RAINY DAY. THE DAY IS NOT SCHEDULED. -
+- CACTUS: ONE FLOWER AND A HARD LIMIT ON HUGS. YOU RESPECT BOTH. -
+- SMALL BONSAI: A TREE THAT AGREED TO FIT. IT STILL THINKS ABOUT THE FOREST. -
+
 ## Examine a trinket (issue 185)
 The prompt at a displayed trinket and the close-up card. The card shows the item's own name, its `FROM:` line and its note (all reviewed above), so the only new words are the prompt and the `FROM:` label. Wired in `src/game/tasks.ts` (`EXAMINES`), `src/game/decor-data.ts` (`taskName`) and `src/game/activities/examine.ts`. Marc to mark: keep / soften / rewrite.
 - Prompt and name (the word follows the item, no "the"): Examine trinket, shown as Examine alebrije owl / Examine alebrije cat / Examine little telescope / Examine finger skateboard / Examine painted goose egg / Examine worry doll / Examine raccoon in a can / Examine harmonica / Examine kalimba / Examine jaw harp -

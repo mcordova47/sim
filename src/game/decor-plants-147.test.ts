@@ -212,12 +212,12 @@ describe("the gifts", () => {
     expect(CHECKPOINTS.filter((c) => NEW.includes(c.item as string))).toHaveLength(6);
   });
 
-  it("are not owned before their day and are owned after it", () => {
+  it("no longer arrive by day (issue 209): the day checkpoints are retired, the spring equinox gives the plants", () => {
     const decor = new Decor();
     const game = new Game(APARTMENT.rooms.main, { rooms: APARTMENT.rooms, decor, random: () => 0.5 });
-    game.deliveries.check({ points: 0, tasks: 0, days: 20 });
-    expect([...game.deliveries.waitingItems, ...game.deliveries.pendingItems.map((p) => p.id)].filter((i) => NEW.includes(i))).toEqual([]);
-    game.deliveries.check({ points: 0, tasks: 0, days: 21 });
-    expect(game.deliveries.pendingItems.map((p) => p.id)).toContain("plant-pothos");
+    game.deliveries.check({ points: 0, tasks: 0, days: 40 });
+    expect([...game.deliveries.waitingItems, ...game.deliveries.pendingItems.map((p) => p.id)]).toEqual([]);
+    game.deliveries.checkOccasions(341);
+    expect(game.deliveries.pendingItems.map((p) => p.id)).toEqual(["plant-pothos"]);
   });
 });

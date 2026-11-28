@@ -28,6 +28,7 @@ function setup(storage: FakeStorage | null = new FakeStorage(), vars?: Construct
     rooms: APARTMENT.rooms,
     state: new ApartmentState(vars ?? STATE_VARS),
   });
+  game.deliveries.occasions = []; // the birthday box would make a save at once; occasions are tested in occasions.test.ts
   const feature = new AchievementsFeature(game, { storage, keys, visibility });
   const press = (code: string, extra: Partial<KeyEventLike> = {}) => keys.fire("keydown", { code, ...extra });
   return { game, feature, keys, visibility, press, storage };

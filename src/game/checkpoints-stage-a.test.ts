@@ -8,6 +8,7 @@ import { DELIVERIES } from "./config";
 import { Decor } from "./decor";
 import { DECOR_DATA, GIFT_ITEMS, flickerAt, isTestItem } from "./decor-data";
 import { CHECKPOINTS } from "./delivery-checkpoints";
+import { LISTS, OCCASIONS } from "./occasions";
 import { Deliveries, parseDeliveries, type Milestone } from "./deliveries";
 import { Game } from "./game";
 import { taskSpots } from "./plan-checks";
@@ -20,13 +21,14 @@ const FIRST_TEN: [string, string][] = [
   ["day 1", "art-robin"], ["day 3", "art-concert-poster"], ["day 5", "lamp-warm"], ["plant-3", "plant-dried"], ["day 8", "art-snow-wagon"],
   ["day 10", "lamp-stool-lamp"], ["desk-all", "art-serenity-now"], ["day 13", "art-canoes"], ["records-all", "lamp-candle"], ["day 16", "art-great-wave"],
 ];
-const DAYS = [1, 3, 5, 8, 10, 13, 16];
 
 const isAch = (w: string) => !w.startsWith("day ");
 const asItem = (m: Milestone) => (typeof m.item === "string" ? [m.item] : m.item);
 
-function newGame(storage = new FakeStorage()) {
+// `occasions: false` leaves the twelve occasions out (issue 209), for tests about the achievement gifts alone.
+function newGame(storage = new FakeStorage(), occasions = true) {
   const game = new Game(APARTMENT.rooms.main, { rooms: APARTMENT.rooms, random: () => 0.5 });
+  if (!occasions) game.deliveries.occasions = [];
   const feature = new AchievementsFeature(game, { storage, keys: undefined });
   return { game, feature, storage };
 }
@@ -169,16 +171,14 @@ describe("the milestone type", () => {
 });
 
 describe("the schedule in a real Game", () => {
-  it("day 1 gift arrives 2 game hours after the day, the box shows, E opens it, the swap list offers it", () => {
+  it("the birthday box arrives 2 game hours into the game, the box shows, E opens it with the line first, the swap list offers it", () => {
     const { game } = newGame();
-    play(game, 23.5);
-    expect(game.deliveries.waiting).toBe(false);
-    expect(game.deliveries.hasFired("gift-day-1")).toBe(false);
-    play(game, 0.7); // day 1 reached
-    expect(game.deliveries.hasFired("gift-day-1")).toBe(true);
+    play(game, 1.5);
+    expect(game.deliveries.hasFired("occasion-birthday-0")).toBe(true);
+    expect(game.deliveries.hasFired("gift-day-1")).toBe(false); // day gifts are retired
     expect(game.deliveries.waiting).toBe(false);
     expect(game.state.get("parcel")).toBe(0);
-    play(game, 2.1);
+    play(game, 0.7);
     expect(game.deliveries.waitingItems).toEqual(["art-robin"]);
     expect(game.state.get("parcel")).toBe(1);
     standAtBox(game);
@@ -196,7 +196,7 @@ describe("the schedule in a real Game", () => {
     expect(game.decor.itemIn("art-desk").id).toBe("art-abstract");
   });
 
-  it("20 game days of play match the schedule (a day gift 2 hours after its day), nothing fires twice", () => {
+  it("40 game days of play: the birthday gift, then the first plain box on day 37 two hours after its day, nothing fires twice", () => {
     const { game } = newGame();
     const seenAt = new Map<string, number>();
     const arrivals: string[] = [];
@@ -206,25 +206,21 @@ describe("the schedule in a real Game", () => {
         seenAt.set(id, game.deliveries.hours);
       }
     };
-    for (let h = 0; h < 20 * 24; h += 0.5) {
+    for (let h = 0; h < 40 * 24; h += 0.5) {
       play(game, 0.5);
       standAtBox(game);
       if (game.deliveries.waiting) openBox(game);
     }
-    const days = FIRST_TEN.filter(([w]) => !isAch(w));
-    expect(arrivals).toEqual(days.map(([, i]) => i));
-    days.forEach(([w, i]) => {
-      const at = seenAt.get(i)!;
-      const due = Number(w.slice(4)) * 24 + 2;
-      expect(at).toBeGreaterThanOrEqual(due - 1e-6);
-      expect(at).toBeLessThan(due + 0.6);
-    });
-    expect(DAYS.every((d) => game.deliveries.hasFired(`gift-day-${d}`))).toBe(true);
-    expect(ownedGifts(game)).toEqual(days.map(([, i]) => i).sort((a, b) => GIFT_ITEMS.findIndex((x) => x.id === a) - GIFT_ITEMS.findIndex((x) => x.id === b)));
+    expect(arrivals).toEqual(["art-robin", "coffee-french-press"]);
+    expect(seenAt.get("art-robin")!).toBeLessThan(2.6);
+    expect(seenAt.get("coffee-french-press")!).toBeGreaterThanOrEqual(37 * 24 + 2 - 1e-6);
+    expect(seenAt.get("coffee-french-press")!).toBeLessThan(37 * 24 + 2.6);
+    expect(game.deliveries.hasFired("occasion-birthday-0") && game.deliveries.hasFired("occasion-box-1-0")).toBe(true);
+    expect(ownedGifts(game).sort()).toEqual(["art-robin", "coffee-french-press"]);
   });
 
   it("an achievement gift comes 2 game hours after it unlocks", () => {
-    const { game } = newGame();
+    const { game } = newGame(undefined, false);
     for (let i = 0; i < 3; i++) complete(game, "water-plant");
     game.update(0.5, NO_INPUT);
     expect(game.deliveries.hasFired("gift-green-thumb")).toBe(true);
@@ -238,7 +234,7 @@ describe("the schedule in a real Game", () => {
 
   it("an achievement unlocked before a milestone existed gives its gift when the game loads", () => {
     const storage = new FakeStorage();
-    const a = newGame(storage);
+    const a = newGame(storage, false);
     for (let i = 0; i < 3; i++) complete(a.game, "water-plant");
     a.game.update(0.5, NO_INPUT);
     a.feature.save();
@@ -247,28 +243,28 @@ describe("the schedule in a real Game", () => {
     delete raw.deliveries;
     delete raw.decor;
     storage.setItem("life.progress.v1", JSON.stringify(raw));
-    const b = newGame(storage);
+    const b = newGame(storage, false);
     expect(b.game.deliveries.pendingItems.map((p) => p.id)).toEqual(["plant-dried"]);
   });
 
-  it("owned items are skipped: marked fired, nothing given", () => {
-    const { game } = newGame();
-    game.decor.own("art-robin");
-    play(game, 24.1);
-    expect(game.deliveries.hasFired("gift-day-1")).toBe(true);
-    expect(game.deliveries.pendingItems).toEqual([]);
-    expect(game.deliveries.waiting).toBe(false);
+  it("an owned item is skipped: the occasion is fired and the next unowned item on its list is given", () => {
+    const decor = new Decor();
+    const d = new Deliveries(decor);
+    decor.own("art-robin");
+    d.checkOccasions(0);
+    expect(d.hasFired("occasion-birthday-0")).toBe(true);
+    expect(d.pendingItems.map((p) => p.id)).toEqual(["art-concert-poster"]);
   });
 
   it("nothing fires twice after a reload, and the saves tolerate old shapes", () => {
     const storage = new FakeStorage();
     const a = newGame(storage);
-    play(a.game, 27);
+    play(a.game, 3);
     openBox(a.game);
     expect(a.game.decor.owns("art-robin")).toBe(true);
     a.feature.save();
     const b = newGame(storage);
-    expect(b.game.deliveries.hasFired("gift-day-1")).toBe(true);
+    expect(b.game.deliveries.hasFired("occasion-birthday-0")).toBe(true);
     expect(b.game.decor.owns("art-robin")).toBe(true);
     play(b.game, 2);
     expect(b.game.deliveries.pendingItems).toEqual([]);
@@ -278,14 +274,15 @@ describe("the schedule in a real Game", () => {
     expect(parseDeliveries(undefined).fired).toEqual([]);
   });
 
-  it("sleeping through a day boundary still fires the gift", () => {
+  it("sleeping through a day boundary does not change when the day-37 box arrives", () => {
     const { game } = newGame();
-    play(game, 20);
+    game.state.applyEffects([{ var: "clock", add: 1 }]);
+    (game.deliveries as unknown as { total: number }).total = 36 * 24 + 20;
     skip(game, 7);
     play(game, 0.2);
-    expect(game.deliveries.hasFired("gift-day-1")).toBe(true);
+    expect(game.deliveries.hasFired("occasion-box-1-0")).toBe(true);
     skip(game, 2);
-    expect(game.deliveries.waitingItems).toEqual(["art-robin"]);
+    expect(game.deliveries.waitingItems).toContain("coffee-french-press");
   });
 });
 
@@ -352,10 +349,11 @@ describe("fuzz: days, sleep, reloads and achievements against the real Game", ()
     "records-all": ["sort-records", "sort-records-year", "sort-records-fav", "sort-records-color"],
   };
   const seenOwned: number[] = [];
+  const LISTED = new Set(Object.values(LISTS).flat());
   afterAll(() => {
-    // The fuzz must reach gifts of every kind, or it proves nothing.
-    expect(seenOwned.some((n) => n >= 8)).toBe(true);
-    expect(seenOwned.some((n) => n <= 6)).toBe(true);
+    // The fuzz must reach occasion gifts beyond the birthday, or it proves nothing.
+    expect(seenOwned.some((n) => n >= 2)).toBe(true);
+    expect(seenOwned.some((n) => n <= 1)).toBe(true);
   });
   for (let seed = 1; seed <= 40; seed++) {
     it(`seed ${seed}`, () => {
@@ -392,7 +390,7 @@ describe("fuzz: days, sleep, reloads and achievements against the real Game", ()
         } else if (x < 0.95) {
           standAtBox(game);
           if (game.deliveries.waiting) openBox(game);
-        } else play(game, 24);
+        } else if (game.deliveries.hours < 100 * 24) play(game, 24 * (1 + Math.floor(r() * 12))); // a long stretch, still inside the first year
         invariants();
       }
       // Let everything land, then open every box.
@@ -405,15 +403,19 @@ describe("fuzz: days, sleep, reloads and achievements against the real Game", ()
       const hours = game.deliveries.hours;
       const owned = new Set(ownedGifts(game));
       for (const m of CHECKPOINTS) {
-        const reached = m.achievement ? feature.unlocks.has(m.achievement) : hours / 24 >= (m.atLeast ?? 0);
-        const item = asItem(m)[0];
-        // Arrived only if the 2 hour delay has passed (the last 12 hours were played, so all have).
-        expect(owned.has(item), `${m.id} at ${hours.toFixed(1)}h`).toBe(reached);
+        // The day gifts are retired: only the achievement gifts fire. The last 12 hours were played, so all have arrived.
+        const reached = m.achievement ? feature.unlocks.has(m.achievement) : false;
+        expect(owned.has(asItem(m)[0]) && m.achievement !== undefined, `${m.id} at ${hours.toFixed(1)}h`).toBe(reached);
         expect(game.deliveries.hasFired(m.id)).toBe(reached);
       }
-      // Nothing owned that no milestone gave.
-      seenOwned.push(owned.size);
-      for (const id of owned) expect(CHECKPOINTS.some((m) => asItem(m).includes(id))).toBe(true);
+      // Occasion gifts: only from the lists, one per occasion at most, never more than the occasions reached.
+      const listed = [...owned].filter((id) => LISTED.has(id) && !CHECKPOINTS.some((m) => m.achievement && asItem(m).includes(id)));
+      const reachedOccasions = OCCASIONS.filter((o) => o.day <= Math.floor(hours / 24)).length;
+      expect(listed.length).toBeLessThanOrEqual(reachedOccasions);
+      expect(listed.length).toBeGreaterThanOrEqual(1);
+      seenOwned.push(listed.length);
+      // Nothing owned that neither a milestone nor an occasion gave.
+      for (const id of owned) expect(LISTED.has(id) || CHECKPOINTS.some((m) => asItem(m).includes(id))).toBe(true);
     });
   }
 });

@@ -2,7 +2,7 @@
 id: "207"
 title: "Balance the random-encounter fight music volume"
 short: "Encounter music volume"
-status: in-progress
+status: review
 owner: marc + claude
 depends_on: []
 summary: "The fight music in random encounters is much quieter than the other music; measure and balance it."
@@ -51,3 +51,4 @@ Marc's bug note: "The random encounter fight music is pretty low compared to the
     - [ ] `docs/music.md` line 66 (the `gain` row) still says 0.35 and "with `musicLevel` 0.7 it is half the record". Update to 0.9 and say it is level with the records in RMS (measured, issue 207).
     - [ ] `docs/random-encounters.md` line 464 still says `ENCOUNTERS.music.gain` (0.35 ... "it is half the record's level"). Same update.
     - Optional, not blocking: the guitar groove and demo tracks were not measured (already in `unverified`).
+- 2026-11-28 (claude): review round 1 asked for two stale docs: docs/music.md and docs/random-encounters.md now say gain 0.9. Status back to review.

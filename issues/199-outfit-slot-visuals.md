@@ -17,6 +17,15 @@ decisions:
       - "a bigger redesign of the page around the sockets"
     recommendation: "keep the OUTFITS page as it is and add a small round socket beside each slot name: a dark empty ring when the slot is empty, a filled orb in the equipped outfit's main colour when it has one"
     status: open
+  - id: d2
+    who: marc
+    q: "Where does an outfit's main colour live (the colour its socket shows)?"
+    options:
+      - "a `main` palette name on each OutfitDef line in outfits.ts, with a test that checks it against art/outfits.json and the sprite"
+      - "a field in art/outfits.json that the game reads"
+      - "derived from the sprite's torso colours at run time (wrong for 3 of the 14 outfits today)"
+    recommendation: "a `main` palette name on each OutfitDef line in outfits.ts, with a test that checks it against art/outfits.json and the sprite"
+    status: open
 ---
 
 ## Goal

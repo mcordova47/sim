@@ -258,7 +258,7 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 189 | [Floor trees](issues/189-floor-trees.md) | marc + claude | todo | 172, 182 |
 | 190 | [Live low plants](issues/190-live-low-plants.md) | marc + claude | todo | 188, 171 |
 | 191 | [Coffee second batch](issues/191-coffee-second-batch.md) | marc + claude | todo | 168 |
-| 192 | [Furniture pieces](issues/192-furniture-pieces.md) | marc + claude | todo | 172 |
+| 192 | [Furniture pieces](issues/192-furniture-pieces.md) | marc + claude | done | 172 |
 | 193 | [Item looks by state](issues/193-item-looks-by-state.md) | marc + claude | todo | |
 | 194 | [Table and bed](issues/194-furniture-table-bed.md) | marc + claude | todo | 193, 192 |
 | 195 | [Swappable guitars](issues/195-guitar-swap.md) | marc + claude | todo | 193 |

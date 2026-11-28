@@ -559,3 +559,6 @@ Stage one of the four single-sprite furniture pieces (section 8 of [decor-expans
 
 ### Issue 192, third stage: the sofas ship
 Marc picked fourteen swatches (A4, A9, B1, B2, B3, B12, B14, C5, C6, C10, D1, D3, D11, E4); each ships as `furniture-sofa-<name>` (FERN VELVET SOFA, PLAID VELVET SOFA, DUSK BLUE / PLUM / BRICK / CORDUROY / TEAL-PIPED CHESTERFIELD, SLATE / PUTTY / STRIPED LINEN SOFA, BLUE / BRICK / FLORAL DAYBED, SLATE ANALYST'S COUCH), 96x32, the swatch promoted unchanged as `art/src/sofa-<name>.sprite`. The sit and read poses are only the person, so they sit on any of them (a test checks the seat x 49 to 77 is plain). Ladder: plain colours easy or normal, patterned ones and the couch hard. The bookshelves (d4) and the THINGS page rows (d5) are still open.
+
+### Issue 192, fourth stage: the bookshelves ship
+Marc picked all four: `furniture-bookshelf-white|walnut|frame|dusk` (WHITE, WALNUT, FRAMED, DUSK BLUE BOOKSHELF), 16x64, the candidates promoted unchanged as `art/src/bookshelf-<name>.sprite`. The top is bare where the three pot props sit (issue 182) and the books on the tray and the band below it are kept. The THINGS cell for a thing taller than 32 shows its south end (`inventory-draw.ts`), the entry shows all of it. Nothing in issue 192 is left open.

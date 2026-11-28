@@ -325,6 +325,11 @@ export const FURNITURE_ITEMS: DecorItem[] = [
   { id: "furniture-sofa-daybed-brick", name: "BRICK DAYBED", kind: "furniture", sprite: "sofa-daybed-brick", w: 96, h: 32, color: "brick", how: "gift", from: "A PACKAGE", note: "ONE LONG RED CUSHION. IT HAS NO OPINION ABOUT NAPS.", slots: ["furniture-sofa"] },
   { id: "furniture-sofa-daybed-floral", name: "FLORAL DAYBED", kind: "furniture", sprite: "sofa-daybed-floral", w: 96, h: 32, color: "paper", how: "gift", from: "A PACKAGE", note: "SMALL FLOWERS ON A LONG CUSHION. YOU DID NOT PICK THEM.", slots: ["furniture-sofa"] },
   { id: "furniture-sofa-analyst-slate", name: "SLATE ANALYST'S COUCH", kind: "furniture", sprite: "sofa-analyst-slate", w: 96, h: 32, color: "slate", how: "gift", from: "A PACKAGE", note: "LIE BACK AND TELL IT EVERYTHING. IT TAKES NO NOTES.", slots: ["furniture-sofa"] },
+  // Bookshelves (issue 192, Marc picked all four): the top stays bare for the three pot props and the books and band are kept.
+  { id: "furniture-bookshelf-white", name: "WHITE BOOKSHELF", kind: "furniture", sprite: "bookshelf-white", w: 16, h: 64, color: "paper", how: "gift", from: "A PACKAGE", note: "WHITE AND SQUARE. THE BOOKS LOOK MORE SERIOUS ON IT.", slots: ["furniture-bookshelf"] },
+  { id: "furniture-bookshelf-walnut", name: "WALNUT BOOKSHELF", kind: "furniture", sprite: "bookshelf-walnut", w: 16, h: 64, color: "slate", how: "gift", from: "A PACKAGE", note: "DARK WOOD AND DEEP CUBBIES. THE BOOKS APPRECIATE THE QUIET.", slots: ["furniture-bookshelf"] },
+  { id: "furniture-bookshelf-frame", name: "FRAMED BOOKSHELF", kind: "furniture", sprite: "bookshelf-frame", w: 16, h: 64, color: "ink", how: "gift", from: "A PACKAGE", note: "BLACK METAL AND A WOOD TOP. A SHELF THAT MEANS BUSINESS.", slots: ["furniture-bookshelf"] },
+  { id: "furniture-bookshelf-dusk", name: "DUSK BLUE BOOKSHELF", kind: "furniture", sprite: "bookshelf-dusk", w: 16, h: 64, color: "dusk", how: "gift", from: "A PACKAGE", note: "DUSK BLUE, SO THE PLANT STANDS OUT. THE PLANT KNOWS IT.", slots: ["furniture-bookshelf"] },
 ];
 
 // TEST items (issue 062 stage 2): borrowed sprites, so the swap can be tried and

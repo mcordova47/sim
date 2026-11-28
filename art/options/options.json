@@ -1088,7 +1088,7 @@
       "id": "bookshelf",
       "title": "Cube bookshelf (issue 192)",
       "kind": "furniture",
-      "state": "open",
+      "state": "shipped",
       "piece": "bookshelf",
       "crop": {
         "x": 128,
@@ -1111,24 +1111,29 @@
         {
           "letter": "A",
           "file": "bookshelf/shelf-a-white",
-          "label": "A white painted unit with a pale top and mist-blue cubby openings in the end view."
+          "label": "A white painted unit with a pale top and mist-blue cubby openings in the end view.",
+          "shipped": true
         },
         {
           "letter": "B",
           "file": "bookshelf/shelf-b-walnut",
-          "label": "A dark walnut unit with near-black cubby openings in the end view."
+          "label": "A dark walnut unit with near-black cubby openings in the end view.",
+          "shipped": true
         },
         {
           "letter": "C",
           "file": "bookshelf/shelf-c-frame",
-          "label": "A black-framed unit with a light wood top between slate side rails and tan wood cubby openings."
+          "label": "A black-framed unit with a light wood top between slate side rails and tan wood cubby openings.",
+          "shipped": true
         },
         {
           "letter": "D",
           "file": "bookshelf/shelf-d-dusk",
-          "label": "A dusk-blue painted unit with cream cubby openings; the white pots and the green plant stand out on it."
+          "label": "A dusk-blue painted unit with cream cubby openings; the white pots and the green plant stand out on it.",
+          "shipped": true
         }
-      ]
+      ],
+      "picked": "All four are in the game (issue 192, Marc: all four)."
     },
     {
       "id": "towel",

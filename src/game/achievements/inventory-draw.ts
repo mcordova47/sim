@@ -164,7 +164,7 @@ export function thingsHint(): string {
 }
 
 // A sprite drawn at a whole-number scale (or half size) and position, cropped to `h` rows when it is taller than its room.
-function drawSprite(ctx: CanvasRenderingContext2D, sprites: SpriteDrawer | undefined, name: string, at: { x: number; y: number }, size: { w: number; h: number }, scale: number, rows = size.h, flat = false): void {
+function drawSprite(ctx: CanvasRenderingContext2D, sprites: SpriteDrawer | undefined, name: string, at: { x: number; y: number }, size: { w: number; h: number }, scale: number, rows = size.h, flat = false, top = 0): void {
   if (flat) {
     // A flat dark shape; without a drawer that can cut one out, a plain dark box of the same size.
     if (sprites?.drawFlat && sprites.has(name)) return sprites.drawFlat(ctx, name, at.x, at.y, scale, SHAPE, rows);
@@ -176,7 +176,7 @@ function drawSprite(ctx: CanvasRenderingContext2D, sprites: SpriteDrawer | undef
   if (!sprites.drawRegion) return sprites.draw(ctx, name, at.x, at.y, { width: size.w * scale, height: size.h * scale });
   ctx.save();
   ctx.translate(Math.round(at.x), Math.round(at.y));
-  sprites.drawRegion(ctx, name, { x: 0, y: 0, w: size.w, h: rows }, { width: size.w * scale, height: rows * scale });
+  sprites.drawRegion(ctx, name, { x: 0, y: top, w: size.w, h: rows }, { width: size.w * scale, height: rows * scale });
   ctx.restore();
 }
 
@@ -207,7 +207,10 @@ export function drawThings(ctx: CanvasRenderingContext2D, view: ThingsView): voi
     const rows = Math.min(item.h, Math.floor((rect.h - 4) / scale));
     const x = rect.x + Math.floor((rect.w - item.w * scale) / 2);
     const y = rect.y + 2 + Math.floor((rect.h - 4 - rows * scale) / 2);
-    drawSprite(ctx, view.sprites, item.sprite, { x, y }, item, scale, rows, entry.silhouette);
+    // A tall thing taller than 32 (the 16x64 cube bookshelf, issue 192) shows its south end, the cubbies, and not the bare oak top, so the cell
+    // reads as a shelf; the entry box below shows all of it.
+    const top = item.h > 32 ? item.h - rows : 0;
+    drawSprite(ctx, view.sprites, item.sprite, { x, y }, item, scale, rows, entry.silhouette, top);
   }
 
   const box = thingsBox();

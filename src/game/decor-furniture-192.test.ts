@@ -100,21 +100,21 @@ describe("the four pieces and what finds them", () => {
     expect(onPiece(props.find((q) => q.slot === "trinket-desk"))).toBe("desk");
   });
 
-  it("the nightstands, the desks and the sofas ship (Marc's picks, d1, d2 and d6): 8 + 14 items, no bookshelf item (d4 is open), no new gift", () => {
+  it("the nightstands, the desks and the sofas ship (Marc's picks, d1, d2 and d6): 8 + 14 + 4 items (all four bookshelves too, d4), no new gift", () => {
     const ids = FURNITURE_ITEMS.map((i) => i.id).filter((i) => !i.startsWith("furniture-record-stand"));
-    expect(ids.filter((i) => !i.startsWith("furniture-sofa-"))).toEqual([
+    expect(ids.filter((i) => !i.startsWith("furniture-sofa-") && !i.startsWith("furniture-bookshelf-"))).toEqual([
       "furniture-nightstand-crates", "furniture-nightstand-midcentury", "furniture-nightstand-cane", "furniture-nightstand-trunk",
       "furniture-desk-white", "furniture-desk-walnut", "furniture-desk-teal", "furniture-desk-pine",
     ]);
     expect(GIFT_ITEMS.some((i) => i.kind === "furniture")).toBe(false);
     expect(ids.filter((i) => i.startsWith("furniture-sofa-"))).toHaveLength(14);
-    expect(FURNITURE_ITEMS.some((i) => i.slots?.some((s) => s === "furniture-bookshelf"))).toBe(false);
+    expect(ids.filter((i) => i.startsWith("furniture-bookshelf-"))).toEqual(["furniture-bookshelf-white", "furniture-bookshelf-walnut", "furniture-bookshelf-frame", "furniture-bookshelf-dusk"]);
   });
 });
 
-const SHIPPED = FURNITURE_ITEMS.filter((i) => i.slots?.some((s) => s === "furniture-nightstand" || s === "furniture-desk" || s === "furniture-sofa"));
+const SHIPPED = FURNITURE_ITEMS.filter((i) => i.slots?.some((s) => s === "furniture-nightstand" || s === "furniture-desk" || s === "furniture-sofa" || s === "furniture-bookshelf"));
 
-describe("the shipped nightstands, desks and sofas", () => {
+describe("the shipped nightstands, desks, sofas and bookshelves", () => {
   it.each(SHIPPED)("$id is a real item of the slot's exact size with its own sprite, a note and a source", (item) => {
     const slot = DECOR_SLOTS.find((s) => s.id === item.slots![0])!;
     expect(item).toMatchObject({ kind: "furniture", from: "A PACKAGE", w: slot.area.w, h: slot.area.h });
@@ -131,8 +131,8 @@ describe("the shipped nightstands, desks and sofas", () => {
   });
 
   it("names and sprites are all different, and nobody owns one in a fresh game", () => {
-    expect(new Set(SHIPPED.map((i) => i.name)).size).toBe(22);
-    expect(new Set(SHIPPED.map((i) => i.sprite)).size).toBe(22);
+    expect(new Set(SHIPPED.map((i) => i.name)).size).toBe(26);
+    expect(new Set(SHIPPED.map((i) => i.sprite)).size).toBe(26);
     expect(SHIPPED.some((i) => new Decor().owns(i.id))).toBe(false);
   });
 
@@ -161,7 +161,7 @@ describe("the shipped nightstands, desks and sofas", () => {
 
   it("the solids do not depend on the decor: the level's solid tiles are the pieces' tiles, which a swap never changes", () => {
     const solid = new Set(main.solids.map((s) => `${s.x},${s.y}`));
-    for (const sprite of ["nightstand", "desk", "sofa-td"]) {
+    for (const sprite of ["nightstand", "desk", "sofa-td", "bookshelf"]) {
       const piece = main.pieces.find((p) => p.sprite === sprite)!;
       for (const t of piece.tiles) expect(solid.has(`${t.col * 16},${t.row * 16}`) || main.solids.some((s) => s.x <= t.col * 16 && s.y <= t.row * 16 && s.x + s.w > t.col * 16 && s.y + s.h > t.row * 16), `${sprite} ${t.col},${t.row}`).toBe(true);
     }
@@ -192,5 +192,22 @@ describe("the shipped sofas under the sit and read poses", () => {
     // The sit pose (x 61 to 76, rows 0 to 15) and the read pose (x 45 to 76) land inside the sofa's own footprint.
     expect(POSES["sit-sofa"].at.x + POSES["sit-sofa"].size.w).toBeLessThanOrEqual(96);
     expect(POSES["read-sofa"].at.x + POSES["read-sofa"].size.w).toBeLessThanOrEqual(96);
+  });
+});
+
+describe("the shipped bookshelves keep the bare top for the three pots and the books and band", () => {
+  const shelves = SHIPPED.filter((i) => i.slots![0] === "furniture-bookshelf");
+  const rows = (name: string) => sources[`/art/src/${name}.sprite`].split("\n").filter((l) => /^[.0-9a-m]+$/.test(l) && l.length === 16);
+  const old = rows("bookshelf");
+
+  it.each(shelves)("$id is 16x64, has no ink or item on the top where the vase (0 to 15), the bowl (16 to 31) and the plant (36 to 51) sit, and keeps the books and the band", (item) => {
+    const r = rows(item.sprite);
+    expect(r).toHaveLength(64);
+    for (const y of [...Array(26).keys()].map((k) => k + 1).concat([...Array(16).keys()].map((k) => k + 36))) {
+      for (let x = 4; x <= 11; x++) expect(r[y][x], `${item.sprite} ${x},${y}`).not.toBe("1");
+      expect(new Set(r[y].slice(4, 12)).size, `${item.sprite} row ${y} is one colour across the pot`).toBe(1);
+    }
+    // The books and the tray are what the shelf now has, wherever the old shelf had something other than oak.
+    for (let y = 27; y <= 32; y++) for (let x = 2; x <= 13; x++) if (!"a9.".includes(old[y][x])) expect(r[y][x], `${item.sprite} ${x},${y}`).toBe(old[y][x]);
   });
 });

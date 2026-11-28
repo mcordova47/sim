@@ -110,6 +110,11 @@ export const LADDER: readonly LadderEntry[] = [
   ["furniture-sofa-daybed-brick"],
   ["furniture-sofa-daybed-floral", "hard"],
   ["furniture-sofa-analyst-slate", "hard"],
+  // The bookshelves (issue 192, Marc: all four).
+  ["furniture-bookshelf-white", "easy"],
+  ["furniture-bookshelf-walnut"],
+  ["furniture-bookshelf-frame", "hard"],
+  ["furniture-bookshelf-dusk"],
 ];
 
 const rank = new Map(LADDER.map(([id], i) => [id, i]));

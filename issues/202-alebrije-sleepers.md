@@ -8,6 +8,7 @@ depends_on: ["201"]
 summary: "Rough close-up drafts of five sleeping alebrijes and a howling dog or wolf, on the options page."
 kind: design
 changelog: none
+needs: [{who: marc, kind: try, why: "Browse the round 2 drafts: cd ~/Dev/repos/mcordova47/sim-worktrees/202-alebrije-sleepers && npm run tools -- options (group Alebrije drafts, round 2); pick which to polish (for example 'S3A and H3A'); 'looks great' merges the page", since: 2026-11-28}]
 ---
 
 ## Goal

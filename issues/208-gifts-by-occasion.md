@@ -2,7 +2,7 @@
 id: "208"
 title: "Fewer gifts, tied to occasions in a game year"
 short: "Gifts by occasion"
-status: review
+status: done
 owner: marc + claude
 depends_on: []
 summary: "One gift about a month, on a real-month calendar: the April birthday on day zero and the four sky days; encounters unchanged."
@@ -10,6 +10,7 @@ kind: design
 changelog: none
 unverified:
   - "How the pacing feels when played (twelve gifts a year, about one every 4.5 to 6 hours of play): nobody has played it; the design rests on the measured 9 to 12 minute game day."
+  - "Round 5 review: the dialog wording of the mockups (deadpan lines, drafts for the text pass, issue 037) is a taste call nobody has played or read in the game."
 needs:
   - who: marc
     kind: decide
@@ -137,3 +138,16 @@ Today gifts are delivery checkpoints (`src/game/delivery-checkpoints.ts`, docs/d
   - Process: `npm run issues:check -- --validate`: 243 valid (a 130-character summary warning on this issue). `git diff 159c656 --stat`: only docs/gifts-by-occasion-design.md and issues/208-gifts-by-occasion.md; PLAN.md untouched.
   - Not verifiable by anyone yet: how the pacing feels when played (kept in unverified:; update its "five gifts a year, about 60 hours" wording when the rate changes).
 - 2026-11-28 (claude): round 4, redesign after main's d1 changed to about one gift a month and Marc chose April for the birthday month. The year is a real-month calendar (365 days, no leap day), day zero = 12 April; twelve occasions: the birthday, the four sky days on their usual dates (days 342, 70, 163, 253) and seven plain boxes on the 20th of their months (days 38, 99, 130, 191, 222, 283, 314); gaps 28 to 38 days, then 23 to the next birthday. One item each, 12 a year, a year about 55 to 73 hours of play. All 46 checkpoints remapped to six lists (Birthday 8, Monthly box 13 shared by the seven plain boxes, spring 7, summer 6, autumn 3, winter 6; the 3 achievement gifts stay); every item is in the ladder; the early game still has the starting set, the day-zero box, a gift every few hours and the unchanged encounters (no change proposed). Front matter: main's d1, d2, d3 copied unchanged, d4 to d6 reworded, d7 (plain or named boxes) and d8 (the April date) added. Status review.
+- 2026-11-29 (reviewer, independent, round 5): verdict APPROVE. All checks done by my own scripts outside the repo (scratchpad chk.py) against the code. `npm run issues:check -- --validate`: 243 valid (the same 125-character summary warning). `git diff 159c656 --stat`: only docs/gifts-by-occasion-design.md and this file; PLAN.md untouched, no code.
+  - Checkpoints: `CHECKPOINTS` has 46 entries (the 3 DEV_CHECKPOINTS are separate), 46 unique ids and items; all 46 appear exactly once in the mapping table with the right trigger and item; the six lists hold 8, 13, 7, 6, 3, 6 = 43 items, no repeats, equal to the 43 day items; every table position matches list order and every quoted list length; the 3 achievement gifts say they stay; all 46 items are in `LADDER`. Pass.
+  - Calendar (date calculation from 12 April 2026): day numbers 0, 38, 70, 99, 130, 163, 191, 222, 253, 283, 314, 342, 365; gaps 38, 32, 29, 31, 33, 28, 31, 31, 30, 31, 28, 23; 12 gifts, one per month (April birthday, sky days in March, June, September, December, plain boxes on the 20th of the other seven); 365 days with no leap day. Real hours at 9 and 12 minutes a day match the table (rounding: day 99 is 14.85 h, shown 14.9; day 163 is 24.45, shown 24.5); year 54.75 to 73 h; one gift every 4.56 to 6.08 h (note says 4.5 to 6). Pass.
+  - Game time: CLOCK.minutesPerSecond 2 gives 12 min a day; SLEEP_WAKE 7 / 6.5; sleep 2+5+2 = 9 s; about 17 awake hours is about 9 min; `days = hours / 24` (achievements/feature.ts:384); clock starts at 8 (state-vars.ts:17); `?days=N` capped at 400 (decor-dev.ts) so `?days=365` works. Early game: firstDay 2, chance 0.22, maxPerDay 2, cooldown 3 h (90 s), window size 5, fail chances 0.1 / 0.2 / 0.4, ladder starts art-robin, art-concert-poster, lamp-warm, plant-dried, art-snow-wagon, the French press is tier easy. Pass.
+  - Old saves: a day-83 save (hours 1992) has reached days 0, 38, 70, so it gets the summer solstice (day 70) right away; a day-40 save gets the May box (day 38). Correct. `maxFired` 200: (200-46)/12 = 12.8 years, 702 to 937 hours (note: 700 to 940). `check` breaks at the cap (deliveries.ts:243). Pass.
+  - Front matter: d1, d2, d3 are identical to main (diff of the blocks). d4 to d8 are open, each with options and a recommendation that matches the note (one item each; keep the achievement gifts; retire for everyone; plain boxes; 12 April). Mockups exist for the birthday (day zero), a plain box (May) and a sky day (summer solstice). Pass.
+  - Small, not blocking (wording only, for whoever touches the note next):
+    - [ ] Section 3 says the 20th makes "every gap between neighbours 28 to 38 days"; the table also has the 23-day gap from the spring box to the next birthday (stated in the table and in the 12th paragraph, so only the sentence is loose).
+    - [ ] Section 2 says "a gap can be 4 to 8 hours"; by the table it is 3.5 (23 days at 9 min) to 7.6 hours (38 days at 12 min).
+    - [ ] Section 6 says the encounter upper bound is "about 10 offers per real hour"; 2 a day over a 9 to 12 minute day is 10 to 13.3 an hour (the real rate is lower, as it says).
+    - [ ] Section 6 "the first two game days (about 24 real minutes)" is 18 to 24 minutes with sleep.
+  - For the planner: main's d4 wording and recommendation (birthday 2 items, the others 1) differ from this branch's reworded d4 (one each, matching the one-a-month rate); reconcile when mirroring. Update row 208 in PLAN.md (only the planner edits it).
+  - Not verifiable by anyone yet: how the pacing feels when played (still in unverified:).

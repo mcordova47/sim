@@ -64,6 +64,7 @@ describe("the state rules in the task list", () => {
 
   it("makes dishes when you eat and clears them when you wash up", () => {
     const eat = roomWith(["eat-dinner"]);
+    eat.state.applyEffects([{ var: "plate", set: 1 }]); // issue 206: there has to be food on the table
     const before = eat.state.get("dishes");
     eat.update(dt, press);
     run(eat, 8);

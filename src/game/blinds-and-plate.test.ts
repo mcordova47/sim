@@ -128,12 +128,17 @@ describe("the dinner plate", () => {
     expect(eff("cook")).toContainEqual({ var: "plate", set: 1 });
     expect(eff("eat-dinner")).toContainEqual({ var: "plate", set: 0 });
   });
-  it("works in play: reheat sets it, eating clears it, eating without one is still allowed", () => {
-    // Eating with no plate out is still allowed (no requirement was added).
+  it("works in play: reheat sets it, eating clears it, eating without one is refused (issue 206)", () => {
     const eat = onlyGame("eat-dinner");
+    const item = rooms.main.interactables.find((i) => i.id === "eat-dinner")!;
+    expect(eat.interaction.canStart(item)).toBe(false);
+    expect(eat.interaction.unavailableReason(item)).toBe("NO FOOD ON THE TABLE");
+    const energy = eat.state.get("energy");
+    const dishes = eat.state.get("dishes");
     runTask(eat, "eat-dinner");
     expect(plate(eat)).toBe(0);
-    expect(eat.state.get("energy")).toBeGreaterThan(0);
+    expect(eat.state.get("energy")).toBeLessThanOrEqual(energy); // no meal bonus (it only drains with time)
+    expect(eat.state.get("dishes")).toBe(dishes);
     const reheat = onlyGame("reheat");
     runTask(reheat, "reheat");
     expect(plate(reheat)).toBe(1);
@@ -163,5 +168,34 @@ describe("the dinner plate", () => {
     const st = new ApartmentState(STATE_VARS);
     st.applyEffects(Object.entries({ dishes: 3 }).map(([id, v]) => ({ var: id, set: v })));
     expect(st.get("plate")).toBe(0);
+  });
+});
+
+// Issue 206: eating needs food on the table, and the eating pose adds nothing of its own to the table.
+describe("eating with food on the table (issue 206)", () => {
+  it("cooking or reheating puts the food out and Eat dinner is then allowed; eating clears it and it is refused again", () => {
+    const game = onlyGame("reheat", "eat-dinner");
+    const eat = rooms.main.interactables.find((i) => i.id === "eat-dinner")!;
+    expect(game.interaction.canStart(eat)).toBe(false);
+    runTask(game, "reheat");
+    expect(game.state.get("plate")).toBe(1);
+    expect(game.interaction.canStart(eat)).toBe(true);
+    runTask(game, "eat-dinner");
+    expect(game.state.get("plate")).toBe(0);
+    expect(game.interaction.unavailableReason(eat)).toBe("NO FOOD ON THE TABLE");
+  });
+
+  it("Cook and Reheat are refused while a meal is out, and Eat dinner is offered (no dead end)", () => {
+    const game = onlyGame("reheat", "eat-dinner");
+    const everyItem = Object.values(rooms).flatMap((r) => r.interactables);
+    const by = (id: string) => everyItem.find((i) => i.id === id)!;
+    expect(game.interaction.canStart(by("reheat"))).toBe(true);
+    expect(game.interaction.canStart(by("cook"))).toBe(true);
+    game.state.applyEffects([{ var: "plate", set: 1 }]);
+    for (const id of ["reheat", "cook"]) expect(game.interaction.unavailableReason(by(id)), id).toBe("FOOD ALREADY ON THE TABLE");
+    expect(game.interaction.canStart(by("eat-dinner"))).toBe(true);
+    // Eating clears it, so cooking is possible again.
+    runTask(game, "eat-dinner");
+    expect(game.interaction.canStart(by("cook"))).toBe(true);
   });
 });

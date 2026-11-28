@@ -2,7 +2,7 @@
 id: "197"
 title: "The options page: fold away what has been decided"
 short: "Options page folds"
-status: review
+status: done
 owner: marc + claude
 depends_on: []
 summary: "The art options page is long: collapse the groups that are decided or shipped, and keep the open ones in front."
@@ -36,3 +36,4 @@ Marc (2026-11-27): the options page (`npm run tools -- options`, `scripts/option
     - [ ] `art/options/options.json`, group `record-stand`, `picked`: it says 'A, B, C, D, E and E2 are in the game as items, and a gramophone'. No gramophone is in the game (issue 172 review 5 removed the gramophone item; `FURNITURE_ITEMS` has six stands; the group's own blurb says the gramophone is not shipping). Drop 'and a gramophone'; the rest of the line is right.
     - [ ] (small, optional) The intro paragraph still says 'Candidates to pick from ... Tell the planner the letters you like' when nothing is open; say that only when an open group exists, or reword. Also the 'Gone through' line is the only TOC entry when nothing is open; fine, just noting.
 - 2026-11-27 (claude): round 2. Fixed both review items: the record stand `picked` line no longer mentions a gramophone (the gramophone drawings did not read and are kept here); the intro says the pick-a-letter sentence applies when a group is open. Status back to review.
+- 2026-11-27 (review round 2, claude): independent re-review. Verdict: APPROVE. Verified myself: the record stand `picked` line no longer mentions a gramophone; `FURNITURE_ITEMS` in src/game/decor-data.ts has exactly six real stands (crate, wire, cabinet, lidded, suitcase-pink, suitcase-teal) and the group has six `shipped` candidates, the gramophone cards are labelled NOT SHIPPING, so 'A, B, C, D, E and E2 are in the game as items' is right. The intro now says 'Candidates to pick from when a group is open' (the example-letters sentence still shows with nothing open; harmless). Re-ran: `npm test` 182 files, 4298 passed; `npx tsc --noEmit` ok; `npm run build` ok; `npm run sprites` left git clean; `npm run issues:check -- --validate` 232 valid; `npm run tools -- options` builds (OPTIONS_OUT is a directory holding index.html). Headless Chrome full page: folded 926 px at 1280 and 1411 px at 500, scrollWidth equals the width, 8 details all closed, TOC with one entry, 'Nothing is waiting for a pick right now', eight one-line summaries (title, tag, picked line, count) wrapping cleanly; all forced open 58685 and 66063 px, 8 of 8 open. Scope unchanged from round 1 (no PLAN.md, no other issues). Not verified: clicking a summary by hand in a real browser (already in unverified).

@@ -8,7 +8,7 @@ depends_on: []
 summary: "The journal is drawn behind the player's back while writing; draw it in front."
 kind: fix
 changelog: "The journal now shows in front of you while you write in it."
-needs: [{who: marc, kind: try, why: "Check the journal no longer sits on your back (the book now shows above the head; may read as a hat): cd ~/Dev/repos/mcordova47/sim-worktrees/205-journal-behind-player && npm run dev, at the start walk right twice and up twice to the desk, press Q twice to pick Write in journal, then E", since: 2026-11-28}]
+needs: []
 ---
 
 ## Goal

@@ -2,7 +2,7 @@
 id: "208"
 title: "Fewer gifts, tied to occasions in a game year"
 short: "Gifts by occasion"
-status: review
+status: in-progress
 owner: marc + claude
 depends_on: []
 summary: "One gift about a month, on a real-month calendar: the April birthday on day zero and the four sky days; encounters unchanged."
@@ -175,3 +175,12 @@ Today gifts are delivery checkpoints (`src/game/delivery-checkpoints.ts`, docs/d
   - Not verifiable by anyone yet: how the pacing feels when played, and the mockup wording (both in `unverified:`).
   - For the planner: update row 208 in PLAN.md (only the planner edits it).
 - 2026-11-28 (claude): round 7, d8 changed to 13 April on main. Day zero is 13 April; recomputed every day number from it (plain and sky days 37, 69, 98, 129, 162, 190, 221, 252, 282, 313, 341, next birthday 365; gaps 28 to 37 days, then 24), the real-time hours, the old-save and dev examples. The note gives no reason for the date. Copied main's needs and decisions blocks again. Status review.
+- 2026-11-29 (reviewer, independent, round 8): verdict CHANGES NEEDED (one stale number). All date work by my own script (scratchpad c8.py) outside the repo. `npm run issues:check -- --validate`: 243 valid (same 125-character summary warning). `git diff 159c656 --stat`: only the note and this file; PLAN.md untouched, no code.
+  - Calendar from 13 April 2026: days 0, 37, 69, 98, 129, 162, 190, 221, 252, 282, 313, 341, 365; gaps 37, 32, 29, 31, 33, 28, 31, 31, 30, 31, 28, 24 (neighbours 28 to 37, last 24). All day numbers, dates, gaps and the plain-box and sky-day dates in the table match. Real hours at 9 and 12 min a day match every row (rounding is not uniform: 10.35 is shown 10.3 in the table but 10.4 in section 6; 19.35 and 33.15 and 46.95 and 51.15 follow no single rule; 5.55 shown 5.5; cosmetic). Prose: gap 3.6 to 7.4 h (24 d at 9 min to 37 d at 12 min) correct; first gift 5.5 to 7.4 h, first five gifts 19.4 to 25.8 h ("19 to 26") correct; year 54.75 to 73 h, one gift every 4.56 to 6.08 h ("4.5 to 6") correct; year-2 spring equinox 365 + 341 = 706 correct; maxFired (200-46)/12 = 12.8 years, 703 to 937 h ("700 to 940") correct. Data example (day 37, 69, then 98, 129, 162, 190, 221, 252, 282, 313, 341), `?days=37`, `?days=69`, `?days=365` in section 9 correct. Old saves: day 83 (hours 1992) has reached days 0, 37, 69, so it gets the summer solstice of day 69; day 40 gets the May box of day 37. Correct.
+  - Stale-number search: no "12 April", and none of the old days 38, 70, 99 (as an occasion), 163, 191, 222, 253, 283, 314, 342, 80, 171, 262, 353 survive as occasion days (day 99 appears only in the old id gift-day-99, correct).
+  - Fail: section 11 stage D (line 218) says "check `?days=38`"; it should be `?days=37` (day 38 would be the day after the first plain box, and is the old 12-April number).
+    - [ ] Change `?days=38` to `?days=37` in the stage D row of section 11.
+  - No reason for the date: no sentence in the note or in this file gives one (the note only states 13 April and "d8: day zero is 13 April"; the only "12 April" strings are in d8's options and recommendation, copied from main). The note's "Why the 20th" sentence is about the plain boxes, not the birthday. Pass.
+  - Front matter: `needs` and `decisions` blocks are identical to main's (diff from `needs:` to the closing `---`). Pass.
+  - Checkpoints: the section 5 table still has 46 rows, 46 unique ids, each once. Pass.
+  - Not verifiable by anyone yet: how the pacing feels when played, and the mockup wording (both in `unverified:`).

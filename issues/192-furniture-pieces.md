@@ -41,7 +41,10 @@ decisions:
       - "all four"
       - "none of these: I will look up inspo"
     recommendation: "A, B and D (C is pale and the closest to the floor tone; D is loud but clear)"
-    status: open
+    status: dropped
+    note: "replaced by d6 (the sofa colours and the couch)"
+    by: marc
+    on: 2026-11-28
   - id: d4
     who: marc
     q: "Which cube bookshelves? Group Cube bookshelf: A white, B dark walnut, C black frame with a light top, D dusk blue."

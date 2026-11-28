@@ -31,7 +31,10 @@ decisions:
       - "keep the raised head (a resting goat, head up, horns swept back, fish tail standing behind)"
       - "go back to the asleep pose and try again"
     recommendation: "keep the raised head (a resting goat, head up, horns swept back, fish tail standing behind)"
-    status: open
+    status: answered
+    answer: "as recommended: keep the raised head (planner's default)"
+    by: planner
+    on: 2026-11-28
 kind: build
 changelog: "Nine new painted alebrije creatures can turn up as trinkets, each with its own close-up."
 ---

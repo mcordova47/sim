@@ -17,7 +17,7 @@ import { AutoSync } from "../sync/auto";
 import { STATUS_TEXT, SyncService } from "../sync/service";
 import type { TapTarget } from "../../input/tap";
 import { drawThings, moveThingsCursor, thingsButtons, thingsCells, thingsPage, thingsPages, thingsGrid, type ThingsView } from "./inventory-draw";
-import { OUTFIT_SLOTS } from "../outfits";
+import { OUTFIT_SLOTS, outfitByItem } from "../outfits";
 import { OutfitsPage } from "./outfits-page";
 import { drawOutfits, outfitsButtons, outfitsLayout, outfitsRows, type OutfitsView } from "./outfits-draw";
 import { drawList, drawSync, drawToasts, drawTransfer, listRows, pageButton, pauseButtons, syncButtons, touchPageSize, transferButtons, type ListView, type SyncView, type TransferView } from "./draw";
@@ -553,7 +553,7 @@ export class AchievementsFeature implements Layer {
       facing: o.facing,
       slots: OUTFIT_SLOTS.map((s) => {
         const id = this.game.decor.equippedIn(s.id);
-        return { name: s.name, outfit: id === undefined ? undefined : this.game.decor.item(id), worn: worn === s.id };
+        return { name: s.name, outfit: id === undefined ? undefined : this.game.decor.item(id), worn: worn === s.id, main: outfitByItem(id)?.main };
       }),
       choices: o.choices(),
       equippedId: this.game.decor.equippedIn(o.slotDef.id),

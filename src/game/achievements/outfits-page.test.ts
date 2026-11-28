@@ -6,14 +6,15 @@ import { APARTMENT } from "../apartment";
 import { DESKTOP_VIEW, NARROW_VIEW, VIEW, setView } from "../config";
 import { Decor } from "../decor";
 import { Game } from "../game";
-import { OUTFITS, OUTFIT_SLOTS } from "../outfits";
+import { OUTFITS, OUTFIT_SLOTS, outfitByItem } from "../outfits";
 import { ApartmentState } from "../state";
 import { STATE_VARS } from "../state-vars";
 import { ACHIEVEMENTS } from "./data";
 import { OUTFITS_HINT, SYNC_HINT, THINGS_HINT, TRANSFER_HINT, drawList, listRows, pauseButtons } from "./draw";
 import { AchievementsFeature, type KeyEventLike, type Listenable } from "./feature";
 import { FakeStorage } from "./fake-storage";
-import { drawOutfits, outfitSprite, outfitsHint, outfitsLayout, outfitsRows, listStart, type OutfitsView } from "./outfits-draw";
+import { paletteColor, COLOR } from "../../render/colors";
+import { SOCKET_CELL, SOCKET_TICKS, drawOutfits, outfitSprite, outfitsHint, outfitsLayout, outfitsRows, listStart, type OutfitsView } from "./outfits-draw";
 import { FACINGS, OutfitsPage } from "./outfits-page";
 
 vi.mock("../../render/font", async (original) => ({ ...(await original<typeof import("../../render/font")>()), drawText: vi.fn() }));
@@ -249,7 +250,7 @@ describe.each([
   const slotsFor = (d: Decor): OutfitsView["slots"] =>
     OUTFIT_SLOTS.map((s) => {
       const id = d.equippedIn(s.id);
-      return { name: s.name, outfit: id === undefined ? undefined : d.item(id), worn: d.wornSlot() === s.id };
+      return { name: s.name, outfit: id === undefined ? undefined : d.item(id), worn: d.wornSlot() === s.id, main: outfitByItem(id)?.main };
     });
   const viewOf = (d: Decor, p: OutfitsPage, touch: boolean): OutfitsView => ({
     focus: p.focus, slot: p.slot, row: p.row, facing: p.facing, slots: slotsFor(d), choices: p.choices(), equippedId: d.equippedIn(p.slotDef.id), note: p.noteItem()?.note, previewId: p.previewId(), touch,
@@ -347,6 +348,116 @@ describe.each([
       }
       void L;
     }
+  });
+
+  // Issue 200: the slot sockets. A recording context captures every fillRect with the colour it was drawn in.
+  const recorder = () => {
+    const rects: Array<{ x: number; y: number; w: number; h: number; c: string }> = [];
+    const rc = { fillStyle: "", fillRect(x: number, y: number, w: number, h: number) { rects.push({ x, y, w, h, c: this.fillStyle }); }, save() {}, restore() {}, translate() {}, drawImage() {} };
+    return { rc: rc as unknown as CanvasRenderingContext2D, rects };
+  };
+  // The 11 x 11 cell of slot i: where drawOutfits puts the socket.
+  const cellOf = (i: number) => {
+    const r = outfitsLayout().slots[i];
+    return outfitsLayout().narrow ? { x: r.x + 8, y: r.y + 1 } : { x: r.x + 72, y: r.y + 3 };
+  };
+  const inCell = (rects: ReturnType<typeof recorder>["rects"], i: number) => {
+    const c = cellOf(i);
+    return rects.filter((r) => r.x >= c.x && r.x < c.x + SOCKET_CELL && r.y >= c.y && r.y < c.y + SOCKET_CELL);
+  };
+
+  it("a filled slot draws a filled socket in the outfit's main colour, an empty slot an empty one, the worn slot the ticks", () => {
+    setView(view);
+    const d = decorWith(HOODIE, STRIPED);
+    d.equip("everyday", HOODIE);
+    d.equip("pajamas", STRIPED);
+    const p = page(d);
+    const { rc, rects } = recorder();
+    drawOutfits(rc, viewOf(d, p, false));
+    const worn = OUTFIT_SLOTS.findIndex((s) => s.id === d.wornSlot());
+    expect(worn).toBeGreaterThanOrEqual(0);
+    const putty = paletteColor("putty");
+    const sky = paletteColor("sky");
+    // EVERYDAY (the hoodie): a putty orb, a mist or paper ring (not butter unless it is the worn slot).
+    const everyday = inCell(rects, 0);
+    expect(everyday.some((r) => r.c === putty)).toBe(true);
+    // PAJAMAS (striped): a sky orb.
+    const pj = inCell(rects, 1);
+    expect(pj.some((r) => r.c === sky)).toBe(true);
+    // ROBE is owned from the start (the towel): a sky orb as well. GOING OUT is empty: no outfit colour, an ink hollow, no ticks.
+    const out = inCell(rects, 3);
+    expect(out.some((r) => r.c === COLOR.ink)).toBe(true);
+    expect(out.some((r) => [putty, sky].includes(r.c))).toBe(false);
+    expect(out.some((r) => r.c === COLOR.butter)).toBe(false);
+    // The ticks (butter, 1 x 1 at the four points) only on the worn slot.
+    const ticks = (i: number) => SOCKET_TICKS.filter(([tx, ty]) => inCell(rects, i).some((r) => r.c === COLOR.butter && r.w === 1 && r.h === 1 && r.x === cellOf(i).x + tx && r.y === cellOf(i).y + ty)).length;
+    OUTFIT_SLOTS.forEach((_, i) => expect(ticks(i), `slot ${i}`).toBe(i === worn ? 4 : 0));
+  });
+
+  it("every outfit's main colour is the orb's colour, dark ones included, and an empty and a filled socket differ", () => {
+    setView(view);
+    for (const o of OUTFITS) {
+      const s = OUTFIT_SLOTS.findIndex((sl) => sl.styles.includes(o.style));
+      const d = decorWith(`outfit-${o.id}`);
+      d.equip(OUTFIT_SLOTS[s].id, `outfit-${o.id}`);
+      const p = page(d);
+      p.pickSlot(s);
+      const { rc, rects } = recorder();
+      drawOutfits(rc, viewOf(d, p, false));
+      const cell = inCell(rects, s);
+      expect(cell.filter((r) => r.c === paletteColor(o.main)).length, o.id).toBeGreaterThan(20);
+      expect(cell.some((r) => r.c === COLOR.paper), `${o.id} glint`).toBe(true);
+    }
+  });
+
+  it("a fresh game's empty slots draw the empty socket (ink hollow, dusk or mist ring), and no number text is drawn", () => {
+    setView(view);
+    const d = new Decor();
+    const p = page(d);
+    const { rc, rects } = recorder();
+    vi.mocked(drawText).mockClear();
+    drawOutfits(rc, viewOf(d, p, false));
+    const cell = inCell(rects, 1);
+    expect(cell.some((r) => r.c === COLOR.ink)).toBe(true);
+    expect(cell.some((r) => r.c === COLOR.dusk || r.c === COLOR.mist)).toBe(true);
+    expect(vi.mocked(drawText).mock.calls.map((c) => String(c[1])).filter((t) => /\d/.test(t))).toEqual([]);
+  });
+
+  it("the socket does not overlap the slot's name or WORN, and stays inside its box; the phone's text moves right by 14", () => {
+    setView(view);
+    const d = decorWith(...ALL);
+    const p = page(d);
+    OUTFIT_SLOTS.forEach((s) => d.equip(s.id, d.slotChoices(s.id)[d.slotChoices(s.id).length - 1].id));
+    vi.mocked(drawText).mockClear();
+    drawOutfits(ctx, viewOf(d, p, false));
+    const L = outfitsLayout();
+    const calls = vi.mocked(drawText).mock.calls;
+    OUTFIT_SLOTS.forEach((s, i) => {
+      const r = L.slots[i];
+      const c = cellOf(i);
+      expect(c.x).toBeGreaterThanOrEqual(r.x + 1);
+      expect(c.x + SOCKET_CELL).toBeLessThanOrEqual(r.x + r.w - 1);
+      expect(c.y).toBeGreaterThanOrEqual(r.y + 1);
+      expect(c.y + SOCKET_CELL).toBeLessThanOrEqual(r.y + r.h - 1);
+      const name = calls.find((cl) => cl[1] === s.name)!;
+      const nx = Number(name[2]);
+      if (L.narrow) expect(nx).toBe(r.x + 10 + 14);
+      else expect(nx).toBe(r.x + 10);
+      // The slot name ends before the socket starts, on the row the socket is on.
+      if (!L.narrow) expect(nx + textWidth(s.name)).toBeLessThanOrEqual(c.x);
+      else expect(nx).toBeGreaterThanOrEqual(c.x + SOCKET_CELL);
+      // Every text drawn in this slot's box stays inside it (names are fitted, so none runs under WORN or out of the box).
+      for (const cl of calls) {
+        const y = Number(cl[3]);
+        if (y < r.y || y >= r.y + r.h || Number(cl[2]) > r.x + r.w) continue; // the list sits beside the slots on the desktop
+        const align = (cl[4] as { align?: string } | undefined)?.align;
+        const x = Number(cl[2]);
+        const w = textWidth(String(cl[1]));
+        const left = align === "right" ? x - w : x;
+        expect(left, String(cl[1])).toBeGreaterThanOrEqual(r.x);
+        expect(left + w, String(cl[1])).toBeLessThanOrEqual(r.x + r.w);
+      }
+    });
   });
 
   it("the page's text is the title, slot names, outfit names, WORN, the dash, the one note and the keys line: no count, no help text", () => {

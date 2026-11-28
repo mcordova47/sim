@@ -1,6 +1,6 @@
 import type { Rect } from "../../input/tap";
 import { drawButton } from "../../render/button";
-import { COLOR } from "../../render/colors";
+import { COLOR, paletteColor } from "../../render/colors";
 import { fitLabel } from "../../render/dialog-box";
 import { GLYPH_H, drawText, textWidth } from "../../render/font";
 import { hintLine } from "../../render/hints";
@@ -32,6 +32,47 @@ export interface OutfitsSlotView {
   // The outfit equipped in the slot, if any.
   outfit?: DecorItem;
   worn: boolean;
+  // The palette name of the equipped outfit's main colour (`OutfitDef.main`), the orb in the slot's socket.
+  main?: string;
+}
+
+// The slot socket (issue 200, docs/outfit-slot-visuals-design.md, idea A): a 9 x 9 round socket in an 11 x 11 cell.
+// Empty: a dusk ring round an ink hollow with one soft highlight. Filled: a mist ring round an orb in the outfit's main
+// colour with a paper glint (the ring and glint, not the colour, say 'filled', so a dark colour such as the peacoat's
+// slate still reads). Worn: a butter ring and four butter ticks, a different silhouette as well as a different colour.
+// The cursor on the slot lightens the ring one step. It is `fillRect` calls from a mask: no sprite file.
+export type SocketState = "empty" | "filled" | "worn";
+export const SOCKET_CELL = 11;
+const ORB = [
+  "..ooooo..",
+  ".offfffo.",
+  "offfffffo",
+  "offfffffo",
+  "offfffffo",
+  "offfffffo",
+  "offfffffo",
+  ".offfffo.",
+  "..ooooo..",
+];
+export const SOCKET_TICKS: ReadonlyArray<readonly [number, number]> = [[5, 0], [0, 5], [10, 5], [5, 10]];
+
+export function socket(ctx: CanvasRenderingContext2D, x: number, y: number, state: SocketState, color: string | undefined, cursor: boolean): void {
+  const ring = state === "worn" ? COLOR.butter : state === "empty" ? (cursor ? COLOR.mist : COLOR.dusk) : cursor ? COLOR.paper : COLOR.mist;
+  const body = state === "empty" || !color ? COLOR.ink : color;
+  ORB.forEach((row, j) =>
+    [...row].forEach((ch, i) => {
+      if (ch === ".") return;
+      ctx.fillStyle = ch === "o" ? ring : body;
+      ctx.fillRect(x + 1 + i, y + 1 + j, 1, 1);
+    }),
+  );
+  ctx.fillStyle = state === "empty" ? COLOR.slate : COLOR.paper;
+  ctx.fillRect(x + 3, y + 3, 2, 1);
+  if (state !== "empty") ctx.fillRect(x + 3, y + 4, 1, 1);
+  if (state === "worn") {
+    ctx.fillStyle = COLOR.butter;
+    for (const [i, j] of SOCKET_TICKS) ctx.fillRect(x + i, y + j, 1, 1);
+  }
 }
 
 export interface OutfitsView {
@@ -174,13 +215,17 @@ export function drawOutfits(ctx: CanvasRenderingContext2D, view: OutfitsView): v
     box(ctx, r, picked ? (inSlots ? COLOR.butter : COLOR.dusk) : COLOR.ink, picked && inSlots ? COLOR.night : COLOR.slate);
     const nameColor = picked ? (inSlots ? COLOR.butter : COLOR.paper) : COLOR.mist;
     if (picked) pointer(ctx, r.x + 4, r.y + (L.narrow ? 4 : 5), inSlots ? COLOR.butter : COLOR.mist);
-    drawText(ctx, s.name, r.x + 10, r.y + (L.narrow ? 4 : 5), { color: nameColor, shadow: null });
+    // The socket: in the free stretch of the name row on the desktop, left of the name on the phone (which moves right by 14).
+    const sock = L.narrow ? { x: r.x + 8, y: r.y + 1 } : { x: r.x + 72, y: r.y + 3 };
+    socket(ctx, sock.x, sock.y, !s.outfit ? "empty" : s.worn ? "worn" : "filled", s.main === undefined ? undefined : paletteColor(s.main), picked);
+    const shift = L.narrow ? SOCKET_CELL + 3 : 0;
+    drawText(ctx, s.name, r.x + 10 + shift, r.y + (L.narrow ? 4 : 5), { color: nameColor, shadow: null });
     const worn = s.worn ? textWidth(WORN) : 0;
     if (s.worn) drawText(ctx, WORN, r.x + r.w - 4, r.y + (L.narrow ? 4 : 5), { color: COLOR.butter, shadow: null, align: "right" });
     const name = s.outfit?.name ?? EMPTY;
     const color = s.outfit ? COLOR.paper : COLOR.mist;
     if (L.narrow) {
-      const col = r.x + 10 + Math.max(...OUTFIT_SLOTS.map((d) => textWidth(d.name))) + 6;
+      const col = r.x + 10 + shift + Math.max(...OUTFIT_SLOTS.map((d) => textWidth(d.name))) + 6;
       drawText(ctx, fitLabel(name, r.x + r.w - 4 - worn - 4 - col), col, r.y + 4, { color, shadow: null });
     } else drawText(ctx, fitLabel(name, r.w - 8), r.x + 4, r.y + 5 + GLYPH_H + 5, { color, shadow: null });
   });

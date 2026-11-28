@@ -2,11 +2,17 @@
 id: "200"
 title: "Build the round sockets on the OUTFITS page"
 short: "Outfit sockets"
-status: todo
+status: review
 owner: marc + claude
 depends_on: ["199"]
 summary: "A small round socket beside each outfit slot: an empty ring, or an orb in the equipped outfit's main colour; ticks when worn."
 kind: build
+unverified:
+  - "Nothing was played in a browser (no browser on this machine): the page was rendered with the repo's soft canvas from the real drawOutfits and looked at, desktop 320 x 192 and phone 224 x 208, at 1x and 4x. How the sockets feel on a real screen is unchecked."
+  - "The 224 x 208 layout never shows in the running game (a pause page is drawn at 320 x 192 even on a phone), so it was only rendered."
+  - "Colour-blind readability is by simulation (grey, deuteranopia, protanopia matrices on the render), not with a person."
+  - "The peacoat's orb (slate on the slate box) reads closer to an empty socket than any other colour: the mist ring and paper glint are what tell it apart (design d3)."
+needs: [{who: marc, kind: try, why: "Look at the round sockets: cd ~/Dev/repos/mcordova47/sim-worktrees/200-outfit-sockets && npm run dev, open the printed address with ?own=outfit-casual-hoodie,outfit-casual-cardigan,outfit-pajamas-striped,outfit-pajamas-robe,outfit-out-peacoat,outfit-out-jacket-scarf added, press L then F (add &touch=1 for touch); 'looks good' merges it", since: 2026-11-28}]
 changelog: "The OUTFITS page shows a small socket for each slot, filled with the colour of the outfit in it."
 ---
 
@@ -21,3 +27,6 @@ Build idea A of `docs/outfit-slot-visuals-design.md` (issue 199, merged), follow
 
 ## Progress log
 - 2026-11-28 (planner): filed on main from the merged design (issue 199); not started.
+- 2026-11-28 (claude): started in ~/Dev/repos/mcordova47/sim-worktrees/200-outfit-sockets (branch issue/200-outfit-sockets). Plan: `main` on OutfitDef and its test, `socket()` in outfits-draw.ts, `main` in the slot view, page tests, decor.md paragraph.
+- 2026-11-28 (claude): built. `main` is a required field of `OutfitDef` with the 14 values of the design; `scripts/outfit-main.test.mjs` checks it (palette name; equals torso.outer in art/outfits.json unless an entry gives `mainReason`; hand-drawn outfits compare with the idle-down sprite's dominant torso colour, with an empty `EXCEPTIONS` list; every OUTFITS entry is covered). `socket()` in outfits-draw.ts ports the design's mask, ring and glint colours and ticks (exported `SOCKET_CELL`, `SOCKET_TICKS`); desktop cell at slot x + 72, y + 3; phone cell at x + 8, y + 1 and the slot name and outfit column move right by 14. `OutfitsSlotView.main` filled in `feature.ts`. Phone truncation (checked by running fitLabel): with the socket, GOING OUT CLOTHES loses its last letter only when worn; DENIM JACKET AND TEE (already cut one letter when worn) now ends at 'DENIM JACKET AND' when worn; nothing else is cut; the list shows every name whole. New tests in outfits-page.test.ts (both layouts): filled socket in the outfit's main (all 14 outfits, dark ones included), empty socket, ticks only on the worn slot, no number text, socket inside its box and clear of the name and WORN. Files: src/game/outfits.ts, outfits.test.ts, achievements/outfits-draw.ts, feature.ts, outfits-page.test.ts, scripts/outfit-main.test.mjs, docs/decor.md ('What issue 200 built'), this file. `npm test` (185 files), `npx tsc --noEmit`, `npm run build`, `npm run check:dist`, `npm run sprites` (git clean after) all pass; golden frames unchanged (the room is not touched).
+- 2026-11-28 (claude): looked at renders (4 scenes x desktop/phone x 1x/4x, plus greyscale, deuteranopia and protanopia of two scenes). Desktop: the socket sits right of the slot name with a clear gap before WORN; the orb colours read (putty, sky, fern, white bathrobe, dusk jacket); the worn sun-shaped ring is obvious. Phone: socket left of the name, columns shift by 14, WORN fits beside CARDIGAN AND TEE. Dark colours: the jacket's dusk orb is clear; the peacoat's slate orb is the weakest (it matches the box colour), told apart from empty by the lighter ring and glint as d3 chose. Greyscale and both red-green simulations: the worn socket is still a spiky ring and WORN is written beside it.

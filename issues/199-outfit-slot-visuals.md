@@ -16,7 +16,10 @@ decisions:
       - "a socket per slot plus a row of small orbs on the right-hand list, one per owned outfit that fits, in each outfit's main colour"
       - "a bigger redesign of the page around the sockets"
     recommendation: "keep the OUTFITS page as it is and add a small round socket beside each slot name: a dark empty ring when the slot is empty, a filled orb in the equipped outfit's main colour when it has one"
-    status: open
+    status: answered
+    answer: "keep the OUTFITS page as it is and add a small round socket beside each slot name: a dark empty ring when the slot is empty, a filled orb in the equipped outfit's main colour when it has one"
+    by: marc
+    on: 2026-11-28
   - id: d2
     who: marc
     q: "Where does an outfit's main colour live (the colour its socket shows)?"

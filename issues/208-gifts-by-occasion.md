@@ -2,18 +2,18 @@
 id: "208"
 title: "Fewer gifts, tied to occasions in a game year"
 short: "Gifts by occasion"
-status: in-progress
+status: review
 owner: marc + claude
 depends_on: []
-summary: "Gifts only on the birthday (day zero) and the four sky days of a 365-day year, about five a year; encounters stay the main source."
+summary: "One gift about a month, on a real-month calendar: the April birthday on day zero and the four sky days; encounters unchanged."
 kind: design
 changelog: none
 unverified:
-  - "How the pacing feels when played (five gifts a year, about 60 hours of play): nobody has played it; the design rests on the measured 9 to 12 minute game day."
+  - "How the pacing feels when played (twelve gifts a year, about one every 4.5 to 6 hours of play): nobody has played it; the design rests on the measured 9 to 12 minute game day."
 needs:
   - who: marc
     kind: decide
-    why: "Four open decisions (d2, d4, d5, d6) after the redesign, each with a recommended default; answer in order."
+    why: "Five open decisions (d7, d4, d5, d6, d8) after the redesign, each with a recommended default; answer in that order."
     since: 2026-11-28
 decisions:
   - id: d1
@@ -25,17 +25,20 @@ decisions:
       - "other names (say which)"
     recommendation: "five: birthday, First Snow, Friend's Visit, Move-In Anniversary, First Warm Day"
     status: answered
-    answer: "the two solstices, the two equinoxes and your birthday (day zero); random encounters unchanged, gifts very rare: about five per 365-day year"
+    answer: "gifts about once a month (12 per 365-day year, one about every 30 game days); your birthday (day zero) and the two solstices and two equinoxes are among them; random encounters unchanged (Marc, changed from 'about five a year' on 2026-11-28)"
     by: marc
     on: 2026-11-28
   - id: d2
     who: marc
-    q: "Should any real holiday be an occasion, by name (the design uses only the birthday and the four sky days)?"
+    q: "Should any real holiday be an occasion, by name?"
     options:
-      - "no, only the birthday and the four sky days"
+      - "no, only the invented occasions"
       - "yes (say which)"
-    recommendation: "no, only the birthday and the four sky days"
-    status: open
+    recommendation: "no, only the invented occasions"
+    status: answered
+    answer: "no, only the invented occasions"
+    by: planner
+    on: 2026-11-28
   - id: d3
     who: marc
     q: "How long is a game year?"
@@ -50,11 +53,11 @@ decisions:
     on: 2026-11-28
   - id: d4
     who: marc
-    q: "How many gifts does an occasion bring (a 365-day year is about 60 hours of play, so five a year is very rare)?"
+    q: "How many gifts does an occasion bring (twelve a year, about one every 30 game days, one every 4.5 to 6 hours of play)?"
     options:
-      - "one item each, five a year"
-      - "the birthday two items, the others one, six a year"
-    recommendation: "one item each, five a year"
+      - "one item each, twelve a year"
+      - "the birthday two items, the others one, thirteen a year"
+    recommendation: "one item each, twelve a year"
     status: open
   - id: d5
     who: marc
@@ -66,11 +69,28 @@ decisions:
     status: open
   - id: d6
     who: marc
-    q: "Old saves: retire the day-based gift checkpoints (days 1 to 108) for everyone, so their items come only from the pool and the occasions (nothing owned is lost)?"
+    q: "Old saves: retire the day-based gift checkpoints (days 1 to 108) for everyone, so their items come only from the occasions and the pool (nothing owned is lost)?"
     options:
       - "yes, retire them for everyone"
       - "no, keep the old days running for saves that already started"
     recommendation: "yes, retire them for everyone"
+    status: open
+  - id: d7
+    who: marc
+    q: "The seven months without a sky day or the birthday (May, July, August, October, November, January, February) each bring a plain box on the 20th. Name them, or keep them plain?"
+    options:
+      - "plain: a short unnamed line, nothing about the month"
+      - "name the month in the line (a real month name, no holiday)"
+      - "invented names for each box (say which)"
+    recommendation: "plain: a short unnamed line, nothing about the month"
+    status: open
+  - id: d8
+    who: marc
+    q: "Day zero is the birthday, in April. Which date (it is never shown in the game; it only sets the day numbers)?"
+    options:
+      - "12 April"
+      - "another April date (say which)"
+    recommendation: "12 April"
     status: open
 ---
 
@@ -116,3 +136,4 @@ Today gifts are delivery checkpoints (`src/game/delivery-checkpoints.ts`, docs/d
   - Checked against the code and still correct (will carry over): `CHECKPOINTS` 46 entries, 46 unique ids and items, every one in the section 4 table exactly once with the right trigger and item (my own script, outside the repo); the five lists hold 15, 7, 6, 9, 6 = 43 items, no repeats, equal to the 43 day items, every table position matches list order; the 3 achievement gifts stay and are not on a list; all 46 items are in LADDER. Game time: CLOCK.minutesPerSecond 2 gives 12 real minutes a day; SLEEP_WAKE 7 and 6.5, sleep 2+5+2 = 9 real seconds (the note's "fall 2 + asleep 5 + wake 2"); about 9 minutes with a night's sleep; 365 days is 54.8 to 73 hours; day numbers 0/80/171/262/353 give gaps 80, 91, 91, 91, 12 (and 12 days before day 365); real-time first-occurrence hours 12 to 16, 25.6 to 34.2, 39.3 to 52.4, 53 to 70.6: all correct. Early game: ENCOUNTERS firstDay 2, chance 0.22, maxPerDay 2, cooldownHours 3, window size 5, failure chances easy 0.1, normal 0.2, hard 0.4, the ladder starts art-robin, art-concert-poster, lamp-warm, plant-dried, art-snow-wagon; starting set is how: "start" (owned from the first run), and the first gift items are how: "gift", not owned. DELIVERIES.maxFired 200. Old-save rules consistent with the code. Quiet collecting kept (no countdown or calendar), no brands, living artists, recent bands or real holidays named; the day-zero and equinox mockups exist (section 6).
   - Process: `npm run issues:check -- --validate`: 243 valid (a 130-character summary warning on this issue). `git diff 159c656 --stat`: only docs/gifts-by-occasion-design.md and issues/208-gifts-by-occasion.md; PLAN.md untouched.
   - Not verifiable by anyone yet: how the pacing feels when played (kept in unverified:; update its "five gifts a year, about 60 hours" wording when the rate changes).
+- 2026-11-28 (claude): round 4, redesign after main's d1 changed to about one gift a month and Marc chose April for the birthday month. The year is a real-month calendar (365 days, no leap day), day zero = 12 April; twelve occasions: the birthday, the four sky days on their usual dates (days 342, 70, 163, 253) and seven plain boxes on the 20th of their months (days 38, 99, 130, 191, 222, 283, 314); gaps 28 to 38 days, then 23 to the next birthday. One item each, 12 a year, a year about 55 to 73 hours of play. All 46 checkpoints remapped to six lists (Birthday 8, Monthly box 13 shared by the seven plain boxes, spring 7, summer 6, autumn 3, winter 6; the 3 achievement gifts stay); every item is in the ladder; the early game still has the starting set, the day-zero box, a gift every few hours and the unchanged encounters (no change proposed). Front matter: main's d1, d2, d3 copied unchanged, d4 to d6 reworded, d7 (plain or named boxes) and d8 (the April date) added. Status review.

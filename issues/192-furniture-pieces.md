@@ -17,7 +17,10 @@ decisions:
       - "all four"
       - "none of these: I will look up inspo"
     recommendation: "A, B and D: C (cane) reads as a flat strip at this size"
-    status: open
+    status: answered
+    answer: "all four nightstands (A, B, C, D); the trunk (D) looks like it is on its side: redo it with the perspective adjusted to a diagonal view from above (the front on the north strip, the lid as the top surface)"
+    by: marc
+    on: 2026-11-28
   - id: d2
     who: marc
     q: "Which desks? Group Desk: A white laminate on steel legs, B dark walnut, C teal with a drawer, D pale pine on trestle legs."

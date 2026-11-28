@@ -1688,6 +1688,177 @@
         }
       ],
       "picked": "Marc's nine are built as trinkets (issue 201): 18C dog, 17B peacock, 12C goat, 11B bat-dragon, 8E butterfly-lion, 5C leaf-eared rabbit, 5D jackalope (a new antlered design), 4B frog-turtle and 1D rooster-lizard; the others are kept here."
+    },
+    {
+      "id": "alebrije-drafts-2",
+      "title": "Alebrije drafts, round 2 (issue 202)",
+      "kind": "alebrije-drafts",
+      "state": "open",
+      "blurb": "Rough 48x48 close-ups for choosing which to polish: five sleepers in two poses each (S1 axolotl-cat flat with feathery gills, S2 dragon-cat curled round its tail, S3 armadillo-lizard banded ball, S4 xolo-style hairless dog with a painted coat, S9 long dragon in a coil; the head is never raised) and eight howlers (H1 a fresh dog, H2 a wolf with its head thrown back, H3 wolf-hybrid alebrijes with a moon-and-star coat and butterfly wings, H4 a howling xolo; profile and three-quarter angles). Each silhouette does the work (gills, tail ring, banded ball, coat patches, coils, raised muzzle) and the painted pattern carries the alebrije read; nothing is polished and nothing ships. Pick with the number and letter, for example 'S3A' is the banded ball. Generated once into art/options/alebrije/ by gen-sleepers.mjs; the page reads the plain sprite files.",
+      "candidates": [
+        {
+          "letter": "S1A",
+          "creature": "Axolotl-cat",
+          "pattern": "spots and flowers",
+          "file": "alebrije/s1a-axolotl-cat-flat",
+          "label": "lies flat in profile, chin on its paws, a fan of feathery brick gills standing up behind the head, cat ears, long flat tail",
+          "name": "AXOLOTL CAT",
+          "note": "SHE SLEEPS UNDERWATER IN HER DREAMS AND ON THE FLOOR IN REAL LIFE."
+        },
+        {
+          "letter": "S1B",
+          "creature": "Axolotl-cat",
+          "pattern": "spots and flowers",
+          "file": "alebrije/s1b-axolotl-cat-top",
+          "label": "lying flat seen from above, legs splayed, a feathery gill fan each side of the head, cat ears, tail curled round. Depends on detail: the gills are a few tufts.",
+          "name": "SPLAYED AXOLOTL CAT",
+          "note": "SHE HAS NEVER BEEN COMFORTABLE LIKE THIS BEFORE."
+        },
+        {
+          "letter": "S2A",
+          "creature": "Dragon-cat",
+          "pattern": "stripes",
+          "file": "alebrije/s2a-dragon-cat-curl",
+          "label": "curled up, the banded tail ringed round the front with an arrow tip by the chin, a folded wing and a brick ridge down the back",
+          "name": "DRAGON CAT",
+          "note": "SHE CURLS AROUND HER OWN TAIL TO KEEP THE FIRE IN."
+        },
+        {
+          "letter": "S2B",
+          "creature": "Dragon-cat",
+          "pattern": "stripes",
+          "file": "alebrije/s2b-dragon-cat-loop",
+          "label": "stretched out on its side, head on its paws, the tail looped into a ring behind it. Depends on detail: the tail ring is the whole read.",
+          "name": "LOOPED DRAGON CAT",
+          "note": "THE TAIL IS A RING. NOBODY HAS ASKED WHY."
+        },
+        {
+          "letter": "S3A",
+          "creature": "Armadillo-lizard",
+          "pattern": "painted bands and dots",
+          "file": "alebrije/s3a-armadillo-lizard-ball",
+          "label": "rolled into a ball of painted bands, a green snout and claw at the base and the lizard tail curled out at the side",
+          "name": "ARMADILLO LIZARD",
+          "note": "IT ROLLS UP WHEN THE DAY IS TOO MUCH. THE DAY IS OFTEN TOO MUCH."
+        },
+        {
+          "letter": "S3B",
+          "creature": "Armadillo-lizard",
+          "pattern": "painted bands and dots",
+          "file": "alebrije/s3b-armadillo-lizard-dome",
+          "label": "asleep as a low banded dome, snout tucked at the front, the tail laid round the back",
+          "name": "DOME LIZARD",
+          "note": "IT IS ASLEEP. THE STRIPES ARE ALSO ASLEEP."
+        },
+        {
+          "letter": "S4A",
+          "creature": "Xolo-style dog",
+          "pattern": "brick stripes and marigolds",
+          "file": "alebrije/s4a-xolo-curl",
+          "label": "hairless dog curled in a ring, big pink-lined bat ears up, bare slate skin painted with brick stripes and marigolds",
+          "name": "XOLO DOG",
+          "note": "HAIRLESS, SO THE COAT IS PAINTED. TODAY IT IS MARIGOLDS."
+        },
+        {
+          "letter": "S4B",
+          "creature": "Xolo-style dog",
+          "pattern": "brick stripes and marigolds",
+          "file": "alebrije/s4b-xolo-loaf",
+          "label": "lies as a loaf with its chin on its paws, big ears up, a thin tail wrapped round the rump",
+          "name": "LOAF XOLO",
+          "note": "SHE HAS DECIDED THIS IS HER SPOT NOW."
+        },
+        {
+          "letter": "S9A",
+          "creature": "Coil dragon",
+          "pattern": "bands and lightning",
+          "file": "alebrije/s9a-coil-dragon-stack",
+          "label": "a long teal dragon in a stacked coil, a tiny red-horned head resting on the top ring, the tail tip out at one side",
+          "name": "COILED DRAGON",
+          "note": "MOST OF HIM IS TAIL. THE HEAD IS VERY SMALL AND VERY CALM."
+        },
+        {
+          "letter": "S9B",
+          "creature": "Coil dragon",
+          "pattern": "bands",
+          "file": "alebrije/s9b-coil-dragon-spiral",
+          "label": "coiled in a flat spiral seen from above, a tiny horned head resting in the middle. Depends on detail: the head is small and muddy.",
+          "name": "SPIRAL DRAGON",
+          "note": "HE HAS BEEN COILING SINCE TUESDAY."
+        },
+        {
+          "letter": "H1A",
+          "creature": "Dog",
+          "pattern": "zigzags",
+          "file": "alebrije/h1a-dog-stand-howl",
+          "label": "stands on all four legs, back arched, throat stretched up and a cream muzzle thrown skyward with the mouth open, tail up",
+          "name": "HOWLING DOG",
+          "note": "IT HOWLS AT THE FIRE ENGINE. THE FIRE ENGINE DOES NOT HEAR."
+        },
+        {
+          "letter": "H1B",
+          "creature": "Dog",
+          "pattern": "stripes",
+          "file": "alebrije/h1b-dog-sit-front-howl",
+          "label": "sits facing you, chest out, a cream muzzle tipped up and to one side, mouth open",
+          "name": "SITTING HOWLER",
+          "note": "EVERY SONG NEEDS A CHORUS. THIS IS THE CHORUS."
+        },
+        {
+          "letter": "H2A",
+          "creature": "Wolf",
+          "pattern": "speckles",
+          "file": "alebrije/h2a-wolf-sit-howl",
+          "label": "sits in profile, long neck arched, the muzzle pointed up, a pale ruff and chest, tail on the floor",
+          "name": "HOWLING WOLF",
+          "note": "THE MOON IS SMALL TONIGHT. HE HOWLS HARDER."
+        },
+        {
+          "letter": "H2B",
+          "creature": "Wolf",
+          "pattern": "speckles",
+          "file": "alebrije/h2b-wolf-three-quarter-howl",
+          "label": "three-quarter view: chest turned to you with a pale ruff, the head thrown up and back, the tail curled to one side",
+          "name": "WOLF, THREE QUARTERS",
+          "note": "HE KNOWS YOU ARE WATCHING. HE HOWLS ANYWAY."
+        },
+        {
+          "letter": "H3A",
+          "creature": "Wolf-alebrije",
+          "pattern": "moon and stars",
+          "file": "alebrije/h3a-moon-wolf-stand-howl",
+          "label": "a night-blue wolf standing in profile, howling, a butter crescent moon and stars painted on its flank, plum paws",
+          "name": "MOON WOLF",
+          "note": "THE MOON ON HIS SIDE IS ALSO HOWLING. SILENTLY."
+        },
+        {
+          "letter": "H3B",
+          "creature": "Wolf-alebrije",
+          "pattern": "butterfly wings",
+          "file": "alebrije/h3b-butterfly-wolf-howl",
+          "label": "a wolf sitting and howling with pink butterfly wings spread behind it. Depends on detail: the wings carry the alebrije read.",
+          "name": "BUTTERFLY WOLF",
+          "note": "HE HOWLS. THE WINGS KEEP TIME."
+        },
+        {
+          "letter": "H4A",
+          "creature": "Howling xolo",
+          "pattern": "stripes and marigolds",
+          "file": "alebrije/h4a-xolo-stand-howl",
+          "label": "a slim hairless xolo-style dog standing in profile, throat arched, a pink muzzle raised, a long thin tail, painted plum skin with butter stripes and marigolds",
+          "name": "HOWLING XOLO",
+          "note": "SLIM, BARE AND PAINTED. THE HOWL IS THE ONLY LOUD THING."
+        },
+        {
+          "letter": "H4B",
+          "creature": "Howling xolo",
+          "pattern": "stripes and marigolds",
+          "file": "alebrije/h4b-xolo-sit-howl",
+          "label": "a hairless xolo-style dog sitting in three-quarter view, tipped back to howl, big upright ears, painted plum skin with marigolds",
+          "name": "SITTING XOLO HOWL",
+          "note": "BIG EARS FOR LISTENING. BIG MOUTH FOR THIS."
+        }
+      ]
     }
   ]
 }

@@ -8,6 +8,7 @@ depends_on: ["202"]
 summary: "Polished versions of Marc's round 2 picks: dragon-cat, coil dragon, a snake, a sitting wolf howler."
 kind: design
 changelog: none
+needs: [{who: marc, kind: try, why: "Look at the four polished picks (dragon cat, coil dragon, spiral snake, xolo wolf): cd ~/Dev/repos/mcordova47/sim-worktrees/203-alebrije-polish && npm run tools -- options, group 'Alebrije drafts, round 2: polished picks'", since: 2026-11-28}]
 ---
 
 ## Goal

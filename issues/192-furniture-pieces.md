@@ -46,8 +46,8 @@ decisions:
       - "all four"
       - "none of these: I will look up inspo"
     recommendation: "A, B and D (C is pale and the closest to the floor tone; D is loud but clear)"
-    status: answered
-    answer: "superseded by d6: swatches, then fourteen picks"
+    status: dropped
+    note: "replaced by d6 (the sofa colours and the couch)"
     by: marc
     on: 2026-11-28
   - id: d4
@@ -58,7 +58,10 @@ decisions:
       - "all four"
       - "none of these: I will look up inspo"
     recommendation: "A, B and D (C's side rails crowd the pots)"
-    status: open
+    status: answered
+    answer: "all four bookshelves (A, B, C, D)"
+    by: marc
+    on: 2026-11-28
   - id: d5
     who: marc
     q: "The starting things are now 18, so the THINGS page has two pages on the wide view (it had one). Leave it, or add a fourth row of cells?"
@@ -66,7 +69,10 @@ decisions:
       - "leave it: two pages"
       - "a fourth row on the wide view"
     recommendation: "leave it: two pages (nothing is lost, and the page already pages)"
-    status: open
+    status: answered
+    answer: "as recommended: leave the THINGS page at two pages"
+    by: planner
+    on: 2026-11-28
   - id: d6
     who: marc
     q: "Furniture (192, d6): the sofa colours: Marc likes the sofa shapes but not all the colours (teal is not liked for a whole sofa, the mustard daybed colour and the cream sofa's throw colour are not liked). What next?"
@@ -75,10 +81,10 @@ decisions:
       - "recolour the existing four only"
     recommendation: "show colour and pattern swatches on the sofa forms to choose from (teal as an accent such as cushions or trim), recolour the daybed and the throw, and add an old analyst-style couch (a long reclined couch with a raised head end)"
     status: answered
-    answer: "swatches shown; Marc picked A4, A9, B1, B2, B3, B12, B14, C5, C6, C10, D1, D3, D11 and E4 (form letter plus swatch number; E4 is the slate analyst's couch)"
+    answer: "sofas: A4, A9, B1, B2, B3, B12, B14, C5, C6, C10, D1, D3, D11 and E4"
     by: marc
     on: 2026-11-28
-needs: [{who: marc, kind: decide, why: "Pick the bookshelves (d4) and whether the THINGS page stays at two pages (d5); the shipped sofas, desks and nightstands are there to look at (npm run tools -- options in the worktree, or ?own= in the dev server)", since: 2026-11-28}]
+needs: [{who: marc, kind: try, why: "Look at the shipped desks and nightstands and the sofa swatches: cd ~/Dev/repos/mcordova47/sim-worktrees/192-furniture-pieces && npm run tools -- options (groups Sofa and Sofa colours and patterns); ?own=furniture-desk-white,furniture-desk-walnut,furniture-desk-teal,furniture-desk-pine,furniture-nightstand-crates,furniture-nightstand-midcentury,furniture-nightstand-cane,furniture-nightstand-trunk in npm run dev; pick sofas (d6, for example 'sofa B3, A13, D8' or 'couch E2'), bookshelves (d4) and the THINGS pages (d5); say 'looks great' to merge what is built", since: 2026-11-28}]
 ---
 
 ## Goal

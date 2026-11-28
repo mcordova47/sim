@@ -666,7 +666,7 @@
           "creature": "Butterfly-lion",
           "pattern": "petals",
           "file": "alebrije/d08a-butterfly-lion-stand",
-          "label": "stands in profile: a butter lion with a tangerine mane and tuft, two butterfly wings on its back painted with petals",
+          "label": "stands in profile: a butter lion with a tangerine mane and tuft, two butterfly wings on its back painted with petals Depends on detail: the wings are flat slabs and the lion is small, so the petals carry the idea.",
           "name": "BUTTERFLY LION",
           "note": "IT ROARS SOFTLY, SO AS NOT TO SCATTER THE PETALS."
         },
@@ -702,7 +702,7 @@
           "creature": "Goat with a fish tail",
           "pattern": "waves",
           "file": "alebrije/d12a-goat-fish-tail-stand",
-          "label": "stands in profile: a white goat with teal waves, butter horn, a fish tail curling up behind it",
+          "label": "stands in profile: a white goat with teal waves, butter horn, a fish tail curling up behind it Depends on detail: without the fish tail and the waves it reads as a sheep.",
           "name": "FISH TAIL GOAT",
           "note": "IT CLIMBS THE SHELF. THE TAIL STAYS DAMP."
         },
@@ -711,7 +711,7 @@
           "creature": "Goat with a fish tail",
           "pattern": "waves",
           "file": "alebrije/d12b-goat-fish-tail-front",
-          "label": "faces you: curved butter horns, a wavy white coat, the sky-blue fish tail curling up at the side",
+          "label": "faces you: curved butter horns, a wavy white coat, the sky-blue fish tail curling up at the side Depends on detail: it reads as a sheep until you see the fish tail and the waves.",
           "name": "WAVE GOAT",
           "note": "HALF MOUNTAIN, HALF SEA, ALL STUBBORN."
         },
@@ -720,7 +720,7 @@
           "creature": "Dragon-cat",
           "pattern": "long tail",
           "file": "alebrije/d14a-dragon-cat-sit",
-          "label": "sits in profile: a teal cat with butter spots, horns, spines on its back and a very long tail along the ground ending in a red spade",
+          "label": "sits in profile: a teal cat with butter spots, horns, spines on its back and a very long tail along the ground ending in a red spade Depends on detail: cramped, the long tail is the only thing that says dragon.",
           "name": "DRAGON CAT",
           "note": "THE TAIL IS LONGER THAN THE CAT. THE CAT IS NOT AWARE."
         },
@@ -747,7 +747,7 @@
           "creature": "Turtle with a cactus shell",
           "pattern": "cactus spines",
           "file": "alebrije/d16b-cactus-turtle-top",
-          "label": "seen from above: a round green spiny shell with a flower in the middle, head and four legs out",
+          "label": "seen from above: a round green spiny shell with a flower in the middle, head and four legs out Depends on detail: from above it is a generic turtle, and the cactus is lost.",
           "name": "SPINY TURTLE",
           "note": "DO NOT PET THE SHELL."
         },

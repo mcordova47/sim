@@ -2,7 +2,7 @@
 id: "198"
 title: "More alebrijes: rough close-up drafts in a couple of poses"
 short: "Alebrije drafts"
-status: in-progress
+status: review
 owner: marc + claude
 depends_on: ["185"]
 summary: "Rough 48x48 drafts of eleven new alebrijes in two poses each, on the options page, for Marc to pick from."
@@ -39,3 +39,4 @@ Marc (2026-11-27): he likes the alebrijes as trinkets and chose from the idea li
   - Changes needed:
     - [ ] In `art/options/options.json`, add a plain warning to the labels of 12A, 12B (they read as a sheep unless you know it is a goat; the horn and the tail carry it) and 16B (from above it reads as an ordinary turtle; the cactus is not visible in this pose). Optional: say the same for 8A (wings are flat slabs). No sprite needs to be redrawn.
     - [ ] Merge note for the planner, no work for the author: scripts/options.mjs conflicts with main on the CSS line, keep main's lines and append the `.sheet...` rules from the branch.
+- 2026-11-27 (agent, round 2): fixed the review's checklist item: added a plain 'Depends on detail' warning to the labels of 12A, 12B, 16B, 8A and 14A in art/options/options.json. [x] label warning. Nothing else changed.

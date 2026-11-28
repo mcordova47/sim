@@ -29,7 +29,10 @@ decisions:
       - "A, B and D"
       - "none of these: I will look up inspo"
     recommendation: "all four (they differ most in colour and legs, and all keep the laptop, the two corners and the knee space)"
-    status: open
+    status: answered
+    answer: "all four desks (A, B, C, D)"
+    by: marc
+    on: 2026-11-28
   - id: d3
     who: marc
     q: "Which sofas? Group Sofa: A teal velvet, B dusk-blue Chesterfield, C cream linen with a knit throw, D mustard corduroy daybed."

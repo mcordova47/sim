@@ -8,11 +8,7 @@ depends_on: []
 summary: "Replace the fast run of gifts (one every few days) with a few occasions per game year, starting with a birthday on day zero."
 kind: design
 changelog: none
-needs:
-  - who: marc
-    kind: decide
-    why: "Five open decisions (d7, d4, d5, d6, d8) after the redesign, each with a recommended default; answer in that order."
-    since: 2026-11-28
+needs: []
 decisions:
   - id: d1
     who: marc

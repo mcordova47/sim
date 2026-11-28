@@ -20,7 +20,10 @@ decisions:
       - "drop ALEBRIJE from all nine (DOG, PEACOCK, GOAT, LION, BAT DRAGON, LEAF RABBIT, JACKALOPE, FROG TURTLE, ROOSTER LIZARD)"
       - "keep ALEBRIJE for all nine and shorten the creature word (ALEBRIJE BAT, ALEBRIJE LEAFY, ALEBRIJE HARE ...)"
     recommendation: "keep ALEBRIJE for DOG, PEACOCK, GOAT and LION; the other five are plain creature names: BAT DRAGON, LEAF RABBIT, JACKALOPE, FROG TURTLE, ROOSTER LIZARD"
-    status: open
+    status: answered
+    answer: "as recommended (the planner's default while merging: Marc said to merge when ready)"
+    by: planner
+    on: 2026-11-28
   - id: d2
     who: marc
     q: "The goat close-up (12C) now has its head raised instead of lying curled asleep: the asleep pose still read as a sheep even with horns and a beard. Keep the raised head?"

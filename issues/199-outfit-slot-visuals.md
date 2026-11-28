@@ -2,11 +2,21 @@
 id: "199"
 title: "Outfit slots with a materia-like look on the OUTFITS page"
 short: "Slot visuals"
-status: todo
+status: review
 owner: marc + claude
 depends_on: ["181"]
 summary: "Ideas and mockups for a visual slot in each outfit category: an empty look, and the equipped item's main colour when filled."
 kind: design
+unverified:
+  - "Nothing ran in a browser: the mockups are soft-canvas renders of the real page code; how the sockets feel at real pixel size on a monitor or a phone is unchecked."
+  - "The 224 x 208 layout never shows in the running game today (the pause view is 320 x 192), so it was only rendered and looked at."
+  - "Colour-blind safety is by simulation and by counting shape differences, not with a person."
+  - "Marc's classic equipment screenshot was no longer on disk, so the ideas follow his description only."
+needs:
+  - who: marc
+    kind: decide
+    why: "Pick a direction for the slot visuals (d1; d2 and d3 follow)."
+    since: 2026-11-28
 decisions:
   - id: d1
     who: marc
@@ -16,6 +26,23 @@ decisions:
       - "a socket per slot plus a row of small orbs on the right-hand list, one per owned outfit that fits, in each outfit's main colour"
       - "a bigger redesign of the page around the sockets"
     recommendation: "keep the OUTFITS page as it is and add a small round socket beside each slot name: a dark empty ring when the slot is empty, a filled orb in the equipped outfit's main colour when it has one"
+    status: open
+  - id: d2
+    who: marc
+    q: "Where does an outfit's main colour live (the colour its socket shows)?"
+    options:
+      - "a `main` palette name on each OutfitDef line in outfits.ts, with a test that checks it against art/outfits.json and the sprite"
+      - "a field in art/outfits.json that the game reads"
+      - "derived from the sprite's torso colours at run time (wrong for 3 of the 14 outfits today)"
+    recommendation: "a `main` palette name on each OutfitDef line in outfits.ts, with a test that checks it against art/outfits.json and the sprite"
+    status: open
+  - id: d3
+    who: marc
+    q: "The peacoat's main colour (slate) and the jacket's (dusk) are dark and look close to an empty socket. What should the socket do?"
+    options:
+      - "keep the true colour; the lighter ring and the glint say 'filled'"
+      - "let an outfit's `main` be a lighter colour than its torso where the torso is too dark"
+    recommendation: "keep the true colour; the lighter ring and the glint say 'filled'"
     status: open
 ---
 
@@ -27,3 +54,5 @@ A DESIGN issue: `docs/outfit-slot-visuals-design.md` with mockups rendered with 
 
 ## Progress log
 - 2026-11-28 (planner): filed on main from Marc's idea and started.
+- 2026-11-28 (claude): started. Plan: render the real OUTFITS page with five slot-visual ideas in four states each at both sizes, choose how a main colour is found, check palette, 1x readability, colour-blind safety and layout fit, and write docs/outfit-slot-visuals-design.md. No code or art in the game.
+- 2026-11-28 (claude): done, in review. Added docs/outfit-slot-visuals-design.md, docs/outfit-slot-visuals-mockups/ (render.ts and 23 PNGs; the script draws the real `drawOutfits` and checks the baseline is pixel-identical and every pixel is a palette colour) and d2, d3 here. Ideas: A round socket, B gem, C swatch strip, D linked pair, E edge tab, and A with orbs in the list. Recommendation: A on the page as it is (d1's first option), main colour as a `main` field on OutfitDef with a test (derived-from-sprite is wrong for CARDIGAN AND TEE, DENIM JACKET AND TEE and BLAZER AND TEE). Findings: D cannot work (a slot holds one outfit, so its second half is never filled); E vanishes for dark colours; the peacoat's slate reads close to empty, so the ring and glint carry 'filled'; on the phone view the socket pushes names over 14 px (two names lose a letter when worn). d1 left open for Marc. Not checked: anything in a browser or on a phone, the 224 x 208 layout in the running game, colour-blindness with a person.

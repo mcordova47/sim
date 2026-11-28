@@ -2,7 +2,7 @@
 id: "208"
 title: "Fewer gifts, tied to occasions in a game year"
 short: "Gifts by occasion"
-status: in-progress
+status: done
 owner: marc + claude
 depends_on: []
 summary: "One gift about a month, on a real-month calendar: the April birthday on day zero and the four sky days; encounters unchanged."
@@ -184,3 +184,4 @@ Today gifts are delivery checkpoints (`src/game/delivery-checkpoints.ts`, docs/d
   - Front matter: `needs` and `decisions` blocks are identical to main's (diff from `needs:` to the closing `---`). Pass.
   - Checkpoints: the section 5 table still has 46 rows, 46 unique ids, each once. Pass.
   - Not verifiable by anyone yet: how the pacing feels when played, and the mockup wording (both in `unverified:`).
+- 2026-11-29 (reviewer, independent, round 9): verdict APPROVE. The round 8 item is fixed (commit c947146 changed only the stage D row to `?days=37`; the diff since my round 8 commit is that one line). Grep of the note: no "12 April", no old day numbers (the only 38 is "28.5 to 38 h" in the October row, correct); `?days=` mentions are 37, 69, 365. Everything else I verified in round 8 still holds (day numbers, gaps, hours, prose ranges, old-save examples, 706, no reason for the date, needs/decisions equal to main, 46 checkpoints once each). `npm run issues:check -- --validate` passes. For the planner: update row 208 in PLAN.md (only the planner edits it).

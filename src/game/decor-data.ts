@@ -365,7 +365,21 @@ export interface DecorData {
   families: Readonly<Record<string, FamilyRules>>;
 }
 
-export const DECOR_DATA: DecorData = { slots: DECOR_SLOTS, items: [...DECOR_ITEMS, ...GIFT_ITEMS, ...FURNITURE_ITEMS, ...TEST_ITEMS], families: FAMILIES };
+// Nine more alebrijes (issue 201, Marc's picks from the issue 198 drafts), kept apart from the checkpoint gifts: none has a gift day, they come
+// through the random-encounter pool (the Odds and Ends Shop, `line-trinkets`). Like the owl and the cat they fit the desk's trinket slot.
+export const ALEBRIJE_ITEMS: DecorItem[] = [
+  { id: "trinket-alebrije-dog", name: "ALEBRIJE DOG", kind: "trinket", sprite: "trinket-alebrije-dog", taskName: "alebrije dog", w: 16, h: 16, color: "tangerine", how: "gift", from: "A PACKAGE", note: "IT BOWS TO INVITE YOU. IT HAS BEEN BOWING SINCE MORNING." },
+  { id: "trinket-alebrije-peacock", name: "ALEBRIJE PEACOCK", kind: "trinket", sprite: "trinket-alebrije-peacock", taskName: "alebrije peacock", w: 16, h: 16, color: "dusk", how: "gift", from: "A PACKAGE", note: "ITS TAIL IS COVERED IN EYES. IT HAS SEEN YOU PUT OFF THE DISHES." },
+  { id: "trinket-alebrije-goat", name: "ALEBRIJE GOAT", kind: "trinket", sprite: "trinket-alebrije-goat", taskName: "alebrije goat", w: 16, h: 16, color: "tangerine", how: "gift", from: "A PACKAGE", note: "PART GOAT, PART FISH. IT CANNOT DECIDE WHETHER TO CLIMB OR SWIM." },
+  { id: "trinket-alebrije-bat-dragon", name: "BAT DRAGON", kind: "trinket", sprite: "trinket-alebrije-bat-dragon", taskName: "bat dragon", w: 16, h: 16, color: "dusk", how: "gift", from: "A PACKAGE", note: "IT SPREADS ITS WINGS TO LOOK BIGGER. IT WORKS." },
+  { id: "trinket-alebrije-lion", name: "ALEBRIJE LION", kind: "trinket", sprite: "trinket-alebrije-lion", taskName: "alebrije lion", w: 16, h: 16, color: "butter", how: "gift", from: "A PACKAGE", note: "A LION WITH BUTTERFLY WINGS. IT STEPS LIGHTLY OUT OF POLITENESS." },
+  { id: "trinket-alebrije-rabbit-leaf", name: "LEAF RABBIT", kind: "trinket", sprite: "trinket-alebrije-rabbit-leaf", taskName: "leaf rabbit", w: 16, h: 16, color: "leaf", how: "gift", from: "A PACKAGE", note: "ITS EARS ARE LEAVES. IT HEARS YOU WATERING THE PLANTS." },
+  { id: "trinket-alebrije-rabbit-antler", name: "JACKALOPE", kind: "trinket", sprite: "trinket-alebrije-rabbit-antler", taskName: "jackalope", w: 16, h: 16, color: "tangerine", how: "gift", from: "A PACKAGE", note: "A RABBIT WITH ANTLERS, MID-LEAP. YOU SAW NOTHING UNUSUAL." },
+  { id: "trinket-alebrije-frog-turtle", name: "FROG TURTLE", kind: "trinket", sprite: "trinket-alebrije-frog-turtle", taskName: "frog turtle", w: 16, h: 16, color: "leaf", how: "gift", from: "A PACKAGE", note: "IT CARRIES A GARDEN. THE GARDEN IS NOT CONSULTED." },
+  { id: "trinket-alebrije-rooster-lizard", name: "ROOSTER LIZARD", kind: "trinket", sprite: "trinket-alebrije-rooster-lizard", taskName: "rooster lizard", w: 16, h: 16, color: "leaf", how: "gift", from: "A PACKAGE", note: "IT SAW YOU. IT PRETENDED NOT TO." },
+];
+
+export const DECOR_DATA: DecorData = { slots: DECOR_SLOTS, items: [...DECOR_ITEMS, ...GIFT_ITEMS, ...FURNITURE_ITEMS, ...ALEBRIJE_ITEMS, ...TEST_ITEMS], families: FAMILIES };
 
 // Every sprite name an item can ask for, so they are loaded before the first frame.
 export function itemSprites(item: DecorItem, families: DecorData["families"] = FAMILIES): string[] {

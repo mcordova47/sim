@@ -232,7 +232,7 @@ describe("the card layouts", () => {
 
 describe("the close-up art convention", () => {
   it("every trinket and instrument has a <sprite>-close at exactly 48x48, palette only", () => {
-    expect(ITEMS).toHaveLength(10);
+    expect(ITEMS).toHaveLength(19);
     for (const item of ITEMS) {
       const src = sprites[`/art/src/${closeName(item.sprite)}.sprite`];
       expect(src, item.id).toBeDefined();

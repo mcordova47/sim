@@ -2,11 +2,34 @@
 id: "201"
 title: "Ship nine new alebrijes as trinkets"
 short: "Ship alebrijes"
-status: todo
+status: review
 owner: marc + claude
 depends_on: ["198"]
-summary: "Turn Marc's final alebrije picks into trinket items: polished close-ups, small in-room sprites, names, notes and pool entries."
+summary: "Turn Marc's final alebrije picks into trinket items: polished close-ups, small sprites, names, notes and pool entries."
+unverified:
+  - "Nothing was played by hand in a browser: every look was a headless Chrome screenshot of the dev server (wide 320x192 and the narrow 224x208 phone view), driven by script (the player placed at the desk, Tab and E sent as keys)."
+  - "The small sprites are tiny hand-drawn interiors of at most 8x6: the peacock reads as a blue fan on a small body, and the goat, the jackalope and the lion are the weakest at 1x (shape and colour read, details do not); Marc should judge them on his own screen."
+  - "The swap list is text only (names, with the item previewed on the desk as the list moves); it does not draw the small sprite, so 'the swap list shows the small sprite' was checked as that preview."
+decisions:
+  - id: d1
+    who: marc
+    q: "Five of the nine names are too long for the Examine card with the ALEBRIJE prefix (the card has room for about 17 letters beside FROM on the phone view, the shop's line for 22). Which names do you want?"
+    options:
+      - "keep ALEBRIJE for DOG, PEACOCK, GOAT and LION; the other five are plain creature names: BAT DRAGON, LEAF RABBIT, JACKALOPE, FROG TURTLE, ROOSTER LIZARD"
+      - "drop ALEBRIJE from all nine (DOG, PEACOCK, GOAT, LION, BAT DRAGON, LEAF RABBIT, JACKALOPE, FROG TURTLE, ROOSTER LIZARD)"
+      - "keep ALEBRIJE for all nine and shorten the creature word (ALEBRIJE BAT, ALEBRIJE LEAFY, ALEBRIJE HARE ...)"
+    recommendation: "keep ALEBRIJE for DOG, PEACOCK, GOAT and LION; the other five are plain creature names: BAT DRAGON, LEAF RABBIT, JACKALOPE, FROG TURTLE, ROOSTER LIZARD"
+    status: open
+  - id: d2
+    who: marc
+    q: "The goat close-up (12C) now has its head raised instead of lying curled asleep: the asleep pose still read as a sheep even with horns and a beard. Keep the raised head?"
+    options:
+      - "keep the raised head (a resting goat, head up, horns swept back, fish tail standing behind)"
+      - "go back to the asleep pose and try again"
+    recommendation: "keep the raised head (a resting goat, head up, horns swept back, fish tail standing behind)"
+    status: open
 kind: build
+needs: [{who: marc, kind: try, why: "Look at the nine alebrije cards and small sprites in the dev server and answer the two open decisions (names, the goat pose)", since: 2026-11-28}]
 changelog: "Nine new painted alebrije creatures can turn up as trinkets, each with its own close-up."
 ---
 
@@ -22,3 +45,12 @@ Marc (2026-11-28) picked the final set from the alebrije drafts (issue 198, merg
 
 ## Progress log
 - 2026-11-28 (planner): filed on main from Marc's final picks and started.
+- 2026-11-28 (claude): started in worktree ~/Dev/repos/mcordova47/sim-worktrees/201-alebrijes (branch issue/201-alebrijes). Plan: one generator (`art/options/alebrije/gen-final.mjs`, the helpers of `gen-polished.mjs`) writes the nine 48x48 close-ups straight into `art/src`; keep 18C, 17B, 4B, 5C, redraw 12C, 11B, 1D, 8E and a new antlered 5D; hand-draw the nine small sprites (`gen-small.mjs`); add the items, the ladder entries, the options group states, docs and tests. Not split into two reviews: nine is reviewable in one go.
+- 2026-11-28 (claude): built it. I looked at the reference photos (read-only), after the art was drawn, to check the peacock; nothing from them is in the repo and the art was not changed.
+  - Close-ups (all nine seen at 5x to 9x as sprites, then on the real Examine card at 3x on both views in headless Chrome): 18C dog and 17B peacock and 4B frog-turtle kept from the polished options (they read well: the dog's play bow and pricked ears, the fan with its eyes, the flowered shell); 5C leaf rabbit kept with its two small antler lines taken out (a forehead flower instead) so it is the leaf-eared rabbit; 12C goat redrawn (the sleeping pose was a white loaf = a sheep): now a tan goat with a cream face, two big tapering ridged horns, a beard, a sideways ear and a blue scaled fish tail with a two-lobed fluke standing up behind, head raised (open decision d2); 11B bat-dragon with a calm blush belly (three small lines) and diamond stars about twice the size; 1D rooster-lizard with one clean brick zigzag band, butter dots and a plain cream belly; 8E butterfly-lion a big maned lion walking with two real petal wings (veined with inner petals and flowers) held up together; 5D a new design, the jackalope: a tan rabbit leaping with tall bone-white branching antlers (three tines each, thick, clearly separate from the ears), long ears flying back with pink insides, a brick zigzag band and teal dots, a dark nose (a red nose read as a reindeer).
+  - Small sprites (10x8 at most, foot on row 12, hand-drawn interiors plus an automatic ink outline), at 1x and 8x on the real desk: dog (an orange dog in a bow: reads), peacock (a blue fan with butter eyes and a teal body: reads as a fan), goat (a cream goat with a butter horn, a beard and a blue fish tail: reads, weakly), bat-dragon (blue wings with butter dots, plum body, two horns: reads as a winged creature), lion (petal wings over a butter lion with an orange mane: busy), leaf rabbit (white face, two big blue ears: reads), jackalope (cream rabbit with butter antlers: reads as an antlered animal, the antlers look a little like a crown), frog turtle (from above, green flippers and a teal shell: the clearest), rooster lizard (green body, red comb, brick tail tip: reads).
+  - Items `ALEBRIJE_ITEMS` in `decor-data.ts` (ids `trinket-alebrije-` plus `dog`, `peacock`, `goat`, `bat-dragon`, `lion`, `rabbit-leaf`, `rabbit-antler`, `frog-turtle`, `rooster-lizard`), kept apart from the checkpoint gifts so the gift counts do not move (no gift day); ladder after the cat (dog, frog turtle easy, rooster lizard, goat, leaf rabbit, lion hard, jackalope hard, peacock hard, bat dragon hard). Names: five of the nine do not fit with ALEBRIJE (the phone card has about 105 px for the name beside FROM; the 22-letter limit of the shop's line), so BAT DRAGON, LEAF RABBIT, JACKALOPE, FROG TURTLE and ROOSTER LIZARD are plain (open decision d1). Notes are drafts in the voice of the cat's.
+  - Options page: polished and rough groups both `decided` with picked lines, every draft still in the fold; 8E and 5D (final art) added to the polished group and the picks marked.
+  - Tests: new `src/game/decor-alebrijes-201.test.ts` (items, names and notes, 48x48 and the small box and the foot, pool and ladder and tiers, THINGS entries); `examine-185.test.ts` now expects 19 trinkets and instruments (its card-fit tests cover the new names and notes on both views). Checks run: `npm test` 4430 passed (golden frames unchanged), `npx tsc --noEmit`, `npm run build`, `npm run check:dist`, `npm run sprites` (leaves only the new sprites), `npm run issues:check -- --validate`.
+  - Files: `src/game/decor-data.ts`, `src/game/encounter-ladder.ts`, `src/game/decor-alebrijes-201.test.ts`, `src/game/examine-185.test.ts`, `art/src/trinket-alebrije-*` (18 sprites) and `public/sprites/` (the 18 pngs), `art/options/alebrije/gen-final.mjs` and `gen-small.mjs`, `art/options/options.json`, `docs/decor.md`, `docs/text-review.md`.
+  - Not checked: see `unverified` above.

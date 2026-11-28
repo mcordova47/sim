@@ -1165,7 +1165,7 @@
       "id": "alebrije-drafts",
       "title": "Alebrije drafts (issue 198)",
       "kind": "alebrije-drafts",
-      "state": "open",
+      "state": "decided",
       "blurb": "Rough 48x48 close-ups of eleven new alebrijes, two poses each, for choosing which to polish. Flat colour blocks, a silhouette and one painted pattern; nothing is polished and nothing ships (no items, no gifts, no pool changes). Numbers 1 to 16 are the ideas from the idea list; 17 is a peacock and 18 a plain dog. Pick a creature and a pose with the number and letter, for example '3B' is the sitting dog with the snake tail. The sprites are generated once into art/options/alebrije/ by gen-drafts.mjs; the page reads the plain sprite files. Round 2 (2026-11-28): Marc likes 4B, 11B and 17B (marked FAVOURITE, kept as they are) and asked for more poses of 1, 5, 8, 12 and 18 (letters C, D, E), after looking at new reference photos for ideas on poses and proportions.",
       "candidates": [
         {
@@ -1504,14 +1504,15 @@
           "name": "TROTTING DOG",
           "note": "IT IS GOING SOMEWHERE. YOU ARE ALSO GOING."
         }
-      ]
+      ],
+      "picked": "Marc picked nine: 18C, 17B, 12C, 11B, 8E, 5C, 5D (redrawn as a clear antlered jackalope), 4B and 1D; they are built as items in issue 201 and the polished group shows them. Every draft stays here."
     },
     {
       "id": "alebrije-polished",
       "title": "Alebrije close-ups (polished)",
       "kind": "alebrije-polished",
-      "state": "open",
-      "blurb": "Marc's 14 picks from the rough drafts, redrawn as polished 48x48 close-ups with the pose kept: two or three tones per colour with the light from the upper left, a clean outline, richer patterns that follow the body, and faces and feet. Each card shows the polished close-up on the mock Examine card at 3x and the rough draft it came from beside it. 5C now has a face, 8A a bigger lion with petal-shaped wings, and 12C and 12B a tan goat face with horns and a beard. Palette only, no text, nothing ships: the next step after Marc picks is the small in-room sprite and the item. The rough drafts group is unchanged above.",
+      "state": "decided",
+      "blurb": "Marc's 14 picks from the rough drafts, redrawn as polished 48x48 close-ups with the pose kept: two or three tones per colour with the light from the upper left, a clean outline, richer patterns that follow the body, and faces and feet. Each card shows the polished close-up on the mock Examine card at 3x and the rough draft it came from beside it. 5C now has a face, 8A a bigger lion with petal-shaped wings, and 12C and 12B a tan goat face with horns and a beard. Palette only, no text, nothing ships: the next step after Marc picks is the small in-room sprite and the item. The rough drafts group is unchanged above. Issue 201 (2026-11-28): the nine picks are drawn again as the final close-ups in art/src (trinket-alebrije-<name>-close, made by gen-final.mjs): 12C is now a tan goat with big horns, a beard and a fish tail with a two-lobed fluke (head raised so it reads as a goat, not a sheep), 11B has a calm belly and larger stars, 1D one clean zigzag, 8E is a bigger lion with petal wings and 5D a different, antlered rabbit. 8E and 5D below show those final versions beside their rough drafts; the other cards are the earlier polished versions.",
       "candidates": [
         {
           "letter": "1C",
@@ -1531,7 +1532,8 @@
           "rough": "alebrije/d01d-rooster-lizard-look-back",
           "label": "Walking with the head turned back: zigzags in red and butter, a striped belly, teal spikes, a red-tipped tail.",
           "name": "LOOK BACK LIZARD",
-          "note": "IT SAW YOU. IT PRETENDED NOT TO."
+          "note": "IT SAW YOU. IT PRETENDED NOT TO.",
+          "picked": true
         },
         {
           "letter": "1E",
@@ -1552,7 +1554,8 @@
           "label": "Favourite, from above: a ringed teal shell with five flowers and a dotted rim, a frog head with pink cheeks, webbed toes.",
           "name": "FLOWER FROG TURTLE",
           "note": "IT CARRIES A GARDEN. THE GARDEN IS NOT CONSULTED.",
-          "favourite": true
+          "favourite": true,
+          "picked": true
         },
         {
           "letter": "5B",
@@ -1572,7 +1575,8 @@
           "rough": "alebrije/d05c-rabbit-leaf-ears",
           "label": "Huge blue-and-teal leaf ears with veins, now with a big-eyed face, whiskers and pink cheeks; vines and flowers on the body.",
           "name": "LEAF EAR RABBIT",
-          "note": "THE EARS ARE THE LOUDEST THING IN THE ROOM."
+          "note": "THE EARS ARE THE LOUDEST THING IN THE ROOM.",
+          "picked": true
         },
         {
           "letter": "8A",
@@ -1593,7 +1597,8 @@
           "label": "Favourite: wings spread wide with veins and stars, butter horns, a banded pink belly. Busy at small sizes.",
           "name": "BAT DRAGON",
           "note": "HANGS UPSIDE DOWN WHEN NOBODY IS LOOKING.",
-          "favourite": true
+          "favourite": true,
+          "picked": true
         },
         {
           "letter": "12B",
@@ -1613,7 +1618,8 @@
           "rough": "alebrije/d12c-goat-fish-tail-asleep",
           "label": "Asleep: swept-back horns, a tan face with a beard, a wavy coat, the scaled fish tail curled round the feet. Depends on detail.",
           "name": "SLEEPING FISH GOAT",
-          "note": "IT SLEEPS IN A DAMP SPOT. IT LIKES IT."
+          "note": "IT SLEEPS IN A DAMP SPOT. IT LIKES IT.",
+          "picked": true
         },
         {
           "letter": "17B",
@@ -1624,7 +1630,8 @@
           "label": "Favourite: nine eye feathers in teal, butter and plum with rays, a teal neck and crest, a blue body with a red flower.",
           "name": "DISPLAY PEACOCK",
           "note": "THE EYES ON THE TAIL ARE WATCHING THE SHELF TOO.",
-          "favourite": true
+          "favourite": true,
+          "picked": true
         },
         {
           "letter": "18C",
@@ -1634,7 +1641,8 @@
           "rough": "alebrije/d18c-dog-play-bow",
           "label": "Play bow: a painted coat with dotted pink, butter and plum patches, striped legs, a collar, a long striped tail.",
           "name": "PLAY BOW DOG",
-          "note": "THE BOW MEANS: PLAY. THE BOW ALSO MEANS: NOW."
+          "note": "THE BOW MEANS: PLAY. THE BOW ALSO MEANS: NOW.",
+          "picked": true
         },
         {
           "letter": "18D",
@@ -1655,8 +1663,31 @@
           "label": "Trotting, head turned back: dotted patches, a collar, striped legs and tail.",
           "name": "TROTTING DOG",
           "note": "IT IS GOING SOMEWHERE. YOU ARE ALSO GOING."
+        },
+        {
+          "letter": "8E",
+          "creature": "Butterfly-lion",
+          "pattern": "petals",
+          "file": "../src/trinket-alebrije-lion-close",
+          "rough": "alebrije/d08e-butterfly-lion-wings-closed",
+          "label": "Final close-up: a big lion walking, face turned to you, two petal wings held up together like a resting butterfly.",
+          "name": "ALEBRIJE LION",
+          "note": "A LION WITH BUTTERFLY WINGS. IT STEPS LIGHTLY OUT OF POLITENESS.",
+          "picked": true
+        },
+        {
+          "letter": "5D",
+          "creature": "Jackalope",
+          "pattern": "zigzag",
+          "file": "../src/trinket-alebrije-rabbit-antler-close",
+          "rough": "alebrije/d05d-rabbit-leap",
+          "label": "Final close-up, an altered design: a tan leaping rabbit with tall branching antlers that read at a glance, long ears flying back and a brick zigzag band.",
+          "name": "JACKALOPE",
+          "note": "A RABBIT WITH ANTLERS, MID-LEAP. YOU SAW NOTHING UNUSUAL.",
+          "picked": true
         }
-      ]
+      ],
+      "picked": "Marc's nine are built as trinkets (issue 201): 18C dog, 17B peacock, 12C goat, 11B bat-dragon, 8E butterfly-lion, 5C leaf-eared rabbit, 5D jackalope (a new antlered design), 4B frog-turtle and 1D rooster-lizard; the others are kept here."
     }
   ]
 }

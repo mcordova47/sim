@@ -264,6 +264,7 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 195 | [Swappable guitars](issues/195-guitar-swap.md) | marc + claude | todo | 193 |
 | 196 | [Playable instruments design](issues/196-playable-instruments.md) | marc + claude | todo | |
 | 197 | [Options page folds](issues/197-options-page-fold.md) | marc + claude | todo | |
+| 198 | [Alebrije drafts](issues/198-alebrije-drafts.md) | marc + claude | todo | 185 |
 <!-- issues:table:end -->
 
 ## Order of work

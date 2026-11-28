@@ -88,3 +88,4 @@ Today gifts are delivery checkpoints (`src/game/delivery-checkpoints.ts`, docs/d
 
 ## Progress log
 - 2026-11-28 (planner): filed on main from Marc's idea and started.
+- 2026-11-28 (Marc): the birthday month is April (so the game calendar's day zero falls in April; gifts are once a month on a real-month calendar).

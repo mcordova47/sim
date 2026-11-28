@@ -89,7 +89,10 @@ decisions:
       - "12 April"
       - "another April date (say which)"
     recommendation: "12 April"
-    status: open
+    status: answered
+    answer: "12 April"
+    by: planner
+    on: 2026-11-28
 ---
 
 ## Goal

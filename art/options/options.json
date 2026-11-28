@@ -1,10 +1,12 @@
 {
-  "title": "Art options: the takeout bag, the outfits, the rugs, the alebrije the record stand and the starting towel",
+  "title": "Art options: the takeout bag, the outfits, the rugs, the alebrije, the record stand and the starting towel",
   "groups": [
     {
       "id": "bag",
       "title": "Takeout bag",
       "kind": "bag",
+      "state": "shipped",
+      "picked": "A2, the paper bag drawn from behind and above, replaced the takeout bag (issue 157).",
       "blurb": "Something that waits on the floor in front of the front door. The bag in issue 154 is a rectangle that reads like a box; these have different silhouettes. Each is 16x16 in the room palette, no text or brand.",
       "current": [
         {
@@ -25,7 +27,8 @@
         {
           "letter": "A2",
           "file": "bag/bag-a-south-wall",
-          "label": "Issue 157: A redrawn for the south wall (behind and above): pinched paper top, twine handle standing up, thin front slice. Chosen."
+          "label": "Issue 157: A redrawn for the south wall (behind and above): pinched paper top, twine handle standing up, thin front slice. Chosen.",
+          "shipped": true
         },
         {
           "letter": "D2",
@@ -53,6 +56,8 @@
       "id": "casual",
       "title": "Casual outfit",
       "kind": "outfit",
+      "state": "shipped",
+      "picked": "The current look plus A hoodie, B cardigan and D denim jacket are in the game (issue 155).",
       "slot": "casual",
       "blurb": "Now: a fern-green sweater and denim jeans. It reads as a sweater and jeans, which is what was asked for, but green on blue is plain and the arms are bare skin from the elbow down so the sweater does not look long-sleeved.",
       "current": [
@@ -65,12 +70,14 @@
         {
           "letter": "A",
           "file": "casual/casual-a-hoodie",
-          "label": "Putty-grey hoodie with the hood at the neck and a pouch pocket; jeans."
+          "label": "Putty-grey hoodie with the hood at the neck and a pouch pocket; jeans.",
+          "shipped": true
         },
         {
           "letter": "B",
           "file": "casual/casual-b-cardigan",
-          "label": "Tan open cardigan over a white tee; jeans."
+          "label": "Tan open cardigan over a white tee; jeans.",
+          "shipped": true
         },
         {
           "letter": "C",
@@ -80,7 +87,8 @@
         {
           "letter": "D",
           "file": "casual/casual-d-denim-jacket",
-          "label": "Denim jacket open over a white tee; dark jeans."
+          "label": "Denim jacket open over a white tee; dark jeans.",
+          "shipped": true
         }
       ]
     },
@@ -88,6 +96,8 @@
       "id": "out",
       "title": "Going-out outfit",
       "kind": "outfit",
+      "state": "decided",
+      "picked": "A jacket and scarf, B button-up, D blazer and E as a peacoat are in the game; the dress comes back later (issue 155).",
       "slot": "out",
       "blurb": "Now: a red-and-brown check shirt over brown trousers (issue 034 / the character brief: 'corduroy pants and a flannel'). That is a lumberjack flannel with corduroy trousers: a lived-in daytime look, not obviously 'out'. The brief gives no other idea of what going out means, so this group has the most options.",
       "current": [
@@ -100,12 +110,14 @@
         {
           "letter": "A",
           "file": "out/out-a-jacket-scarf",
-          "label": "Dusk-blue jacket with a brick-red scarf; dark trousers."
+          "label": "Dusk-blue jacket with a brick-red scarf; dark trousers.",
+          "shipped": true
         },
         {
           "letter": "B",
           "file": "out/out-b-button-up",
-          "label": "Light-blue button-up shirt, sleeves rolled; dark trousers."
+          "label": "Light-blue button-up shirt, sleeves rolled; dark trousers.",
+          "shipped": true
         },
         {
           "letter": "C",
@@ -115,12 +127,14 @@
         {
           "letter": "D",
           "file": "out/out-d-blazer",
-          "label": "Camel blazer over a white tee; dark trousers."
+          "label": "Camel blazer over a white tee; dark trousers.",
+          "shipped": true
         },
         {
           "letter": "E",
           "file": "out/out-e-long-coat",
-          "label": "Knee-length taupe coat, double row of buttons; dark legs below."
+          "label": "Knee-length taupe coat, double row of buttons; dark legs below.",
+          "shipped": true
         },
         {
           "letter": "F",
@@ -133,6 +147,8 @@
       "id": "pajamas",
       "title": "Pajamas",
       "kind": "outfit",
+      "state": "shipped",
+      "picked": "The current set plus A (striped) and C (the robe) are in the game (issue 155).",
       "slot": "pajamas",
       "blurb": "Now: a teal top over plum bottoms, with one slightly lighter shoulder pixel. Reads as a matching set in two colours, but at 1x it is close to the casual outfit's value and could be anything at home.",
       "current": [
@@ -145,7 +161,8 @@
         {
           "letter": "A",
           "file": "pajamas/pajamas-a-striped",
-          "label": "Sky-and-white striped pyjama set."
+          "label": "Sky-and-white striped pyjama set.",
+          "shipped": true
         },
         {
           "letter": "B",
@@ -155,7 +172,8 @@
         {
           "letter": "C",
           "file": "pajamas/pajamas-c-robe",
-          "label": "White terry bathrobe with an orange belt, bare legs, slippers."
+          "label": "White terry bathrobe with an orange belt, bare legs, slippers.",
+          "shipped": true
         }
       ]
     },
@@ -163,6 +181,8 @@
       "id": "rugs",
       "title": "Rug layouts (issue 166)",
       "kind": "rugs",
+      "state": "decided",
+      "picked": "Layouts C (wide living area) and D (under the bed); ten designs are in the game, the rest are kept here (issue 166).",
       "blurb": "Marc picked layouts C (wide living area) and D (under the bed), and wants the main and the bed rugs to be different designs. The designs marked IN THE GAME are built (main: striped, kilim, shag, jute, medallion; bed: green field, braided, diamond, cotton, vintage); the others are candidates and are not in the game. Each design is drawn over the real room in the game's order: floor, walls, rug, then furniture and the player, at 1x and as an 8x crop. The designs are my own stylized pixels.",
       "layouts": [
         {
@@ -396,6 +416,8 @@
       "id": "alebrije",
       "title": "Alebrije (issue 167)",
       "kind": "alebrije",
+      "state": "decided",
+      "picked": "The owl (A) and the cat (B) are in the game; the hybrids can come later (issue 167).",
       "blurb": "Alebrijes are fantastical painted creatures, so any of these could be the one on the desk. Each shows the SMALL in-room sprite (at most 10 wide by 8 tall, foot on row 12, the desk's right corner) and the 48x48 CLOSE-UP the Examine card (issue 173, a later stage) will show. The close-up is candidate-only art; the small one is the simplified version of it. Palette only, no text. Pick a letter and the chosen small sprite replaces the owl (same file name and id trinket-alebrije, with the name and note below).",
       "candidates": [
         {
@@ -413,7 +435,8 @@
           "close": "alebrije/alebrije-b-cat-close",
           "label": "A plain cat: a sitting tangerine cat, a green-masked face with yellow eyes, a pink flower on its chest, white dots and a ringed tail.",
           "name": "ALEBRIJE CAT",
-          "note": "IT SITS LIKE IT OWNS THE FLOWER. IT DOES."
+          "note": "IT SITS LIKE IT OWNS THE FLOWER. IT DOES.",
+          "shipped": true
         },
         {
           "letter": "C",
@@ -445,6 +468,8 @@
       "id": "record-stand",
       "title": "Record stand (issue 172)",
       "kind": "furniture",
+      "state": "shipped",
+      "picked": "A, B, C, D, E and E2 are in the game as items; the gramophone drawings did not read and are kept here (issue 172).",
       "piece": "record-stand",
       "crop": {
         "x": 96,
@@ -461,32 +486,38 @@
         {
           "letter": "A",
           "file": "record-stand/stand-a-crate",
-          "label": "A wooden crate on legs, the front facing north (the top of the sprite): record spines in the thin north strip, the open turntable deck on the tan top, the plain back toward the wall."
+          "label": "A wooden crate on legs, the front facing north (the top of the sprite): record spines in the thin north strip, the open turntable deck on the tan top, the plain back toward the wall.",
+          "shipped": true
         },
         {
           "letter": "B",
           "file": "record-stand/stand-b-wire-rack",
-          "label": "A wire rack, front facing north: steel wires with records between them in the north strip, the turntable on the steel top, the plain back toward the wall. Reads more as a small metal unit than a wire rack."
+          "label": "A wire rack, front facing north: steel wires with records between them in the north strip, the turntable on the steel top, the plain back toward the wall. Reads more as a small metal unit than a wire rack.",
+          "shipped": true
         },
         {
           "letter": "C",
           "file": "record-stand/stand-c-low-cabinet",
-          "label": "A low wooden cabinet, front facing north: the two knobbed doors in the thin north strip, the turntable on the oak top, the plain back toward the wall."
+          "label": "A low wooden cabinet, front facing north: the two knobbed doors in the thin north strip, the turntable on the oak top, the plain back toward the wall.",
+          "shipped": true
         },
         {
           "letter": "D",
           "file": "record-stand/stand-d-lid-cabinet",
-          "label": "A turntable cabinet, front facing north: a thin walnut front with a grille and knobs, the pale dust cover lying over the platter and hinged at the back (the wall side)."
+          "label": "A turntable cabinet, front facing north: a thin walnut front with a grille and knobs, the pale dust cover lying over the platter and hinged at the back (the wall side).",
+          "shipped": true
         },
         {
           "letter": "E",
           "file": "record-stand/stand-e-suitcase-pink",
-          "label": "A pink suitcase record player: latches on the north strip, the cream deck with platter and tonearm facing the player, the lid hinged at the wall side and open toward the wall (its grille faces north)."
+          "label": "A pink suitcase record player: latches on the north strip, the cream deck with platter and tonearm facing the player, the lid hinged at the wall side and open toward the wall (its grille faces north).",
+          "shipped": true
         },
         {
           "letter": "E2",
           "file": "record-stand/stand-e2-suitcase-cream-teal",
-          "label": "The same suitcase in cream with a teal deck, the same way round."
+          "label": "The same suitcase in cream with a teal deck, the same way round.",
+          "shipped": true
         },
         {
           "letter": "F",
@@ -529,12 +560,15 @@
       "id": "towel",
       "title": "Starting towel (issue 184)",
       "kind": "towel",
+      "state": "shipped",
+      "picked": "A, the wrap, is the starting towel (issue 184).",
       "blurb": "What the player wears after a shower until the bathrobe arrives. Look A is what the game ships for now; tell the planner a letter and that look replaces it (same item, same file names). Each look is the 12 walking frames, the 5 poses, and the player in the real bath at 1x and 8x beside the bathrobe. Gender-neutral, palette only, no text. Sprites are generated into art/options/towel/ by scripts/outfit-options.mjs.",
       "candidates": [
         {
           "letter": "A",
           "prefix": "towel-a",
-          "label": "A wrap: a big sky-blue bath towel wrapped from the chest to above the knees, bare shoulders, arms and lower legs."
+          "label": "A wrap: a big sky-blue bath towel wrapped from the chest to above the knees, bare shoulders, arms and lower legs.",
+          "shipped": true
         },
         {
           "letter": "B",

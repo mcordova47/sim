@@ -42,7 +42,10 @@ decisions:
       - "48 game days (about 8 hours of play)"
       - "60 game days (about 10 hours of play)"
     recommendation: "48 game days (about 8 hours of play)"
-    status: open
+    status: answered
+    answer: "365 game days (a year of the sun: solstices and equinoxes about 91 days apart)"
+    by: marc
+    on: 2026-11-28
   - id: d4
     who: marc
     q: "How many gifts does an occasion bring?"

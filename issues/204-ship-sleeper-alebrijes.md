@@ -18,7 +18,10 @@ decisions:
       - "keep DRAGON CAT, COIL DRAGON, SPIRAL SNAKE, XOLO WOLF with the drafted notes"
       - "rename or rewrite some (say which)"
     recommendation: "keep DRAGON CAT, COIL DRAGON, SPIRAL SNAKE, XOLO WOLF with the drafted notes"
-    status: open
+    status: answered
+    answer: "keep DRAGON CAT, COIL DRAGON, SPIRAL SNAKE, XOLO WOLF with the drafted notes"
+    by: planner
+    on: 2026-11-28
 kind: build
 changelog: "Four more painted alebrijes (a dragon cat, a coil dragon, a snake and a howling wolf) can turn up as trinkets."
 ---

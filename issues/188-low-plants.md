@@ -8,6 +8,7 @@ depends_on: ["182"]
 summary: "Four low plants (moss, succulent, cactus, bonsai) for the bowl pot."
 kind: build
 changelog: "Four small plants (moss, a succulent, a cactus and a bonsai) can sit in the bookshelf's bowl."
+needs: [{who: marc, kind: try, why: "Look at the four low plants in the bookshelf bowl: cd ~/Dev/repos/mcordova47/sim-worktrees/188-low-plants && npm run dev, open /?own=plant-moss,plant-succulent,plant-cactus,plant-bonsai,plant-pampas,plant-pothos, stand at col 9 row 4 facing the cube bookshelf, Tab twice to Change plants, E, down to BOWL, left/right", since: 2026-11-28}]
 ---
 
 ## Goal

@@ -39,7 +39,10 @@ decisions:
       - "keep the true colour; the lighter ring and the glint say 'filled'"
       - "let an outfit's `main` be a lighter colour than its torso where the torso is too dark"
     recommendation: "keep the true colour; the lighter ring and the glint say 'filled'"
-    status: open
+    status: answered
+    answer: "keep the true colour; the lighter ring and the glint say 'filled'"
+    by: marc
+    on: 2026-11-28
 needs: [{who: marc, kind: try, why: "Look at the slot visual mockups (~/Dev/repos/mcordova47/sim-worktrees/199-slot-visuals/docs/outfit-slot-visuals-mockups/: start with a-orb-page-desktop.png, a-orb-states.png and all-ideas-1x.png); answer d1 to d3 (the agent recommends A, the round socket); then say 'looks great' to merge or what to change", since: 2026-11-28}]
 ---
 

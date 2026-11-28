@@ -2,7 +2,7 @@
 id: "197"
 title: "The options page: fold away what has been decided"
 short: "Options page folds"
-status: in-progress
+status: review
 owner: marc + claude
 depends_on: []
 summary: "The art options page is long: collapse the groups that are decided or shipped, and keep the open ones in front."
@@ -35,3 +35,4 @@ Marc (2026-11-27): the options page (`npm run tools -- options`, `scripts/option
   - Changes needed:
     - [ ] `art/options/options.json`, group `record-stand`, `picked`: it says 'A, B, C, D, E and E2 are in the game as items, and a gramophone'. No gramophone is in the game (issue 172 review 5 removed the gramophone item; `FURNITURE_ITEMS` has six stands; the group's own blurb says the gramophone is not shipping). Drop 'and a gramophone'; the rest of the line is right.
     - [ ] (small, optional) The intro paragraph still says 'Candidates to pick from ... Tell the planner the letters you like' when nothing is open; say that only when an open group exists, or reword. Also the 'Gone through' line is the only TOC entry when nothing is open; fine, just noting.
+- 2026-11-27 (claude): round 2. Fixed both review items: the record stand `picked` line no longer mentions a gramophone (the gramophone drawings did not read and are kept here); the intro says the pick-a-letter sentence applies when a group is open. Status back to review.

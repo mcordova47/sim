@@ -53,6 +53,7 @@ decisions:
       - "a fourth row on the wide view"
     recommendation: "leave it: two pages (nothing is lost, and the page already pages)"
     status: open
+needs: [{who: marc, kind: try, why: "Browse the 16 furniture candidates: cd ~/Dev/repos/mcordova47/sim-worktrees/192-furniture-pieces && npm run tools -- options (open groups); pick per piece (the agent recommends nightstand A, B, D; desk all four; sofa A, B, D; bookshelf A, B, D) or say 'go with your recommendations'; also whether THINGS stays at two pages", since: 2026-11-27}]
 ---
 
 ## Goal

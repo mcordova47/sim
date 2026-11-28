@@ -2,7 +2,7 @@
 id: "208"
 title: "Fewer gifts, tied to occasions in a game year"
 short: "Gifts by occasion"
-status: in-progress
+status: review
 owner: marc + claude
 depends_on: []
 summary: "Replace the fast run of gifts (one every few days) with a few occasions per game year, starting with a birthday on day zero."
@@ -91,9 +91,10 @@ Today gifts are delivery checkpoints (`src/game/delivery-checkpoints.ts`, docs/d
   - Decisions: d1 to d6 present in front matter, each with options and a recommendation matching the note; needs entry is kind decide. Pass.
   - Naming and quiet collecting: no brands, living artists, recent bands or real holidays in the note (grepped); no calendar, counter or nag; nothing missable. Pass.
   - Fails or gaps, please fix in the note:
-    - [ ] Section 8/9 undercount the fallout of retiring `CHECKPOINTS`. The note names two tests (checkpoints-stage-a, deliveries). 14 test files import CHECKPOINTS (also decor-worn, decor-trinkets, decor-rug, decor-plants-147, decor-coffee-168, decor-alebrijes-201/204, decor-low-plants-188, decor-record-stand-172, decor-furniture-192, encounter-draw, encounter-ladder), and src/game/sync/gen.ts uses the ids. decor-worn.test.ts:40-42 and encounter-ladder.test.ts:27 read the day order; encounter-draw.test.ts:69 asserts at least 34 checkpoints. Stage B is bigger than "M" says, or the old list should stay as data (for the order) while only firing is retired. Say which.
-    - [ ] Section 8: the occasion line is carried on the pending entry as `note`, but a delivery then becomes `waitingIds: string[]` (ids only) and `onArrive(ids, meal)` and `open()` return ids only, so the line is lost before `collectDeliveries` (game.ts:496-505) can say it. The note must say how it survives arrival (waiting stays a string list for saves; needs a parallel field) and that parseDeliveries drops unknown fields today.
-    - [ ] d1 "four": say where First Warm Day's 7 items go (the list is not mentioned). d6 "no": say what the caught-up rule does when the old days keep running (possible double gifts).
-    - [ ] Section 7 says a far-along save gets a box "at their current or next occasion"; by the rule it gets the latest reached one at the first check after the update (a gift right away). Say so.
+    - [x] Section 8/9 undercount the fallout of retiring `CHECKPOINTS`. The note names two tests (checkpoints-stage-a, deliveries). 14 test files import CHECKPOINTS (also decor-worn, decor-trinkets, decor-rug, decor-plants-147, decor-coffee-168, decor-alebrijes-201/204, decor-low-plants-188, decor-record-stand-172, decor-furniture-192, encounter-draw, encounter-ladder), and src/game/sync/gen.ts uses the ids. decor-worn.test.ts:40-42 and encounter-ladder.test.ts:27 read the day order; encounter-draw.test.ts:69 asserts at least 34 checkpoints. Stage B is bigger than "M" says, or the old list should stay as data (for the order) while only firing is retired. Say which.
+    - [x] Section 8: the occasion line is carried on the pending entry as `note`, but a delivery then becomes `waitingIds: string[]` (ids only) and `onArrive(ids, meal)` and `open()` return ids only, so the line is lost before `collectDeliveries` (game.ts:496-505) can say it. The note must say how it survives arrival (waiting stays a string list for saves; needs a parallel field) and that parseDeliveries drops unknown fields today.
+    - [x] d1 "four": say where First Warm Day's 7 items go (the list is not mentioned). d6 "no": say what the caught-up rule does when the old days keep running (possible double gifts).
+    - [x] Section 7 says a far-along save gets a box "at their current or next occasion"; by the rule it gets the latest reached one at the first check after the update (a gift right away). Say so.
   - Out of scope, for the planner: this branch edits PLAN.md (row 208 todo to in-progress). Only the planner edits it.
   - Not verifiable by anyone yet: how the pacing feels when played (added to unverified:).
+- 2026-11-28 (claude): round 2. Fixed all four review items in the note: fallout sized (day checkpoints stay as ordering data, only firing retired; 14 test files and sync/gen.ts named; stage B now L), the occasion id carried on pending and waiting entries and returned by open(), d1 "four" and d6 "no" alternatives spelled out, section 7 says a far-along save gets one box right away, and the 3-and-2 figure corrected. Reverted the PLAN.md row change that `npm run issues` had regenerated on this branch (only the planner edits it). Status back to review.

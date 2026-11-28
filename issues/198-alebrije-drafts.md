@@ -8,7 +8,7 @@ depends_on: ["185"]
 summary: "Rough 48x48 drafts of eleven new alebrijes in two poses each, on the options page, for Marc to pick from."
 kind: design
 changelog: none
-needs: []
+needs: [{who: marc, kind: try, why: "Browse the 14 polished alebrije close-ups: cd ~/Dev/repos/mcordova47/sim-worktrees/198-alebrije-drafts && npm run tools -- options (group Alebrije close-ups (polished)); pick the final set (for example '4B, 5C, 17B') and say what to adjust; 'looks great' merges the page", since: 2026-11-28}]
 ---
 
 ## Goal

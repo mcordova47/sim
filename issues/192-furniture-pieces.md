@@ -61,7 +61,10 @@ decisions:
       - "leave it: two pages"
       - "a fourth row on the wide view"
     recommendation: "leave it: two pages (nothing is lost, and the page already pages)"
-    status: open
+    status: answered
+    answer: "as recommended: leave the THINGS page at two pages"
+    by: planner
+    on: 2026-11-28
   - id: d6
     who: marc
     q: "Furniture (192, d6): the sofa colours: Marc likes the sofa shapes but not all the colours (teal is not liked for a whole sofa, the mustard daybed colour and the cream sofa's throw colour are not liked). What next?"

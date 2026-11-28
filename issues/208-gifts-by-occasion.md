@@ -74,7 +74,10 @@ decisions:
       - "yes, retire them for everyone"
       - "no, keep the old days running for saves that already started"
     recommendation: "yes, retire them for everyone"
-    status: open
+    status: answered
+    answer: "yes, retire them for everyone"
+    by: marc
+    on: 2026-11-28
   - id: d7
     who: marc
     q: "The seven months without a sky day or the birthday (May, July, August, October, November, January, February) each bring a plain box on the 20th. Name them, or keep them plain?"

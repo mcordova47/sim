@@ -63,7 +63,7 @@ Times are seconds; "bus level" is a Web Audio gain (1 is unchanged); everything 
 | Key | Value | Meaning and unit |
 |---|---|---|
 | `startFrame` | 32 | The entrance frame (60 a second) on which the loop starts; must equal the frame of the `encounter-hit` cue in `ENCOUNTERS.entrance.sounds` (a test checks). With an E skip the loop starts when the card opens instead. |
-| `gain` | 0.35 | Level of the `encounter` bus while the loop plays (absolute, not times `SOUND.musicLevel`; with `musicLevel` 0.7 it is half the record). The track's own channel volumes are on top of it. |
+| `gain` | 0.9 | Level of the `encounter` bus while the loop plays (absolute, not times `SOUND.musicLevel`; raised from 0.35 in issue 207 so the loop measures level with the records in RMS). The track's own channel volumes are on top of it. |
 | `maxLoops` | 4 | Number of full passes before the loop fades itself out (a count; one pass is about 7.1 s, so about 28.4 s). |
 | `loopFadeOut` | 4 | Seconds the loop fades to silence after the last pass. |
 | `duckTo` | 0 | The record's level during an encounter as a fraction of `SOUND.musicLevel` (0 is silence, 1 no change). The record keeps playing. |

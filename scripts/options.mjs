@@ -162,11 +162,17 @@ function alebrijeSection(g) {
 function furnitureCard(g, c, now) {
   const img = load(c.src ?? `art/options/${c.file}.sprite`);
   if (!img) return "";
-  const room = composeMainRoom({ swap: { [g.piece]: img } });
+  // Issue 192: the props that sit on the piece are drawn (the phone, the pots), the player stands at the task spot (`playerAt`), and a piece
+  // whose pose draws over it (the desk, the sofa) gets a second crop with that pose playing.
+  const opts = { swap: { [g.piece]: img }, props: true, playerAt: g.playerAt };
+  const room = composeMainRoom(opts);
   const crop = cropScale(room, g.crop.x, g.crop.y, g.crop.w, g.crop.h, 8);
+  const poseCrops = (g.poses ?? (g.pose ? [g.pose] : [])).map((pose) => ({ pose, crop: cropScale(composeMainRoom({ ...opts, pose }), g.crop.x, g.crop.y, g.crop.w, g.crop.h, 8) }));
+  const seen = g.seen ?? "the piece and its neighbours";
   return `<figure class="card furn${c.now ? " cur" : ""}"><figcaption><b>${esc(c.letter)}</b>${badge(c)} ${esc(c.label)}</figcaption>
-<div class="shots"><div><img class="big" src="${png(img)}" width="128" height="128"><small>8x</small></div><div><img class="small" src="${png(img)}" width="16" height="16"><small>1x</small></div></div>
-<div class="scroll"><img src="${png(crop)}" width="${crop.width}" height="${crop.height}"></div><small>in the room, 8x (the sofa, the lamp table and the south wall around it)</small>
+<div class="shots"><div><img class="big" src="${png(img)}" width="${img.width * 8 > 640 ? img.width * 4 : img.width * 8}"><small>${img.width * 8 > 640 ? "4x" : "8x"}</small></div><div><img class="small" src="${png(img)}" width="${img.width}" height="${img.height}"><small>1x</small></div></div>
+<div class="scroll"><img src="${png(crop)}" width="${crop.width}" height="${crop.height}"></div><small>in the room, 8x (${esc(seen)}${g.playerAt ? ", the player at the task spot" : ""})</small>
+${poseCrops.map((p) => `<div class="scroll"><img src="${png(p.crop)}" width="${p.crop.width}" height="${p.crop.height}"></div><small>8x with the ${esc(p.pose)} pose playing over it</small>`).join("")}
 <div class="scroll"><img src="${png(room)}" width="${room.width}" height="${room.height}"></div><small>the whole room at 1x</small></figure>`;
 }
 function furnitureSection(g) {

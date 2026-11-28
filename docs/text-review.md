@@ -512,3 +512,13 @@ The first furniture slot. The strings are the stand's own entry (the stand you s
 ## Bath towel (issue 184)
 The starting outfit in the ROBE slot. Only the item's own words are new. Wired in `src/game/decor-data.ts`. Marc to mark: keep / soften / rewrite.
 - BATH TOWEL (FROM: ALREADY HERE): BIG, SOFT AND ONLY A LITTLE DAMP. - 
+
+## Furniture pieces (issue 192)
+The four old pieces as things you start with, and the swap wording. No replacement piece has a name or note yet (Marc picks the designs first). The TEST pieces are never owned in play. Wired in `src/game/decor-data.ts` and `src/game/tasks.ts`. Marc to mark: keep / soften / rewrite.
+- NIGHTSTAND: IT HOLDS THE PHONE AND THE DAY'S LAST THOUGHT. - 
+- STANDING DESK: YOU STAND AT IT ABOUT AS OFTEN AS YOU SAID YOU WOULD. - 
+- SOFA: IT HAS SEEN YOU AT YOUR BEST. AND AT THE OTHER TIMES. - 
+- CUBE BOOKSHELF: A DIVIDER THAT ALSO HOLDS THINGS. IT TAKES BOTH JOBS SERIOUSLY. - 
+- Source on all four: FROM: ALREADY HERE (the usual starting-thing line) - 
+- Slot names and where (swap list): NIGHTSTAND, BY THE BED; DESK, AT THE FAR WALL; SOFA, AGAINST THE FRONT WALL; BOOKSHELF, IN THE MIDDLE OF THE ROOM - 
+- Prompts at the pieces: Change nightstand / Change desk / Change sofa / Change bookshelf - 

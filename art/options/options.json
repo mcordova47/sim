@@ -557,6 +557,185 @@
       ]
     },
     {
+      "id": "nightstand",
+      "title": "Nightstand (issue 192)",
+      "kind": "furniture",
+      "state": "open",
+      "piece": "nightstand",
+      "crop": {
+        "x": 192,
+        "y": 0,
+        "w": 112,
+        "h": 48
+      },
+      "playerAt": {
+        "c": 13,
+        "r": 1,
+        "sprite": "player-idle-right"
+      },
+      "seen": "the painting above, the phone on its charger, the bed below",
+      "blurb": "Replacement nightstands: 48x16 at col 14 to 16, row 1, against the north wall above the bed, drawn like the one now (a top surface along rows 1 to 5 with the middle bare for the phone prop at x 18, a lip on row 6, the front below). The piece keeps its name and sprite name in the game, so the phone, the painting above and Charge your phone find it as before; the nightstand you have now goes to the inventory when you pick another. None of these is in the game: say the letter and the one you pick becomes the item that arrives as a delivery.",
+      "current": {
+        "src": "art/src/nightstand.sprite",
+        "label": "The nightstand now: a dark oak chest with two drawers."
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "file": "nightstand/nightstand-a-crates",
+          "label": "Two apple crates under a pine plank: books standing in the left one, a basket with a blush cloth in the right one."
+        },
+        {
+          "letter": "B",
+          "file": "nightstand/nightstand-b-midcentury",
+          "label": "A painted mid-century cabinet: teal drawers with butter knobs, an oak top, slim tapered legs."
+        },
+        {
+          "letter": "C",
+          "file": "nightstand/nightstand-c-cane",
+          "label": "A cabinet with woven cane doors (a cream and tan weave), an oak frame, brick knobs and a plinth."
+        },
+        {
+          "letter": "D",
+          "file": "nightstand/nightstand-d-trunk",
+          "label": "A steamer trunk: dusk-blue body, tan straps with brass studs, a brass latch plate and little feet."
+        }
+      ]
+    },
+    {
+      "id": "desk",
+      "title": "Desk (issue 192)",
+      "kind": "furniture",
+      "state": "open",
+      "piece": "desk",
+      "pose": "type-desk",
+      "crop": {
+        "x": 80,
+        "y": 0,
+        "w": 112,
+        "h": 64
+      },
+      "seen": "the painting above, the bookshelf beside it, the chair below",
+      "blurb": "Replacement desks: 64x32 at cols 6 to 9, rows 1 to 2, against the north wall, drawn like the desk now (the top along rows 1 to 16, a front apron on rows 17 to 21, legs below). Each keeps the laptop and its screen pixel for pixel where they are now and leaves both corners of the top bare (the right one is the trinket spot, the left one is for clutter), and keeps the knee space under it open for the chair. The desk keeps its name and sprite name in the game, so Work, the painting above and Examine find it as before. The typing pose used to carry a copy of the old desk's front edge; for this issue that copy is gone from it (rows 0 to 5 are empty now), so whichever desk is in the room shows its own front while you type: the second crop of each card shows the pose playing. None of these is in the game: say the letter and the one you pick becomes the item that arrives as a delivery.",
+      "current": {
+        "src": "art/src/desk.sprite",
+        "label": "The desk now: a wide oak top with the laptop, two steel legs."
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "file": "desk/desk-a-white-steel",
+          "label": "A white laminate desk on steel adjustable legs, each with a telescoping joint, a thin grey apron."
+        },
+        {
+          "letter": "B",
+          "file": "desk/desk-b-walnut",
+          "label": "A dark walnut desk with a long-grain top and a deep apron, on thin dusk-blue rod legs."
+        },
+        {
+          "letter": "C",
+          "file": "desk/desk-c-teal-drawer",
+          "label": "A teal painted desk with one drawer in the apron (a butter pull) and tapered tan legs."
+        },
+        {
+          "letter": "D",
+          "file": "desk/desk-d-trestle",
+          "label": "A pale pine plank top (two seams) on two wooden trestle ends, each two posts with a crossbar."
+        }
+      ]
+    },
+    {
+      "id": "sofa",
+      "title": "Sofa (issue 192)",
+      "kind": "furniture",
+      "state": "open",
+      "piece": "sofa-td",
+      "poses": [
+        "sit-sofa",
+        "read-sofa"
+      ],
+      "crop": {
+        "x": 16,
+        "y": 72,
+        "w": 144,
+        "h": 56
+      },
+      "seen": "the guitar stand and the lamp table at its ends and the front wall below",
+      "blurb": "Replacement sofas: 96x32 at cols 2 to 7, rows 5 to 6, against the south wall, so they are drawn like the sofa now, from behind and above: the front faces north (the top of the sprite, where the cushions are), the backrest panel and the back rail are on the near edge, the arms at both ends and the feet below. Each keeps the two seat cushions where the poses draw the player (sitting at x 61, reading at x 45 with the book to its left, so the seat from x 45 to 77 is plain cushion with no seam through it, no arm and no button) and keeps its name and sprite name in the game, so the poses and the nap, doomscroll and Work tasks find it as before. The second and third crops of each card show the sitting and reading poses playing. None of these is in the game: say the letter and the one you pick becomes the item that arrives as a delivery.",
+      "current": {
+        "src": "art/src/sofa-td.sprite",
+        "label": "The sofa now: a brick-red patterned sofa with oak arms and an oak back rail."
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "file": "sofa/sofa-a-teal",
+          "label": "A teal velvet sofa with a channelled back, slim oak arms and four tapered tan legs."
+        },
+        {
+          "letter": "B",
+          "file": "sofa/sofa-b-chesterfield",
+          "label": "A Chesterfield in dusk-blue leather: rolled arms, a buttoned back and cream bun feet."
+        },
+        {
+          "letter": "C",
+          "file": "sofa/sofa-c-linen-throw",
+          "label": "A cream linen sofa with oak arms, short oak legs and a chunky striped knit throw over the right arm."
+        },
+        {
+          "letter": "D",
+          "file": "sofa/sofa-d-corduroy",
+          "label": "A mustard corduroy daybed: one long ribbed cushion with no seam, a low oak frame and a deep oak rail."
+        }
+      ]
+    },
+    {
+      "id": "bookshelf",
+      "title": "Cube bookshelf (issue 192)",
+      "kind": "furniture",
+      "state": "open",
+      "piece": "bookshelf",
+      "crop": {
+        "x": 128,
+        "y": 8,
+        "w": 64,
+        "h": 80
+      },
+      "playerAt": {
+        "c": 11,
+        "r": 2,
+        "sprite": "player-idle-left"
+      },
+      "seen": "the desk to its west and the floor to its east",
+      "blurb": "Replacement bookshelves: 16x64 at col 10, rows 1 to 4, standing out from the north wall as a divider, so they keep the near top-down drawing the shelf has now: the bare top, and the shelf's south end as a front slice with two cubby openings. They keep the bare spots for the three pot props (issue 182: the vase on rows 0 to 15, the bowl on 16 to 31 and the plant on 36 to 51, drawn over the top, with the pot sprites unchanged) and the stack of books on its tray and the dividing band below it are kept as they are now, and nothing else is baked on the top; the cubby close-up of issue 187 is a separate picture. The shelf keeps its name and sprite name in the game, so the watering, the sorting and the outfit tasks find it as before. None of these is in the game: say the letter and the one you pick becomes the item that arrives as a delivery.",
+      "current": {
+        "src": "art/src/bookshelf.sprite",
+        "label": "The bookshelf now: a light oak top and an oak south end."
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "file": "bookshelf/shelf-a-white",
+          "label": "A white painted unit with a pale top and mist-blue cubby openings in the end view."
+        },
+        {
+          "letter": "B",
+          "file": "bookshelf/shelf-b-walnut",
+          "label": "A dark walnut unit with near-black cubby openings in the end view."
+        },
+        {
+          "letter": "C",
+          "file": "bookshelf/shelf-c-frame",
+          "label": "A black-framed unit with a light wood top between slate side rails and tan wood cubby openings."
+        },
+        {
+          "letter": "D",
+          "file": "bookshelf/shelf-d-dusk",
+          "label": "A dusk-blue painted unit with cream cubby openings; the white pots and the green plant stand out on it."
+        }
+      ]
+    },
+    {
       "id": "towel",
       "title": "Starting towel (issue 184)",
       "kind": "towel",

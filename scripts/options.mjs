@@ -187,9 +187,9 @@ function reduceToCell(img) {
 function draftsSection(g) {
   const owl = load("art/src/trinket-alebrije.sprite"), cat = load("art/src/trinket-alebrije-cat.sprite");
   const items = g.candidates.map((c) => ({ c, img: load(`art/options/${c.file}.sprite`) })).filter((i) => i.img);
-  const sheet = `<div class="sheet">${items.map(({ c, img }) => `<div class="sh${c.favourite ? " fav" : ""}"><img src="${png(img)}" width="96" height="96"><b>${esc(c.letter)}</b></div>`).join("")}</div>`;
+  const sheet = `<div class="sheet">${items.map(({ c, img }) => `<div class="sh${c.favourite || c.picked ? " fav" : ""}"><img src="${png(img)}" width="96" height="96"><b>${esc(c.letter)}</b></div>`).join("")}</div>`;
   const silhouettes = `<div class="sil">${items.map(({ c, img }) => { const r = reduceToCell(img); const strip3 = strip([owl, cat, r], 2); return `<div class="si"><img src="${png(strip3)}" width="${strip3.width * 4}"><small><b>${esc(c.letter)}</b> owl, cat, this</small></div>`; }).join("")}</div>`;
-  const cards = items.map(({ c, img }) => `<figure class="card draft"><figcaption><b>${esc(c.letter)}</b>${c.favourite ? ' <span class="tag chosen">FAVOURITE</span>' : ""} ${esc(c.creature)}, ${esc(c.pattern)}: ${esc(c.label)}</figcaption>
+  const cards = items.map(({ c, img }) => `<figure class="card draft"><figcaption><b>${esc(c.letter)}</b>${c.favourite ? ' <span class="tag chosen">FAVOURITE</span>' : c.picked ? ' <span class="tag chosen">CHOSEN</span>' : ""} ${esc(c.creature)}, ${esc(c.pattern)}: ${esc(c.label)}</figcaption>
 <div class="exam"><div class="exam-img"><img src="${png(img)}" width="144" height="144"></div><div class="exam-txt"><b>${esc(c.name)}</b><span>FROM: A PACKAGE</span><p>${esc(c.note)}</p></div></div></figure>`).join("");
   return `<section id="${g.id}"><h2>${esc(g.title)}</h2><p>${esc(g.blurb)}</p><h3>All ${items.length} side by side (2x)</h3>${sheet}<h3>Does the silhouette survive? Each reduced to the in-room size, beside the owl and the cat (4x)</h3>${silhouettes}<h3>On the Examine card (3x)</h3><div class="row">${cards}</div></section>`;
 }

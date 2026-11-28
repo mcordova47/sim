@@ -2,12 +2,13 @@
 id: "206"
 title: "Eating: show a plate only when it makes sense, and only offer eating with food on the table"
 short: "Eating and the table"
-status: review
+status: done
 owner: marc + claude
 depends_on: []
 summary: "Eating is only offered when there is food on the table, and the plate prop no longer looks odd over existing food."
 kind: fix
 unverified:
+  - "Reviewer: not played in a real browser either (no way to drive the dev server here); checked with composed sprite frames and game-level tests instead."
   - "I did not play it in a browser; I checked the table with sprite frames composed from the art files and the rules with tests."
 changelog: "Eating is only offered when there is food on the table, and the plate no longer clashes with food already there."
 ---
@@ -28,3 +29,11 @@ Marc's bug notes: (a) "When eating, there is a green bar on the table, maybe a p
 - 2026-11-28 (claude): **Fix, rule.** Eat dinner (`eat-dinner`) now requires `plate` at least 1 (reason NO FOOD ON THE TABLE). Food sources the game has: reheat and cook set `plate` 1; takeout (opening the box) sets `takeout` and `plate` 1 and has its own task, Eat takeout, which already required a meal; nothing else puts food on the table (no snack, leftover item or drink path; the mug and coffee are separate tasks and left alone). A refused task is not in the choice cycle, so with no food the table offers its other tasks. No dead end: Reheat leftovers and Cook dinner are always the way to get food out. Golden frame unchanged.
 - 2026-11-28 (claude): files: `src/game/tasks.ts`, tests in `blinds-and-plate.test.ts`, `apartment-rules.test.ts`, `takeout.test.ts`, new `scripts/eat-pose.test.mjs`, the eat-table art and PNGs. Checks: `npx vitest run` 188 files pass; `npm run build` passes.
 - Left over (not changed): with more than 8 dirty dishes, Eat dinner is refused (NO CLEAN PLATES) even with food already out. Pre-existing; washing up fixes it. Recommended default: leave it. `docs/tasks.md` and `docs/state.md` still say eating with no plate is allowed (docs are outside this issue's files; the planner can update them).
+- 2026-11-28 (reviewer): **Review.** Verdict: approve. Own checks (scratch scripts outside the repo):
+  - Criterion 1, name the green bar and show before/after: pass. The explanation matches the old art (rows 4 to 6 of the pose had the `f`/`6` bowl). I composed table and table-plate under 5 outfits' poses (default, casual hoodie, out blazer, pajamas robe, towel): no green anywhere; plate sits on the tabletop above the pose; bare table shows plain edge.
+  - Criterion 2, eat only with food on the table: pass. Fresh game: the table cycle offers only coffee and reheat; with `plate` 1 it also offers eat-dinner; `plate` 1 with dishes 9 still gives NO CLEAN PLATES (pre-existing, as the author said); `takeout` 1 refuses Eat dinner (TAKEOUT IS WAITING) and Eat takeout works even with `plate` 0; takeout flow leaves plate 0 and takeout 0. Only reheat, cook, eat-dinner and eat-takeout touch `plate`; the saved/fresh state of `plate` 0 just refuses (no crash). No dead end (reheat is always available at the table).
+  - Criterion 3, prop: pass. Every eat-table sprite (14 in art/src, 3 in art/options/towel) has rows 1 to 7 identical to the table's rows 17 to 23 at x 24..39 for both `table` and `table-plate`, and row 0 matches where drawn, no `6`/`f` colours in rows 0 to 7. The author's new test only covers 5 of the 17 files; mine covers all. `npm run sprites` regenerates identical PNGs (clean tree). Drink coffee and reheat use the same pose, so they get the same plain edge.
+  - Standard checks: `npm run build` passes; `npx vitest run` 188 files, 4471 passed, 1 skipped.
+  - Scope: only the issue's files plus art/PNGs, tests and tasks.ts; no PLAN.md, other issues or reference-photos touched.
+  - Not verified: browser play (see `unverified`).
+  - Follow-up for the planner, not a failure: `docs/tasks.md` line 9 and `docs/state.md` line 44 still say Eat dinner is allowed with no plate; they are now wrong.

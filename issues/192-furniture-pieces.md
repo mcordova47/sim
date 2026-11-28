@@ -50,7 +50,10 @@ decisions:
       - "all four"
       - "none of these: I will look up inspo"
     recommendation: "A, B and D (C's side rails crowd the pots)"
-    status: open
+    status: answered
+    answer: "all four bookshelves (A, B, C, D)"
+    by: marc
+    on: 2026-11-28
   - id: d5
     who: marc
     q: "The starting things are now 18, so the THINGS page has two pages on the wide view (it had one). Leave it, or add a fourth row of cells?"

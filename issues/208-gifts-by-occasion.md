@@ -2,7 +2,7 @@
 id: "208"
 title: "Fewer gifts, tied to occasions in a game year"
 short: "Gifts by occasion"
-status: done
+status: review
 owner: marc + claude
 depends_on: []
 summary: "One gift about a month, on a real-month calendar: the April birthday on day zero and the four sky days; encounters unchanged."
@@ -101,8 +101,8 @@ decisions:
       - "another April date (say which)"
     recommendation: "12 April"
     status: answered
-    answer: "12 April"
-    by: planner
+    answer: "13 April"
+    by: marc
     on: 2026-11-28
 ---
 
@@ -174,3 +174,4 @@ Today gifts are delivery checkpoints (`src/game/delivery-checkpoints.ts`, docs/d
     - [ ] Section 7 says the plain-box line "fits any player", but "YOUR MOM" and "YOUR PARTNER" do assume the player has one (Marc chose generic relations in d7); the text pass (issue 037) may want to soften it.
   - Not verifiable by anyone yet: how the pacing feels when played, and the mockup wording (both in `unverified:`).
   - For the planner: update row 208 in PLAN.md (only the planner edits it).
+- 2026-11-28 (claude): round 7, d8 changed to 13 April on main. Day zero is 13 April; recomputed every day number from it (plain and sky days 37, 69, 98, 129, 162, 190, 221, 252, 282, 313, 341, next birthday 365; gaps 28 to 37 days, then 24), the real-time hours, the old-save and dev examples. The note gives no reason for the date. Copied main's needs and decisions blocks again. Status review.

@@ -21,31 +21,31 @@ This note is self-contained. Related reading: `docs/decor.md` ("What stage 3a bu
 
 ## 2. The proposal in one paragraph
 
-A **game year is 365 game days** laid out like a real year of twelve months (no leap day), and **day zero is the player's birthday, 12 April**. Each month has one gift: April's is the birthday, the four months that hold a sky day (March, June, September, December) give the gift on the equinox or solstice, and the other seven months each give a plain box on the 20th. That is **12 gifts a year, one about every 30 game days, which at 9 to 12 real minutes a game day is one every 4.5 to 6 hours of play** (a gap can be 3.5 to 7.6 hours because the sky days and the birthday fix some dates), and a **year is roughly 55 to 73 hours of play**. Today's 46 gifts arrive in 18 hours. **Random encounters are untouched** and are how most items arrive; the monthly gift is a quiet present on top. Each occasion has a themed list (the seven plain boxes share one) and gives the first item on it that you do not own. All 43 non-achievement gift items are on a list, so none is dropped. **The calendar is design scaffolding only: no month, date or year is ever shown in the game** (section 8).
+A **game year is 365 game days** laid out like a real year of twelve months (no leap day), and **day zero is the player's birthday, 13 April**. Each month has one gift: April's is the birthday, the four months that hold a sky day (March, June, September, December) give the gift on the equinox or solstice, and the other seven months each give a plain box on the 20th. That is **12 gifts a year, one about every 30 game days, which at 9 to 12 real minutes a game day is one every 4.5 to 6 hours of play** (a gap can be 3.6 to 7.4 hours because the sky days and the birthday fix some dates), and a **year is roughly 55 to 73 hours of play**. Today's 46 gifts arrive in 18 hours. **Random encounters are untouched** and are how most items arrive; the monthly gift is a quiet present on top. Each occasion has a themed list (the seven plain boxes share one) and gives the first item on it that you do not own. All 43 non-achievement gift items are on a list, so none is dropped. **The calendar is design scaffolding only: no month, date or year is ever shown in the game** (section 8).
 
 ## 3. The year as a calendar (decisions d1, d3, d7, d8)
 
-Day numbers count from the first morning (day 0 = 12 April). Real months, 365 days, February has 28. The sky days are on their usual dates (about 20 March, 21 June, 22 September, 21 December). The seven plain boxes fall on the 20th of their month. *Why the 12th for the birthday:* it avoids the 1st (a joke day) and the other well-known April dates, it sits 23 days after the spring equinox's box so the two do not crowd, and nothing in the game shows it, so it only fixes the day numbers (d8). *Why the 20th for the plain boxes:* it makes every gap between neighbours 28 to 38 days, except the last (23 days, from the spring equinox to the next birthday).
+Day numbers count from the first morning (day 0 = 13 April). Real months, 365 days, February has 28. The sky days are on their usual dates (about 20 March, 21 June, 22 September, 21 December). The seven plain boxes fall on the 20th of their month. *Why the 20th for the plain boxes:* it makes every gap between neighbours 28 to 37 days, except the last (24 days, from the spring equinox to the next birthday).
 
 "Real time" is the day number times 9 to 12 minutes (the first time you reach it, a year-1 hour count).
 
 | Month | Day | Date | Occasion | Its list | Gap from the last | Real time of play |
 |---|---|---|---|---|---|---|
-| April | 0 | 12 Apr | **Birthday** | Birthday | | the first minute |
-| May | 38 | 20 May | plain box 1 | Monthly box | 38 | 5.7 to 7.6 h |
-| June | 70 | 21 Jun | **Summer solstice** | Summer solstice | 32 | 10.5 to 14 h |
-| July | 99 | 20 Jul | plain box 2 | Monthly box | 29 | 14.9 to 19.8 h |
-| August | 130 | 20 Aug | plain box 3 | Monthly box | 31 | 19.5 to 26 h |
-| September | 163 | 22 Sep | **Autumn equinox** | Autumn equinox | 33 | 24.5 to 32.6 h |
-| October | 191 | 20 Oct | plain box 4 | Monthly box | 28 | 28.7 to 38.2 h |
-| November | 222 | 20 Nov | plain box 5 | Monthly box | 31 | 33.3 to 44.4 h |
-| December | 253 | 21 Dec | **Winter solstice** | Winter solstice | 31 | 38 to 50.6 h |
-| January | 283 | 20 Jan | plain box 6 | Monthly box | 30 | 42.5 to 56.6 h |
-| February | 314 | 20 Feb | plain box 7 | Monthly box | 31 | 47.1 to 62.8 h |
-| March | 342 | 20 Mar | **Spring equinox** | Spring equinox | 28 | 51.3 to 68.4 h |
-| (next April) | 365 | 12 Apr | Birthday again | Birthday | 23 | 54.8 to 73 h |
+| April | 0 | 13 Apr | **Birthday** | Birthday |  | the first minute |
+| May | 37 | 20 May | plain box 1 | Monthly box | 37 | 5.5 to 7.4 h |
+| June | 69 | 21 Jun | **Summer solstice** | Summer solstice | 32 | 10.3 to 13.8 h |
+| July | 98 | 20 Jul | plain box 2 | Monthly box | 29 | 14.7 to 19.6 h |
+| August | 129 | 20 Aug | plain box 3 | Monthly box | 31 | 19.4 to 25.8 h |
+| September | 162 | 22 Sep | **Autumn equinox** | Autumn equinox | 33 | 24.3 to 32.4 h |
+| October | 190 | 20 Oct | plain box 4 | Monthly box | 28 | 28.5 to 38 h |
+| November | 221 | 20 Nov | plain box 5 | Monthly box | 31 | 33.1 to 44.2 h |
+| December | 252 | 21 Dec | **Winter solstice** | Winter solstice | 31 | 37.8 to 50.4 h |
+| January | 282 | 20 Jan | plain box 6 | Monthly box | 30 | 42.3 to 56.4 h |
+| February | 313 | 20 Feb | plain box 7 | Monthly box | 31 | 47 to 62.6 h |
+| March | 341 | 20 Mar | **Spring equinox** | Spring equinox | 28 | 51.1 to 68.2 h |
+| (next April) | 365 | 13 Apr | Birthday again | Birthday | 24 | 54.8 to 73 h |
 
-(I checked the day numbers with a date calculation: 12 April of one year to 12 April of the next, with no leap day, is 365 days.) Year 2 repeats the same days plus 365 (the next spring equinox is day 707). The first gift after the birthday arrives a good five and a half to seven and a half hours in, and the first five gifts come in the first 20 to 26 hours.
+(I checked the day numbers with a date calculation: 13 April of one year to 13 April of the next, with no leap day, is 365 days.) Year 2 repeats the same days plus 365 (the next spring equinox is day 706). The first gift after the birthday arrives a good five and a half to seven and a half hours in, and the first five gifts come in the first 19 to 26 hours.
 
 **The seven plain boxes (decision d7, answered by Marc).** Each plain box reads as a package **from someone generic**: a relation, never a name, and never a remark about the player's family (the game does not know who the player has). The five senders are **mom, brother, sister, a friend and a partner**, and the sender changes from box to box in a **fixed order**: the plain boxes of the whole game are counted 0, 1, 2, ... (box 1 to 7 of year 0 are 0 to 6, box 1 of year 1 is 7, and so on) and box number n is from sender `n mod 5` in the order mom, brother, sister, friend, partner. So year 0 runs mom, brother, sister, friend, partner, mom, brother; year 1 picks up at sister, and the senders shift each year, so no box is tied to a month. Nothing says a month, and the line is the sender and nothing else. Reason: it is quiet and plain, carries no calendar into the world, and gives the boxes a little warmth without a story to follow.
 
@@ -128,7 +128,7 @@ A fresh game's first hours rest on the starting set, the day-zero box, the first
 - **The starting set.** The room ships furnished: the starting items are owned from the first run (`decor-data.ts`, "the starting set", with the plants, paintings and the empty pots), so the first minutes look like the apartment does today.
 - **The birthday box on day zero.** The Robin print (Marc's own) arrives about a minute in. It covers the first two game days (about 18 to 24 real minutes), when no encounter can happen yet (`ENCOUNTERS.firstDay` = 2).
 - **The encounters, from game day 2.** They follow what you do (a doomscroll or Answer emails): 22 percent per eligible completion, at most 2 a game day, a 90-second cooldown. The upper bound is about 10 to 13 offers per real hour; the real rate is lower (the 22 percent roll, repeats once you own things, failed buys). The window is the next 5 items you lack along the ladder, and the ladder starts with the same paintings, lamps and plant the first gifts were (`art-robin`, the poster, the warm lamp, dried flowers, the snow wagon), with the easy ones failing only 1 time in 10. Because the window slides by what you own, **dropping the early day gifts leaves no hole**: the ads fill it.
-- **The gifts in the first day or so of play:** the birthday box, then a plain box at 5.7 to 7.6 hours (the French press, an easy and welcome thing), then the summer solstice at 10.5 to 14 hours, and so on, plus the three achievement gifts when you earn them. That is a steady, unhurried trickle, not an empty stretch.
+- **The gifts in the first day or so of play:** the birthday box, then a plain box at 5.5 to 7.4 hours (the French press, an easy and welcome thing), then the summer solstice at 10.4 to 13.8 hours, and so on, plus the three achievement gifts when you earn them. That is a steady, unhurried trickle, not an empty stretch.
 
 What to watch in play, not build now: a player who never does the two tasks that trigger encounters (doomscroll, Answer emails) sees only the monthly gift for a long time. That is consistent with "once a month". If Marc finds it too quiet after trying it, the cheap lever is a second item on the birthday (a change to d4), not a change to the encounters.
 
@@ -150,7 +150,7 @@ OPENED: ROBIN PRINT
 
 (Wording is a draft for the text pass, issue 037, in the game's deadpan voice; all caps like every dialog line.) The next birthday, on day 365, says `IT IS YOUR BIRTHDAY AGAIN. THERE IS A BOX.` and gives the next Birthday item you do not own.
 
-**A plain box, May (day 38).** A package arrives a minute after the day starts. Opening it (the first plain box of the game is from mom in the fixed order):
+**A plain box, May (day 37).** A package arrives a minute after the day starts. Opening it (the first plain box of the game is from mom in the fixed order):
 
 ```
 A PACKAGE FROM YOUR MOM.
@@ -159,7 +159,7 @@ OPENED: FRENCH PRESS
 
 The other senders read `A PACKAGE FROM YOUR BROTHER.`, `A PACKAGE FROM YOUR SISTER.`, `A PACKAGE FROM A FRIEND.` and `A PACKAGE FROM YOUR PARTNER.` (drafts for the text pass). The line says nothing more: no comment on the gift or the sender, so it fits any player.
 
-**A sky day, the summer solstice (day 70).**
+**A sky day, the summer solstice (day 69).**
 
 ```
 THE LONGEST DAY. SOMEONE SENT SOMETHING LIGHT.
@@ -183,11 +183,11 @@ Between occasions the pool works from game day 2 on, exactly as it does now.
 - **Items already owned stay owned.** The decor store is untouched.
 - **Checkpoints already fired stay fired.** The save's `fired` list keeps every old `gift-day-*` id; retired checkpoints are no longer in the list, so their ids just sit unused. Nothing reads or removes them.
 - **Old checkpoints not yet reached** (for example a save at day 30 that never reached day 33): with d6's default they are retired, and their items are on occasion lists and in the ladder instead. The player loses nothing: every item is still reachable through the pool, which keeps working as it does now. If d6 is answered "no" (keep the old days running for saves that already started), a save's old unfired checkpoints keep firing as today, so those players see both sources for a while; an item an old checkpoint delivers is skipped by the occasion lists as owned or queued. That costs a flag on the save ("started under the old schedule") and a longer tail, which is why retiring is the default.
-- **A save already past some occasions** (say day 83, `hours = 1992`): the occasion ids are new, so without a rule every occasion since day 0 would fire at once. The rule: only the **latest reached** occasion that has not fired is delivered; every earlier reached one is marked fired without giving anything (a "caught up" pass). So at the first check after the update a day-83 save gets one box right away (the summer solstice of day 70), never a pile, then the normal rhythm. A save at day 40 gets the May plain box (day 38) right away.
+- **A save already past some occasions** (say day 83, `hours = 1992`): the occasion ids are new, so without a rule every occasion since day 0 would fire at once. The rule: only the **latest reached** occasion that has not fired is delivered; every earlier reached one is marked fired without giving anything (a "caught up" pass). So at the first check after the update a day-83 save gets one box right away (the summer solstice of day 69), never a pile, then the normal rhythm. A save at day 40 gets the May plain box (day 37) right away.
 - **The queue and `canArrive`** are unchanged. A save made mid-delivery keeps its pending and waiting items (`parseDeliveries`).
 - **The new occasion ids** are of the form `occasion-<name>-<year>` (for example `occasion-birthday-0`, `occasion-box-1-0`, `occasion-summer-solstice-0`). At twelve a year, the 200-id cap on the `fired` list (`DELIVERIES.maxFired`; 46 old ids already in a save) lasts (200 - 46) / 12, about 12.8 game years, roughly 700 to 940 hours of play. When it is full the check stops quietly (`check` breaks at the cap), so a very long game would simply stop getting occasion gifts. That is far away, but a build can prune ids of years long past (a past year's ids can never fire again) at no cost: stage B should do it.
 - **A player who resets progress** (from the achievements list) starts at year 0 with the birthday box, like a fresh game.
-- **Dev:** `?days=N` skips N game days: `?days=38` shows the first plain box, `?days=70` the summer solstice, `?days=365` the second birthday.
+- **Dev:** `?days=N` skips N game days: `?days=37` shows the first plain box, `?days=69` the summer solstice, `?days=365` the second birthday.
 
 ## 10. Data model and what to change (for the build)
 
@@ -197,9 +197,9 @@ One new, small data file (for example `src/game/occasions.ts`) next to `delivery
 export const YEAR_DAYS = 365;
 export const OCCASIONS = [
   { id: "birthday", day: 0, count: 1, list: "birthday", line: "IT IS YOUR BIRTHDAY. NOBODY MADE A BIG DEAL OF IT." },
-  { id: "box-1", day: 38, count: 1, list: "monthly", sender: true },  // line is "A PACKAGE FROM <sender>.", sender chosen by the running box count
-  { id: "summer-solstice", day: 70, count: 1, list: "summer", line: "THE LONGEST DAY. SOMEONE SENT SOMETHING LIGHT." },
-  // ... days 99, 130, 163, 191, 222, 253, 283, 314, 342 as in the table of section 3
+  { id: "box-1", day: 37, count: 1, list: "monthly", sender: true },  // line is "A PACKAGE FROM <sender>.", sender chosen by the running box count
+  { id: "summer-solstice", day: 69, count: 1, list: "summer", line: "THE LONGEST DAY. SOMEONE SENT SOMETHING LIGHT." },
+  // ... days 98, 129, 162, 190, 221, 252, 282, 313, 341 as in the table of section 3
 ];
 export const LISTS = { birthday: ["art-robin", ...], monthly: ["coffee-french-press", ...], ... };
 ```
@@ -212,10 +212,10 @@ export const LISTS = { birthday: ["art-robin", ...], monthly: ["coffee-french-pr
 
 | Stage | What | Size |
 |---|---|---|
-| A | `occasions.ts` data: the twelve occasions, the six lists, year length; a test that every item exists, none repeats across lists, the 43 plus 3 achievements cover all 46 old items, and the day numbers match the calendar (12 April to 12 April is 365 days). | small (S) |
+| A | `occasions.ts` data: the twelve occasions, the six lists, year length; a test that every item exists, none repeats across lists, the 43 plus 3 achievements cover all 46 old items, and the day numbers match the calendar (13 April to 13 April is 365 days). | small (S) |
 | B | `Deliveries`: occasion instances, the caught-up rule, pruning of past years' ids, the occasion id carried on pending and waiting entries and returned by `open()` (save field, tolerant load); retire (not delete) the day checkpoints, keep the achievement ones; rewrite the tests that fire day gifts and check the other 12 that import `CHECKPOINTS` and `sync/gen.ts`. | large (L) |
 | C | Opening line: say the occasion's line before the OPENED lines (`collectDeliveries` in `game.ts`), one page; text pass for the lines (issue 037). | small (S) |
-| D | Docs pointers; check `?days=38`, `?days=70` and `?days=365` in the dev server. | small (S) |
+| D | Docs pointers; check `?days=38`, `?days=69` and `?days=365` in the dev server. | small (S) |
 
 Stages A and B can be one issue; C and D another. Each stage can merge to main without breaking a game (until B lands, the day checkpoints still run). Stage B is the only one that changes what a player gets.
 
@@ -226,7 +226,7 @@ Stages A and B can be one issue; C and D another. Each stage can merge to main w
 - **d5:** keep the three achievement gifts as they are.
 - **d6:** retire the day checkpoints for everyone (see main's issue file for its status; the note assumes yes, which is the recommended default).
 - **d7:** the seven plain boxes read as a package from a generic relation (mom, brother, sister, a friend, a partner), the sender changing in a fixed order (section 3).
-- **d8:** day zero is 12 April.
+- **d8:** day zero is 13 April.
 
 ## 13. Not built, not decided
 

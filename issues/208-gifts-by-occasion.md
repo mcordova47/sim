@@ -2,19 +2,18 @@
 id: "208"
 title: "Fewer gifts, tied to occasions in a game year"
 short: "Gifts by occasion"
-status: done
+status: review
 owner: marc + claude
 depends_on: []
-summary: "Replace the fast run of gifts (one every few days) with a few occasions per game year, starting with a birthday on day zero."
+summary: "Gifts only on the birthday (day zero) and the four sky days of a 365-day year, about five a year; encounters stay the main source."
 kind: design
 changelog: none
 unverified:
-  - "How the pacing feels when played (a box every 8 game days, 48-day year): nobody has played it; the design rests on the measured 12-minute day (reviewer 2026-11-28 could not verify feel)."
-  - "How a box every 8 game days feels in a real session was not played; the design rests on the measured 12-minute day."
+  - "How the pacing feels when played (five gifts a year, about 60 hours of play): nobody has played it; the design rests on the measured 9 to 12 minute game day."
 needs:
   - who: marc
     kind: decide
-    why: "Six open decisions (d1 to d6), each with a recommended default; answer in order."
+    why: "Four open decisions (d2, d4, d5, d6) after the redesign, each with a recommended default; answer in order."
     since: 2026-11-28
 decisions:
   - id: d1
@@ -25,14 +24,17 @@ decisions:
       - "four: drop First Warm Day"
       - "other names (say which)"
     recommendation: "five: birthday, First Snow, Friend's Visit, Move-In Anniversary, First Warm Day"
-    status: open
+    status: answered
+    answer: "the two solstices, the two equinoxes and your birthday (day zero); random encounters unchanged, gifts very rare: about five per 365-day year"
+    by: marc
+    on: 2026-11-28
   - id: d2
     who: marc
-    q: "Should any real holiday be an occasion, by name?"
+    q: "Should any real holiday be an occasion, by name (the design uses only the birthday and the four sky days)?"
     options:
-      - "no, only the invented occasions"
+      - "no, only the birthday and the four sky days"
       - "yes (say which)"
-    recommendation: "no, only the invented occasions"
+    recommendation: "no, only the birthday and the four sky days"
     status: open
   - id: d3
     who: marc
@@ -42,27 +44,29 @@ decisions:
       - "48 game days (about 8 hours of play)"
       - "60 game days (about 10 hours of play)"
     recommendation: "48 game days (about 8 hours of play)"
-    status: open
+    status: answered
+    answer: "365 game days (a year of the sun: solstices and equinoxes about 91 days apart)"
+    by: marc
+    on: 2026-11-28
   - id: d4
     who: marc
-    q: "How many gifts does an occasion bring?"
+    q: "How many gifts does an occasion bring (a 365-day year is about 60 hours of play, so five a year is very rare)?"
     options:
-      - "birthday 2 items, the others 1"
-      - "birthday 3 items, the others 2"
-      - "one item each"
-    recommendation: "birthday 2 items, the others 1"
+      - "one item each, five a year"
+      - "the birthday two items, the others one, six a year"
+    recommendation: "one item each, five a year"
     status: open
   - id: d5
     who: marc
-    q: "The three achievement gifts (Green Thumb, Desk Job, Record Keeper) are small acknowledgements, not on a schedule. Keep them as they are?"
+    q: "The three achievement gifts (Green Thumb, Desk Job, Record Keeper) are small acknowledgements, not on a schedule. Keep them, or let them go to the pool and the occasion lists?"
     options:
       - "keep them as they are"
-      - "fold them into the occasions"
+      - "retire them too: those three items come only from the pool and the occasions"
     recommendation: "keep them as they are"
     status: open
   - id: d6
     who: marc
-    q: "Old saves: retire the day-based gift checkpoints for everyone, so a save that has not reached day 33 yet gets those items from occasions (slower, nothing lost)?"
+    q: "Old saves: retire the day-based gift checkpoints (days 1 to 108) for everyone, so their items come only from the pool and the occasions (nothing owned is lost)?"
     options:
       - "yes, retire them for everyone"
       - "no, keep the old days running for saves that already started"
@@ -105,3 +109,4 @@ Today gifts are delivery checkpoints (`src/game/delivery-checkpoints.ts`, docs/d
   - Small, not blocking: the unverified: list holds two near-duplicate pacing entries; the "20 to 40 items already owned" figure in section 7 is an estimate, not measured.
   - Not verifiable by anyone yet: how the pacing feels when played (kept in unverified:). Decisions d1 to d6 are still open for Marc (needs: decide stays).
   - For the planner: update row 208 in PLAN.md (only the planner edits it) and mirror the decisions onto main.
+- 2026-11-28 (claude): round 3, redesign after Marc answered d1 and d3 on main. Occasions are now the birthday (day 0) and the four sky days (spring equinox day 80, summer solstice 171, autumn equinox 262, winter solstice 353) in a 365-day year, one item each (about five a year, a year about 55 to 73 hours of play); random encounters untouched. All 46 checkpoints remapped to five themed lists (15, 7, 6, 9, 6 items plus the 3 achievement gifts); early game checked (starting set, day-zero box, encounters from day 2 and a ladder that slides by ownership) with no change proposed. Day-zero and a spring-equinox mockup written. Front matter here now carries main's d1 and d3 answers (copied, not changed) and reworded open d2, d4, d5, d6. Status back to review for a fresh re-review.

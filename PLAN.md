@@ -266,6 +266,7 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 197 | [Options page folds](issues/197-options-page-fold.md) | marc + claude | done | |
 | 198 | [Alebrije drafts](issues/198-alebrije-drafts.md) | marc + claude | todo | 185 |
 | 199 | [Slot visuals](issues/199-outfit-slot-visuals.md) | marc + claude | done | 181 |
+| 200 | [Outfit sockets](issues/200-outfit-slot-sockets.md) | marc + claude | todo | 199 |
 <!-- issues:table:end -->
 
 ## Order of work

@@ -1,13 +1,25 @@
 // Art options browser (issue 155): builds dist-options/index.html, one self-contained page (images inlined,
 // no server, no network) showing candidate sprites from art/options/ next to the current art.
 // `npm run tools -- options` builds it and opens it. Candidates never touch art/src or public/sprites.
+//
+// Group states (issue 197). Every group in options.json may carry:
+//   "state":  "open" (the default when missing: waiting for Marc to pick), "decided" (Marc picked; something is not built yet or
+//             some candidates did not ship) or "shipped" (the picks are in the game). Set it when you add a group, and move it
+//             to "decided" or "shipped" when Marc answers and the picks ship.
+//   "picked": one plain line for the fold, what was picked or shipped ("A, the wrap, is in the game").
+// and each candidate (a rug design, an outfit, a stand) may carry "picked": true (a CHOSEN badge) or "shipped": true
+// (IN THE GAME badge; the older "current" on an alebrije means the same). Open groups come first, expanded, with a table of
+// contents; decided and shipped groups follow in 'Gone through', one <details> line each (title, picked, candidate count);
+// every candidate, picked or not, is still inside the fold. No JavaScript, no network, one self-contained file.
+// OPTIONS_OUT=<dir> writes the page there instead of dist-options/, OPTIONS_CONFIG=<file> reads another data file (the test uses both).
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
+import { resolve } from "node:path";
 import { root, parseSprite, rasterize, encodePng } from "./sprite-lib.mjs";
 import { writeCandidates } from "./outfit-options.mjs";
 import { composeMainRoom, composeBath, cropScale, load as loadFile, MAP, COLS, ROWS, T, nameOf, hasTasks, spriteOf } from "./room-compose.mjs";
 
-const config = JSON.parse(readFileSync(join(root, "art/options/options.json"), "utf8"));
+const config = JSON.parse(readFileSync(process.env.OPTIONS_CONFIG ?? join(root, "art/options/options.json"), "utf8"));
 const errors = [];
 
 function load(path) {
@@ -40,6 +52,7 @@ const nowOutfit = Object.fromEntries(["casual", "out", "pajamas"].map((k) => [k,
 const box = load("art/src/delivery-box.sprite");
 const bagNow = load("art/options/reference/takeout-bag-154.sprite");
 
+const badge = (c) => (c.shipped || c.current) ? ' <span class="tag">IN THE GAME</span>' : c.picked ? ' <span class="tag chosen">CHOSEN</span>' : "";
 function card(group, c) {
   const img = load(`art/options/${c.file}.sprite`);
   if (!img) return "";
@@ -53,7 +66,7 @@ function card(group, c) {
     sceneImg = scene(4, 1, Object.values(row).map((im, i) => ({ img: im, x: i, y: 0 })));
     sceneNote = `in the wardrobe: everyday, casual, out, pajamas (this one in place of ${group.slot})`;
   }
-  return `<figure class="card"><figcaption><b>${c.letter}</b> ${esc(c.label)}</figcaption>
+  return `<figure class="card"><figcaption><b>${c.letter}</b>${badge(c)} ${esc(c.label)}</figcaption>
 <div class="shots"><div><img class="big" src="${png(img)}" width="128" height="128"><small>8x</small></div>
 <div><img class="small" src="${png(img)}" width="16" height="16"><small>1x</small></div></div>
 <img class="scene" src="${png(sceneImg)}" width="${sceneImg.width * 3}"><small>${sceneNote} (3x)</small></figure>`;
@@ -101,7 +114,7 @@ function rugCard(layout, design) {
   const m = 16;
   const crop = cropScale(room, rug.x - m, rug.y - m, w * T + 2 * m, h * T + 2 * m, 8);
   const sleepCrop = layout.sleep ? cropScale(composeMainRoom({ rugs: [rug], sleep: true, player: false }), rug.x - m, rug.y - m, w * T + 2 * m, h * T + 2 * m, 8) : null;
-  return `<figure class="card rug${design.shipped ? " shipped" : ""}"><figcaption><b>${design.id}</b>${design.shipped ? ' <span class="tag">IN THE GAME</span>' : ""} ${esc(design.label)}</figcaption>
+  return `<figure class="card rug${design.shipped || design.picked ? " shipped" : ""}"><figcaption><b>${design.id}</b>${badge(design)} ${esc(design.label)}</figcaption>
 <div class="scroll"><img class="room1" src="${png(room)}" width="${room.width}" height="${room.height}"></div><small>the room at 1x</small>
 <div class="scroll"><img class="room8" src="${png(crop)}" width="${crop.width}" height="${crop.height}"></div><small>8x, a tile of margin around it${layout.box ? " (the package box is waiting at col 10, row 8)" : ""}</small>
 ${sleepCrop ? `<div class="scroll"><img class="room8" src="${png(sleepCrop)}" width="${sleepCrop.width}" height="${sleepCrop.height}"></div><small>8x, with the sleeping picture drawn over the bed</small>` : ""}</figure>`;
@@ -122,7 +135,7 @@ function rugSection(g) {
     ].filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join("");
     return `<div class="layout"><h3><b class="L">${l.letter}</b> ${esc(l.label)}</h3><ul>${facts}</ul><div class="row">${l.designs.map((d) => rugCard(l, d)).join("")}</div></div>`;
   }).join("\n");
-  return `<section><h2>${esc(g.title)}</h2><p>${esc(g.blurb)}</p>${blocks}</section>`;
+  return `<p>${esc(g.blurb)}</p>${blocks}`;
 }
 
 // Alebrije candidates (issue 167): each is a small in-room sprite (the trinket cell policy, at most 10x8, foot on row 12)
@@ -133,7 +146,7 @@ function alebrijeCard(g, c) {
   if (!small || !close) return "";
   const room = composeMainRoom({ trinket: { img: small } });
   const crop = cropScale(room, 96, 8, 72, 44, 8);
-  return `<figure class="card alebrije"><figcaption><b>${c.letter}</b> ${esc(c.label)}${c.current ? ' <span class="tag">IN THE GAME</span>' : ""}</figcaption>
+  return `<figure class="card alebrije"><figcaption><b>${c.letter}</b>${badge(c)} ${esc(c.label)}</figcaption>
 <div class="pair"><div><div class="night"><img src="${png(close)}" width="144" height="144"></div><small>close-up, 48x48 shown at 3x (candidate art, nothing ships from it yet)</small></div>
 <div><div class="night sm"><img src="${png(small)}" width="128" height="128"></div><small>small, 16x16 cell shown at 8x</small></div></div>
 <div class="scroll"><img src="${png(crop)}" width="${crop.width}" height="${crop.height}"></div><small>on the desk, next to the laptop, 8x</small>
@@ -141,7 +154,7 @@ function alebrijeCard(g, c) {
 <div class="exam"><div class="exam-img"><img src="${png(close)}" width="144" height="144"></div><div class="exam-txt"><b>${esc(c.name)}</b><span>FROM: A PACKAGE</span><p>${esc(c.note)}</p></div></div><small>the Examine card as the design draws it (the game draws the text in its own font)</small></figure>`;
 }
 function alebrijeSection(g) {
-  return `<section id="alebrije"><h2>${esc(g.title)}</h2><p>${esc(g.blurb)}</p><div class="row">${g.candidates.map((c) => alebrijeCard(g, c)).join("")}</div></section>`;
+  return `<p>${esc(g.blurb)}</p><div class="row">${g.candidates.map((c) => alebrijeCard(g, c)).join("")}</div>`;
 }
 
 // Replacement furniture (issue 172): each candidate drawn in the real room in place of the piece, at 1x, and an 8x crop of the piece
@@ -151,14 +164,14 @@ function furnitureCard(g, c, now) {
   if (!img) return "";
   const room = composeMainRoom({ swap: { [g.piece]: img } });
   const crop = cropScale(room, g.crop.x, g.crop.y, g.crop.w, g.crop.h, 8);
-  return `<figure class="card furn${c.now ? " cur" : ""}"><figcaption><b>${esc(c.letter)}</b> ${esc(c.label)}</figcaption>
+  return `<figure class="card furn${c.now ? " cur" : ""}"><figcaption><b>${esc(c.letter)}</b>${badge(c)} ${esc(c.label)}</figcaption>
 <div class="shots"><div><img class="big" src="${png(img)}" width="128" height="128"><small>8x</small></div><div><img class="small" src="${png(img)}" width="16" height="16"><small>1x</small></div></div>
 <div class="scroll"><img src="${png(crop)}" width="${crop.width}" height="${crop.height}"></div><small>in the room, 8x (the sofa, the lamp table and the south wall around it)</small>
 <div class="scroll"><img src="${png(room)}" width="${room.width}" height="${room.height}"></div><small>the whole room at 1x</small></figure>`;
 }
 function furnitureSection(g) {
   const all = [{ letter: "NOW", now: true, src: g.current.src, label: g.current.label }, ...g.candidates];
-  return `<section id="${g.id}"><h2>${esc(g.title)}</h2><p>${esc(g.blurb)}</p><div class="row">${all.map((c) => furnitureCard(g, c)).join("")}</div></section>`;
+  return `<p>${esc(g.blurb)}</p><div class="row">${all.map((c) => furnitureCard(g, c)).join("")}</div>`;
 }
 
 // Starting towel (issue 184): three looks. Each is shown as the 12 walking sprites and the 5 poses (4x), standing where the shower puts the
@@ -190,7 +203,7 @@ function towelCard(g, c) {
   const both = composeBath({ figures: [{ img: idle[3], c: 3, r: 2 }, { img: bathrobe("idle-right"), c: 3, r: 3 }] });
   const crop = cropScale(both, 2 * T, 1 * T, 3 * T, 4 * T, 8);
   const pair = strip([...idle, ...["down", "up", "left", "right"].map((d) => bathrobe(`idle-${d}`))], 2);
-  return `<figure class="card towel"><figcaption><b>${esc(c.letter)}</b> ${esc(c.label)}</figcaption>
+  return `<figure class="card towel"><figcaption><b>${esc(c.letter)}</b>${badge(c)} ${esc(c.label)}</figcaption>
 <img src="${png(strip(walk, 1))}" width="${strip(walk, 1).width * 4}"><small>the 12 walking frames (idle, step 1, step 2 for down, up, left, right) at 4x</small>
 <img src="${png(strip(poses, 2))}" width="${strip(poses, 2).width * 3}"><small>the five poses (sofa, desk, table, guitar, reading) at 3x</small>
 <div class="scroll"><img src="${png(pair)}" width="${pair.width * 6}"></div><small>the four idle directions, then the bathrobe's four, at 6x</small>
@@ -200,10 +213,10 @@ function towelCard(g, c) {
 function towelSection(g) {
   const robe = bathrobe("idle-right"), now = composeBath({ figures: [{ img: robe, c: 3, r: 2 }] });
   const nowCard = `<figure class="card towel cur"><figcaption><b>NOW</b> The bathrobe, for comparison (the ROBE slot after day 72).</figcaption><div class="scroll"><img src="${png(now)}" width="${now.width}" height="${now.height}"></div><small>the bath at 1x</small><div class="scroll"><img src="${png(cropScale(now, 2 * T, 1 * T, 3 * T, 3 * T, 8))}" width="${3 * T * 8}"></div><small>8x</small></figure>`;
-  return `<section id="${g.id}"><h2>${esc(g.title)}</h2><p>${esc(g.blurb)}</p><div class="row">${nowCard}${g.candidates.map((c) => towelCard(g, c)).join("")}</div></section>`;
+  return `<p>${esc(g.blurb)}</p><div class="row">${nowCard}${g.candidates.map((c) => towelCard(g, c)).join("")}</div>`;
 }
 
-const sections = config.groups.map((g) => {
+const bodies = config.groups.map((g) => {
   if (g.kind === "towel") return towelSection(g);
   if (g.kind === "furniture") return furnitureSection(g);
   if (g.kind === "rugs") return rugSection(g);
@@ -212,8 +225,20 @@ const sections = config.groups.map((g) => {
     const img = load(c.src);
     return img ? `<figure class="card cur"><figcaption>${esc(c.label)}</figcaption><div class="shots"><div><img class="big" src="${png(img)}" width="128" height="128"><small>8x</small></div><div><img class="small" src="${png(img)}" width="16" height="16"><small>1x</small></div></div></figure>` : "";
   }).join("");
-  return `<section><h2>${esc(g.title)}</h2><p>${esc(g.blurb)}</p><div class="row">${current}</div><div class="row">${g.candidates.map((c) => card(g, c)).join("")}</div></section>`;
-}).join("\n");
+  return `<p>${esc(g.blurb)}</p><div class="row">${current}</div><div class="row">${g.candidates.map((c) => card(g, c)).join("")}</div>`;
+});
+
+// Fold (issue 197): open groups first and expanded; decided and shipped groups into 'Gone through', one <details> each.
+const stateOf = (g) => (g.state === "decided" || g.state === "shipped" ? g.state : "open");
+const countOf = (g) => g.layouts ? g.layouts.filter((l) => !l.out).reduce((n, l) => n + l.designs.length, 0) : g.candidates.length;
+const items = config.groups.map((g, i) => ({ g, body: bodies[i], state: stateOf(g), count: countOf(g) }));
+const openItems = items.filter((x) => x.state === "open"), doneItems = items.filter((x) => x.state !== "open");
+const anchor = (g) => `g-${g.id}`;
+const openSections = openItems.map(({ g, body }) => `<section id="${anchor(g)}"><h2>${esc(g.title)}</h2>${body}</section>`).join("\n");
+const doneSections = doneItems.map(({ g, body, state, count }) => `<details id="${anchor(g)}" class="gone"><summary><span class="t">${esc(g.title)}</span> <span class="tag ${state}">${state === "shipped" ? "SHIPPED" : "DECIDED"}</span> <span class="p">${esc(g.picked ?? "")}</span> <span class="n">${count} candidate${count === 1 ? "" : "s"}</span></summary>${body}</details>`).join("\n");
+const toc = `<nav><b>On this page</b><ul>${openItems.map(({ g }) => `<li><a href="#${anchor(g)}">${esc(g.title)}</a> (open)</li>`).join("")}${doneItems.length ? `<li><a href="#gone">Gone through</a> (${doneItems.length} groups, folded)</li>` : ""}</ul></nav>`;
+const sections = `${openItems.length ? openSections : "<p>Nothing is waiting for a pick right now.</p>"}
+${doneItems.length ? `<section id="gone"><h2>Gone through</h2><p>Decided or shipped. Each line unfolds to every candidate, the ones that were not picked too.</p>${doneSections}</section>` : ""}`;
 
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 
@@ -229,10 +254,17 @@ figcaption{margin-bottom:8px;min-height:3em}figcaption b{display:inline-block;ba
 img{image-rendering:pixelated;display:block}.big,.small{background:repeating-conic-gradient(#242538 0 25%,#2b2d42 0 50%) 0 0/16px 16px}
 .card.furn{width:auto;max-width:100%}.card.furn img{margin-top:6px}.card.rug{width:auto;max-width:100%}.card.shipped{border:2px solid #5fae6b}.tag{background:#5fae6b;color:#1a1a2e;border-radius:4px;padding:0 6px;font-size:12px;font-weight:700}.card.rug img{margin-top:8px}.scroll{overflow-x:auto;max-width:100%}.layout{margin:24px 0;padding:12px;border:1px solid #3b3e5c;border-radius:8px}.layout h3{margin:0 0 6px}.L{background:#f2a7c0;color:#1a1a2e;border-radius:4px;padding:0 8px;margin-right:6px}.layout ul{color:#a9adc9;margin:6px 0;padding-left:20px;max-width:90ch}
 .card.towel{width:auto;max-width:100%}.card.towel img{margin-top:8px}.small{background-size:2px 2px}.card.alebrije{width:auto;max-width:100%}.pair{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}.night{background:#2b2d42;border:2px solid #1a1a2e;display:inline-block;padding:0}.night.sm{background:#b5835a}.card.alebrije img{margin-top:6px}.exam{display:flex;gap:12px;margin-top:10px;background:#edf2f4;color:#1a1a2e;border:2px solid #1a1a2e;padding:8px;max-width:520px}.exam-img{background:#2b2d42;border:2px solid #1a1a2e}.exam-txt{display:flex;flex-direction:column;gap:6px;font:12px/1.5 ui-monospace,monospace}.exam-txt span{color:#6b6f94}.exam-txt p{margin:0;color:#1a1a2e;max-width:22ch}.scene{margin-top:12px;max-width:100%;height:auto}small{color:#a9adc9;font-size:12px}
+nav{background:#2b2d42;border-radius:8px;padding:8px 16px;margin:16px 0;max-width:70ch}nav ul{margin:4px 0 0;padding-left:20px}a{color:#f2a7c0}
+details.gone{border:1px solid #3b3e5c;border-radius:8px;margin:8px 0;padding:0 12px;background:#202238}details.gone[open]{padding-bottom:12px}
+summary{cursor:pointer;padding:10px 0;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}summary .t{font-weight:700}summary .p{color:#a9adc9;flex:1 1 30ch}summary .n{color:#a9adc9;font-size:13px}
+.tag.chosen,.tag.decided{background:#f2a7c0}.tag.shipped{background:#5fae6b}
+.card>img{max-width:100%;height:auto}
 </style><main><h1>${esc(config.title)}</h1>
-<p>Candidates only: nothing here is in the game. Each is shown large (8x) on a checkerboard, at its real size (1x), and in a small scene. For outfits only the standing-facing-down frame is drawn so far. Tell the planner the letters you like, for example "bag D, casual B, out A, pajamas C".</p>
+<p>Candidates to pick from; a badge says which ones are already in the game (IN THE GAME) or were picked (CHOSEN). Each is shown large (8x) on a checkerboard, at its real size (1x), and in a small scene. For outfits only the standing-facing-down frame is drawn so far. Tell the planner the letters you like, for example "bag D, casual B, out A, pajamas C".</p>
+${toc}
 ${sections}</main>`;
 
-mkdirSync(join(root, "dist-options"), { recursive: true });
-writeFileSync(join(root, "dist-options/index.html"), html);
-console.log("wrote dist-options/index.html");
+const outDir = process.env.OPTIONS_OUT ? resolve(process.env.OPTIONS_OUT) : join(root, "dist-options");
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "index.html"), html);
+console.log(`wrote ${process.env.OPTIONS_OUT ? join(outDir, "index.html") : "dist-options/index.html"}`);

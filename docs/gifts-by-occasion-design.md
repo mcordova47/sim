@@ -215,7 +215,7 @@ export const LISTS = { birthday: ["art-robin", ...], monthly: ["coffee-french-pr
 | A | `occasions.ts` data: the twelve occasions, the six lists, year length; a test that every item exists, none repeats across lists, the 43 plus 3 achievements cover all 46 old items, and the day numbers match the calendar (13 April to 13 April is 365 days). | small (S) |
 | B | `Deliveries`: occasion instances, the caught-up rule, pruning of past years' ids, the occasion id carried on pending and waiting entries and returned by `open()` (save field, tolerant load); retire (not delete) the day checkpoints, keep the achievement ones; rewrite the tests that fire day gifts and check the other 12 that import `CHECKPOINTS` and `sync/gen.ts`. | large (L) |
 | C | Opening line: say the occasion's line before the OPENED lines (`collectDeliveries` in `game.ts`), one page; text pass for the lines (issue 037). | small (S) |
-| D | Docs pointers; check `?days=38`, `?days=69` and `?days=365` in the dev server. | small (S) |
+| D | Docs pointers; check `?days=37`, `?days=69` and `?days=365` in the dev server. | small (S) |
 
 Stages A and B can be one issue; C and D another. Each stage can merge to main without breaking a game (until B lands, the day checkpoints still run). Stage B is the only one that changes what a player gets.
 

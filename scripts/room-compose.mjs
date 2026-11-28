@@ -27,8 +27,8 @@ export const load = (name, path) => {
   return rasterize(parseSprite(`${name}.sprite`, readFileSync(f, "utf8")));
 };
 
-// `trinket`: { img } for the desk's right corner (slot trinket-desk, issue 167), drawn at (140, 17) over the desk. `playerAt`: { c, r } puts the player on that tile instead of the start. `swap`: { spriteName: img } draws that image in place of a piece's sprite (a replacement furniture, issue 172). `rugs`: [{ img, x, y }] in pixels. `sleep`: draw the sleeping pose over the bed. `box`: a package waiting by the door.
-export function composeMainRoom({ rugs = [], sleep = false, box = false, player = true, trinket = null, swap = {}, playerAt = null } = {}) {
+// `trinket`: { img } for the desk's right corner (slot trinket-desk, issue 167), drawn at (140, 17) over the desk. `playerAt`: { c, r, sprite? } puts the player on that tile instead of the start (and a sprite name such as player-idle-right). `props`: draw what sits on the furniture (the phone, the three pots, issue 192). `pose`: "type-desk", "sit-sofa" or "read-sofa" draws that pose over its piece instead of the player. `swap`: { spriteName: img } draws that image in place of a piece's sprite (a replacement furniture, issue 172). `rugs`: [{ img, x, y }] in pixels. `sleep`: draw the sleeping pose over the bed. `box`: a package waiting by the door.
+export function composeMainRoom({ rugs = [], sleep = false, box = false, player = true, trinket = null, swap = {}, playerAt = null, props = false, pose = null } = {}) {
   const W = COLS * T, H = ROWS * T;
   const rgba = Buffer.alloc(W * H * 4);
   const blit = (img, ox, oy) => {
@@ -67,11 +67,22 @@ export function composeMainRoom({ rugs = [], sleep = false, box = false, player 
     if (!img) continue;
     things.push({ img, x: b.c * T, y: b.r * T, bottom: (b.r2 + 1) * T });
   }
+  if (props) {
+    const on = (ch) => boxes[ch];
+    const prop = (ch, name, dx, dy) => { const b = on(ch), img = load(name); if (b && img) things.push({ img, x: b.c * T + dx, y: b.r * T + dy, bottom: (b.r2 + 1) * T + 0.5 }); };
+    prop("N", "phone-charger", 18, 0);
+    prop("H", "plant-vase-dried", 0, 0); prop("H", "plant-bowl-empty", 0, 16); prop("H", "plant-0", 0, 36);
+  }
+  const POSES = { "type-desk": { ch: "D", at: [32, 16] }, "sit-sofa": { ch: "S", at: [61, 0] }, "read-sofa": { ch: "S", at: [45, 0] } };
+  if (pose) {
+    const d = POSES[pose], b = boxes[d.ch], img = load(`player-${pose}`);
+    if (b && img) things.push({ img, x: b.c * T + d.at[0], y: b.r * T + d.at[1], bottom: (b.r2 + 1) * T + 1 });
+  }
   if (trinket) things.push({ img: trinket.img, x: 140, y: 17, bottom: 48 });
   if (box) things.push({ img: load("delivery-box"), x: 10 * T, y: 8 * T, bottom: 9 * T });
   const start = playerAt ? { c: playerAt.c, r: playerAt.r } : MAP.flatMap((row, r) => [...row].map((ch, c) => (ch === "@" ? { c, r } : null))).find(Boolean);
-  const pl = load("player-idle-down");
-  if (player && start && pl) things.push({ img: pl, x: start.c * T, y: start.r * T, bottom: (start.r + 1) * T });
+  const pl = load(playerAt?.sprite ?? "player-idle-down");
+  if (player && !pose && start && pl) things.push({ img: pl, x: start.c * T, y: start.r * T, bottom: (start.r + 1) * T });
   things.sort((a, b) => a.bottom - b.bottom);
   for (const t of things) blit(t.img, t.x, t.y);
   return { width: W, height: H, rgba };

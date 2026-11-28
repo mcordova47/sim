@@ -512,3 +512,48 @@ The first furniture slot. The strings are the stand's own entry (the stand you s
 ## Bath towel (issue 184)
 The starting outfit in the ROBE slot. Only the item's own words are new. Wired in `src/game/decor-data.ts`. Marc to mark: keep / soften / rewrite.
 - BATH TOWEL (FROM: ALREADY HERE): BIG, SOFT AND ONLY A LITTLE DAMP. - 
+
+## Furniture pieces (issue 192)
+The four old pieces as things you start with, and the swap wording. No replacement piece has a name or note yet (Marc picks the designs first). The TEST pieces are never owned in play. Wired in `src/game/decor-data.ts` and `src/game/tasks.ts`. Marc to mark: keep / soften / rewrite.
+- NIGHTSTAND: IT HOLDS THE PHONE AND THE DAY'S LAST THOUGHT. - 
+- STANDING DESK: YOU STAND AT IT ABOUT AS OFTEN AS YOU SAID YOU WOULD. - 
+- SOFA: IT HAS SEEN YOU AT YOUR BEST. AND AT THE OTHER TIMES. - 
+- CUBE BOOKSHELF: A DIVIDER THAT ALSO HOLDS THINGS. IT TAKES BOTH JOBS SERIOUSLY. - 
+- Source on all four: FROM: ALREADY HERE (the usual starting-thing line) - 
+- Slot names and where (swap list): NIGHTSTAND, BY THE BED; DESK, AT THE FAR WALL; SOFA, AGAINST THE FRONT WALL; BOOKSHELF, IN THE MIDDLE OF THE ROOM - 
+- Prompts at the pieces: Change nightstand / Change desk / Change sofa / Change bookshelf - 
+
+## Nightstands and desks (issue 192, shipped)
+The eight replacement pieces Marc picked (all four of each). Wired in `src/game/decor-data.ts` (`FURNITURE_ITEMS`). Source on all eight: FROM: A PACKAGE. Marc to mark: keep / soften / rewrite.
+- CRATE NIGHTSTAND: TWO CRATES AND A PLANK. THE PLANK DOES MOST OF THE WORK. - 
+- TEAL NIGHTSTAND: THE LEGS ARE SLIM ON PURPOSE. THE DRAWERS ARE NOT. - 
+- CANE NIGHTSTAND: THE WEAVE IS FOR LOOKING AT. THE DOORS STILL OPEN. - 
+- TRUNK NIGHTSTAND: IT HAS BEEN SOMEWHERE. IT WILL NOT SAY WHERE. - 
+- WHITE DESK: IT IS SO CLEAN. GIVE IT A WEEK. - 
+- WALNUT DESK: DARK, HEAVY AND SERIOUS. THE LAPTOP FEELS UNDERDRESSED. - 
+- TEAL DESK: THE DRAWER HOLDS ONE GOOD PEN. IT IS NOT THERE FOR YOU. - 
+- PINE DESK: YOU CAN COUNT THE PLANKS. SOMEONE SANDED EACH ONE. - 
+
+## Sofas (issue 192, shipped)
+The fourteen sofas Marc picked from the swatch sheet. Wired in `src/game/decor-data.ts` (`FURNITURE_ITEMS`). Source on all: FROM: A PACKAGE. Marc to mark: keep / soften / rewrite.
+- FERN VELVET SOFA: IT IS THE COLOUR OF A HOUSEPLANT. THE HOUSEPLANTS ARE UNBOTHERED. - 
+- PLAID VELVET SOFA: THE PLAID MATCHES NOTHING. IT DOES NOT TRY TO. - 
+- DUSK BLUE CHESTERFIELD: BUTTONED AND SERIOUS. IT SITS UP STRAIGHT FOR YOU. - 
+- PLUM CHESTERFIELD: A DEEP PLUM, WITH BUTTONS. IT FEELS LIKE A GOOD DECISION. - 
+- BRICK CHESTERFIELD: BRICK RED AND BUTTONED. BOLD, AND STILL SOMEHOW PRACTICAL. - 
+- CORDUROY CHESTERFIELD: THE RIBS ARE SOFT. THE BUTTONS ARE SERIOUS. IT WORKS. - 
+- TEAL-PIPED CHESTERFIELD: DUSK BLUE WITH A THIN TEAL LINE. IT ALMOST MATCHES THE DESK. - 
+- SLATE LINEN SOFA: IT HIDES A CRUMB WELL. THAT WAS THE WHOLE POINT. - 
+- PUTTY LINEN SOFA: IT GOES WITH EVERYTHING AND SAYS NOTHING. - 
+- STRIPED LINEN SOFA: CREAM AND BLUE STRIPES. IT LOOKS LIKE IT HAS A SCHEDULE. - 
+- BLUE DAYBED: ONE LONG BLUE CUSHION. A NAP IS ALLOWED. - 
+- BRICK DAYBED: ONE LONG RED CUSHION. IT HAS NO OPINION ABOUT NAPS. - 
+- FLORAL DAYBED: SMALL FLOWERS ON A LONG CUSHION. YOU DID NOT PICK THEM. - 
+- SLATE ANALYST'S COUCH: LIE BACK AND TELL IT EVERYTHING. IT TAKES NO NOTES. - 
+
+## Bookshelves (issue 192, shipped)
+The four cube bookshelves Marc picked (all four). Wired in `src/game/decor-data.ts`. Source on all: FROM: A PACKAGE. Marc to mark: keep / soften / rewrite.
+- WHITE BOOKSHELF: WHITE AND SQUARE. THE BOOKS LOOK MORE SERIOUS ON IT. - 
+- WALNUT BOOKSHELF: DARK WOOD AND DEEP CUBBIES. THE BOOKS APPRECIATE THE QUIET. - 
+- FRAMED BOOKSHELF: BLACK METAL AND A WOOD TOP. A SHELF THAT MEANS BUSINESS. - 
+- DUSK BLUE BOOKSHELF: DUSK BLUE, SO THE PLANT STANDS OUT. THE PLANT KNOWS IT. - 

@@ -86,6 +86,35 @@ export const LADDER: readonly LadderEntry[] = [
   ["furniture-record-stand-lidded"],
   ["furniture-record-stand-suitcase-pink", "hard"],
   ["furniture-record-stand-suitcase-teal", "hard"],
+  // The nightstands and the desks (issue 192, Marc: all four of each): no gift, the furniture shop. Plain and cheap first, the odd ones last.
+  ["furniture-nightstand-crates", "easy"],
+  ["furniture-desk-white", "easy"],
+  ["furniture-nightstand-midcentury"],
+  ["furniture-desk-walnut"],
+  ["furniture-nightstand-cane"],
+  ["furniture-desk-teal"],
+  ["furniture-nightstand-trunk", "hard"],
+  ["furniture-desk-pine", "hard"],
+  // The sofas (issue 192, Marc picked fourteen): plain colours easy or normal, the patterned and the couch hard.
+  ["furniture-sofa-fern-velvet", "easy"],
+  ["furniture-sofa-plaid-velvet", "hard"],
+  ["furniture-sofa-chesterfield-blue"],
+  ["furniture-sofa-chesterfield-plum"],
+  ["furniture-sofa-chesterfield-brick"],
+  ["furniture-sofa-chesterfield-cord", "hard"],
+  ["furniture-sofa-chesterfield-piped", "hard"],
+  ["furniture-sofa-linen-slate", "easy"],
+  ["furniture-sofa-linen-putty", "easy"],
+  ["furniture-sofa-linen-striped"],
+  ["furniture-sofa-daybed-blue"],
+  ["furniture-sofa-daybed-brick"],
+  ["furniture-sofa-daybed-floral", "hard"],
+  ["furniture-sofa-analyst-slate", "hard"],
+  // The bookshelves (issue 192, Marc: all four).
+  ["furniture-bookshelf-white", "easy"],
+  ["furniture-bookshelf-walnut"],
+  ["furniture-bookshelf-frame", "hard"],
+  ["furniture-bookshelf-dusk"],
 ];
 
 const rank = new Map(LADDER.map(([id], i) => [id, i]));

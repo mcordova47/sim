@@ -162,16 +162,37 @@ function alebrijeSection(g) {
 function furnitureCard(g, c, now) {
   const img = load(c.src ?? `art/options/${c.file}.sprite`);
   if (!img) return "";
-  const room = composeMainRoom({ swap: { [g.piece]: img } });
+  // Issue 192: the props that sit on the piece are drawn (the phone, the pots), the player stands at the task spot (`playerAt`), and a piece
+  // whose pose draws over it (the desk, the sofa) gets a second crop with that pose playing.
+  const opts = { swap: { [g.piece]: img }, props: true, playerAt: g.playerAt };
+  const room = composeMainRoom(opts);
   const crop = cropScale(room, g.crop.x, g.crop.y, g.crop.w, g.crop.h, 8);
+  const poseCrops = (g.poses ?? (g.pose ? [g.pose] : [])).map((pose) => ({ pose, crop: cropScale(composeMainRoom({ ...opts, pose }), g.crop.x, g.crop.y, g.crop.w, g.crop.h, 8) }));
+  const seen = g.seen ?? "the piece and its neighbours";
   return `<figure class="card furn${c.now ? " cur" : ""}"><figcaption><b>${esc(c.letter)}</b>${badge(c)} ${esc(c.label)}</figcaption>
-<div class="shots"><div><img class="big" src="${png(img)}" width="128" height="128"><small>8x</small></div><div><img class="small" src="${png(img)}" width="16" height="16"><small>1x</small></div></div>
-<div class="scroll"><img src="${png(crop)}" width="${crop.width}" height="${crop.height}"></div><small>in the room, 8x (the sofa, the lamp table and the south wall around it)</small>
+<div class="shots"><div><img class="big" src="${png(img)}" width="${img.width * 8 > 640 ? img.width * 4 : img.width * 8}"><small>${img.width * 8 > 640 ? "4x" : "8x"}</small></div><div><img class="small" src="${png(img)}" width="${img.width}" height="${img.height}"><small>1x</small></div></div>
+<div class="scroll"><img src="${png(crop)}" width="${crop.width}" height="${crop.height}"></div><small>in the room, 8x (${esc(seen)}${g.playerAt ? ", the player at the task spot" : ""})</small>
+${poseCrops.map((p) => `<div class="scroll"><img src="${png(p.crop)}" width="${p.crop.width}" height="${p.crop.height}"></div><small>8x with the ${esc(p.pose)} pose playing over it</small>`).join("")}
 <div class="scroll"><img src="${png(room)}" width="${room.width}" height="${room.height}"></div><small>the whole room at 1x</small></figure>`;
 }
 function furnitureSection(g) {
   const all = [{ letter: "NOW", now: true, src: g.current.src, label: g.current.label }, ...g.candidates];
   return `<p>${esc(g.blurb)}</p><div class="row">${all.map((c) => furnitureCard(g, c)).join("")}</div>`;
+}
+
+// Colour and pattern swatches (issue 192): the same forms in many colours, small (2x) over the floor so they can be compared quickly.
+// A variant's name is its form letter and its number, for example B3. Candidates only, nothing here is in the game.
+function swatchSection(g) {
+  const forms = g.forms.map((f) => {
+    const cells = f.variants.map((v) => {
+      const img = load(`art/options/${v.file}.sprite`);
+      if (!img) return "";
+      const sc = scene(img.width / 16, img.height / 16, [{ img, x: 0, y: 0 }]);
+      return `<figure class="sw"><img src="${png(sc)}" width="${sc.width * 2}" height="${sc.height * 2}"><figcaption><b>${esc(v.id)}</b> ${esc(v.label)}</figcaption></figure>`;
+    }).join("");
+    return `<div class="layout"><h3><b class="L">${esc(f.letter)}</b> ${esc(f.label)}</h3><div class="swgrid">${cells}</div></div>`;
+  }).join("\n");
+  return `<p>${esc(g.blurb)}</p>${forms}`;
 }
 
 // Starting towel (issue 184): three looks. Each is shown as the 12 walking sprites and the 5 poses (4x), standing where the shower puts the
@@ -219,6 +240,7 @@ function towelSection(g) {
 const bodies = config.groups.map((g) => {
   if (g.kind === "towel") return towelSection(g);
   if (g.kind === "furniture") return furnitureSection(g);
+  if (g.kind === "swatches") return swatchSection(g);
   if (g.kind === "rugs") return rugSection(g);
   if (g.kind === "alebrije") return alebrijeSection(g);
   const current = g.current.map((c) => {
@@ -230,7 +252,7 @@ const bodies = config.groups.map((g) => {
 
 // Fold (issue 197): open groups first and expanded; decided and shipped groups into 'Gone through', one <details> each.
 const stateOf = (g) => (g.state === "decided" || g.state === "shipped" ? g.state : "open");
-const countOf = (g) => g.layouts ? g.layouts.filter((l) => !l.out).reduce((n, l) => n + l.designs.length, 0) : g.candidates.length;
+const countOf = (g) => g.layouts ? g.layouts.filter((l) => !l.out).reduce((n, l) => n + l.designs.length, 0) : g.forms ? g.forms.reduce((n, f) => n + f.variants.length, 0) : g.candidates.length;
 const items = config.groups.map((g, i) => ({ g, body: bodies[i], state: stateOf(g), count: countOf(g) }));
 const openItems = items.filter((x) => x.state === "open"), doneItems = items.filter((x) => x.state !== "open");
 const anchor = (g) => `g-${g.id}`;
@@ -253,7 +275,7 @@ figcaption{margin-bottom:8px;min-height:3em}figcaption b{display:inline-block;ba
 .shots{display:flex;gap:16px;align-items:flex-end}.shots>div{display:flex;flex-direction:column;gap:2px}
 img{image-rendering:pixelated;display:block}.big,.small{background:repeating-conic-gradient(#242538 0 25%,#2b2d42 0 50%) 0 0/16px 16px}
 .card.furn{width:auto;max-width:100%}.card.furn img{margin-top:6px}.card.rug{width:auto;max-width:100%}.card.shipped{border:2px solid #5fae6b}.tag{background:#5fae6b;color:#1a1a2e;border-radius:4px;padding:0 6px;font-size:12px;font-weight:700}.card.rug img{margin-top:8px}.scroll{overflow-x:auto;max-width:100%}.layout{margin:24px 0;padding:12px;border:1px solid #3b3e5c;border-radius:8px}.layout h3{margin:0 0 6px}.L{background:#f2a7c0;color:#1a1a2e;border-radius:4px;padding:0 8px;margin-right:6px}.layout ul{color:#a9adc9;margin:6px 0;padding-left:20px;max-width:90ch}
-.card.towel{width:auto;max-width:100%}.card.towel img{margin-top:8px}.small{background-size:2px 2px}.card.alebrije{width:auto;max-width:100%}.pair{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}.night{background:#2b2d42;border:2px solid #1a1a2e;display:inline-block;padding:0}.night.sm{background:#b5835a}.card.alebrije img{margin-top:6px}.exam{display:flex;gap:12px;margin-top:10px;background:#edf2f4;color:#1a1a2e;border:2px solid #1a1a2e;padding:8px;max-width:520px}.exam-img{background:#2b2d42;border:2px solid #1a1a2e}.exam-txt{display:flex;flex-direction:column;gap:6px;font:12px/1.5 ui-monospace,monospace}.exam-txt span{color:#6b6f94}.exam-txt p{margin:0;color:#1a1a2e;max-width:22ch}.scene{margin-top:12px;max-width:100%;height:auto}small{color:#a9adc9;font-size:12px}
+.card.towel{width:auto;max-width:100%}.card.towel img{margin-top:8px}.small{background-size:2px 2px}.card.alebrije{width:auto;max-width:100%}.pair{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}.night{background:#2b2d42;border:2px solid #1a1a2e;display:inline-block;padding:0}.night.sm{background:#b5835a}.card.alebrije img{margin-top:6px}.exam{display:flex;gap:12px;margin-top:10px;background:#edf2f4;color:#1a1a2e;border:2px solid #1a1a2e;padding:8px;max-width:520px}.exam-img{background:#2b2d42;border:2px solid #1a1a2e}.exam-txt{display:flex;flex-direction:column;gap:6px;font:12px/1.5 ui-monospace,monospace}.exam-txt span{color:#6b6f94}.exam-txt p{margin:0;color:#1a1a2e;max-width:22ch}.scene{margin-top:12px;max-width:100%;height:auto}small{color:#a9adc9;font-size:12px}.swgrid{display:flex;flex-wrap:wrap;gap:10px}.sw{margin:0;width:192px}.sw figcaption{min-height:2.6em;margin:2px 0 0;font-size:12px}.sw img{border-radius:3px}
 nav{background:#2b2d42;border-radius:8px;padding:8px 16px;margin:16px 0;max-width:70ch}nav ul{margin:4px 0 0;padding-left:20px}a{color:#f2a7c0}
 details.gone{border:1px solid #3b3e5c;border-radius:8px;margin:8px 0;padding:0 12px;background:#202238}details.gone[open]{padding-bottom:12px}
 summary{cursor:pointer;padding:10px 0;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}summary .t{font-weight:700}summary .p{color:#a9adc9;flex:1 1 30ch}summary .n{color:#a9adc9;font-size:13px}

@@ -17,7 +17,9 @@ decisions:
       - "the jaw harp"
       - "none for now"
     recommendation: "the kalimba (its notes map to a small row of keys, a calm sound)"
-    status: open
+    status: dropped
+    by: marc
+    on: 2026-11-28
 ---
 
 ## Goal

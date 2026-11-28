@@ -56,7 +56,10 @@ decisions:
       - "one item each, twelve a year"
       - "the birthday two items, the others one, thirteen a year"
     recommendation: "one item each, twelve a year"
-    status: open
+    status: answered
+    answer: "one item each, twelve a year"
+    by: marc
+    on: 2026-11-28
   - id: d5
     who: marc
     q: "The three achievement gifts (Green Thumb, Desk Job, Record Keeper) are small acknowledgements, not on a schedule. Keep them, or let them go to the pool and the occasion lists?"

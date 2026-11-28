@@ -18,6 +18,15 @@ decisions:
       - "none of these: I will look up inspo"
     recommendation: "A, B and D: C (cane) reads as a flat strip at this size"
     status: open
+  - id: d2
+    who: marc
+    q: "Which desks? Group Desk: A white laminate on steel legs, B dark walnut, C teal with a drawer, D pale pine on trestle legs."
+    options:
+      - "all four"
+      - "A, B and D"
+      - "none of these: I will look up inspo"
+    recommendation: "all four (they differ most in colour and legs, and all keep the laptop, the two corners and the knee space)"
+    status: open
 ---
 
 ## Goal

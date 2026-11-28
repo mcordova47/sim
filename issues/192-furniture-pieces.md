@@ -36,6 +36,15 @@ decisions:
       - "none of these: I will look up inspo"
     recommendation: "A, B and D (C is pale and the closest to the floor tone; D is loud but clear)"
     status: open
+  - id: d4
+    who: marc
+    q: "Which cube bookshelves? Group Cube bookshelf: A white, B dark walnut, C black frame with a light top, D dusk blue."
+    options:
+      - "A, B and D"
+      - "all four"
+      - "none of these: I will look up inspo"
+    recommendation: "A, B and D (C's side rails crowd the pots)"
+    status: open
 ---
 
 ## Goal

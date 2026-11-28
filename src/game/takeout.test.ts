@@ -329,6 +329,7 @@ describe("Eat the takeout", () => {
 describe("cook, reheat and eat dinner with takeout on the table", () => {
   it.each(["cook", "reheat", "eat-dinner"])("%s is refused with TAKEOUT IS WAITING", (id) => {
     const game = newGame();
+    game.state.applyEffects([{ var: "plate", set: 1 }]); // eating needs food out (issue 206)
     expect(game.interaction.canStart(item(id))).toBe(true);
     game.state.applyEffects([{ var: "takeout", set: 1 }, { var: "plate", set: 1 }]);
     expect(game.interaction.unavailableReason(item(id))).toBe("TAKEOUT IS WAITING");

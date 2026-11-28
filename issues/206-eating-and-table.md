@@ -2,11 +2,13 @@
 id: "206"
 title: "Eating: show a plate only when it makes sense, and only offer eating with food on the table"
 short: "Eating and the table"
-status: todo
+status: review
 owner: marc + claude
 depends_on: []
 summary: "Eating is only offered when there is food on the table, and the plate prop no longer looks odd over existing food."
 kind: fix
+unverified:
+  - "I did not play it in a browser; I checked the table with sprite frames composed from the art files and the rules with tests."
 changelog: "Eating is only offered when there is food on the table, and the plate no longer clashes with food already there."
 ---
 
@@ -20,3 +22,9 @@ Marc's bug notes: (a) "When eating, there is a green bar on the table, maybe a p
 
 ## Progress log
 - 2026-11-28 (planner): filed on main from Marc's notes in docs/bugs.md (2026-11-28) and started.
+- 2026-11-28 (claude): plan: find the green bar, gate Eat dinner on food, fix the pose art.
+- 2026-11-28 (claude): **What the green bar was.** It is part of the eating pose picture (`player-eat-table`, rows 4 to 6: a green-and-white bowl outlined in ink), drawn over the table's front edge when you eat or reheat. The table already draws its own plate (`table-plate`, on the tabletop at x 22 to 30) when food is out, so with food there it was a second dish on the apron, and with none it was a bowl with no food. Before frames (composed from the art, 6x): bare table plus pose showed the bar; table-plate plus pose showed the plate and the bar.
+- 2026-11-28 (claude): **Fix, art.** Rows 4 to 6 of `player-eat-table` now copy the table's own front edge, so the pose adds nothing to the table; the 13 per-outfit pose files and the 3 towel option files are regenerated (`npm run sprites`) and the PNGs re-rendered. After frames: plate shows over the table, no bar, with and without the plate.
+- 2026-11-28 (claude): **Fix, rule.** Eat dinner (`eat-dinner`) now requires `plate` at least 1 (reason NO FOOD ON THE TABLE). Food sources the game has: reheat and cook set `plate` 1; takeout (opening the box) sets `takeout` and `plate` 1 and has its own task, Eat takeout, which already required a meal; nothing else puts food on the table (no snack, leftover item or drink path; the mug and coffee are separate tasks and left alone). A refused task is not in the choice cycle, so with no food the table offers its other tasks. No dead end: Reheat leftovers and Cook dinner are always the way to get food out. Golden frame unchanged.
+- 2026-11-28 (claude): files: `src/game/tasks.ts`, tests in `blinds-and-plate.test.ts`, `apartment-rules.test.ts`, `takeout.test.ts`, new `scripts/eat-pose.test.mjs`, the eat-table art and PNGs. Checks: `npx vitest run` 188 files pass; `npm run build` passes.
+- Left over (not changed): with more than 8 dirty dishes, Eat dinner is refused (NO CLEAN PLATES) even with food already out. Pre-existing; washing up fixes it. Recommended default: leave it. `docs/tasks.md` and `docs/state.md` still say eating with no plate is allowed (docs are outside this issue's files; the planner can update them).

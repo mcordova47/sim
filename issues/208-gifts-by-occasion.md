@@ -2,13 +2,14 @@
 id: "208"
 title: "Fewer gifts, tied to occasions in a game year"
 short: "Gifts by occasion"
-status: review
+status: in-progress
 owner: marc + claude
 depends_on: []
 summary: "Replace the fast run of gifts (one every few days) with a few occasions per game year, starting with a birthday on day zero."
 kind: design
 changelog: none
 unverified:
+  - "How the pacing feels when played (a box every 8 game days, 48-day year): nobody has played it; the design rests on the measured 12-minute day (reviewer 2026-11-28 could not verify feel)."
   - "How a box every 8 game days feels in a real session was not played; the design rests on the measured 12-minute day."
 needs:
   - who: marc
@@ -83,3 +84,16 @@ Today gifts are delivery checkpoints (`src/game/delivery-checkpoints.ts`, docs/d
 - 2026-11-28 (planner): filed on main from Marc's idea and started.
 - 2026-11-28 (claude): started in worktree issue/208-gifts-by-occasion. A first session ended before anything was written; resumed from a clean worktree. Plan: read the checkpoint, delivery, ladder and encounter code, measure game time, write docs/gifts-by-occasion-design.md (no code), record the open decisions here with `npm run issues -- ask`, then get an independent review.
 - 2026-11-28 (claude): wrote docs/gifts-by-occasion-design.md (no code changed). Measured: a game day is 12 real minutes awake, about 9 with a night's sleep; there are 46 gift checkpoints, not about 100 (43 day gifts on days 1 to 108, 3 achievement gifts), all in the encounter ladder. Proposal: 48-day year, five occasions (birthday day 0, First Snow 10, Friend's Visit 19, Move-In Anniversary 29, First Warm Day 38), birthday 2 items and the others 1, every checkpoint item mapped to an occasion list, caught-up rule for old saves, staged plan A to D. Six open decisions d1 to d6 asked above (defaults recorded). Could not check: how it feels to play. Out of scope, noted: the decisions live on this branch's issue file; the planner should mirror them onto main.
+- 2026-11-28 (reviewer, independent): verdict CHANGES NEEDED (small, all in the note). No code changed (git diff main --stat: PLAN.md, the note, this file only). `npm run issues:check -- --validate`: 243 valid (one length warning on this issue's summary, 124 chars).
+  - Checked by my own script against src/game/delivery-checkpoints.ts: 46 checkpoints, 46 unique ids and items; every one appears exactly once in the section 4 table with the right trigger and item; the five lists have 13, 8, 9, 6, 7 = 43 items, no repeats, equal to the 43 day items; every "Occasion N" position in the table matches the list order; all 46 items are in LADDER. Pass.
+  - Game time: CLOCK.minutesPerSecond 2 gives 12 real minutes a day; SLEEP_WAKE 7h/06:30 and wakeJump match; sleep 2+5+9 s; hours/24 at achievements/feature.ts:384; clock starts 8; day 0 fires on the first check (0 >= 0); ENCOUNTERS firstDay 2, maxPerDay 2; maxFired 200 and the 30-year figure ((200-46)/5); the `?days=N` dev shortcut. Pass. Rates quoted (every ~8 days, 3 to 4 times fewer, 11 a year for 3 and 2) are arithmetically fine; "about 4 years" for the 3-and-2 lists is really 3 to 4.5.
+  - Old saves: parseDeliveries keeps `fired` ids (cap 200) and nothing reads retired ones; `check` marks owned items fired; owned items stay; consistent with the note. Pass.
+  - Decisions: d1 to d6 present in front matter, each with options and a recommendation matching the note; needs entry is kind decide. Pass.
+  - Naming and quiet collecting: no brands, living artists, recent bands or real holidays in the note (grepped); no calendar, counter or nag; nothing missable. Pass.
+  - Fails or gaps, please fix in the note:
+    - [ ] Section 8/9 undercount the fallout of retiring `CHECKPOINTS`. The note names two tests (checkpoints-stage-a, deliveries). 14 test files import CHECKPOINTS (also decor-worn, decor-trinkets, decor-rug, decor-plants-147, decor-coffee-168, decor-alebrijes-201/204, decor-low-plants-188, decor-record-stand-172, decor-furniture-192, encounter-draw, encounter-ladder), and src/game/sync/gen.ts uses the ids. decor-worn.test.ts:40-42 and encounter-ladder.test.ts:27 read the day order; encounter-draw.test.ts:69 asserts at least 34 checkpoints. Stage B is bigger than "M" says, or the old list should stay as data (for the order) while only firing is retired. Say which.
+    - [ ] Section 8: the occasion line is carried on the pending entry as `note`, but a delivery then becomes `waitingIds: string[]` (ids only) and `onArrive(ids, meal)` and `open()` return ids only, so the line is lost before `collectDeliveries` (game.ts:496-505) can say it. The note must say how it survives arrival (waiting stays a string list for saves; needs a parallel field) and that parseDeliveries drops unknown fields today.
+    - [ ] d1 "four": say where First Warm Day's 7 items go (the list is not mentioned). d6 "no": say what the caught-up rule does when the old days keep running (possible double gifts).
+    - [ ] Section 7 says a far-along save gets a box "at their current or next occasion"; by the rule it gets the latest reached one at the first check after the update (a gift right away). Say so.
+  - Out of scope, for the planner: this branch edits PLAN.md (row 208 todo to in-progress). Only the planner edits it.
+  - Not verifiable by anyone yet: how the pacing feels when played (added to unverified:).

@@ -274,7 +274,7 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 205 | [Journal behind player](issues/205-journal-behind-player.md) | marc + claude | todo | |
 | 206 | [Eating and the table](issues/206-eating-and-table.md) | marc + claude | todo | |
 | 207 | [Encounter music volume](issues/207-encounter-music-volume.md) | marc + claude | todo | |
-| 208 | [Gifts by occasion](issues/208-gifts-by-occasion.md) | marc + claude | todo | |
+| 208 | [Gifts by occasion](issues/208-gifts-by-occasion.md) | marc + claude | in-progress | |
 <!-- issues:table:end -->
 
 ## Order of work

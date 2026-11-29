@@ -21,6 +21,7 @@ decisions:
     answer: "the day count: DAY 37 (counting from day zero, which is your birthday)"
     by: marc
     on: 2026-11-28
+needs: [{who: marc, kind: try, why: "See DAY n in the pause screen header: cd ~/Dev/repos/mcordova47/sim-worktrees/211-show-the-day && npx vite --port 5211, open http://localhost:5211/?days=37 and press L (phone: add &touch=1 and tap PAUSE)", since: 2026-11-28}]
 ---
 
 ## Goal

@@ -42,6 +42,14 @@ decisions:
     answer: "leave the empty cell"
     by: planner
     on: 2026-11-29
+  - id: d4
+    who: marc
+    q: "Marc: show a numeric level too (current/ceiling, like 3/6) on the skills page; this overrides the earlier no-numbers choice (issue 217, d5). Where does it go?"
+    options:
+      - "in the row next to the skill name and in the footer (for example GUITAR 3/6)"
+      - "only in the footer"
+    recommendation: "in the row next to the skill name and in the footer (for example GUITAR 3/6)"
+    status: open
 needs: [{who: marc, kind: try, why: "See the skills page: cd ~/Dev/repos/mcordova47/sim-worktrees/219-skills-page && npm run dev, open /?skills=guitar:12, press L then K (touch: add ?touch=1, tap PAUSE then SKILLS, BACK to return); try guitar:4, 10, 20, 35, 55 for other levels; are the 14 px phone buttons comfortable?", since: 2026-11-29}]
 ---
 

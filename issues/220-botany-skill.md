@@ -30,6 +30,14 @@ decisions:
       - "only the bonsai for now"
     recommendation: "reuse existing plants: the small bonsai and the pothos (two harder plants, no new art)"
     status: open
+  - id: d3
+    who: marc
+    q: "What does a harder plant do when your level is too low?"
+    options:
+      - "it cannot be placed in a pot yet, and the Change plants list says so in the game's plain voice; anything already placed stays"
+      - "it can be placed but droops sooner until your level catches up"
+    recommendation: "it cannot be placed in a pot yet, and the Change plants list says so in the game's plain voice; anything already placed stays"
+    status: open
 ---
 
 ## Goal

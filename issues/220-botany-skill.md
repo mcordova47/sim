@@ -47,6 +47,14 @@ decisions:
       - "something else (say what)"
     recommendation: "level 2 misting the low plants, level 4 taking a cutting, level 6 repotting"
     status: open
+  - id: d5
+    who: marc
+    q: "How many botany levels, and how many sessions each?"
+    options:
+      - "six levels: 0, 4, 6, 10, 15, 20 more sessions (the guitar's pattern)"
+      - "four levels, with larger steps"
+    recommendation: "six levels: 0, 4, 6, 10, 15, 20 more sessions (the guitar's pattern)"
+    status: open
 ---
 
 ## Goal

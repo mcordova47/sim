@@ -2,7 +2,7 @@
 id: "211"
 title: "Show the current day in the pause menu"
 short: "Day in pause menu"
-status: review
+status: done
 owner: marc + claude
 depends_on: ["209"]
 summary: "Somewhere easy to reach in the pause menu, the player can see what day it is in the game."
@@ -40,3 +40,4 @@ Marc (2026-11-29): add the current day somewhere accessible via the pause menu. 
 - Files: src/game/achievements/draw.ts (`ListView.day`, `headerParts`, header draw), feature.ts (`day: dayOf(hours)`), pause-day.test.ts (new, 8 tests), docs/gifts-by-occasion-design.md (the one exception in section 8).
 - Checks: `npx tsc --noEmit`, `npm test` (4511 passed), `npm run build`, `npm run issues:check -- --validate`. Frames looked at: wide (1100x760) and phone (390x844, `?touch=1`) with `?days=37`: header reads `SIMAGOTCHI 0/26 DAY 37`, clear of the legend in both. Not checked: real phone, real long sessions.
 - Open decision for Marc (nothing blocks the merge): none. Default taken: the day shows on the main list page only, not repeated on the THINGS and OUTFITS pages.
+- 2026-11-28 (review, independent): APPROVE. Ran npm test (4511 passed), tsc, build, issues:check --validate: all clean. Looked at the real screen in headless Chrome: wide 1100x760 with ?days=0/37/365 (and 9999, which the dev cap turns into DAY 400) reads `SIMAGOTCHI 0/26 DAY n`, clear of the legend; phone 390x844 with ?touch=1 draws the pause screen on a 320x192 canvas (not the 224x208 view), `DAY 37` in the header, and tapping the PAUSE button reaches it. Keyboard L reaches it. Criteria: reachable on keyboard and touch pass; read-only plain `DAY n` with no month, year, countdown or "days until" pass; day is `dayOf(deliveries.hours)`, the same as the occasions pass; no new save data (only a view field, no store writes) pass; reduced motion nothing animated pass; tests and docs pass. My own checks of `headerParts` over 26/27/60/150 achievements, with and without the legend sprite, touch and keyboard, days 0, 12.9, 365, 99999, 1e9, negative, NaN, Infinity: NaN and Infinity show no day, negative shows DAY 0, fractions floor. Minor, not blocking: (1) at 99999 days or more with 26/26 unlocked the header can overrun the legend by about 2 px (the dev cap is 400 days, so this is some 270 years in); (2) on desktop with 27 or more achievements, once the day reaches about 365 with all unlocked the page label is dropped entirely (`1/2` does not fit either), so the page position is no longer shown (arrows still work); the real screen for that case is unverified.

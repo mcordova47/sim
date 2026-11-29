@@ -285,7 +285,7 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 216 | [Eat with a plate out](issues/216-eat-with-plate-and-dirty-dishes.md) | marc + claude | done | |
 | 217 | [Skills research](issues/217-skills-research.md) | marc + claude | done | |
 | 218 | [Skills table](issues/218-skills-table.md) | marc + claude | done | |
-| 219 | [Skills page](issues/219-skills-page.md) | marc + claude | todo | 218 |
+| 219 | [Skills page](issues/219-skills-page.md) | marc + claude | done | 218 |
 | 220 | [Botany skill](issues/220-botany-skill.md) | marc + claude | todo | 218 |
 | 221 | [Text skills](issues/221-text-skills.md) | marc + claude | todo | 218, 037 |
 | 222 | [Cooking and coffee skills](issues/222-cooking-coffee-skills.md) | marc + claude | todo | 218 |

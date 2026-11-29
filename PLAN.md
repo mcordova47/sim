@@ -279,7 +279,7 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 210 | [Wrapped presents](issues/210-wrapped-present-art.md) | marc + claude | done | 209 |
 | 211 | [Day in pause menu](issues/211-show-the-day.md) | marc + claude | done | 209 |
 | 212 | [Debounce keys after typing](issues/212-key-gate-quiet-window.md) | marc + claude | done | |
-| 213 | [NPC research](issues/213-npcs-research.md) | marc + claude | todo | |
+| 213 | [NPC research](issues/213-npcs-research.md) | marc + claude | done | |
 | 214 | [Stove animations](issues/214-stove-animations.md) | marc + claude | done | |
 | 215 | [Goldfish bowl](issues/215-goldfish-bowl.md) | marc + claude | todo | 213 |
 | 216 | [Eat with a plate out](issues/216-eat-with-plate-and-dirty-dishes.md) | marc + claude | todo | |

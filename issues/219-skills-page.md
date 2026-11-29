@@ -16,7 +16,10 @@ decisions:
       - "the level name in the row and the plain line in the footer"
       - "the plain line only"
     recommendation: "the level name in the row and the plain line in the footer"
-    status: open
+    status: answered
+    answer: "the level name in the row and the plain line in the footer"
+    by: planner
+    on: 2026-11-29
 ---
 
 ## Goal

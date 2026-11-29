@@ -16,7 +16,10 @@ decisions:
       - "yes: its history counts (level 1, base 0)"
       - "no: it starts from now"
     recommendation: "yes: its history counts (level 1, base 0)"
-    status: open
+    status: answered
+    answer: "yes: its history counts (level 1, base 0)"
+    by: planner
+    on: 2026-11-29
 ---
 
 ## Goal

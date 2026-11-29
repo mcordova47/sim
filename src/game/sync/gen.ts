@@ -74,6 +74,7 @@ export function randomDoc(r: ReturnType<typeof rng>, opts: { devices?: string[];
         minAwards: r.int(9),
         rooms: r.some(rooms, 0.5),
         playSeconds: r.int(100000) / 7,
+        skills: r.pick([undefined, {}, { guitar: { level: 1 + r.int(8), base: r.pick([null, 0, 3, 50]) } }, { guitar: { level: 1 + r.int(8), base: r.int(60) }, gone: { level: 1 + r.int(3), base: null } }, { guitar: "x", other: { level: -1 } }]),
       },
       world: { vars, room: r.pick(["main", "kitchen"]), col: r.int(8), row: r.int(8), facing: r.pick(["up", "down", "left", "right"]) },
       decor: { owned, placed, ...(seen.length ? { seen } : {}) },

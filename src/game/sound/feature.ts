@@ -50,6 +50,8 @@ export interface SoundOptions {
   // How many guitar sessions have been finished (issue 114a); the skill level follows it.
   // Without it the guitar stays at level 1, the single note.
   guitarSessions?: () => number;
+  // The guitar's saved level (issue 224); when given, it is the level, and the session count is not used.
+  guitarLevel?: () => Level;
   // Forces a skill level, 1 to 6, for the visit (the dev URL `?guitarskill=`).
   guitarSkill?: Level;
   // Turns the pick's tick off for the visit (the dev URL `?guitarpick=off`), to compare.
@@ -100,6 +102,7 @@ export class SoundFeature implements Layer {
   private adBlocker = false;
   private guitarVoice: string | undefined;
   private readonly guitarSessions: () => number;
+  private readonly guitarLevel: (() => Level) | undefined;
   private readonly guitarSkill: Level | undefined;
   // The skill level of the session now playing, read once when it starts, and the next stroke.
   private skill: Level = "notes";
@@ -117,6 +120,7 @@ export class SoundFeature implements Layer {
     this.guitarVoice = options.guitarVoice;
     this.guitarSessions = options.guitarSessions ?? (() => 0);
     this.guitarSkill = options.guitarSkill;
+    this.guitarLevel = options.guitarLevel;
     if (options.guitarPick !== undefined) this.pick.enabled = options.guitarPick;
     if (options.guitarSnap !== undefined) this.snap = options.guitarSnap;
     if (options.guitarTilt !== undefined) this.tilt = options.guitarTilt;
@@ -218,7 +222,7 @@ export class SoundFeature implements Layer {
   // The skill is read once when a notes session starts, so it never changes in the middle of
   // one (the session that earns a level still sounds like the one before).
   private startGuitarSession(): void {
-    this.skill = this.guitarSkill ?? skillLevel(this.guitarSessions());
+    this.skill = this.guitarSkill ?? this.guitarLevel?.() ?? skillLevel(this.guitarSessions());
     this.sessionSeed = Math.floor(this.random() * 1e6);
     this.stroke = "down";
     this.stopGroove();

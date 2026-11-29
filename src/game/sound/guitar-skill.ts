@@ -1,5 +1,7 @@
 import { GUITAR_SKILL, SOUND } from "../config";
-import { skillCount, skillLevel as tableSkillLevel } from "../skills";
+import { levelIdForCount, skillCount, skillById } from "../skills";
+
+const GUITAR_LEGACY = skillById("guitar")?.legacyFrom;
 
 // The guitar skill's pure parts (issue 114a): no audio, no clock, no DOM. A level is a
 // function from an arrow to a list of timed notes, so it can be tested without a speaker.
@@ -17,8 +19,9 @@ export interface Note {
 
 // The guitar's level and session count, through the skills table (issue 218; the generic
 // functions are in `../skills`). `sessions` junk counts as none.
+// This is the level a count gives a record-less guitar (issue 224); what the game plays follows the saved record.
 export function skillLevel(sessions: number, levels = GUITAR_SKILL.levels): Level {
-  return tableSkillLevel(sessions, levels);
+  return levelIdForCount(sessions, { levels, legacyFrom: levels === GUITAR_SKILL.levels ? GUITAR_LEGACY : undefined }) as Level;
 }
 
 // Finished guitar sessions, from the per-task counts.

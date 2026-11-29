@@ -4,7 +4,7 @@ import { setTouchHints } from "../../render/hints";
 import { APARTMENT } from "../apartment";
 import { DESKTOP_VIEW, ACHIEVEMENTS_UI as UI, GUITAR_SKILL, NARROW_VIEW, setView } from "../config";
 import { Game } from "../game";
-import { SKILLS, skillCount, skillLevel } from "../skills";
+import { SKILLS, settleSkill, skillLevel } from "../skills";
 import { ApartmentState } from "../state";
 import { STATE_VARS } from "../state-vars";
 import { SKILLS_HINT, SYNC_HINT, THINGS_HINT, OUTFITS_HINT, TRANSFER_HINT, PAUSE_TOUCH, pauseButtons, drawList } from "./draw";
@@ -83,17 +83,18 @@ describe("the skills table and the guitar's lines", () => {
 
 describe("the level number", () => {
   const guitar = SKILLS.find((k) => k.id === "guitar")!;
-  it("is the 1-based place of skillLevel's level, over the table's level count, for junk counts too", () => {
+  const settled = (n: number) => settleSkill(guitar, undefined, n);
+  it("is the 1-based place of the saved level, over the table's level count, for junk counts too", () => {
     expect(levelCount(guitar.levels)).toBe(6);
-    const at = (n: number) => levelNumber(n, guitar.levels);
+    const at = (n: number) => levelNumber(settled(n), guitar.levels);
     expect([0, 3, 4, 9, 10, 19, 20, 34, 35, 54, 55, 9999].map(at)).toEqual([1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6]);
     for (const junk of [NaN, -5, Infinity, 0.9]) expect(at(junk)).toBe(1);
-    for (let n = 0; n < 100; n++) expect(guitar.levels[at(n) - 1].id).toBe(skillLevel(n, guitar.levels));
+    for (let n = 0; n < 100; n++) expect(guitar.levels[at(n) - 1].id).toBe(skillLevel(settled(n), guitar.levels));
   });
-  it("follows the table: another level raises the ceiling", () => {
-    const more = [...guitar.levels, { id: "x", from: 100, name: "X", line: "X." }];
+  it("follows the table: another level raises the ceiling and leaves the level where it is", () => {
+    const more = [...guitar.levels, { id: "x", more: 8, name: "X", line: "X." }];
     expect(levelCount(more)).toBe(7);
-    expect(levelNumber(100, more)).toBe(7);
+    expect(levelNumber({ level: 6, base: 100 }, more)).toBe(6);
   });
 });
 
@@ -201,7 +202,7 @@ describe("the SKILLS page in the pause screen", () => {
     const guitar = SKILLS.find((k) => k.id === "guitar")!;
     for (const n of [1, 3, 4, 9, 10, 19, 20, 34, 35, 54, 55, 500]) {
       s.feature.stats.setTaskCount("guitar", n);
-      const want = GUITAR_SKILL.levels.find((l) => l.id === skillLevel(skillCount(guitar, { guitar: n }), guitar.levels))!;
+      const want = GUITAR_SKILL.levels.find((l) => l.id === skillLevel(s.feature.stats.toJSON().skills.guitar, guitar.levels))!;
       const t = render(s.feature).map((x) => x.text);
       expect(t, `count ${n}`).toContain(want.name);
       expect(t, `count ${n}`).toContain(want.line);

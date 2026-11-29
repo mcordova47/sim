@@ -9,6 +9,7 @@ import { parseEncounters, type EncounterSave } from "../encounters";
 import { nameProblem } from "../music/demos";
 import { trackBody } from "../music/track-body";
 import { parseTrack } from "../music/track";
+import { mergeRecords } from "../skills";
 import { STATE_VARS } from "../state-vars";
 
 // The synced document and the pure merge of two of them (issue 102, docs/sync.md sections 2 and 4).
@@ -118,10 +119,12 @@ const stateIds = new Set(STATE_VARS.map((v) => v.id));
 const knownItems = new Set(DECOR_DATA.items.map((i) => i.id));
 const goodKey = (k: string) => k.length > 0 && k.length <= 64;
 
+// The skill records are read as saved (tolerantly, in text order) and not settled against the counts: that happens when
+// the game loads the save, so the merge stays a plain join of what each device saved.
 function normaliseStats(raw: unknown): StatsData {
   const s = new Stats(raw).toJSON();
   const keys = Object.keys(s.taskCounts).filter(goodKey).sort(byText).slice(0, SYNC.maxTaskIds);
-  return { ...s, taskCounts: Object.fromEntries(keys.map((k) => [k, s.taskCounts[k]])), rooms: sortedUnique(s.rooms.filter(goodKey)).slice(0, SYNC.maxRooms) };
+  return { ...s, taskCounts: Object.fromEntries(keys.map((k) => [k, s.taskCounts[k]])), rooms: sortedUnique(s.rooms.filter(goodKey)).slice(0, SYNC.maxRooms), skills: mergeRecords(raw && isRecord(raw) ? raw.skills : undefined, {}, SYNC.maxTaskIds) };
 }
 
 // What the game's own loaders would make of a progress group, in a fixed shape (sorted sets, no unknown ids).
@@ -217,13 +220,15 @@ function newer(a: SyncDoc, b: SyncDoc, now: number): number {
 }
 
 function maxStats(a: StatsData, b: StatsData): StatsData {
-  const out: StatsData = { ...a, taskCounts: {}, rooms: [] };
+  const out: StatsData = { ...a, taskCounts: {}, rooms: [], skills: {} };
   for (const key of ["totalPoints", "bestChain", "bestAward", "bestScore", "steps", "bumps", "cancelled", "minAwards", "playSeconds"] as const) {
     out[key] = Math.max(a[key], b[key]);
   }
   const ids = sortedUnique([...Object.keys(a.taskCounts), ...Object.keys(b.taskCounts)]).slice(0, SYNC.maxTaskIds);
   for (const id of ids) out.taskCounts[id] = Math.max(a.taskCounts[id] ?? 0, b.taskCounts[id] ?? 0);
   out.rooms = sortedUnique([...a.rooms, ...b.rooms]).slice(0, SYNC.maxRooms);
+  // The higher level of each skill. Not settled against the counts here: the game does that when it loads the merged save.
+  out.skills = mergeRecords(a.skills, b.skills, SYNC.maxTaskIds);
   return out;
 }
 

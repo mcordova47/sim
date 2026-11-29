@@ -2,7 +2,7 @@ import { DESKTOP_VIEW, NARROW, NARROW_VIEW, SYNC, VIEW, setView } from "./game/c
 import { keyFromText } from "./game/sync/client";
 import { APARTMENT } from "./game/apartment";
 import { attachFeatures } from "./game/features";
-import { skillsFromSearch } from "./game/achievements/skills-dev";
+import { skillAddFromSearch, skillsFromSearch } from "./game/achievements/skills-dev";
 import { deliverFromSearch, encounterOnFirstKey, failFromSearch, ownFromSearch, skipDaysFromSearch } from "./game/decor-dev";
 import { Game } from "./game/game";
 import { removeOldPhotos } from "./game/photos-cleanup";
@@ -19,6 +19,13 @@ import { Sprites } from "./render/sprites";
 
 // Photos were removed (issue 180): one quiet clean-up of what they left on this device.
 removeOldPhotos();
+
+// Dev only (issue 224): `?skilladd=guitar` adds a level to the skill's table before the save is read.
+try {
+  if (import.meta.env.DEV) skillAddFromSearch(location.search);
+} catch {
+  // No address to read.
+}
 
 const canvas = document.getElementById("game") as HTMLCanvasElement;
 const screen = createScreen(canvas);

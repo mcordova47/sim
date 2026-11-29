@@ -35,10 +35,10 @@ describe("skillLevel", () => {
   });
   it("has increasing thresholds starting at 0, unique ids, and names", () => {
     const l = GUITAR_SKILL.levels;
-    expect(l[0].from).toBe(0);
-    for (let i = 1; i < l.length; i++) expect(l[i].from).toBeGreaterThan(l[i - 1].from);
+    expect(l[0].more).toBe(0);
+    for (let i = 1; i < l.length; i++) expect(l[i].more).toBeGreaterThan(0);
     expect(new Set(l.map((x) => x.id)).size).toBe(l.length);
-    expect(l.map((x) => x.from)).toEqual([0, 4, 10, 20, 35, 55]);
+    expect(l.map((x) => x.more)).toEqual([0, 4, 6, 10, 15, 20]);
     expect(l).toHaveLength(6);
     for (const x of l) expect(x.name.length).toBeGreaterThan(0);
   });
@@ -201,13 +201,13 @@ class FakeKeys implements Listenable<KeyEventLike> {
 }
 const CODES = ["ArrowLeft", "ArrowDown", "ArrowUp", "ArrowRight"];
 
-function setup(opts: { sessions?: () => number; skill?: Level; voice?: string } = {}) {
+function setup(opts: { sessions?: () => number; level?: () => Level; skill?: Level; voice?: string } = {}) {
   const guitar = TASKS.find((t) => t.id === "guitar")!;
   const level = { ...parseTileMap(["#########", "#.......#", "#..@X...#", "#.......#", "#########"], { X: { tasks: [guitar] } }), facing: "right" as const };
   const game = new Game(level);
   const ctx = new FakeAudioContext();
   const keys = new FakeKeys();
-  const feature = new SoundFeature(game, { audio: () => ctx, storage: new FakeStorage(), keys, random: () => 0.5, tracks: [], start: "main", guitarVoice: opts.voice, guitarSessions: opts.sessions, guitarSkill: opts.skill });
+  const feature = new SoundFeature(game, { audio: () => ctx, storage: new FakeStorage(), keys, random: () => 0.5, tracks: [], start: "main", guitarVoice: opts.voice, guitarSessions: opts.sessions, guitarLevel: opts.level, guitarSkill: opts.skill });
   keys.press("KeyZ");
   for (let i = 0; i < 12; i++) game.update(dt, NO_INPUT);
   game.update(dt, press);
@@ -226,6 +226,17 @@ const toneVoices = (effect: string) => SOUND.effects[effect].voices.filter((v) =
 const freqs = (os: FakeAudioContext["oscillators"]) => os.map((o) => o.frequency.calls[0].value);
 
 describe("the feature at each level", () => {
+  it("plays the saved level (issue 224), not one worked out from the session count", () => {
+    const chords = setup({ level: () => "chords", sessions: () => 0 });
+    const before = chords.count();
+    chords.keys.press("ArrowLeft");
+    chords.advance(0.3);
+    expect(chords.count() - before).toBe(GUITAR_SKILL.levels[1].chords!.left.voicing.length);
+    const single = setup({ level: () => "notes", sessions: () => 500 });
+    const b2 = single.count();
+    single.keys.press("ArrowUp");
+    expect(single.count() - b2).toBe(toneVoices("guitarSteel"));
+  });
   it("plays the single note with no stats wired (level 1, as before)", () => {
     const s = setup();
     const before = s.count();

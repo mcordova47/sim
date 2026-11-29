@@ -560,9 +560,9 @@ export class AchievementsFeature implements Layer {
   }
 
   private skillsView(): SkillsView {
-    const counts = this.stats.toJSON().taskCounts;
+    const { taskCounts: counts, skills: records } = this.stats.toJSON();
     const skills = SKILLS.filter((s) => skillCount(s, counts) >= 1).map((s) => {
-      const number = levelNumber(skillCount(s, counts), s.levels);
+      const number = levelNumber(records[s.id], s.levels);
       const level = s.levels[number - 1] ?? s.levels[0];
       return { name: s.name, level: level.name, line: level.line, number, of: levelCount(s.levels) };
     });

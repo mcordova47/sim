@@ -1,4 +1,5 @@
 import { SCORING } from "../config";
+import { settleSkills, type SkillRecord } from "../skills";
 
 // The numbers achievements are judged on. They are lifetime stats: they carry
 // over between visits (see progress.ts). Plain data in, plain data out, so it
@@ -22,10 +23,13 @@ export interface StatsData {
   rooms: string[];
   // Seconds the game has been running, in total.
   playSeconds: number;
+  // Each skill's saved progress, by skill id (issue 224): the level reached and the count when it was reached.
+  // Optional on disk: a save from before has none, and loads as the levels it already had.
+  skills: Record<string, SkillRecord>;
 }
 
 // The stats that are single numbers, which a condition can name.
-export type NumberStat = Exclude<keyof StatsData, "taskCounts" | "rooms"> | "completions" | "roomsVisited";
+export type NumberStat = Exclude<keyof StatsData, "taskCounts" | "rooms" | "skills"> | "completions" | "roomsVisited";
 
 export const emptyStats = (): StatsData => ({
   taskCounts: {},
@@ -39,6 +43,7 @@ export const emptyStats = (): StatsData => ({
   minAwards: 0,
   rooms: [],
   playSeconds: 0,
+  skills: {},
 });
 
 const count = (value: unknown): number =>
@@ -69,7 +74,13 @@ export class Stats {
       }
       if (Array.isArray(s.rooms)) next.rooms = [...new Set(s.rooms.filter((r): r is string => typeof r === "string"))];
     }
+    next.skills = settleSkills(typeof saved === "object" && saved !== null ? (saved as Record<string, unknown>).skills : undefined, next.taskCounts);
     this.data = next;
+  }
+
+  // Brings the skills' levels up to the counts (they only go up).
+  private settle(): void {
+    this.data.skills = settleSkills(this.data.skills, this.data.taskCounts);
   }
 
   reset(): void {
@@ -78,12 +89,13 @@ export class Stats {
 
   // A copy of the data, for saving.
   toJSON(): StatsData {
-    return { ...this.data, taskCounts: { ...this.data.taskCounts }, rooms: [...this.data.rooms] };
+    return { ...this.data, taskCounts: { ...this.data.taskCounts }, rooms: [...this.data.rooms], skills: Object.fromEntries(Object.entries(this.data.skills).map(([id, r]) => [id, { ...r }])) };
   }
 
   completed(task: { id: string }, award: { points: number; repeatFactor: number; chain: number }, score: number): void {
     const d = this.data;
     d.taskCounts[task.id] = (d.taskCounts[task.id] ?? 0) + 1;
+    this.settle();
     d.totalPoints += award.points;
     d.bestChain = Math.max(d.bestChain, award.chain);
     d.bestAward = Math.max(d.bestAward, award.points);
@@ -115,6 +127,7 @@ export class Stats {
   setTaskCount(id: string, n: number): void {
     if (n > 0) this.data.taskCounts[id] = count(n);
     else delete this.data.taskCounts[id];
+    this.settle();
   }
 
   taskCount(id: string): number {

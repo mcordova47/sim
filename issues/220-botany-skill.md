@@ -29,7 +29,10 @@ decisions:
       - "add one new fiddly plant (a fern or orchid) plus the bonsai (needs new art and an item)"
       - "only the bonsai for now"
     recommendation: "reuse existing plants: the small bonsai and the pothos (two harder plants, no new art)"
-    status: open
+    status: answered
+    answer: "reuse existing plants: the small bonsai and the pothos (two harder plants, no new art)"
+    by: marc
+    on: 2026-11-29
   - id: d3
     who: marc
     q: "What does a harder plant do when your level is too low?"

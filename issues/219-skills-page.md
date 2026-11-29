@@ -49,7 +49,10 @@ decisions:
       - "in the row next to the skill name and in the footer (for example GUITAR 3/6)"
       - "only in the footer"
     recommendation: "in the row next to the skill name and in the footer (for example GUITAR 3/6)"
-    status: open
+    status: answered
+    answer: "numeric level as current/ceiling (like 3/6): Marc wants it shown; the agent picks the exact place in the row and footer that fits and reads at 320x192 and on the phone"
+    by: marc
+    on: 2026-11-29
 needs: [{who: marc, kind: try, why: "See the skills page: cd ~/Dev/repos/mcordova47/sim-worktrees/219-skills-page && npm run dev, open /?skills=guitar:12, press L then K (touch: add ?touch=1, tap PAUSE then SKILLS, BACK to return); try guitar:4, 10, 20, 35, 55 for other levels; are the 14 px phone buttons comfortable?", since: 2026-11-29}]
 ---
 

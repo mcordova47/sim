@@ -8,6 +8,16 @@ depends_on: ["218"]
 summary: "Watering counts toward BOTANY and the plant lines get more particular as you go; never points or growth."
 kind: build
 changelog: "Watering your plants now builds a small BOTANY skill that makes the plant lines more particular."
+decisions:
+  - id: d1
+    who: marc
+    q: "Marc wants BOTANY to enable something real, like the guitar skill does, not only words (this overrides the research's 'words only' rule, d7 of issue 217). What should it enable?"
+    options:
+      - "new things to do: botany levels unlock extra plant actions (for example misting the low plants, taking a cutting, repotting), and the plants themselves are never locked"
+      - "harder plants gated on skill: some plants can only be placed or kept in a pot once your skill is high enough (you can own them from the start)"
+      - "both: new actions and a couple of harder plants"
+    recommendation: "new things to do: botany levels unlock extra plant actions (for example misting the low plants, taking a cutting, repotting), and the plants themselves are never locked"
+    status: open
 ---
 
 ## Goal

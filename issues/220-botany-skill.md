@@ -40,7 +40,10 @@ decisions:
       - "it cannot be placed in a pot yet, and the Change plants list says so in the game's plain voice; anything already placed stays"
       - "it can be placed but droops sooner until your level catches up"
     recommendation: "it cannot be placed in a pot yet, and the Change plants list says so in the game's plain voice; anything already placed stays"
-    status: open
+    status: answered
+    answer: "it cannot be placed in a pot yet, and the Change plants list says so in the game's plain voice; anything already placed stays"
+    by: marc
+    on: 2026-11-29
   - id: d4
     who: marc
     q: "Which new plant actions does botany unlock, and at which levels? (Each is a small optional task.)"

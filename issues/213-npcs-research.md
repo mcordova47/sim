@@ -40,7 +40,10 @@ decisions:
       - "Only its home room, kitchen first"
       - "Every room"
     recommendation: "Only its home room, kitchen first"
-    status: open
+    status: answered
+    answer: "Only its home room, kitchen first"
+    by: planner
+    on: 2026-11-29
   - id: d4
     who: marc
     q: "How do you get one?"

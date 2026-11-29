@@ -36,6 +36,8 @@ export interface DecorLook {
   // left out for a sprite the size of the slot.
   up?: number;
   down?: number;
+  // A fish to draw over the sprite (issue 215): the item's swimmer, whose `under` is then the sprite to draw.
+  swimmer?: DecorItem["swimmer"];
 }
 
 // What putting an item in a slot changes: each slot and the item it will show,
@@ -477,7 +479,7 @@ export class Decor {
     const slot = this.slots.get(slotId);
     const item = this.itemIn(slotId);
     const rules = item.family ? this.data.families[item.family] : undefined;
-    const base: DecorLook = { sprite: item.sprite, color: item.color, label: item.name };
+    const base: DecorLook = { sprite: item.sprite, color: item.color, label: item.name, ...(item.swimmer && { swimmer: item.swimmer }) };
     if (!item.family || !rules) return base;
     const dry = slot?.dryVar && state.has(slot.dryVar) ? state.get(slot.dryVar) : 0;
     const raw = slot?.stageVar && state.has(slot.stageVar) ? Math.floor(state.get(slot.stageVar)) : 0;

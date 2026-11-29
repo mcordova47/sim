@@ -597,3 +597,7 @@ The line said once, as one page, when an occasion's box is opened, before the OP
 - DAY AND NIGHT ARE EQUAL LENGTH AGAIN. SOMEONE SENT SOMETHING WARM. - 
 - THE LONGEST NIGHT OF THE YEAR. SOMEONE SENT A LIGHT. - 
 - DAY AND NIGHT ARE EQUAL LENGTH TODAY. SOMEONE SENT A PLANT. - 
+
+## The goldfish bowl (issue 215)
+Name and a draft note for the first living item (draft: Marc writes his own favourite later). FROM: A PACKAGE. The prompt reads Examine goldfish bowl. Wired in `src/game/decor-data.ts` (`GOLDFISH_ITEMS`).
+- GOLDFISH BOWL: ONE FISH, NO OPINIONS. IT HAS SEEN THIS CORNER OF THE DESK BEFORE. -

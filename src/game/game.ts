@@ -28,6 +28,7 @@ import { DialogRunner, say, type DialogNode, type DialogResult, type DialogView 
 import { DELTA, DIRECTIONS, type Direction } from "./direction";
 import { Emitter, type GameEvents } from "./events";
 import { Grid } from "./grid";
+import { fishAt, frameRegion } from "./goldfish";
 import { InteractionSystem } from "./interaction";
 import { validateLevel, type Door, type Level, type Piece } from "./level";
 import { outfitFromItem, outfitPoseSprite, outfitPrefix, type OutfitSlotId } from "./outfits";
@@ -1079,6 +1080,17 @@ export class Game {
       drawables.push({
         bottom: prop.on.bounds.y + prop.on.bounds.h,
         draw: () => {
+          // A living item (issue 215): its empty layer, then the fish over it where game time puts it. With reduced motion the
+          // item's own still picture (a fish resting at the fixed spot) is drawn instead.
+          const fish = variant && "swimmer" in variant ? variant.swimmer : undefined;
+          if (fish && !this.reducedMotionAsked) {
+            if (painter.draw(ctx, fish.under, x, y)) {
+              const pose = fishAt(fish, this.deliveries.hours, this.state.get("clock"));
+              painter.drawRegion(ctx, fish.sheet, frameRegion(fish, pose), x + pose.x, y + pose.y);
+              if (pose.bubble) painter.drawRegion(ctx, fish.sheet, { ...fish.bubble, w: 1, h: 1 }, x + pose.bubble.x, y + pose.bubble.y);
+              return;
+            }
+          }
           if (sprite && painter.draw(ctx, sprite, x, y - up)) return;
           ctx.fillStyle = COLOR[variant?.color ?? prop.color ?? "leaf"];
           ctx.fillRect(x + 4, y + 4, w - 8, h - 8);

@@ -333,10 +333,9 @@ describe("stray keys with touch input", () => {
     expect(game.interaction.busy).toBe(false);
     for (let i = 0; i < 60; i++) step(game, r);
     expect(game.player.col).toBe(col);
-    // Lifted for a frame, then walking works.
+    // Lifted for the quiet window, then walking works.
     r.pad.releasePointer(2);
-    step(game, r);
-    step(game, r);
+    for (let i = 0; i < Math.ceil(DIALOG.gateQuietSeconds / dt) + 1; i++) step(game, r);
     r.pad.padMove(3, "left");
     for (let i = 0; i < 40; i++) step(game, r);
     expect(game.player.col).toBeLessThan(col);
@@ -384,7 +383,7 @@ describe("stray keys with touch input", () => {
     expect(game.player.col).toBe(col);
     // The page goes away (blur / hidden): everything is let go at once, so the gate opens.
     r.pad.releaseAll();
-    step(game, r);
+    for (let i = 0; i < Math.ceil(DIALOG.gateQuietSeconds / dt) + 1; i++) step(game, r);
     r.pad.padMove(5, "left");
     let frames = 0;
     for (; frames < 60 && game.player.col >= col; frames++) step(game, r);

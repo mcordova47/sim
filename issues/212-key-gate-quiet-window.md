@@ -2,11 +2,18 @@
 id: "212"
 title: "After a typing task, keep stray keys quiet until a short pause"
 short: "Debounce keys after typing"
-status: todo
+status: review
 owner: marc + claude
 depends_on: []
 summary: "The key gate after a typing task lets go the moment no key is held; make it wait for a short quiet pause."
 kind: fix
+unverified:
+  - "How the quiet window (0.3 s) and the cap (2 s) feel in a real browser with real keyboard mashing."
+needs:
+  - who: marc
+    kind: try
+    why: "Feel check: dev server in the worktree, Work in bed, mash keys and let the task end, then press L; also the sofa."
+    since: "2026-11-29"
 changelog: "Mashing keys at the end of a typing task no longer leaks into the pause menu or the next task."
 ---
 
@@ -21,3 +28,6 @@ Marc's bug note (docs/bugs.md, 2026-11-28): some typing tasks do not debounce ty
 
 ## Progress log
 - 2026-11-29 (planner): filed on main from Marc's diagnosis and started.
+- 2026-11-29 (worker): worktree issue/212-key-gate-quiet-window. Wrote src/game/key-gate-quiet.test.ts first (desk, bed, sofa typing and the notes game): a 100 ms all-keys-up gap after mashing, then L / arrow / E. On the old code 12 of 20 failed (L fires, arrow walks, restart-window check), which proves the cause: the gate in `Game.update` lifted on the first frame with no key held.
+- 2026-11-29 (worker): fix in src/game/game.ts: the gate now lifts only when no real key (modifiers and Caps Lock excluded) has been down, pressed, or sent to `hotkeyBlocked` for `DIALOG.gateQuietSeconds` = 0.3 s (new, in config.ts); any key activity restarts it. Cap `gateMaxSeconds` raised 1.5 -> 2 s: the cap now also bounds honest mashing that carries on after the end, and a stuck key still frees the player after 2 s. Escape: never counts, and an Escape frame drops the gate at once (needed because Escape inside a dialog is turned into no input before the gate sees it). `inputDelay` (0.5) and `strayWindow` (0.3) left unchanged: strayWindow already equals the quiet window, and inputDelay covers the dialog's own first frames. Deliberate presses after the window fire at once (tested at 1 s). Flashcards, track editor, pots, outfit slots and swap-decor share the gate through `readsKeys`.
+- 2026-11-29 (worker): updated existing tests that assumed a one-frame gate, each only to wait out the quiet window before pressing: stray-keys.test.ts (L, Caps Lock, release once), touch.test.ts (pad release then walk), decor-swap.test.ts (standAt), decor-trinkets.test.ts (Tab after a swap). Behaviour they assert is unchanged. Full suite 4545 pass, tsc clean. Not checked: feel in a browser.

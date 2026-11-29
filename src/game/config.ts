@@ -521,10 +521,14 @@ export const DIALOG = {
   inputDelay: 0.5,
   // How long after such a game ends a dialog still counts as opening right after it.
   strayWindow: 0.3,
-  // After a key game ends, keys still held keep movement and hotkeys shut until all are let
-  // go, but never longer than this many seconds (a key whose release never arrives must not
-  // lock the player out). Modifier keys and Caps Lock do not count as held.
-  gateMaxSeconds: 1.5,
+  // After a key game ends, movement and hotkeys stay shut until no key has been pressed or held
+  // for this many seconds (issue 212; mashing leaves gaps of a tenth of a second, so lifting
+  // at the first all-keys-up frame let stray keys through). Any key restarts it. Tune by feel.
+  gateQuietSeconds: 0.3,
+  // The longest the gate stays shut after a key game, however the keys behave (a key whose
+  // release never arrives must not lock the player out). Modifier keys and Caps Lock do not
+  // count as keys in use.
+  gateMaxSeconds: 2,
   // Lines of text in one page of the box.
   linesPerPage: 3,
   // While a dialog is open the game clock (task cooldowns, the combo timer)

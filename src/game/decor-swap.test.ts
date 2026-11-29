@@ -1,3 +1,4 @@
+import { DIALOG } from "./config";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NO_INPUT, type Controls } from "../input/controls";
 import { FakeStorage } from "./achievements/fake-storage";
@@ -40,7 +41,8 @@ function standAt(game: Game, id: string) {
   const spot = taskSpots(APARTMENT.rooms.main).find((s) => s.id === id);
   if (!spot) throw new Error(`no spot for ${id}`);
   game.player.placeAt(spot.stand.col, spot.stand.row, spot.face);
-  game.update(dt, NO_INPUT);
+  // Let the key gate of a task that just ended go (issue 212).
+  for (let i = 0; i < Math.ceil(DIALOG.gateQuietSeconds / dt) + 1; i++) game.update(dt, NO_INPUT);
 }
 
 const TEST = TEST_ITEMS.map((i) => i.id);

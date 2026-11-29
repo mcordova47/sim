@@ -8,6 +8,15 @@ depends_on: ["218", "219"]
 summary: "Skill level stops being a pure function of a lifetime count; each skill saves where you are, so added levels start fresh."
 kind: build
 changelog: none
+decisions:
+  - id: d1
+    who: marc
+    q: "A future skill that has no old thresholds but an existing task count: does its history count toward its first levels?"
+    options:
+      - "yes: its history counts (level 1, base 0)"
+      - "no: it starts from now"
+    recommendation: "yes: its history counts (level 1, base 0)"
+    status: open
 ---
 
 ## Goal

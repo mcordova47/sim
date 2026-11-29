@@ -20,6 +20,14 @@ decisions:
     answer: "the level name in the row and the plain line in the footer"
     by: planner
     on: 2026-11-29
+  - id: d2
+    who: marc
+    q: "What does an empty skills page say?"
+    options:
+      - "NOTHING YET."
+      - "nothing"
+    recommendation: "NOTHING YET."
+    status: open
 ---
 
 ## Goal

@@ -1,3 +1,4 @@
+import { DIALOG } from "./config";
 import { describe, expect, it } from "vitest";
 import { NO_INPUT, type Controls } from "../input/controls";
 import { unsupportedChars } from "../render/font";
@@ -151,6 +152,7 @@ describe("changing the trinket in the game", () => {
     game.update(dt, press); // choose
     expect(decor.heldIn("trinket-desk")?.id).toBe("trinket-worry-doll");
     // Change it again: the NOTHING row takes it down.
+    for (let i = 0; i < Math.ceil(DIALOG.gateQuietSeconds / dt) + 1; i++) game.update(dt, NO_INPUT); // the swap's key gate (issue 212)
     for (let i = 0; i < 12 && game.interaction.nearby?.id !== "swap-trinket-desk"; i++) game.update(dt, TAB);
     game.update(dt, NO_INPUT);
     game.update(dt, press);

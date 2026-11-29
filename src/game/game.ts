@@ -707,6 +707,8 @@ export class Game {
     if (!running || !(running.readsKeys || running.strayKeys)) {
       // The game just ended: the keys still coming belong to it until all have been let go
       // (a keydown arrives between frames, after the game finished and before its gate cleared).
+      // A key arriving now is activity too: it restarts the quiet window (issue 212).
+      if (this.keysGate && isRealKey(code)) this.keysGateQuiet = 0;
       return this.keysGate;
     }
     return !(softLetters && running.readsLetters === false);
@@ -716,6 +718,8 @@ export class Game {
   // so a key still held (or pressed in the last frames) never becomes movement or a new task.
   private keysGate = false;
   private keysGateAge = 0;
+  // Seconds since the last real key activity while the gate is up (issue 212).
+  private keysGateQuiet = 0;
 
   // Seconds since an activity that reads keys last ran (large when none has).
   private sinceKeyGame = Infinity;
@@ -756,6 +760,7 @@ export class Game {
     // (the dialog would otherwise own the key). The action is cancelled first, so
     // when the dialog's close reaches it, it is already over.
     let heldClock = false;
+    const escaped = controls.keys.includes("Escape");
     if (this.dialog.open && controls.keys.includes("Escape")) {
       heldClock = this.interaction.active?.activity.holdsClock === true;
       if (this.interaction.cancelActive()) {
@@ -766,14 +771,19 @@ export class Game {
     const running = this.interaction.active?.activity;
     const keyGame = !!running && (running.readsKeys || running.strayKeys);
     this.sinceKeyGame = keyGame ? 0 : this.sinceKeyGame + dt;
+    // Escape backs out on purpose: the player is not mashing, so the gate is not needed.
+    if (escaped) this.keysGate = false;
     if (keyGame) {
       // Escape backs out on purpose: that is not a stray key.
-      this.keysGate = !controls.keys.includes("Escape");
+      this.keysGate = !escaped;
       this.keysGateAge = 0;
+      this.keysGateQuiet = 0;
     } else if (this.keysGate && !this.dialog.open) {
       this.keysGateAge += dt;
-      const real = (c: string) => !/^(Shift|Control|Alt|Meta|OS)(Left|Right)$|^CapsLock$/.test(c);
-      const held = this.keysGateAge < DIALOG.gateMaxSeconds && (controls.keysDown.some(real) || controls.keys.some(real) || controls.dir !== null || controls.dirPressed !== null || controls.interactPressed);
+      const active = controls.keysDown.some(isRealKey) || controls.keys.some(isRealKey) || controls.dir !== null || controls.dirPressed !== null || controls.interactPressed;
+      this.keysGateQuiet = active ? 0 : this.keysGateQuiet + dt;
+      // The gate lifts after a quiet pause (mashing leaves gaps), or at the cap if a key is stuck.
+      const held = this.keysGateAge < DIALOG.gateMaxSeconds && this.keysGateQuiet < DIALOG.gateQuietSeconds;
       if (held) controls = NO_INPUT;
       else this.keysGate = false;
     }
@@ -1220,6 +1230,11 @@ const ENCOUNTER_TASK: Interactable = { id: "encounter", name: "Ad", prompt: "", 
 
 // The state every frame starts from: no transform (or just a translation),
 // fully opaque, normal compositing.
+// Modifier keys and Caps Lock do not count as a key in use (their release may never arrive).
+function isRealKey(c: string): boolean {
+  return !/^(Shift|Control|Alt|Meta|OS)(Left|Right)$|^CapsLock$/.test(c);
+}
+
 function sameRect(a: Rect, b: Rect): boolean {
   return a.x === b.x && a.y === b.y && a.w === b.w && a.h === b.h;
 }

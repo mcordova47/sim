@@ -184,8 +184,8 @@ describe("global hotkeys while a key game runs", () => {
     game.update(dt, { ...NO_INPUT, keysDown: ["KeyL"] });
     keys.press("KeyL");
     expect(feature.listVisible).toBe(false);
-    // Everything let go for a frame: hotkeys work again.
-    game.update(dt, NO_INPUT);
+    // Everything let go for the quiet window (issue 212): hotkeys work again.
+    for (let i = 0; i < Math.ceil(DIALOG.gateQuietSeconds / dt) + 1; i++) game.update(dt, NO_INPUT);
     keys.press("KeyL");
     expect(feature.listVisible).toBe(true);
   });
@@ -203,7 +203,7 @@ describe("keys still held when a key game ends", () => {
     for (let i = 0; i < 60; i++) game.update(dt, left());
     expect(game.player.col).toBe(col);
     expect(game.player.stepping).toBe(false);
-    game.update(dt, NO_INPUT);
+    for (let i = 0; i < Math.ceil(DIALOG.gateQuietSeconds / dt) + 1; i++) game.update(dt, NO_INPUT);
     for (let i = 0; i < 40; i++) game.update(dt, left());
     expect(game.player.col).toBeLessThan(col);
   });
@@ -234,8 +234,8 @@ describe("keys still held when a key game ends", () => {
     const col = game.player.col;
     const stuck = (extra: Partial<Controls> = {}): Controls => ({ ...NO_INPUT, keysDown: ["CapsLock"], ...extra });
     for (let i = 0; i < 200 && game.interaction.busy; i++) game.update(dt, stuck());
-    // Caps Lock alone is not a held key: after one quiet frame walking works.
-    game.update(dt, stuck());
+    // Caps Lock alone is not a held key: after the quiet window walking works.
+    for (let i = 0; i < Math.ceil(DIALOG.gateQuietSeconds / dt) + 1; i++) game.update(dt, stuck());
     for (let i = 0; i < 40; i++) game.update(dt, stuck({ dir: "left" }));
     expect(game.player.col).toBeLessThan(col);
   });

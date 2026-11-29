@@ -38,7 +38,10 @@ decisions:
       - "its own page on K: SKILLS, the desktop hint shortened to T: TRANSFER, and on the phone five rows of smaller buttons"
       - "a second view inside THINGS"
     recommendation: "its own page on K: SKILLS, the desktop hint shortened to T: TRANSFER, and on the phone five rows of smaller buttons"
-    status: open
+    status: answered
+    answer: "its own page on K: SKILLS, the desktop hint shortened to T: TRANSFER, and on the phone five rows of smaller buttons"
+    by: marc
+    on: 2026-11-29
   - id: d4
     who: marc
     q: "Should a skill show on the page before you have started it?"

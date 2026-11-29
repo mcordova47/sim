@@ -21,6 +21,15 @@ decisions:
     answer: "both: new actions and a couple of harder plants"
     by: marc
     on: 2026-11-29
+  - id: d2
+    who: marc
+    q: "Which plants are the harder ones that need a botany level to keep? (You can own any plant from the start.)"
+    options:
+      - "reuse existing plants: the small bonsai and the pothos (two harder plants, no new art)"
+      - "add one new fiddly plant (a fern or orchid) plus the bonsai (needs new art and an item)"
+      - "only the bonsai for now"
+    recommendation: "reuse existing plants: the small bonsai and the pothos (two harder plants, no new art)"
+    status: open
 ---
 
 ## Goal

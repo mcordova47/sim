@@ -62,7 +62,10 @@ decisions:
       - "Yes: one press, no points, nothing lost if you never do"
       - "No interaction at all"
     recommendation: "Yes: one press, no points, nothing lost if you never do"
-    status: open
+    status: answered
+    answer: "Yes: one press, no points, nothing lost if you never do"
+    by: planner
+    on: 2026-11-29
   - id: d6
     who: marc
     q: "What should it sound like? (by ear)"

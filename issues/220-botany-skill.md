@@ -52,7 +52,10 @@ decisions:
       - "level 3 misting, level 5 repotting; no cuttings"
       - "something else (say what)"
     recommendation: "level 2 misting the low plants, level 4 taking a cutting, level 6 repotting"
-    status: open
+    status: answered
+    answer: "level 2 misting the low plants, level 4 taking a cutting, level 6 repotting; every unlocked action must have a visible effect, never an empty task: misting makes plants look a bit better afterwards (a fresher look or a new state), and Marc is curious to see how cuttings and repotting work (the agent proposes what each does and what you see)"
+    by: marc
+    on: 2026-11-29
   - id: d5
     who: marc
     q: "How many botany levels, and how many sessions each?"

@@ -382,6 +382,7 @@ export class AchievementsFeature implements Layer {
     // once. After the unlocks, so an achievement just earned counts at once.
     const s = this.stats.toJSON();
     this.game.deliveries.check({ points: s.totalPoints, tasks: this.stats.completions, days: this.game.deliveries.hours / 24 }, (id) => this.unlocks.has(id));
+    this.game.deliveries.checkOccasions(this.game.deliveries.hours / 24);
     // A named moment, for sound and the like to react to.
     if (fresh.length > 0) this.game.events.emit("cue", { name: "achievement" });
     if (fresh.length > 0) this.save();

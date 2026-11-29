@@ -22,6 +22,8 @@ Marc's decisions (2026-10-26) are the starting point, so this note does not reop
 Rough numbers for one game day (12 minutes of real time, since the clock runs 2 game minutes a second): a checkpoint gift every 2 to 3 days is one gift per 24 to 36 real minutes. Encounters add at most 2 offers a day, and fewer real offers as you own more, so the whole thing stays well under three arrivals a day even for someone who buys everything.
 
 ## 3. Stage A: the checkpoint schedule
+
+> **Superseded by issue 209:** the day-based schedule below no longer fires. The gifts now arrive by occasion, twelve a year (see [gifts-by-occasion-design.md](gifts-by-occasion-design.md) and `src/game/occasions.ts`); the three achievement gifts stay as written here, and the encounter pool (sections 4 and 16) is unchanged. The table below is kept as the order the lists were made from.
 The checkpoint source already exists (`CHECKPOINTS`, empty in production). What stage A adds is the real list, plus two small changes to the milestone type (section 9).
 
 Rules:

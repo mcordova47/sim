@@ -12,7 +12,7 @@ import type { Milestone } from "./deliveries";
 // reached; an achievement gift 2 game hours after it unlocks. An owned item gives
 // nothing (still fired). A test checks every item exists and none repeats.
 const SOON = 2;
-export const CHECKPOINTS: readonly Milestone[] = [
+const ALL_CHECKPOINTS: readonly Milestone[] = [
   { id: "gift-day-1", stat: "days", atLeast: 1, item: "art-robin", delayHours: SOON },
   { id: "gift-day-3", stat: "days", atLeast: 3, item: "art-concert-poster", delayHours: SOON },
   { id: "gift-day-5", stat: "days", atLeast: 5, item: "lamp-warm", delayHours: SOON },
@@ -69,6 +69,11 @@ export const CHECKPOINTS: readonly Milestone[] = [
   { id: "gift-day-97", stat: "days", atLeast: 97, item: "coffee-moka-pot", delayHours: SOON },
   { id: "gift-day-100", stat: "days", atLeast: 100, item: "coffee-briki", delayHours: SOON },
 ];
+
+// Issue 209: the day gifts are retired (they never fire; occasions.ts gives their items now). The list stays
+// as ordering data (the encounter ladder starts from it, and the ids stay in old saves). The achievement gifts
+// still fire.
+export const CHECKPOINTS: readonly Milestone[] = ALL_CHECKPOINTS.map((m) => (m.stat === "days" ? { ...m, retired: true } : m));
 
 // For trying it in the dev server only (`?deliver=test`, decor-dev.ts): the TEST items.
 export const DEV_CHECKPOINTS: readonly Milestone[] = [

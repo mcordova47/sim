@@ -31,6 +31,7 @@ function make() {
 
 function newGame(storage = new FakeStorage()) {
   const game = new Game(APARTMENT.rooms.main, { rooms: APARTMENT.rooms, random: () => 0.5 });
+  game.deliveries.occasions = []; // these tests are about the queue and checkpoints; occasions have their own file
   const feature = new AchievementsFeature(game, { storage, keys: undefined });
   return { game, feature, storage };
 }

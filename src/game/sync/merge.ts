@@ -141,6 +141,8 @@ export function normaliseProgress(raw: unknown, env: SyncEnv = {}): SyncProgress
     waiting: d.waiting.filter(usable),
     fired: sortedUnique(d.fired),
   };
+  const from = Object.entries(d.waitingFrom ?? {}).filter(([id]) => deliveries.waiting.includes(id));
+  if (from.length > 0) deliveries.waitingFrom = Object.fromEntries(from);
   return {
     unlocked,
     stats: normaliseStats(r.stats),
@@ -247,6 +249,7 @@ export function mergeSaves(a: SyncDoc, b: SyncDoc, now: number): SyncDoc {
         hours: w.deliveries.hours,
         pending: w.deliveries.pending.filter((p) => !has.has(p.id)),
         waiting: w.deliveries.waiting.filter((id) => !has.has(id)),
+        ...(w.deliveries.waitingFrom ? { waitingFrom: Object.fromEntries(Object.entries(w.deliveries.waitingFrom).filter(([id]) => !has.has(id))) } : {}),
         fired: [...w.deliveries.fired],
       },
       encounters: w.encounters,

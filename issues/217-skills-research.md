@@ -8,6 +8,89 @@ depends_on: []
 summary: "Look into skills beyond the guitar (a plant skill, others) and a skills page, enough to file the build issues."
 kind: research
 changelog: none
+decisions:
+  - id: d1
+    who: marc
+    q: "What should be built first for skills?"
+    options:
+      - "the skills table with the guitar moved in, then the skills page, then the plant skill"
+      - "the plant skill first, with its own small page"
+    recommendation: "the skills table with the guitar moved in, then the skills page, then the plant skill"
+    status: answered
+    answer: "the skills table with the guitar moved in, then the skills page, then the plant skill"
+    by: planner
+    on: 2026-11-29
+  - id: d2
+    who: marc
+    q: "What should the plant skill be called (instead of gardening)?"
+    options:
+      - "PLANT CARE"
+      - "GREEN THUMB (and rename the achievement)"
+    recommendation: "PLANT CARE"
+    status: open
+  - id: d3
+    who: marc
+    q: "Where should the skills page go in the pause screen?"
+    options:
+      - "its own page on K: SKILLS, the desktop hint shortened to T: TRANSFER, and on the phone five rows of smaller buttons"
+      - "a second view inside THINGS"
+    recommendation: "its own page on K: SKILLS, the desktop hint shortened to T: TRANSFER, and on the phone five rows of smaller buttons"
+    status: open
+  - id: d4
+    who: marc
+    q: "Should a skill show on the page before you have started it?"
+    options:
+      - "no: a skill is listed only after its first completion, with no empty or ??? rows"
+      - "yes: list every skill from the start"
+    recommendation: "no: a skill is listed only after its first completion, with no empty or ??? rows"
+    status: answered
+    answer: "no: a skill is listed only after its first completion, with no empty or ??? rows"
+    by: planner
+    on: 2026-11-29
+  - id: d5
+    who: marc
+    q: "How should a skill's level look on the page?"
+    options:
+      - "its name and one plain line about what it is like now, with no dots or numbers"
+      - "the same, plus a dot for each level reached"
+    recommendation: "its name and one plain line about what it is like now, with no dots or numbers"
+    status: answered
+    answer: "its name and one plain line about what it is like now, with no dots or numbers"
+    by: planner
+    on: 2026-11-29
+  - id: d6
+    who: marc
+    q: "What tone should the skill lines have?"
+    options:
+      - "keep the guitar's wry names, write new ones plain, and let the text review settle it"
+      - "all wry, like the guitar's"
+    recommendation: "keep the guitar's wry names, write new ones plain, and let the text review settle it"
+    status: answered
+    answer: "keep the guitar's wry names, write new ones plain, and let the text review settle it"
+    by: planner
+    on: 2026-11-29
+  - id: d7
+    who: marc
+    q: "May the plant skill ever change how fast the plant grows or when it droops?"
+    options:
+      - "no: words and small cosmetic variants only"
+      - "yes: a high level could need one watering less to grow"
+    recommendation: "no: words and small cosmetic variants only"
+    status: answered
+    answer: "no: words and small cosmetic variants only"
+    by: planner
+    on: 2026-11-29
+  - id: d8
+    who: marc
+    q: "May a typing skill make typing faster?"
+    options:
+      - "no: it changes the text only, because typing speed decides the points"
+      - "yes, and the points formula is adjusted to match"
+    recommendation: "no: it changes the text only, because typing speed decides the points"
+    status: answered
+    answer: "no: it changes the text only, because typing speed decides the points"
+    by: planner
+    on: 2026-11-29
 ---
 
 ## Goal

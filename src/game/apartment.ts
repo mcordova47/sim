@@ -1,4 +1,5 @@
 import type { Level } from "./level";
+import { WRAP_LOOKS } from "./occasions";
 import { TASKS } from "./tasks";
 import { parseTileMap, type ObjectDef, type PropDef } from "./tilemap";
 
@@ -187,6 +188,8 @@ const MAIN: Record<string, ObjectDef> = {
     // The bag while only the takeout waits (issue 154); the box for a package, or both.
     variants: [
       { sprite: "takeout-bag", when: [{ var: "takeoutBag", min: 1 }], label: "TAKEOUT", color: "tangerine" },
+      // Wrapped presents for the birthday and the sky days (issue 210; `giftLook` follows WRAP_LOOKS in occasions.ts).
+      ...WRAP_LOOKS.map((name, i) => ({ sprite: `present-${name}`, when: [{ var: "giftLook", min: i + 1, max: i + 1 }, { var: "parcel", min: 1 }], label: "PRESENT", color: "tangerine" as const })),
       { sprite: "delivery-box", when: [{ var: "parcel", min: 1 }], label: "PACKAGE", color: "tangerine" },
     ],
   },

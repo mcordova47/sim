@@ -42,6 +42,7 @@ decisions:
     answer: "leave the empty cell"
     by: planner
     on: 2026-11-29
+needs: [{who: marc, kind: try, why: "See the skills page: cd ~/Dev/repos/mcordova47/sim-worktrees/219-skills-page && npm run dev, open /?skills=guitar:12, press L then K (touch: add ?touch=1, tap PAUSE then SKILLS, BACK to return); try guitar:4, 10, 20, 35, 55 for other levels; are the 14 px phone buttons comfortable?", since: 2026-11-29}]
 ---
 
 ## Goal

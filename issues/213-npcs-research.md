@@ -17,7 +17,10 @@ decisions:
       - "Never solid: you walk through it and it draws under you"
       - "Solid, with a Move option to relocate it"
     recommendation: "Swap places: walk into it and it scoots aside; it only rests on tiles chosen for that"
-    status: open
+    status: answered
+    answer: "Swap places: walk into it and it scoots aside; it only rests on tiles chosen for that"
+    by: marc
+    on: 2026-11-29
   - id: d2
     who: marc
     q: "Which living thing should come first?"

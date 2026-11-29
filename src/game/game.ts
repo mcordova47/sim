@@ -21,7 +21,7 @@ import { tierOf } from "./encounter-ladder";
 import { drawAd, drawLineAd, itemPool, type ItemPool } from "./encounter-draw";
 import { lineById } from "./encounter-lines";
 import { Encounters } from "./encounters";
-import { CLOCK, DEBUG, DELIVERIES, DIALOG, ENERGY, MOOD, OUTFIT_OCCASIONS, TASK_PHASES, TILE, TURN_AWAY_AFTER, VIEW } from "./config";
+import { CLOCK, DEBUG, DELIVERIES, DIALOG, ENERGY, MOOD, OUTFIT_OCCASIONS, TASK_FRAMES, TASK_PHASES, TILE, TURN_AWAY_AFTER, VIEW } from "./config";
 import type { ActivityHost, RecordState } from "./activity";
 import type { Interactable } from "./interactable";
 import { DialogRunner, say, type DialogNode, type DialogResult, type DialogView } from "./dialog";
@@ -982,6 +982,24 @@ export class Game {
     return { def, piece, sprite };
   }
 
+  // The sprite a task's frame entry (`TASK_FRAMES`, issue 214) shows now, or null while its task is not the one running.
+  // The frame follows the task's own clock (its progress times its length), so it starts on the first frame with the
+  // task and is gone when the task ends, however it ends. With reduced motion it holds on the entry's `still` frame.
+  taskFrame(def: (typeof TASK_FRAMES)[number]): string | null {
+    const active = this.interaction.active;
+    if (!active || active.item.id !== def.task) return null;
+    let names = def.frames;
+    if (def.slot !== undefined) {
+      const id = this.decor.heldIn(def.slot)?.id;
+      const sprite = id !== undefined && def.items?.includes(id) ? this.decor.lookAt(def.slot, this.state)?.sprite : undefined;
+      if (!sprite) return null;
+      names = [sprite, `${sprite}-b`];
+    }
+    if (!names?.length) return null;
+    const i = this.reducedMotion() ? def.still : Math.floor((this.interaction.progress * active.item.duration) / def.period) % names.length;
+    return names[Math.min(i, names.length - 1)];
+  }
+
   // The look of an object that changes: the item in its decor slot, or the first
   // variant whose state holds. A slot item with no art is a labelled box.
   private appearanceLook(appearance: Appearance): Variant | null {
@@ -1072,7 +1090,9 @@ export class Game {
         : pickVariant(prop.variants ?? [], this.state);
       // An empty slot (issue 151) draws nothing, not even the prop's own placeholder.
       if (!variant && this.decor.hasSlot(prop.slot)) continue;
-      const sprite = variant?.sprite ?? prop.sprite;
+      // While the stovetop coffee is made, the pot shows its working frame (issue 214).
+      const working = TASK_FRAMES.find((f) => f.slot !== undefined && f.slot === prop.slot);
+      const sprite = (working && this.taskFrame(working)) || (variant?.sprite ?? prop.sprite);
       const { x, y, w, h } = prop.area;
       // A tall late stage (issue 149) reaches up over what is behind the slot; its bottom 16 rows are the slot.
       const up = variant && "up" in variant ? variant.up ?? 0 : 0;
@@ -1084,6 +1104,15 @@ export class Game {
           ctx.fillRect(x + 4, y + 4, w - 8, h - 8);
         },
       });
+    }
+
+    // The pan on the stove and the lit microwave window, while their task runs (issue 214).
+    for (const def of TASK_FRAMES) {
+      if (def.slot !== undefined) continue;
+      const sprite = this.taskFrame(def);
+      const on = sprite ? level.pieces.find((p) => p.sprite === def.piece) : undefined;
+      if (!sprite || !on) continue;
+      drawables.push({ bottom: on.bounds.y + on.bounds.h, draw: () => painter.draw(ctx, sprite, on.bounds.x + def.at.x, on.bounds.y + def.at.y) });
     }
 
     for (const s of this.activeSolids()) {

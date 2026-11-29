@@ -196,6 +196,8 @@ export class ParticlesFeature implements Layer {
     const reduced = game.reducedMotionAsked;
     for (const def of (active && PARTICLES.taskEmitters[active.id]) || []) {
       if (def.phases && !(phase && def.phases.includes(phase))) continue;
+      // Only with this decor item in its slot (the stove's pots, issue 214).
+      if (def.heldItem && game.decor.heldIn(def.heldItem.slot)?.id !== def.heldItem.item) continue;
       // With reduced motion (read each frame): the drifting ones stop, the still ones run.
       if (def.motion && (def.motion === "still") !== reduced) continue;
       running.add(def);

@@ -1522,6 +1522,8 @@ export interface EmitterDef {
   // How it behaves when the browser asks for less motion (issue 177, Marc's d4 and d11): "moves" runs only
   // without the setting, "still" only with it (a fixed set instead of drifting ones); with neither it always runs.
   motion?: "moves" | "still";
+  // Only while this decor item is in the slot (issue 214: the percolator bubbles, the briki foams).
+  heldItem?: { slot: string; item: string };
 }
 
 // What an ambient emitter needs (all that are set must hold).
@@ -1547,6 +1549,33 @@ export const TASK_PHASES: Record<string, { until: number; phase: string }[]> = {
 // How long the shower's water runs, in seconds (what the "still" steam and fog live for).
 const SHOWER_WATER_SECONDS = 3.6;
 
+// Frames drawn over a piece while a task runs (issue 214): the two-frame rhythm of the stove and the microwave. Each
+// entry draws its frames in turn, one every `period` seconds of the task's own time, over the piece whose sprite is
+// `piece` (from its top-left, at `at`), only while `task` runs. With `slot` and `items` the frames follow the decor
+// item in that slot (the pot on the stove): its own sprite, then the same name plus "-b". Nothing is drawn before the
+// task starts or after it ends. With reduced motion it holds on the frame at index `still` and does not alternate.
+export interface TaskFrameDef {
+  task: string;
+  piece: string;
+  at: { x: number; y: number };
+  period: number;
+  still: number;
+  frames?: string[];
+  // The decor slot whose item's sprite is the first frame. Only the items listed have a second frame.
+  slot?: string;
+  items?: string[];
+}
+export const TASK_FRAMES: TaskFrameDef[] = [
+  // The pan on the stove's top-left burner while dinner is cooked.
+  { task: "cook", piece: "stove", at: { x: 4, y: 8 }, period: 0.4, still: 1, frames: ["stove-pan-a", "stove-pan-b"] },
+  // The pot on the top-right burner while stovetop coffee is made. Held on the second frame with reduced motion
+  // (the "working" look, so it reads as different from idle).
+  { task: "coffee-stove", piece: "stove", at: { x: 29, y: 8 }, period: 0.5, still: 1, slot: "coffee-stove", items: ["coffee-percolator", "coffee-moka-pot", "coffee-briki"] },
+  // The microwave's window lights up while leftovers are reheated (Marc, 2026-11-29: "maybe the microwave could light
+  // up"). Reduced motion: a steady lit window, with no glimmer moving.
+  { task: "reheat", piece: "table", at: { x: 0, y: 0 }, period: 0.5, still: 0, frames: ["microwave-lit-a", "microwave-lit-b"] },
+];
+
 export const PARTICLES = {
   // At most this many live at once. When full, a new one replaces the oldest.
   budget: 200,
@@ -1567,6 +1596,14 @@ export const PARTICLES = {
     sparkle: { shape: "sparkle", colors: ["butter", "paper"], life: [0.5, 0.8], vx: [-3, 3], vy: [-17, -8], gravity: 0, drag: 0, fadeFrom: 0.3 },
     // Coffee and warm things.
     steam: { shape: "dot2", colors: ["paper"], life: [0.9, 1.4], vx: [-2, 2], vy: [-14, -8], gravity: 0, drag: 0, sway: { amp: 1.6, hz: 1.4 }, fadeFrom: 0.35 },
+    // The stove (issue 214). A bubble rising in the percolator's glass knob, a bit of foam rising off the briki, and a
+    // spit from the pan. The "Still" steam is the reduced-motion version: puffs that do not move, made again where they
+    // were as the last one goes, so they stay put for as long as the task runs.
+    perk: { shape: "dot", colors: ["paper", "sky"], life: [0.3, 0.45], vx: [-1, 1], vy: [-16, -10], gravity: 0, drag: 0, fadeFrom: 0.5 },
+    foam: { shape: "dot2", colors: ["cream", "paper"], life: [0.5, 0.8], vx: [-3, 3], vy: [-8, -4], gravity: 0, drag: 0, sway: { amp: 1, hz: 1.2 }, fadeFrom: 0.5 },
+    sizzle: { shape: "dot", colors: ["butter", "tangerine"], life: [0.2, 0.35], vx: [-6, 6], vy: [-14, -8], gravity: 30, drag: 0, fadeFrom: 0.6 },
+    steamStill: { shape: "dot2", colors: ["paper"], life: [0.9, 0.9], vx: [0, 0], vy: [0, 0], gravity: 0, drag: 0, fadeFrom: 1 },
+    foamStill: { shape: "dot2", colors: ["cream"], life: [0.9, 0.9], vx: [0, 0], vy: [0, 0], gravity: 0, drag: 0, fadeFrom: 1 },
     // The sink.
     bubble: { shape: "dot2", colors: ["sky", "teal"], life: [0.9, 1.5], vx: [-3, 3], vy: [-16, -9], gravity: 0, drag: 0, sway: { amp: 1.5, hz: 1.1 }, fadeFrom: 0.6 },
     // Sleeping.
@@ -1639,6 +1676,27 @@ export const PARTICLES = {
     coffee: [
       { kind: "steam", every: [0.16, 0.3], at: { from: "zone", dx: 45, dy: 4, spread: 1 } },
       { kind: "steam", every: [0.4, 0.7], at: { from: "zone", dx: 56, dy: 5, spread: 1 } },
+    ],
+    // The stove (issue 214): steam and a spit from the pan while dinner is cooked, and each pot's own effect while
+    // stovetop coffee is made (positions from the stove's top-left; the pot sits at 29, 8). Reheat has none: the microwave lights.
+    cook: [
+      { kind: "steam", every: [0.25, 0.45], motion: "moves", at: { from: "piece", sprite: "stove", dx: 10, dy: 10, spread: 3 } },
+      { kind: "sizzle", every: [0.15, 0.3], motion: "moves", at: { from: "piece", sprite: "stove", dx: 10, dy: 13, spread: { x: 4, y: 2 } } },
+      { kind: "steamStill", every: [0.8, 0.8], motion: "still", at: { from: "piece", sprite: "stove", dx: 9, dy: 9, spread: 0 } },
+      { kind: "steamStill", every: [0.8, 0.8], motion: "still", at: { from: "piece", sprite: "stove", dx: 11, dy: 5, spread: 0 } },
+    ],
+    "coffee-stove": [
+      { kind: "perk", every: [0.25, 0.5], motion: "moves", at: { from: "piece", sprite: "stove", dx: 36, dy: 15, spread: 1 }, heldItem: { slot: "coffee-stove", item: "coffee-percolator" } },
+      { kind: "steam", every: [0.5, 0.8], motion: "moves", at: { from: "piece", sprite: "stove", dx: 31, dy: 10, spread: 1 }, heldItem: { slot: "coffee-stove", item: "coffee-percolator" } },
+      { kind: "steamStill", every: [0.8, 0.8], motion: "still", at: { from: "piece", sprite: "stove", dx: 31, dy: 9, spread: 0 }, heldItem: { slot: "coffee-stove", item: "coffee-percolator" } },
+      { kind: "steamStill", every: [0.8, 0.8], motion: "still", at: { from: "piece", sprite: "stove", dx: 32, dy: 5, spread: 0 }, heldItem: { slot: "coffee-stove", item: "coffee-percolator" } },
+      { kind: "steam", every: [0.2, 0.35], motion: "moves", at: { from: "piece", sprite: "stove", dx: 37, dy: 10, spread: 3 }, heldItem: { slot: "coffee-stove", item: "coffee-moka-pot" } },
+      { kind: "steamStill", every: [0.8, 0.8], motion: "still", at: { from: "piece", sprite: "stove", dx: 36, dy: 9, spread: 0 }, heldItem: { slot: "coffee-stove", item: "coffee-moka-pot" } },
+      { kind: "steamStill", every: [0.8, 0.8], motion: "still", at: { from: "piece", sprite: "stove", dx: 38, dy: 5, spread: 0 }, heldItem: { slot: "coffee-stove", item: "coffee-moka-pot" } },
+      { kind: "foam", every: [0.25, 0.45], motion: "moves", at: { from: "piece", sprite: "stove", dx: 36, dy: 15, spread: 2 }, heldItem: { slot: "coffee-stove", item: "coffee-briki" } },
+      { kind: "steam", every: [0.6, 0.9], motion: "moves", at: { from: "piece", sprite: "stove", dx: 36, dy: 12, spread: 1 }, heldItem: { slot: "coffee-stove", item: "coffee-briki" } },
+      { kind: "foamStill", every: [0.8, 0.8], motion: "still", at: { from: "piece", sprite: "stove", dx: 35, dy: 13, spread: 0 }, heldItem: { slot: "coffee-stove", item: "coffee-briki" } },
+      { kind: "steamStill", every: [0.8, 0.8], motion: "still", at: { from: "piece", sprite: "stove", dx: 36, dy: 9, spread: 0 }, heldItem: { slot: "coffee-stove", item: "coffee-briki" } },
     ],
     // Steam from the mug while you drink it (the pose shows it on the table).
     "drink-coffee": [{ kind: "steam", every: [0.2, 0.35], at: { from: "pose", dx: 8, dy: 12, spread: 2 } }],

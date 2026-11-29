@@ -291,6 +291,7 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 222 | [Cooking and coffee skills](issues/222-cooking-coffee-skills.md) | marc + claude | todo | 218 |
 | 223 | [Writing skill design](issues/223-writing-skill-design.md) | marc + claude | todo | 218 |
 | 224 | [Skill progress is saved](issues/224-skills-remember-progress.md) | marc + claude | done | 218, 219 |
+| 225 | [Fingerstyle research](issues/225-fingerstyle-research.md) | marc + claude | todo | |
 <!-- issues:table:end -->
 
 ## Order of work

@@ -2,7 +2,7 @@
 id: "217"
 title: "Research: a skills system and a skills page"
 short: "Skills research"
-status: todo
+status: in-progress
 owner: marc + claude
 depends_on: []
 summary: "Look into skills beyond the guitar (a plant skill, others) and a skills page, enough to file the build issues."
@@ -19,3 +19,4 @@ Marc (2026-11-29): another idea is skills. There is already a guitar skill (issu
 
 ## Progress log
 - 2026-11-29 (planner): filed on main from Marc's idea and started.
+- 2026-11-29 (agent): started in worktree sim-worktrees/217-skills-research. Reading the guitar skill code, tasks, stats, sync merge and the pause pages, then writing docs/skills-research.md and putting the open decisions in this file.

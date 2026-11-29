@@ -38,7 +38,10 @@ decisions:
       - "leave the empty cell"
       - "make SKILLS full width"
     recommendation: "leave the empty cell"
-    status: open
+    status: answered
+    answer: "leave the empty cell"
+    by: planner
+    on: 2026-11-29
 ---
 
 ## Goal

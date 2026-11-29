@@ -20,6 +20,7 @@ decisions:
     answer: "yes: the food is already plated, so eating it never needs a clean plate (eating still adds to the dirty dishes)"
     by: planner
     on: 2026-11-29
+needs: [{who: marc, kind: try, why: "Eat with a full sink: cd ~/Dev/repos/mcordova47/sim-worktrees/216-eat-with-plate-and-dirty-dishes && npm run dev, open the URL with ?set=plate:1,dishes:9 (dev only), go to the dining table: Eat dinner should be offered and start; eating clears the plate; Do dishes at the sink still works", since: 2026-11-29}]
 ---
 
 ## Goal

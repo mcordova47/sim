@@ -71,17 +71,18 @@ export interface ListView {
 export const PAUSE_TOUCH = {
   margin: 6,
   buttonH: 16,
+  // The pause list's own buttons are 14 high (issue 219): SKILLS made nine of them, so there are five rows, not four.
+  listButtonH: 14,
   buttonGap: 2,
   buttonsTop: 17,
-  // The achievements: a header line with the page button, then rows. Four rows of buttons fit above
-  // them (the ad blocker, the voice, TRANSFER SAVE, SYNC, THINGS, OUTFITS, RESET and CLOSE: eight, which
-  // is the four rows there is room for).
-  pageTop: 89,
-  rowsTop: 102,
+  // The achievements: a header line with the page button, then rows. Five rows of 14 px buttons fit above them
+  // (y 17 to 95): the ad blocker, the voice, TRANSFER SAVE, SYNC, THINGS, OUTFITS, SKILLS, RESET and CLOSE, nine of the ten cells.
+  pageTop: 97,
+  rowsTop: 110,
   rowHeight: 10,
 };
 
-export type PauseButtonId = "adBlocker" | "voice" | "transfer" | "sync" | "things" | "outfits" | "reset" | "close" | "yes" | "no";
+export type PauseButtonId = "adBlocker" | "voice" | "transfer" | "sync" | "things" | "outfits" | "skills" | "reset" | "close" | "yes" | "no";
 
 export interface PauseButton {
   id: PauseButtonId;
@@ -96,9 +97,9 @@ export function pauseButtons(view: ListView): PauseButton[] {
   const w = Math.floor((VIEW.width - 2 * T.margin - T.buttonGap) / 2);
   const at = (i: number, top: number): Rect => ({
     x: T.margin + (i % 2) * (w + T.buttonGap),
-    y: top + Math.floor(i / 2) * (T.buttonH + T.buttonGap),
+    y: top + Math.floor(i / 2) * (T.listButtonH + T.buttonGap),
     w,
-    h: T.buttonH,
+    h: T.listButtonH,
   });
   if (view.confirmReset) {
     // The question sits above them (see `drawList`).
@@ -111,11 +112,11 @@ export function pauseButtons(view: ListView): PauseButton[] {
   const list: Array<{ id: PauseButtonId; label: string }> = [];
   if (typeof view.adBlocker === "boolean") list.push({ id: "adBlocker", label: `AD BLOCKER: ${view.adBlocker ? "ON" : "OFF"}` });
   if (view.voice) list.push({ id: "voice", label: view.voice });
-  list.push({ id: "transfer", label: "TRANSFER SAVE" }, { id: "sync", label: "SYNC" }, { id: "things", label: "THINGS" }, { id: "outfits", label: "OUTFITS" });
-  // RESET and CLOSE keep the last two cells (6 and 7), so OUTFITS (issue 181) fills the cell PHOTOS left free
-  // and nothing moves; with the voice button there are exactly eight, without it one cell is left over.
+  list.push({ id: "transfer", label: "TRANSFER SAVE" }, { id: "sync", label: "SYNC" }, { id: "things", label: "THINGS" }, { id: "outfits", label: "OUTFITS" }, { id: "skills", label: "SKILLS" });
+  // RESET and CLOSE keep the last two cells (8 and 9, the bottom row); SKILLS (issue 219) follows OUTFITS, so with the
+  // voice button and the ad blocker the cell left of RESET is the one empty cell.
   const cells = [...list.map((b, i) => ({ ...b, rect: at(i, T.buttonsTop) }))];
-  cells.push({ id: "reset", label: "RESET PROGRESS", rect: at(6, T.buttonsTop) }, { id: "close", label: "CLOSE", rect: at(7, T.buttonsTop) });
+  cells.push({ id: "reset", label: "RESET PROGRESS", rect: at(8, T.buttonsTop) }, { id: "close", label: "CLOSE", rect: at(9, T.buttonsTop) });
   return cells;
 }
 
@@ -207,10 +208,11 @@ export function touchListHint(): string {
   ]);
 }
 
-export const TRANSFER_HINT = "T: TRANSFER SAVE";
+export const TRANSFER_HINT = "T: TRANSFER";
 export const SYNC_HINT = "P: SYNC";
 export const THINGS_HINT = "I: THINGS";
 export const OUTFITS_HINT = "F: OUTFITS";
+export const SKILLS_HINT = "K: SKILLS";
 
 export const PRODUCT_NAME = "SIMAGOTCHI";
 
@@ -276,8 +278,9 @@ export function drawList(ctx: CanvasRenderingContext2D, view: ListView): void {
   // The desktop's way into the transfer page, in the free line above the footer when the list leaves it free.
   // Always drawn (issue 178): the list pages instead of growing down over it.
   if (!view.touch) {
-    // Four hints spread across the line, the first at the left edge and the last at the right.
-    const hints = [SYNC_HINT, THINGS_HINT, OUTFITS_HINT, TRANSFER_HINT];
+    // Five hints spread across the line, the first at the left edge and the last at the right (gaps of 9; T: TRANSFER SAVE
+    // is shortened to make room for K: SKILLS, issue 219).
+    const hints = [SYNC_HINT, THINGS_HINT, OUTFITS_HINT, SKILLS_HINT, TRANSFER_HINT];
     const gap = (VIEW.width - 12 - hints.reduce((sum, h) => sum + textWidth(h), 0)) / (hints.length - 1);
     let x = 6;
     for (const h of hints) {

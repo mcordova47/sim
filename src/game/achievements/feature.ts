@@ -20,6 +20,8 @@ import type { TapTarget } from "../../input/tap";
 import { drawThings, moveThingsCursor, thingsButtons, thingsCells, thingsPage, thingsPages, thingsGrid, type ThingsView } from "./inventory-draw";
 import { OUTFIT_SLOTS, outfitByItem } from "../outfits";
 import { OutfitsPage } from "./outfits-page";
+import { clampCursor, drawSkills, skillsButtons, skillsRows, type SkillsView } from "./skills-draw";
+import { SKILLS, levelCount, levelNumber, skillCount } from "../skills";
 import { drawOutfits, outfitsButtons, outfitsLayout, outfitsRows, type OutfitsView } from "./outfits-draw";
 import { drawList, drawSync, drawToasts, drawTransfer, listRows, pageButton, pauseButtons, syncButtons, touchPageSize, transferButtons, type ListView, type SyncView, type TransferView } from "./draw";
 import { ProgressStore, parseWorld, type KeyValueStorage, type WorldSave } from "./progress";
@@ -100,8 +102,9 @@ export class AchievementsFeature implements Layer {
   readonly sync: SyncLocal;
   private readonly demos: DemoStore;
   private readonly io: TransferIO;
-  private page: "list" | "transfer" | "sync" | "things" | "outfits" = "list";
+  private page: "list" | "transfer" | "sync" | "things" | "outfits" | "skills" = "list";
   private thingsCursor = 0;
+  private skillsCursor = 0;
   private readonly outfits: OutfitsPage;
   readonly syncService: SyncService;
   private readonly auto: AutoSync;
@@ -295,6 +298,12 @@ export class AchievementsFeature implements Layer {
 
   // The game was opened with a pairing link (issue 103): shows the sync page asking whether to sync with it.
   // Called at load, so nothing is running; the key was already taken out of the address bar.
+  // Dev only (`?skills=`, issue 219): sets task counts and saves them, quietly (no unlock check, no toast).
+  devSetTaskCounts(counts: Record<string, number>): void {
+    for (const [id, n] of Object.entries(counts)) this.stats.setTaskCount(id, n);
+    this.save();
+  }
+
   offerPairing(key: string): void {
     if (!this.openList()) return;
     this.openSync();
@@ -464,11 +473,13 @@ export class AchievementsFeature implements Layer {
     if (this.page === "sync") return this.syncKeyPress(e);
     if (this.page === "things") return this.thingsKey(e);
     if (this.page === "outfits") return this.outfitsKey(e);
+    if (this.page === "skills") return this.skillsKey(e);
     if (e.code === "Escape") return this.closeList();
     if (e.code === UI.transferKey && !e.shiftKey) return this.openTransfer();
     if (e.code === UI.syncKey && !e.shiftKey) return this.openSync();
     if (e.code === UI.thingsKey && !e.shiftKey) return this.openThings();
     if (e.code === UI.outfitsKey && !e.shiftKey) return this.openOutfits();
+    if (e.code === UI.skillsKey && !e.shiftKey) return this.openSkills();
     if (e.code === UI.dialogVoiceKey && !e.shiftKey) return this.toggleVoice();
     if (e.code === UI.adBlockerKey && !e.shiftKey) return this.toggleAdBlocker();
     // The arrows, and W and S (the touch layer's pad sends those).
@@ -521,6 +532,48 @@ export class AchievementsFeature implements Layer {
       page: () => void (this.thingsCursor = ((thingsPage(view) + 1) % thingsPages(view.entries.length)) * thingsGrid().perPage),
     };
     for (const b of thingsButtons(view)) targets.push({ ...b.rect, run: actions[b.id] });
+    return targets;
+  }
+
+  // -- The SKILLS page (issue 219): read-only, so it changes nothing and saves nothing. A skill is listed only after
+  // its first completion; the level is derived from the task counts the save already keeps (issue 218) ------------
+
+  private openSkills(): void {
+    this.page = "skills";
+    this.skillsCursor = 0;
+    this.confirmReset = false;
+    this.flash = null;
+    this.flashFor = 0;
+  }
+
+  private skillsKey(e: KeyEventLike): void {
+    if (e.ctrlKey || e.metaKey) return;
+    if (e.code === "Escape" || (e.code === UI.skillsKey && !e.shiftKey)) {
+      this.page = "list";
+      return;
+    }
+    const down = e.code === "ArrowDown" || e.code === "KeyS";
+    if (!down && e.code !== "ArrowUp" && e.code !== "KeyW") return;
+    e.preventDefault?.();
+    const n = this.skillsView().skills.length;
+    if (n > 0) this.skillsCursor = (clampCursor(this.skillsCursor, n) + (down ? 1 : -1) + n) % n;
+  }
+
+  private skillsView(): SkillsView {
+    const counts = this.stats.toJSON().taskCounts;
+    const skills = SKILLS.filter((s) => skillCount(s, counts) >= 1).map((s) => {
+      const number = levelNumber(skillCount(s, counts), s.levels);
+      const level = s.levels[number - 1] ?? s.levels[0];
+      return { name: s.name, level: level.name, line: level.line, number, of: levelCount(s.levels) };
+    });
+    return { skills, cursor: clampCursor(this.skillsCursor, skills.length), touch: touchHints() };
+  }
+
+  private skillsTargets(): TapTarget[] {
+    const view = this.skillsView();
+    const targets: TapTarget[] = [];
+    for (const { index, rect } of skillsRows(view)) targets.push({ ...rect, run: () => void (this.skillsCursor = index) });
+    for (const b of skillsButtons(view.touch)) targets.push({ ...b.rect, run: () => void (this.page = "list") });
     return targets;
   }
 
@@ -841,6 +894,7 @@ export class AchievementsFeature implements Layer {
     if (this.page === "sync") return this.syncTargets();
     if (this.page === "things") return this.thingsTargets();
     if (this.page === "outfits") return this.outfitsTargets();
+    if (this.page === "skills") return this.skillsTargets();
     const view = this.view();
     const actions: Record<string, () => void> = {
       adBlocker: () => this.toggleAdBlocker(),
@@ -849,6 +903,7 @@ export class AchievementsFeature implements Layer {
       sync: () => this.openSync(),
       things: () => this.openThings(),
       outfits: () => this.openOutfits(),
+      skills: () => this.openSkills(),
       reset: () => {
         this.confirmReset = true;
       },
@@ -923,6 +978,7 @@ export class AchievementsFeature implements Layer {
       else if (this.page === "sync") drawSync(ctx, this.syncView());
       else if (this.page === "things") drawThings(ctx, this.thingsView());
       else if (this.page === "outfits") drawOutfits(ctx, this.outfitsView());
+      else if (this.page === "skills") drawSkills(ctx, this.skillsView());
       else drawList(ctx, this.view());
     }
   }

@@ -2,6 +2,7 @@ import { DESKTOP_VIEW, NARROW, NARROW_VIEW, SYNC, VIEW, setView } from "./game/c
 import { keyFromText } from "./game/sync/client";
 import { APARTMENT } from "./game/apartment";
 import { attachFeatures } from "./game/features";
+import { skillsFromSearch } from "./game/achievements/skills-dev";
 import { deliverFromSearch, encounterOnFirstKey, failFromSearch, ownFromSearch, skipDaysFromSearch } from "./game/decor-dev";
 import { Game } from "./game/game";
 import { removeOldPhotos } from "./game/photos-cleanup";
@@ -78,6 +79,8 @@ try {
   if (import.meta.env.DEV) deliverFromSearch(game.deliveries, location.search);
   // `?days=3` skips three game days (the real gifts fire; each arrives 2 game hours later).
   if (import.meta.env.DEV) skipDaysFromSearch(game.deliveries, location.search);
+  // `?skills=guitar:12` sets that skill's count, to see the skills page and the guitar's level (issue 219).
+  if (import.meta.env.DEV) features.devSetTaskCounts(skillsFromSearch(location.search));
   // `?fail=1` makes a purchase from an ad fall through (`0` never; a number is the chance), to see the failure line (issue 183).
   if (import.meta.env.DEV) failFromSearch(game, location.search);
   // `?encounter=ad-candle` shows that ad's encounter on the first key press, so audio is unlocked (`random` picks one; `&again=1` replays after each one).

@@ -9,7 +9,7 @@ import { attachTimeOfDay } from "./time-of-day/feature";
 // day/night cycle). Each one is a module that subscribes to `game.events` and,
 // if it draws, registers a layer with `game.addLayer`. Adding a feature is one
 // line here, so features don't have to edit `game.ts`.
-export function attachFeatures(game: Game): { unlockAudio(): void; offerPairing(key: string): void } {
+export function attachFeatures(game: Game): { unlockAudio(): void; offerPairing(key: string): void; devSetTaskCounts(counts: Record<string, number>): void } {
   // The guitar's skill follows the finished guitar sessions, which the stats count.
   let sessions = () => 0;
   const sound = attachSound(game, { guitarSessions: () => sessions() });
@@ -25,5 +25,5 @@ export function attachFeatures(game: Game): { unlockAudio(): void; offerPairing(
   // The dev music lab's encounter hook (issue 122) finds the engine here; a build drops this line.
   if (import.meta.env.DEV) (globalThis as { simSoundEngine?: unknown }).simSoundEngine = sound.engine;
   // A phone has no key press to start audio; the touch layer calls this from a real touch.
-  return { unlockAudio: () => sound.engine.unlock(), offerPairing: (key) => achievements.offerPairing(key) };
+  return { unlockAudio: () => sound.engine.unlock(), offerPairing: (key) => achievements.offerPairing(key), devSetTaskCounts: (counts) => achievements.devSetTaskCounts(counts) };
 }

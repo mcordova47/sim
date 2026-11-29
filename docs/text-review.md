@@ -41,7 +41,7 @@ Issue 174 (2026-11-24): the word "the" is gone from every task name and prompt a
 | coffee | Make pour-over coffee | Make coffee | NO CLEAN PLATES; COFFEE IS WAITING | keep |
 | drink-coffee | Drink coffee | Drink coffee | NO COFFEE MADE | keep |
 | reheat | Reheat leftovers | Reheat leftovers | NO CLEAN PLATES | keep |
-| eat-dinner | Eat dinner | Eat dinner | NO CLEAN PLATES | keep |
+| eat-dinner | Eat dinner | Eat dinner | NO FOOD ON THE TABLE; TAKEOUT IS WAITING | keep |
 | work-sofa | Code from couch | Work from couch | TOO TIRED TO WORK | keep |
 | nap | Take a nap | Take a nap | NOT SLEEPY ENOUGH | keep |
 | work-bed | Work in bed | Work in bed | TOO TIRED TO WORK | keep |

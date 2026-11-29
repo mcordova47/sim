@@ -226,7 +226,9 @@ const STATE_RULES: Record<string, Partial<Task>> = {
     },
   },
   reheat: { requires: [NO_CLEAN_PLATES, NO_TAKEOUT, NO_FOOD_YET], effects: [dirty(1), { var: "plate", set: 1 }, { var: "energy", add: 8 }, { var: "mood", add: 2 }] },
-  "eat-dinner": { requires: [NO_CLEAN_PLATES, NO_TAKEOUT, FOOD_ON_TABLE], effects: [dirty(2), { var: "plate", set: 0 }, { var: "energy", add: 15 }, { var: "mood", add: 6 }] },
+  // Issue 216: the food is already plated, so eating it never needs a clean plate (only making a new one does).
+  // It still adds dirty dishes; the variable clamps at its limit (9), so the sink task is unaffected.
+  "eat-dinner": { requires: [NO_TAKEOUT, FOOD_ON_TABLE], effects: [dirty(2), { var: "plate", set: 0 }, { var: "energy", add: 15 }, { var: "mood", add: 6 }] },
   cook: { requires: [NO_CLEAN_PLATES, NO_TAKEOUT, NO_FOOD_YET], effects: [dirty(2), { var: "plate", set: 1 }, { var: "energy", add: 5 }, { var: "mood", add: 4 }] },
   // Issue 153. Ordering sets `takeoutOrdered` and the game queues the meal (game.ts); one at a time,
   // and not while one is on the table. Eating pays less than cooking and leaves no dishes, only a

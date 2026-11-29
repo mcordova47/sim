@@ -5,8 +5,9 @@ short: "Skills page"
 status: done
 owner: marc + claude
 depends_on: ["218"]
-summary: "A calm pause page on K listing each started skill with its level (3/6) and a plain line for what it is like now: no bars or ranks."
+summary: "A calm pause page on K listing each started skill with its level (3/6) and a plain line for what it is like now."
 kind: build
+changelog: "The pause screen gets a skills page, listing the skills you have started."
 unverified:
   - "Nothing was seen in a real browser or on a phone; the pages were drawn with the repo's software canvas at 1x and at 3x, and the touch tests check the rectangles."
   - "Whether 14 px buttons are comfortable under a finger on a real phone."

@@ -278,7 +278,7 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 209 | [Build gifts by occasion](issues/209-gifts-by-occasion-build.md) | marc + claude | done | 208 |
 | 210 | [Wrapped presents](issues/210-wrapped-present-art.md) | marc + claude | done | 209 |
 | 211 | [Day in pause menu](issues/211-show-the-day.md) | marc + claude | done | 209 |
-| 212 | [Debounce keys after typing](issues/212-key-gate-quiet-window.md) | marc + claude | todo | |
+| 212 | [Debounce keys after typing](issues/212-key-gate-quiet-window.md) | marc + claude | done | |
 | 213 | [NPC research](issues/213-npcs-research.md) | marc + claude | todo | |
 <!-- issues:table:end -->
 

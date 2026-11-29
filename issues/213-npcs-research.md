@@ -7,17 +7,6 @@ owner: marc + claude
 depends_on: []
 summary: "Research how items that are alive (a roomba, a dog) could roam the apartment without being in the way."
 kind: research
-unverified:
-  - How a creature feels to walk past (step speed, the swap) was not played in a browser; the note is research only.
-  - The simulation is a model of the real rooms with an invented player, so its numbers size the problem and do not predict play.
-  - The sound is proposed and was not heard; it is Marc's to judge by ear.
-  - Reviewer note, whether swap places feels right, and what step speed reads well, is untried; no browser was run in review.
-  - Reviewer note, the art cost and the stage sizes are estimates; no sprite was drawn and nothing was built.
-needs:
-  - who: marc
-    kind: decide
-    why: Six open decisions on the NPC design, each with a recommended default; the first is what 'not in the way' means.
-    since: 2026-11-29
 changelog: none
 decisions:
   - id: d1
@@ -28,8 +17,10 @@ decisions:
       - "Never solid: you walk through it and it draws under you"
       - "Solid, with a Move option to relocate it"
     recommendation: "Swap places: walk into it and it scoots aside; it only rests on tiles chosen for that"
-    doc: "docs/npcs-research.md"
-    status: open
+    status: answered
+    answer: "Swap places: walk into it and it scoots aside; it only rests on tiles chosen for that"
+    by: marc
+    on: 2026-11-29
   - id: d2
     who: marc
     q: "Which living thing should come first?"
@@ -38,8 +29,10 @@ decisions:
       - "A goldfish bowl (never moves)"
       - "A roomba"
     recommendation: "A cat that sleeps on a spot (walks later)"
-    doc: "docs/npcs-research.md"
-    status: open
+    status: answered
+    answer: "something that moves on its own (a candle already animates, so a still creature reads as an object); confined at first: a goldfish swimming in a bowl, a bunny in a cage, or a cat that moves between a couple of spots or stays on the sofa or bed; a roomba works too; not being solid is fine if that is simpler; the choice depends on what it derisks (planner: first the thing that derisks the moving-on-its-own part without the in-the-way problem)"
+    by: marc
+    on: 2026-11-29
   - id: d3
     who: marc
     q: "Where may a walking creature go?"
@@ -47,8 +40,10 @@ decisions:
       - "Only its home room, kitchen first"
       - "Every room"
     recommendation: "Only its home room, kitchen first"
-    doc: "docs/npcs-research.md"
-    status: open
+    status: answered
+    answer: "Only its home room, kitchen first"
+    by: planner
+    on: 2026-11-29
   - id: d4
     who: marc
     q: "How do you get one?"
@@ -56,8 +51,10 @@ decisions:
       - "Through the ad and gift ladder like other items"
       - "A special delivery"
     recommendation: "Through the ad and gift ladder like other items"
-    doc: "docs/npcs-research.md"
-    status: open
+    status: answered
+    answer: "Through the ad and gift ladder like other items"
+    by: planner
+    on: 2026-11-29
   - id: d5
     who: marc
     q: "Should you be able to pet it?"
@@ -65,8 +62,10 @@ decisions:
       - "Yes: one press, no points, nothing lost if you never do"
       - "No interaction at all"
     recommendation: "Yes: one press, no points, nothing lost if you never do"
-    doc: "docs/npcs-research.md"
-    status: open
+    status: answered
+    answer: "Yes: one press, no points, nothing lost if you never do"
+    by: planner
+    on: 2026-11-29
   - id: d6
     who: marc
     q: "What should it sound like? (by ear)"
@@ -74,8 +73,11 @@ decisions:
       - "Silent, except a very soft chirp when petted"
       - "Fully silent"
     recommendation: "Silent, except a very soft chirp when petted"
-    doc: "docs/npcs-research.md"
-    status: open
+    status: answered
+    answer: "Silent, except a very soft chirp when petted"
+    by: planner
+    on: 2026-11-29
+needs: [{who: marc, kind: try, why: "Read the research: ~/Dev/repos/mcordova47/sim-worktrees/213-npcs-research/docs/npcs-research.md (headline and section 4.1 first)", since: 2026-11-29}]
 ---
 
 ## Goal
@@ -102,3 +104,4 @@ From docs/ideas.md ('NPCs', Marc, 2026-11-07): you can acquire certain items tha
     - [ ] The "reserved" and "rest" policies in the 4.1 results give 0 stalls only because the creature never moves (the note says so for reserved; say it for rest as well, which is in the table as 0 and never moves).
   - Could not verify (added to `unverified:`): how swap places and a creature's step speed feel in a browser; sound by ear; art and size estimates.
 
+- 2026-11-29 (claude): after Marc's answers (the first creature must move on its own): the note's headline, recommendation and staged plan now start with the goldfish bowl, then a cat or bunny between two spots with swap places, then the roomba in the kitchen; added the guest as a future idea (section 4.15); numbers unchanged. Front matter copied from main (all decisions answered).

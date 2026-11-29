@@ -8,7 +8,7 @@ Status: research and a recommendation, nothing built. Marc's idea (docs/ideas.md
 
 1. **The main room is one lane, so a wandering creature that blocks you will be in the way most of the day.** Measured on the real map: of the 45 tiles you can walk on in the main room, 21 are tiles where a creature standing still cuts the room in two, and 38 are tiles you stand on to use something. A creature that wanders freely and is solid is on one of those cut tiles between half and two thirds of the day and, in the simulation, leaves you stuck for about 283 of a 720 second (12 minute) day. The kitchen is roomy (25 of 40 tiles are spare, none cut the room) and copes with a plain solid wanderer. So the answer is not "add a Move option" first; it is "make the creature never be a wall".
 2. **Recommended rule: the creature is never solid. Walking into it swaps places (it scoots aside), and it only rests or sleeps on tiles chosen for that.** In the simulation, swap places gave zero stalls in all three rooms, at a cost of 8 to 13 swaps per simulated day. A Move option is then a nicety (choose where its resting place is), not a fix.
-3. **Build the cheap thing first: a stay-in-place creature that is a decor item** (a cat asleep on a spot, a fish bowl). The decor system already gives it owning, placing, the THINGS page, the Examine card, saving, syncing and the item pool. Nothing in it moves across tiles, so nothing can be in the way. It also tells us whether Marc likes having a living thing in the room before we pay for movement and art.
+3. **Marc's answer (2026-11-29): the first creature must move on its own** (a candle already animates, so a still creature reads as an object), confined at first. **Build the goldfish bowl first:** a living decor item whose movement is confined inside the glass. Its position is a pure function of game time, so it saves nothing new, loads with no catch-up, and nothing can be in the way. The decor system already gives it owning, placing, the THINGS page, saving, syncing and the item pool (Examine needs its filter widened, see stage 1). **Then a cat or bunny moving between two spots** (on the sofa or the bed, or in a cage) with swap places, **then the roomba in the kitchen.** A sleeping cat is not a stage: napping is just one of the things a moving creature does.
 4. **Resting positions can be a pure function of game time, so there is almost nothing to save.** The clock only runs while the game is open and playing (it stops closed, paused, in a dialog or the Examine card), and the game already has a deterministic wobble keyed on game hours (the candle). If the creature's schedule is "at game hour H it is at spot S, doing X", saved data is just "which creature is where it lives", loading needs no catch-up, the sync merge needs no new rule, and tests are plain numbers.
 
 ## 2. What the engine has today (with files)
@@ -52,13 +52,13 @@ All paths are under `src/game/` unless they start with `src/` or `docs/`.
 
 Two kinds, and the split is the single most useful idea in this note.
 
-- **Stays put, animated** (a prop that is alive): lives in a decor slot, draws a looping 2-frame animation. No pathing, no schedule, never in the way. A creature of this kind is just a decor item with a moving sprite.
+- **Confined, moving** (a prop that is alive: the goldfish bowl, a bunny in a cage): lives in a decor slot and moves on its own inside it (swimming, hopping), its place a pure function of game time. No tile pathing, never in the way. A creature of this kind is just a decor item with a moving sprite.
 - **Roams** (crosses tiles): needs an occupancy rule, pathing, a schedule, walk frames, a position to save or derive, and answers to every hard problem below.
 
 | Candidate | One line | Kind | Notes |
 |---|---|---|---|
-| Goldfish bowl | swims in circles; maybe a bubble | stays put (2 frames) | the cheapest living thing; a bowl slot on the bookshelf or table |
-| Cat | naps in a sunny spot, stretches, sometimes crosses the room, sits at the window in the afternoon | roams (or stays put asleep in stage 1) | the best first roamer: small, sleeps most of the time |
+| Goldfish bowl | swims back and forth and in circles inside the glass; maybe a bubble | moves, but confined to the bowl (a few frames, position derived from game time) | **stage 1**: a living thing with no way to be in the way; a bowl slot on the bookshelf or table |
+| Cat | naps in a sunny spot, stretches, sometimes crosses the room, sits at the window in the afternoon | roams (stage 2: between two spots on the sofa or bed; later the room) | small, sleeps part of the day; moving between two spots needs no pathing |
 | Dog | follows you a few tiles behind, naps by the bed | roams (follows) | follow mode is the hardest to keep out of the way; do after wander |
 | Roomba (a small round cleaning robot) | wanders, bumps, docks to charge at a corner | roams | round, no facing: 1 sprite plus a 2-frame blink; its cleaning could tidy the floor props (later) |
 | Robot (a tiny helper) | rolls between a few waypoints | roams | roomba with eyes; same art cost |
@@ -66,9 +66,10 @@ Two kinds, and the split is the single most useful idea in this note.
 | Plant that moves | turns toward the light through the day | stays put (swap frames by hour) | the snake plant could do this with its existing slot |
 | Hovering lamp | drifts up and down a pixel, glows at night | stays put (bob) | pairs with the existing glow system |
 | Toy train | runs a loop on a rug-sized track | roams on rails | fixed waypoints; never meets the player if the track is off the lane |
+| A guest (a friend who visits) | arrives, sits on the sofa, has coffee, leaves | arrive-and-leave movement; a future idea | see section 4.15 |
 | Very small gremlin | peeks from behind furniture, rarely, then leaves | appears and vanishes | rare and brief; "present" is an event, not a path |
 
-A good first set: goldfish (stays put), cat (stage 1 asleep, stage 2 roams), roomba (stage 4). Every roaming kind has a home room and a home spot.
+A good first set, in Marc's order: goldfish bowl (stage 1, moves inside the glass), a cat or a bunny moving between two spots (stage 2), the roomba in the kitchen (stage 3 and its cleaning, stage 5). A bunny in a cage is the same idea as the goldfish with hops instead of swimming. Every roaming kind has a home room and a home spot.
 
 ## 4. The hard problems, each with options and a recommendation
 
@@ -131,8 +132,8 @@ The player has idle and two walk frames in four directions (12 frames per outfit
 - **Cheapest that still reads:** a 2-frame walk and an idle, side view only, mirrored for left, used for up and down too (a cat walking away looks fine from the side at this size): **idle, walk 1, walk 2, asleep, = 4 sprites**, plus one 48 x 48 close-up for the Examine card. Add `sit` and `stretch` later (2 more).
 - **Better:** idle and walk in all four directions (12) plus asleep (13). More than a dog needs.
 - **Round creatures (roomba):** no facing: idle, run 1, run 2, docked = 4 sprites; it can rotate by flipping only.
-- **Stay-in-place:** 2 frames (loop) plus the close-up, drawn in the slot like any decor item.
-**Recommendation:** the 4-sprite side-view set for walkers, 2 frames for stay-in-place. The sprite files are named by data, so the creature works with colored placeholders until the art exists (the game already draws a rectangle for a missing sprite). Drawing order: a creature adds a `drawable` with `bottom = y + 16` to the list, just as the player does (`game.ts` `drawWorld`), so it sorts with furniture and the player correctly.
+- **Confined (goldfish, bunny in a cage):** a few frames (swim or hop, left and right mirrored) plus the close-up, drawn in the slot like any decor item.
+**Recommendation:** the 4-sprite side-view set for walkers, a few frames for a confined creature. The sprite files are named by data, so the creature works with colored placeholders until the art exists (the game already draws a rectangle for a missing sprite). Drawing order: a creature adds a `drawable` with `bottom = y + 16` to the list, just as the player does (`game.ts` `drawWorld`), so it sorts with furniture and the player correctly.
 
 ### 4.7 Sound (not heard in agent runs)
 
@@ -163,29 +164,33 @@ No hunger, no cleaning up after it, no health, no leaving, no dying, no guilt. I
 
 ### 4.13 Reduced motion
 
-The setting asks for less large, fast or looping motion. A creature walking one tile at a time is small and local, so it is fine, but a never-ending loop on a stay-in-place creature is exactly what `docs/reduced-motion.md` flagged for the candle. **Recommendation:** under the setting (read live with `liveReducedMotion`), stay-in-place creatures show their first frame (still), walkers move only between rest spots at the schedule's change of hours (they do not wander continuously) and show still frames when resting; no motion is ever required to understand it.
+The setting asks for less large, fast or looping motion. A creature walking one tile at a time is small and local, so it is fine, but a never-ending loop on a confined creature such as the goldfish is exactly what `docs/reduced-motion.md` flagged for the candle. **Recommendation:** under the setting (read live with `liveReducedMotion`), confined creatures show one still frame, walkers move only between rest spots at the schedule's change of hours (they do not wander continuously) and show still frames when resting; no motion is ever required to understand it.
 
 ### 4.14 Accessibility
 
 Readable at 1x: a creature is 16 x 16 and a different silhouette from the player (round for a roomba, four-legged and long for a cat) against the same palette. The THINGS page lists it like any item (sprite, name, `from`, note); Examine opens the 48 x 48 close-up and a state line. Nothing important is only seen: where it is and what it is doing are in text on the card. Colour is never the only signal.
 
+### 4.15 A guest (future idea, not planned)
+
+A friend who visits for a while, sits on the sofa and has coffee, ties to the friend occasion of issues 208 and 209. It is a different kind of NPC from the creatures: it is not owned, it comes and goes. It would need: (1) **arrive and leave**, entering by the front door and walking in by the same pathing and swap-places rule, then walking out, with the visit a short window of game hours that a trigger starts (the occasion) and that ends by itself; (2) **a place to sit**, a seat spot on the sofa that the player's own sitting does not clash with (a second seat, or the player may swap) and a sitting frame; (3) **more art**, a person's walk frames in four directions plus sit and a cup (the player's 12-frame set is the model), not a 4-sprite creature set; (4) **no real people**: a generic friend, never a likeness; (5) saving only "visit in progress, until hour H" or nothing (a visit that ends when you close the game is fine: quiet, nothing owed). It is much bigger than stage 2 to 3 and should wait until the creatures show how a mover feels.
+
 ## 5. Recommended build plan, staged (sizes are rough, in agent-work days)
 
 | Stage | What | Size | Why it is separate |
 |---|---|---|---|
-| 1 | **A stay-in-place creature as a decor item.** A `creature`-looking decor item (kind `trinket` or a new kind) with a 2-frame loop, a close-up, a note and a state-free line; an easy-tier ladder entry; reduced-motion still frame. Owning, placing, THINGS, saving and sync exist; Examine needs the `EXAMINES` filter in `tasks.ts` (trinket and instrument kinds only) widened to the creature's kind. | S to M (0.5 to 1; art: 3 sprites) | Delivers a living thing with zero in-the-way risk, and tests whether Marc likes it. |
-| 2 | **A roamer in its home room, with swap places and a home spot.** `creature.ts` (position, walk with the same slide, breadth-first walk to a pick, never on stand or cut tiles to rest), the swap hook on `bumpedThisUpdate`, drawing in `drawWorld`, the Move-the-home option if wanted, a creature table in data, the 4-sprite side set. Kitchen first (no cut tiles). | M to L (2 to 3; art: 4 sprites + close-up) | The first time anything can be in the way, so it ships with the rule that it never is. |
-| 3 | **Schedules and sleep.** `HourWindow` schedule data, sleeping frame, sleep with you, window spot, derived position on load and after sleeping. | M (1 to 2) | Pure data and a pure function; easy to test. |
-| 4 | **The roomba and its cleaning.** Round sprite set, a dock, the cleaning (tidying a floor prop or clearing the "pile" appearances that already exist), its soft whir. | M (1 to 2; art: 4 sprites) | Gives it something it does that the player can see; no needs. |
-| 5 (later, only if wanted) | **A follower (dog), rooms by schedule, petting reactions.** | L | The hardest in-the-way case. |
+| 1 | **The goldfish bowl: a living decor item that moves inside its glass** (Marc's answer: it must move). A decor item in a bowl slot (kind `trinket` or a new kind) with a few frames, its swim position a pure function of game time (like `flickerAt`), a close-up, a note, an easy-tier ladder entry; reduced-motion still frame. Owning, placing, THINGS, saving and sync exist; Examine needs the `EXAMINES` filter in `tasks.ts` (trinket and instrument kinds only) widened to the creature's kind. | S to M (0.5 to 1; art: 3 or 4 sprites + close-up) | A living thing that moves on its own, with zero in-the-way risk and nothing saved; tests the feel of motion before any pathing. |
+| 2 | **A cat or bunny moving between two spots, with swap places.** `creature.ts` (position, the same slide as the player, a seeded pick between two or a few spots, rest on chosen spots only), the swap rule in `Player.startStep`'s blocked check, drawing in `drawWorld`, petting, a creature table in data, the 4-sprite side set. Start with two spots on the sofa or bed (no pathing at all), then more spots. | M (1 to 2; art: 4 sprites + close-up) | The first time anything can be in the way, so it ships with the rule that it never is. |
+| 3 | **The roomba in the kitchen, and schedules.** Round sprite set, a dock, wandering the kitchen (no cut tiles) with breadth-first pathing (`routeTo`), `HourWindow` schedule data, sleeping frame and sleeping with you, derived position on load and after sleeping. | M to L (2 to 3; art: 4 sprites) | Pure data and a pure function; easy to test. |
+| 4 | **The roomba's cleaning.** The cleaning (tidying a floor prop or clearing the "pile" appearances that already exist), its soft whir. | S to M (1) | Gives it something it does that the player can see; no needs. |
+| 5 (later, only if wanted) | **A follower (dog), rooms by schedule, a guest (section 4.15).** | L | The hardest in-the-way case. |
 
 Each stage leaves `main` releasable (nothing appears until the item is owned) and the golden frame test passes unchanged.
 
 ## 6. Open decisions and what to ask Marc first
 
-They are in the issue file with a recommended default each; ask in this order, one at a time:
+All six are answered in the issue file (Marc, 2026-11-29; d3 to d6 took the recommended defaults). In the order they were asked:
 1. **What does "not in the way" mean?** swap places (recommended), never solid, or solid with a Move option.
-2. **Which creature first?** a cat that sleeps on a spot (recommended) or a goldfish bowl or a roomba.
+2. **Which creature first?** Answered: it must move on its own, confined at first; the goldfish bowl first, then a cat or bunny between two spots, then the roomba in the kitchen.
 3. **Where may a creature walk?** its home room only, the kitchen first (recommended), or every room.
 4. **How do you get one?** the ad and gift ladder (recommended) or a special delivery.
 5. **Petting:** a one-press, no-reward nicety (recommended) or nothing to do with it at all.

@@ -32,6 +32,7 @@ decisions:
     answer: "leave it out; add later as its own small issue if wanted"
     by: planner
     on: 2026-11-29
+needs: [{who: marc, kind: try, why: "Watch the fish for a minute: cd ~/Dev/repos/mcordova47/sim-worktrees/215-goldfish-bowl && npm run dev, open ?own=trinket-goldfish-bowl, walk to the desk (col 9 row 3 facing up), Tab to Display trinket and E, watch the right corner; Tab to Examine for the close-up; after clock 22 it settles low", since: 2026-11-29}]
 ---
 
 ## Goal

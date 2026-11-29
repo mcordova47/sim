@@ -8,6 +8,16 @@ depends_on: ["213"]
 summary: "A goldfish bowl you can own and place; the fish swims about on its own. The first item that is alive."
 kind: build
 changelog: "A goldfish bowl: a little fish that swims around by itself."
+decisions:
+  - id: d1
+    who: marc
+    q: "How easy should the goldfish bowl be to find in the ad shop?"
+    options:
+      - "normal"
+      - "easy"
+      - "hard"
+    recommendation: "normal"
+    status: open
 ---
 
 ## Goal

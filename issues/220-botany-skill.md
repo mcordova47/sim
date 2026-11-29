@@ -38,6 +38,15 @@ decisions:
       - "it can be placed but droops sooner until your level catches up"
     recommendation: "it cannot be placed in a pot yet, and the Change plants list says so in the game's plain voice; anything already placed stays"
     status: open
+  - id: d4
+    who: marc
+    q: "Which new plant actions does botany unlock, and at which levels? (Each is a small optional task.)"
+    options:
+      - "level 2 misting the low plants, level 4 taking a cutting, level 6 repotting"
+      - "level 3 misting, level 5 repotting; no cuttings"
+      - "something else (say what)"
+    recommendation: "level 2 misting the low plants, level 4 taking a cutting, level 6 repotting"
+    status: open
 ---
 
 ## Goal

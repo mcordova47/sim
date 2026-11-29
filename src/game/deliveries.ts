@@ -1,7 +1,7 @@
 import { DELIVERIES } from "./config";
 import type { Decor } from "./decor";
 import { CHECKPOINTS } from "./delivery-checkpoints";
-import { LISTS, OCCASIONS, YEAR_DAYS, occasionKey, occasionKeyYear, parseOccasionKey, type Occasion } from "./occasions";
+import { LISTS, OCCASIONS, wrapLook, YEAR_DAYS, occasionKey, occasionKeyYear, parseOccasionKey, type Occasion } from "./occasions";
 
 // The delivery queue (issue 062 stage 3a, docs/decor.md). Anything that wants to
 // give you a decor item calls `deliver(itemId, delayHours)`; some game hours
@@ -164,6 +164,19 @@ export class Deliveries {
   // True from the order until the meal is taken out of the box: on its way or waiting.
   get mealOrdered(): boolean {
     return this.waitingMeal || this.pending.some((p) => p.kind === "meal");
+  }
+
+  // How the waiting package is wrapped (issue 210): 1 to 5 (`WRAP_LOOKS`) when a waiting item came from the
+  // birthday or a sky day (the first such one if there are several), 0 for the cardboard box (a plain box, a
+  // milestone gift, nothing waiting, or an occasion this build does not know).
+  get waitingLook(): number {
+    for (const id of this.waitingIds) {
+      const key = this.waitingFrom.get(id);
+      const p = key === undefined ? undefined : parseOccasionKey(key, this.occasions);
+      const look = p === undefined ? 0 : wrapLook(p.occasion);
+      if (look > 0) return look;
+    }
+    return 0;
   }
 
   get waitingItems(): readonly string[] {

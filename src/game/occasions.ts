@@ -39,6 +39,14 @@ export const OCCASIONS: readonly Occasion[] = [
   { id: "spring-equinox", day: 341, count: 1, list: "spring", line: "DAY AND NIGHT ARE EQUAL LENGTH TODAY. SOMEONE SENT A PLANT." },
 ];
 
+// Which occasions arrive wrapped (issue 210): the birthday and the four sky days, by the list they give from, in
+// the order of the `giftLook` state variable (1 is the first). A plain monthly box is not here and stays cardboard.
+// Each look is the sprite `present-<name>`.
+export const WRAP_LOOKS: readonly ListName[] = ["birthday", "summer", "autumn", "winter", "spring"];
+
+// The look (1 to 5) an occasion's package is wrapped in, or 0 for the cardboard box.
+export const wrapLook = (o: Occasion): number => WRAP_LOOKS.indexOf(o.list) + 1;
+
 export const PLAIN_BOXES = OCCASIONS.filter((o) => o.box !== undefined).length;
 
 export const LISTS: Readonly<Record<ListName, readonly string[]>> = {

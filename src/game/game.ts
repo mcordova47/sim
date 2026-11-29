@@ -456,6 +456,8 @@ export class Game {
     // Only the meal waiting (no package): the door tile draws the bag; a package waiting too keeps the box (issue 154).
     const bag = this.deliveries.mealWaiting && this.deliveries.waitingItems.length === 0 ? 1 : 0;
     if (this.state.has("takeoutBag") && this.state.get("takeoutBag") !== bag) this.state.applyEffects([{ var: "takeoutBag", set: bag }]);
+    const look = this.deliveries.waitingLook;
+    if (this.state.has("giftLook") && this.state.get("giftLook") !== look) this.state.applyEffects([{ var: "giftLook", set: look }]);
     this.syncTakeout();
   }
 

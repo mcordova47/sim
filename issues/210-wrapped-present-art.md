@@ -2,11 +2,18 @@
 id: "210"
 title: "Wrapped presents for the birthday and sky-day packages"
 short: "Wrapped presents"
-status: todo
+status: review
 owner: marc + claude
 depends_on: ["209"]
 summary: "The birthday and the four solstice and equinox boxes arrive as wrapped presents; plain packages stay cardboard."
 kind: build
+unverified:
+  - "How the presents look in a real browser at the game's scale; they were viewed composed onto the real floor at 1x and 4x, not in the running game."
+needs:
+  - who: marc
+    kind: try
+    why: "Look at the five presents by the door and say if any colour or the shape feels off."
+    since: 2026-11-29
 changelog: "Birthday, solstice and equinox gifts now arrive as wrapped presents with a ribbon."
 ---
 
@@ -21,3 +28,4 @@ Marc (2026-11-29), after trying issue 209: the packages that come for the birthd
 
 ## Progress log
 - 2026-11-29 (planner): filed on main from Marc's request after trying 209 and started.
+- 2026-11-29 (claude): built. Found: the box is the `x` legend piece in `apartment.ts` (variants bag, box on the derived `parcel`), one waiting state, no opened state. Added derived state var `giftLook` (0 to 5) set in `Game.syncParcel` from `Deliveries.waitingLook`, which maps the saved occasion of the waiting items through `wrapLook`/`WRAP_LOOKS` (`occasions.ts`). Five sprites `art/src/present-*.sprite` (one look per occasion, so each season reads on its own; palette only, bow above the lid for a different silhouette). Viewed the contact sheet and the room composed with each present on the door tile at 1x and 4x: all read as presents next to the cardboard box; autumn (tangerine on wood floor) has the least contrast but its ink outline and green ribbon carry it. Golden frames unchanged (no box on screen). Files: apartment.ts, deliveries.ts, game.ts, occasions.ts, state-vars.ts, wrapped-presents.test.ts, five sprites and PNGs, docs/decor.md. Checks: `npm test` (192 files pass), `npm run build`. Not checked: the running game in a browser. Open decision (default taken): when a present and a plain box wait together, one tile shows the present (recommended; the alternative is the cardboard box).

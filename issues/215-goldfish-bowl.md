@@ -28,7 +28,10 @@ decisions:
       - "leave it out; add later as its own small issue if wanted"
       - "add it now"
     recommendation: "leave it out; add later as its own small issue if wanted"
-    status: open
+    status: answered
+    answer: "leave it out; add later as its own small issue if wanted"
+    by: planner
+    on: 2026-11-29
 ---
 
 ## Goal

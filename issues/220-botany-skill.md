@@ -63,7 +63,10 @@ decisions:
       - "six levels: 0, 4, 6, 10, 15, 20 more sessions (the guitar's pattern)"
       - "four levels, with larger steps"
     recommendation: "six levels: 0, 4, 6, 10, 15, 20 more sessions (the guitar's pattern)"
-    status: open
+    status: answered
+    answer: "six levels: 0, 4, 6, 10, 15, 20 more sessions (the guitar's pattern)"
+    by: marc
+    on: 2026-11-29
 ---
 
 ## Goal

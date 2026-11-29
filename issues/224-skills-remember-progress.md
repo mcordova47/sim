@@ -20,6 +20,14 @@ decisions:
     answer: "yes: its history counts (level 1, base 0)"
     by: planner
     on: 2026-11-29
+  - id: d2
+    who: marc
+    q: "Show progress toward the next level on the skills page?"
+    options:
+      - "no: keep the page quiet"
+      - "yes"
+    recommendation: "no: keep the page quiet"
+    status: open
 ---
 
 ## Goal

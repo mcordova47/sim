@@ -11,8 +11,8 @@ unverified:
   - How a creature feels to walk past (step speed, the swap) was not played in a browser; the note is research only.
   - The simulation is a model of the real rooms with an invented player, so its numbers size the problem and do not predict play.
   - The sound is proposed and was not heard; it is Marc's to judge by ear.
-  - Reviewer: whether swap places feels right, and what step speed reads well, is untried; no browser was run in review.
-  - Reviewer: the art cost and the stage sizes are estimates; no sprite was drawn and nothing was built.
+  - Reviewer note, whether swap places feels right, and what step speed reads well, is untried; no browser was run in review.
+  - Reviewer note, the art cost and the stage sizes are estimates; no sprite was drawn and nothing was built.
 needs:
   - who: marc
     kind: decide

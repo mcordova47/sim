@@ -1,0 +1,22 @@
+---
+id: "220"
+title: "Botany: a plant skill"
+short: "Botany skill"
+status: todo
+owner: marc + claude
+depends_on: ["218"]
+summary: "Watering counts toward BOTANY and the plant lines get more particular as you go; never points or growth."
+kind: build
+changelog: "Watering your plants now builds a small BOTANY skill that makes the plant lines more particular."
+---
+
+## Goal
+Stage 3 of the skills plan (docs/skills-research.md, issue C; decision d2: the skill is called BOTANY; d7: words and cosmetic variants only).
+
+## Acceptance criteria
+- A BOTANY row in the skills table over `water-plant` and `water-plant-droop`; a pool of `check-plant` lines per plant stage chosen by the real stage so they never lie; a line after watering; plain level names for the text pass; deadpan, capitals, font-safe.
+- It never changes how fast a plant grows or when it droops (`PLANT.wateringsToGrow` and every rule stay); no points; no gate. Ties to the pots design (docs/plant-pots-design.md): leave a note where a low-plant mist could share the row later.
+- Tests: the lines match the real stage at every level; no rule changed; the skill shows on the skills page (issue 219) if it has landed, otherwise only its table row. Add the lines to docs/text-review.md. Read docs/skills-research.md first (the relevant sections are named below), the guitar skill code and issue 114. Rules for every skill: it changes texture only (text, a nicer result, a small variant), never points, never a gate; no decay, no grades, no rankings, no 'next level' nags, nothing required. Standard checks pass (`npm test`, `npm run build`, `npm run sprites` leaves git clean, `check:dist`, `npm run issues:check -- --validate`); a fresh reviewer re-checks each criterion with their own evidence; anything not seen in a browser is listed as unverified.
+
+## Progress log
+- 2026-11-29 (planner): filed on main from the skills research (issue 217, docs/skills-research.md; all its decisions are answered in issues/217-skills-research.md: the plant skill is BOTANY, the page is its own page on K, a skill shows after its first completion, name plus one plain line, no numbers).

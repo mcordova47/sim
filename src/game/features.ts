@@ -1,7 +1,8 @@
 import { attachAchievements } from "./achievements/feature";
 import type { Game } from "./game";
 import { attachParticles } from "./particles/feature";
-import { skillById, skillCount } from "./skills";
+import { skillById, skillLevel } from "./skills";
+import type { Level } from "./sound/guitar-skill";
 import { attachSound } from "./sound/feature";
 import { attachTimeOfDay } from "./time-of-day/feature";
 
@@ -10,12 +11,12 @@ import { attachTimeOfDay } from "./time-of-day/feature";
 // if it draws, registers a layer with `game.addLayer`. Adding a feature is one
 // line here, so features don't have to edit `game.ts`.
 export function attachFeatures(game: Game): { unlockAudio(): void; offerPairing(key: string): void; devSetTaskCounts(counts: Record<string, number>): void } {
-  // The guitar's skill follows the finished guitar sessions, which the stats count.
-  let sessions = () => 0;
-  const sound = attachSound(game, { guitarSessions: () => sessions() });
+  // The guitar's level is the saved skill record (issue 224), which the stats keep.
+  let level = (): Level => "notes";
+  const sound = attachSound(game, { guitarLevel: () => level() });
   const achievements = attachAchievements(game);
   const guitar = skillById("guitar")!;
-  sessions = () => skillCount(guitar, achievements.stats.toJSON().taskCounts);
+  level = () => skillLevel(achievements.stats.toJSON().skills[guitar.id], guitar.levels) as Level;
   attachTimeOfDay(game);
   // After the time of day, so particles are drawn over its tint and stay bright at night.
   // The notes from the record player stop while the record is ducked for the night's sleep.

@@ -1015,13 +1015,13 @@ const JAZZ: GuitarChordSet = {
 export const GUITAR_SKILL = {
   taskIds: ["guitar"],
   levels: [
-    { id: "notes", from: 0, name: "STILL THREE CHORDS", line: "THE ARROWS PLAY SINGLE NOTES." },
-    { id: "chords", from: 4, name: "A FOURTH CHORD, TECHNICALLY", line: "THE ARROWS PLAY CHORDS.", chords: SIMPLE },
-    { id: "sevenths", from: 10, name: "SEVENTHS, ON PURPOSE", line: "THE CHORDS HAVE SEVENTHS IN THEM.", chords: SEVENTHS },
-    { id: "open", from: 20, name: "OPEN TUNING, A PERSONALITY", line: "THE CHORDS RING OPEN.", chords: OPEN },
-    { id: "jazz", from: 35, name: "JAZZ CHORDS, UNPROVOKED", line: "THE CHORDS ARE JAZZ CHORDS.", chords: JAZZ },
-    { id: "groove", from: 55, name: "FINGERS, SOMEHOW", line: "A LOOP PLAYS UNDER THE ARROWS.", chords: JAZZ },
-  ] as { id: "notes" | "chords" | "sevenths" | "open" | "jazz" | "groove"; from: number; name: string; line: string; chords?: GuitarChordSet }[],
+    { id: "notes", more: 0, name: "STILL THREE CHORDS", line: "THE ARROWS PLAY SINGLE NOTES." },
+    { id: "chords", more: 4, name: "A FOURTH CHORD, TECHNICALLY", line: "THE ARROWS PLAY CHORDS.", chords: SIMPLE },
+    { id: "sevenths", more: 6, name: "SEVENTHS, ON PURPOSE", line: "THE CHORDS HAVE SEVENTHS IN THEM.", chords: SEVENTHS },
+    { id: "open", more: 10, name: "OPEN TUNING, A PERSONALITY", line: "THE CHORDS RING OPEN.", chords: OPEN },
+    { id: "jazz", more: 15, name: "JAZZ CHORDS, UNPROVOKED", line: "THE CHORDS ARE JAZZ CHORDS.", chords: JAZZ },
+    { id: "groove", more: 20, name: "FINGERS, SOMEHOW", line: "A LOOP PLAYS UNDER THE ARROWS.", chords: JAZZ },
+  ] as { id: "notes" | "chords" | "sevenths" | "open" | "jazz" | "groove"; more: number; name: string; line: string; chords?: GuitarChordSet }[],
   // The plain chords by name (for the groove's progression, issue 114b, and the pattern strums).
   chords: Object.fromEntries(Object.values(SIMPLE).map((c) => [c.name, { root: c.root, voicing: c.voicing }])) as Record<string, { root: number; voicing: number[] }>,
   tempo: 116, // beats per minute (only the dropped pattern strums use it; the groove has `pluckBpm`)
@@ -1110,7 +1110,10 @@ export const GUITAR_SKILL = {
 // row reads its task ids and levels from `GUITAR_SKILL`, so they have one source.
 export interface SkillLevel {
   id: string;
-  from: number;
+  // How many more finished sessions than when the previous level was reached this level takes (issue 224). The
+  // first level has 0; every other is a whole number of 1 or more. It is an increment, not a total, so a level
+  // added later asks for this many sessions from the moment it appears, however many were done before.
+  more: number;
   name: string; // the level's own name: the skills page's row (issue 219)
   line: string; // one plain sentence about what the skill is like at this level: the skills page's footer (issue 219)
 }
@@ -1118,10 +1121,14 @@ export interface Skill {
   id: string; // never shown
   name: string; // plain words, shown
   accrues: { kind: "tasks"; ids: readonly string[] };
-  levels: readonly SkillLevel[]; // the first is from 0; thresholds strictly increase
+  levels: readonly SkillLevel[]; // the first has `more` 0; the rest 1 or more
+  // The lifetime totals the levels had before progress was saved (issue 224): level i was reached at `legacyFrom[i]`
+  // sessions. Used once, to give a save with no record the level it already had, and never changed afterwards.
+  // A skill added after issue 224 has none.
+  legacyFrom?: readonly number[];
 }
 export const SKILLS: readonly Skill[] = [
-  { id: "guitar", name: "GUITAR", accrues: { kind: "tasks", ids: GUITAR_SKILL.taskIds }, levels: GUITAR_SKILL.levels },
+  { id: "guitar", name: "GUITAR", accrues: { kind: "tasks", ids: GUITAR_SKILL.taskIds }, levels: GUITAR_SKILL.levels, legacyFrom: [0, 4, 10, 20, 35, 55] },
 ];
 
 export const SOUND = {

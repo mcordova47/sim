@@ -248,3 +248,31 @@ Stage 2: the skills page. It reads the table and the save; it writes nothing.
 - **The phone grid.** The pause list's buttons are 14 px high (`PAUSE_TOUCH.listButtonH`; the transfer and sync pages keep 16) in five rows: cells 0 to 6 are AD BLOCKER, VOICE, TRANSFER SAVE, SYNC, THINGS, OUTFITS, SKILLS; RESET PROGRESS and CLOSE are cells 8 and 9, so the cell right of SKILLS is the one empty cell. The achievement header and rows moved down 8 px (`pageTop` 97, `rowsTop` 110), so a touch page holds 10 achievements, not 12. Whether 14 px is comfortable under a finger is not tried on a phone.
 - **Dev shortcut.** There was no dev way to set task counts, so `?skills=guitar:12` (dev server only, `skills-dev.ts`, read in `main.ts` under `import.meta.env.DEV`, checked absent from a build by `check:dist`) sets that skill's first task count and saves it. Try it: `npm run dev`, open `/?skills=guitar:12`, press L then K.
 - **Tests.** `src/game/achievements/skills-page.test.ts`; the pause tests and the 26-achievement golden changed only for the hint line and the touch grid.
+
+## Progress model (issue 224)
+
+Self-contained: what a skill saves, how its level is worked out, and how a level is added later. It replaces the "derived level" of sections 1 and 2 (where the level was a function of the lifetime count) from issue 224 on.
+
+**Why.** A level that is a pure function of a lifetime count cannot take a new level on later. If five levels are added to the guitar after 500 sessions, every threshold beyond 55 is already behind the player, and the new levels would all be reached at once. The skill has to remember where you are, so that a level added later starts from the moment it appears.
+
+**What is saved.** Each skill keeps `{ level, base }` in `stats.skills[skillId]` (inside `StatsData`, so it rides every place stats go: the save, the transfer code, the sync document; `format` stays 1 because the field is optional and additive, as `decor.outfits` and `seen` were).
+- `level`: the number of levels reached, 1-based. It never goes down.
+- `base`: the skill's count (`stats.taskCounts` summed over the skill's task ids) when that level was reached, or when the next level first appeared. `null` at a ceiling.
+- The count itself is unchanged: no new counter. A skill with no count and no record has none saved, so a fresh save is the same as before.
+
+**The table.** Levels are increments, not totals: `SkillLevel.more` is how many more finished sessions than when the previous level was reached it takes (the first level has 0, the rest whole numbers of 1 or more). The guitar is 0, 4, 6, 10, 15, 20, which add up to the old 0/4/10/20/35/55. Progress toward the next level is `count - base` out of the next level's `more` (`skillProgress`); the page does not show it (issue 219's `current/ceiling` only).
+
+**Settling (`settleSkill` in `src/game/skills.ts`), the one place a level moves.** It runs when a save is loaded, when a task is finished and when counts are set in dev:
+1. No record, and the skill has `legacyFrom` (the guitar: 0/4/10/20/35/55, frozen): the level the lifetime count had under the old rule, with `base` at that level's old threshold (so sessions past a threshold still count toward the next level). At the old top, `base` is null. This is done once; after that the record is read, never worked out again. No record and no `legacyFrom` (a skill added later): level 1, base 0, so its history counts.
+2. The level is held to the table (a saved level past the top becomes the top) and never lowered.
+3. Below the top with `base` null (the old top was a ceiling, a level was added): `base` becomes the count now. This is the whole of "starts from now": the new level asks for its `more` sessions from the moment it first appears, however many were done before, and a player at 500 sessions stays at level 6 of 7.
+4. While the next level's `more` has been done since `base`, the level goes up and `base` moves on by `more` (extra sessions carry to the next level). At the top, `base` is null.
+Junk (a level that is not a number or below 1, a negative or non-number base, NaN, a record that is not an object) is read as no record or no base; a count that is not finite is 0.
+
+**Choosing a new level's threshold at release.** A one-row addition to the end of the skill's `levels`: its `more` is how many more sessions you want after it appears (for example fingerstyle: `{ id: "fingerstyle", more: 25, name, line }`). Nothing else changes: not `legacyFrom`, not any save. The page's ceiling changes from 6 to 7 for everyone (expected). Everyone currently at the top is at 6/7 with 0 sessions done toward it.
+
+**Sync (`mergeRecords`, used by `maxStats` in `src/game/sync/merge.ts`).** Per skill id: the higher `level` wins; at the same level the record with more progress, which is a `base` over a null one and, of two bases, the smaller (more done since); a skill on one side only is kept. It never lowers a level, and it is commutative, associative and idempotent (tested on all pairs and triples of a pool, and by the random-save algebra tests). Records of a skill that has left the table are kept (nothing is lost) and ignored. Reading is tolerant: junk records are dropped, ids over 64 characters and `__proto__` are dropped, at most `SYNC.maxTaskIds` records. The merge does not settle against the merged counts (that would break associativity); the game settles when it loads the merged save. A device with no records (an older build) joins as no records and does not lower the other's.
+
+**Known edge.** A stale record paired with a much higher merged count (a device that never opened the game for a long time, merged after another device's table got a new level) catches up through every level its sessions pay for, including a level added in between, because those sessions really were done after that record's base. It cannot happen on one device, where settling runs at every load.
+
+**Not built.** Showing progress toward the next level (open decision in the issue), a tally kind, and moving a skill's task ids.

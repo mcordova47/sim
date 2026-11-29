@@ -8,6 +8,15 @@ depends_on: ["218"]
 summary: "A calm pause page on K listing each started skill with a plain line for what it is like now: no numbers, bars or ranks."
 kind: build
 changelog: "The pause screen gets a skills page, listing the skills you have started."
+decisions:
+  - id: d1
+    who: marc
+    q: "What does a skills row show: the skill's own level name (the guitar's wry one) with a plain line in the footer, or the plain line only?"
+    options:
+      - "the level name in the row and the plain line in the footer"
+      - "the plain line only"
+    recommendation: "the level name in the row and the plain line in the footer"
+    status: open
 ---
 
 ## Goal

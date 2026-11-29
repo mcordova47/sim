@@ -12,6 +12,7 @@ unverified:
   - "Nothing was heard or seen: the lane layout, the 0.12 s window, the tick and the thunk are judged by Marc's ear and eye."
   - "The player model in the timing simulation is an assumption; no human or device latency was measured."
   - "Real audio output latency (Bluetooth, phone touch, outputLatency reporting) was not measured."
+  - "Review: the reviewer also saw and heard nothing: the lane fit on the 224 x 208 picture, the stepped reduced-motion cue, the tick and thunk, and whether the empty slots are audible enough to play into are all unverified."
 needs:
   - who: marc
     kind: decide

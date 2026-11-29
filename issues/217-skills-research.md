@@ -27,7 +27,10 @@ decisions:
       - "PLANT CARE"
       - "GREEN THUMB (and rename the achievement)"
     recommendation: "PLANT CARE"
-    status: open
+    status: answered
+    answer: "BOTANY (plain word for the plant skill; it reads as plant knowledge but works)"
+    by: marc
+    on: 2026-11-29
   - id: d3
     who: marc
     q: "Where should the skills page go in the pause screen?"

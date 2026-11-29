@@ -189,12 +189,12 @@ Each stage leaves `main` releasable (nothing appears until the item is owned) an
 ## 6. Open decisions and what to ask Marc first
 
 All six are answered in the issue file (Marc, 2026-11-29; d3 to d6 took the recommended defaults). In the order they were asked:
-1. **What does "not in the way" mean?** swap places (recommended), never solid, or solid with a Move option.
+1. **What does "not in the way" mean?** Answered: swap places.
 2. **Which creature first?** Answered: it must move on its own, confined at first; the goldfish bowl first, then a cat or bunny between two spots, then the roomba in the kitchen.
-3. **Where may a creature walk?** its home room only, the kitchen first (recommended), or every room.
-4. **How do you get one?** the ad and gift ladder (recommended) or a special delivery.
-5. **Petting:** a one-press, no-reward nicety (recommended) or nothing to do with it at all.
-6. **Sound:** silent except a soft chirp on petting (recommended), or fully silent. By ear.
+3. **Where may a creature walk?** Answered: its home room only, the kitchen first.
+4. **How do you get one?** Answered: the ad and gift ladder.
+5. **Petting:** Answered: a one-press, no-reward nicety.
+6. **Sound:** Answered: silent except a soft chirp on petting (still by ear, Marc's to judge when built).
 
 ## 7. Unverified
 

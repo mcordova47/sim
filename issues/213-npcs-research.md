@@ -2,12 +2,78 @@
 id: "213"
 title: "Research: NPC items that do their own thing"
 short: "NPC research"
-status: todo
+status: review
 owner: marc + claude
 depends_on: []
 summary: "Research how items that are alive (a roomba, a dog) could roam the apartment without being in the way."
 kind: research
+unverified:
+  - How a creature feels to walk past (step speed, the swap) was not played in a browser; the note is research only.
+  - The simulation is a model of the real rooms with an invented player, so its numbers size the problem and do not predict play.
+  - The sound is proposed and was not heard; it is Marc's to judge by ear.
+needs:
+  - who: marc
+    kind: decide
+    why: Six open decisions on the NPC design, each with a recommended default; the first is what 'not in the way' means.
+    since: 2026-11-29
 changelog: none
+decisions:
+  - id: d1
+    who: marc
+    q: "What should 'not in the way' mean for a creature that walks about?"
+    options:
+      - "Swap places: walk into it and it scoots aside; it only rests on tiles chosen for that"
+      - "Never solid: you walk through it and it draws under you"
+      - "Solid, with a Move option to relocate it"
+    recommendation: "Swap places: walk into it and it scoots aside; it only rests on tiles chosen for that"
+    doc: "docs/npcs-research.md"
+    status: open
+  - id: d2
+    who: marc
+    q: "Which living thing should come first?"
+    options:
+      - "A cat that sleeps on a spot (walks later)"
+      - "A goldfish bowl (never moves)"
+      - "A roomba"
+    recommendation: "A cat that sleeps on a spot (walks later)"
+    doc: "docs/npcs-research.md"
+    status: open
+  - id: d3
+    who: marc
+    q: "Where may a walking creature go?"
+    options:
+      - "Only its home room, kitchen first"
+      - "Every room"
+    recommendation: "Only its home room, kitchen first"
+    doc: "docs/npcs-research.md"
+    status: open
+  - id: d4
+    who: marc
+    q: "How do you get one?"
+    options:
+      - "Through the ad and gift ladder like other items"
+      - "A special delivery"
+    recommendation: "Through the ad and gift ladder like other items"
+    doc: "docs/npcs-research.md"
+    status: open
+  - id: d5
+    who: marc
+    q: "Should you be able to pet it?"
+    options:
+      - "Yes: one press, no points, nothing lost if you never do"
+      - "No interaction at all"
+    recommendation: "Yes: one press, no points, nothing lost if you never do"
+    doc: "docs/npcs-research.md"
+    status: open
+  - id: d6
+    who: marc
+    q: "What should it sound like? (by ear)"
+    options:
+      - "Silent, except a very soft chirp when petted"
+      - "Fully silent"
+    recommendation: "Silent, except a very soft chirp when petted"
+    doc: "docs/npcs-research.md"
+    status: open
 ---
 
 ## Goal
@@ -20,3 +86,4 @@ From docs/ideas.md ('NPCs', Marc, 2026-11-07): you can acquire certain items tha
 
 ## Progress log
 - 2026-11-29 (planner): filed on main from Marc's request and started.
+- 2026-11-29 (claude): worked in ~/Dev/repos/mcordova47/sim-worktrees/213-npcs-research. Wrote docs/npcs-research.md (engine facts with files, candidate creatures, 14 hard problems with options and a recommendation, a staged plan). Ran a throwaway simulation outside the repo (scratchpad npc-sim.ts: real APARTMENT grids, 40 simulated days per policy, five policies) and put the numbers in section 4.1: the main room is one lane (21 of 45 walkable tiles cut the room), so a solid wandering creature stalls the player about 283 s of a 720 s day there; swap places gives zero stalls in all rooms. Added six open decisions (d1 to d6) with `npm run issues -- ask`. No game code changed. Left over: nothing. Status review.

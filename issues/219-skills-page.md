@@ -27,7 +27,10 @@ decisions:
       - "NOTHING YET."
       - "nothing"
     recommendation: "NOTHING YET."
-    status: open
+    status: answered
+    answer: "NOTHING YET."
+    by: planner
+    on: 2026-11-29
 ---
 
 ## Goal

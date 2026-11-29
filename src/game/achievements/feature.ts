@@ -6,6 +6,7 @@ import { clearGuestCards } from "../flashcards/guest";
 import { STATE_VARS } from "../state-vars";
 import { ACHIEVEMENTS, type Achievement } from "./data";
 import { touchHints } from "../../render/hints";
+import { dayOf } from "../encounters";
 import { demoStore } from "../music/demo-library";
 import type { DemoStore } from "../music/demo-store";
 import { decodeSave, encodeSave, saveFileText, type DecodeError } from "../sync/code";
@@ -828,6 +829,7 @@ export class AchievementsFeature implements Layer {
       sprites: this.game.sprites,
       touch,
       confirmReset: this.confirmReset,
+      day: dayOf(this.game.deliveries.hours),
     };
   }
 

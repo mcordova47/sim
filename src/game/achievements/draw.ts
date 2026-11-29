@@ -59,6 +59,9 @@ export interface ListView {
   touch?: boolean;
   // Waiting for the answer to "reset all progress?" (touch draws YES and NO buttons for it).
   confirmReset?: boolean;
+  // The game day (issue 211): 0 on the first morning, the same count the occasions use. Shown in the header as
+  // `DAY n`, read-only and never a date or a countdown. Without it nothing is drawn.
+  day?: number;
 }
 
 // The touch layout of the pause screen (issue 093), in game pixels for the 320 x 192 view. The
@@ -213,17 +216,38 @@ export const PRODUCT_NAME = "SIMAGOTCHI";
 
 export const LEGEND_TEXT = "GOOD HOUR: 1.5X POINTS";
 
+// The header line's pieces, left to right: the title, the count, the day (issue 211) and the desktop's page label.
+// Each follows the one before with a gap of 8. The right of the line belongs to the legend, so when the page label
+// (long form `PAGE 1/2`) would run into it, the short form (`1/2`) is used, then none; the day always stays.
+export function headerParts(view: ListView): { count: string; day: string | null; page: string | null } {
+  const count = `${view.achievements.filter((a) => view.unlocked(a.id)).length}/${view.achievements.length}`;
+  const day = typeof view.day === "number" && Number.isFinite(view.day) ? `DAY ${Math.max(0, Math.floor(view.day))}` : null;
+  let page = desktopPageLabel(view);
+  if (page && day) {
+    const legendLeft = view.sprites?.has(GOOD_HOUR_ICON) ? VIEW.width - 6 - textWidth(LEGEND_TEXT) - GOOD_HOUR_ICON_SIZE - 3 : VIEW.width;
+    const end = (p: string) => 6 + [PRODUCT_NAME, count, day, p].reduce((x, t) => x + textWidth(t), 0) + 3 * 8;
+    if (end(page) > legendLeft - 4) page = page.replace("PAGE ", "");
+    // Years in, with a very long day count, even that does not fit: the day wins (the arrows still turn the page).
+    if (end(page) > legendLeft - 4) page = null;
+  }
+  return { count, day, page };
+}
+
 // The list of achievements: a full-screen panel, locked ones as "???".
 export function drawList(ctx: CanvasRenderingContext2D, view: ListView): void {
   ctx.fillStyle = PANEL;
   ctx.fillRect(0, 0, VIEW.width, VIEW.height);
-  const done = view.achievements.filter((a) => view.unlocked(a.id)).length;
   // The product name is the title (issue 116); the full "SIMAGOTCHI ... ACHIEVEMENTS n/m" line would run into the legend.
   drawText(ctx, PRODUCT_NAME, 6, 5, { color: COLOR.butter });
-  drawText(ctx, `${done}/${view.achievements.length}`, 6 + textWidth(PRODUCT_NAME) + 8, 5, { color: COLOR.mist, shadow: null });
-
-  const pageLabel = desktopPageLabel(view);
-  if (pageLabel) drawText(ctx, pageLabel, 6 + textWidth(PRODUCT_NAME) + 8 + textWidth(`${done}/${view.achievements.length}`) + 8, 5, { color: COLOR.butter, shadow: null });
+  const head = headerParts(view);
+  let hx = 6 + textWidth(PRODUCT_NAME) + 8;
+  drawText(ctx, head.count, hx, 5, { color: COLOR.mist, shadow: null });
+  hx += textWidth(head.count) + 8;
+  if (head.day) {
+    drawText(ctx, head.day, hx, 5, { color: COLOR.paper, shadow: null });
+    hx += textWidth(head.day) + 8;
+  }
+  if (head.page) drawText(ctx, head.page, hx, 5, { color: COLOR.butter, shadow: null });
 
   // Legend for the clock icon the prompt and the award popup use.
   if (view.sprites?.has(GOOD_HOUR_ICON)) {

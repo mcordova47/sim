@@ -20,6 +20,7 @@ decisions:
     answer: "leave it (moving the banner is a separate issue)"
     by: planner
     on: 2026-11-29
+needs: [{who: marc, kind: try, why: "Watch Cook, each stovetop pot and Reheat: cd ~/Dev/repos/mcordova47/sim-worktrees/214-stove-animations && npm run dev, open /?own=coffee-percolator,coffee-moka-pot,coffee-briki; kitchen (west door), stand north of the stove at column 5 row 2 facing down; Tab to Change coffee gear, E, pick a pot, E, Esc; Tab to Make stovetop coffee, E; Tab to Cook dinner. Reheat: main room, below the dining table at the west end (column 2 row 3) facing up, Tab to Reheat leftovers, E", since: 2026-11-29}]
 ---
 
 ## Goal

@@ -2,12 +2,70 @@
 id: "225"
 title: "Research: the fingerstyle guitar game, enough to file the build issues"
 short: "Fingerstyle research"
-status: todo
+status: review
 owner: marc + claude
 depends_on: []
 summary: "Look into the fingerstyle timing game for the guitar and write up ready-to-file build issues."
 kind: research
 changelog: none
+unverified:
+  - "Nothing was heard or seen: the lane layout, the 0.12 s window, the tick and the thunk are judged by Marc's ear and eye."
+  - "The player model in the timing simulation is an assumption; no human or device latency was measured."
+  - "Real audio output latency (Bluetooth, phone touch, outputLatency reporting) was not measured."
+needs:
+  - who: marc
+    kind: decide
+    why: "Answer the five fingerstyle decisions (d1 to d5), in order, then file the five build issues from the note."
+    since: 2026-11-29
+decisions:
+  - id: d1
+    who: marc
+    q: "Where does fingerstyle live: a second task at the same guitar (Tab to cycle), or does it replace the plain notes task once unlocked?"
+    options:
+      - "a second task, 'Play fingerstyle', at the same guitar; the notes task stays"
+      - "it replaces the notes task at the new level"
+    recommendation: "a second task, 'Play fingerstyle', at the same guitar; the notes task stays"
+    doc: "docs/fingerstyle-research.md"
+    status: open
+  - id: d2
+    who: marc
+    q: "How many more finished guitar sessions does the new level take once it appears (you start from the moment it appears)?"
+    options:
+      - "25"
+      - "12"
+      - "40"
+    recommendation: "25"
+    doc: "docs/fingerstyle-research.md"
+    status: open
+  - id: d3
+    who: marc
+    q: "What does a miss do? (A wrong key, or no key, at a cue. Never a penalty or a lost point either way.)"
+    options:
+      - "silence only: the slot stays empty and the cue fades"
+      - "a soft muted-string thunk on a wrong key; a right key a little early or late just plays where it fell"
+      - "the note always plays, wherever it fell"
+    recommendation: "a soft muted-string thunk on a wrong key; a right key a little early or late just plays where it fell"
+    doc: "docs/fingerstyle-research.md"
+    status: open
+  - id: d4
+    who: marc
+    q: "Add a timing nudge for slow speakers, Bluetooth or a laggy phone? My simulation says 80 ms of lag takes a steady player from 98% to 74% hits."
+    options:
+      - "yes, in the first build: automatic from the audio device's reported latency plus a manual nudge on the pause screen"
+      - "automatic only, no setting"
+      - "no, the plain notes task is the relaxed way to play"
+    recommendation: "yes, in the first build: automatic from the audio device's reported latency plus a manual nudge on the pause screen"
+    doc: "docs/fingerstyle-research.md"
+    status: open
+  - id: d5
+    who: marc
+    q: "Does the mode get harder inside itself, or does each session pick any pattern at random?"
+    options:
+      - "no tiers: each session picks any pattern at random; the new guitar level is the only progress"
+      - "three tiers by fingerstyle sessions done, saved as a second skill"
+    recommendation: "no tiers: each session picks any pattern at random; the new guitar level is the only progress"
+    doc: "docs/fingerstyle-research.md"
+    status: open
 ---
 
 ## Goal
@@ -20,3 +78,5 @@ Marc (2026-11-29) asked for a research agent to file the fingerstyle issue. The 
 
 ## Progress log
 - 2026-11-29 (planner): filed on main from Marc's request and started.
+- 2026-11-29 (claude): started in worktree ~/Dev/repos/mcordova47/sim-worktrees/225-fingerstyle-research. Plan: read the guitar code and docs, simulate the cue timing and snap window in a throwaway script outside the repo, write docs/fingerstyle-research.md, record the open decisions with `npm run issues -- ask`, then an independent review.
+- 2026-11-29 (claude): wrote docs/fingerstyle-research.md and asked five decisions (d1 to d5, in the order to ask Marc) in this file. Checked the code claims by reading config.ts, notes.ts, feature.ts, guitar-groove.ts, guitar-skill.ts, skills.ts, tasks.ts, interaction.ts and the docs. Throwaway scripts in the scratchpad (not committed) simulated the snap window against the real groove slots and ran the real settleSkill/mergeRecords with a seventh row. Findings: (1) the built snap forgives only early presses, so a judge must be symmetric; (2) feature.ts lines 229 and 265 test level === "groove" and would drop the groove for a new top level; (3) first-press-decides keeps mashing at chance (25 percent). No game code changed. Status review. Could not check: anything by ear or eye; real device latency. The five build issues are in section 8 of the note, ready to paste.

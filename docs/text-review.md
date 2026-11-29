@@ -603,7 +603,7 @@ Name and a draft note for the first living item (draft: Marc writes his own favo
 - GOLDFISH BOWL: ONE FISH, NO OPINIONS. IT HAS SEEN THIS CORNER OF THE DESK BEFORE. -
 
 ## Skills page (issue 219)
-The SKILLS pause page (K). A row shows the skill's name and the level's own name (the guitar's wry names from issue 114, listed here again so they are marked in one place); the footer shows one plain line about what the skill is like at that level. No number, no next level. Wired in `src/game/config.ts` (`GUITAR_SKILL.levels`) and `src/game/achievements/skills-draw.ts`. Marc to mark: keep / soften / rewrite.
+The SKILLS pause page (K). A row shows the skill's name and the level's own name (the guitar's wry names from issue 114, listed here again so they are marked in one place); the footer shows one plain line about what the skill is like at that level. The level also shows as a number, current/ceiling (for example 4/6; Marc, 2026-11-29), which is not text to mark. No next level. Wired in `src/game/config.ts` (`GUITAR_SKILL.levels`) and `src/game/achievements/skills-draw.ts`. Marc to mark: keep / soften / rewrite.
 - NOTHING YET. (the page before any skill is started) - 
 - GUITAR (the skill's name) - 
 - STILL THREE CHORDS: THE ARROWS PLAY SINGLE NOTES. - 

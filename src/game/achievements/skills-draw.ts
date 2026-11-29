@@ -21,13 +21,20 @@ export const SKILLS_TITLE = "SKILLS";
 export const SKILLS_EMPTY = "NOTHING YET.";
 // Where the level's name starts on the desktop's one-line rows; the name column before it is 84 wide.
 export const LEVEL_X = 96;
+// Room kept at the right of a row for `3/6` (up to `99/99`, 29 px) and its gap.
+export const NUM_W = 36;
 export const NAME_W = LEVEL_X - MARGIN - 6;
 
 export interface SkillsRow {
   name: string;
   level: string;
   line: string;
+  // The level as a place in the skill's table, 1-based, and how many levels there are: drawn as `3/6` (issue 219, d4).
+  number: number;
+  of: number;
 }
+
+export const levelText = (row: Pick<SkillsRow, "number" | "of">): string => `${row.number}/${row.of}`;
 
 export interface SkillsView {
   skills: readonly SkillsRow[];
@@ -84,8 +91,8 @@ export function skillsHint(): string {
 export function rowTexts(row: SkillsRow): { name: string; level: string; line: string } {
   const L = skillsLayout();
   return {
-    name: fitLabel(row.name, L.narrow ? VIEW.width - 2 * MARGIN : NAME_W),
-    level: fitLabel(row.level, VIEW.width - MARGIN - (L.narrow ? MARGIN : LEVEL_X)),
+    name: fitLabel(row.name, L.narrow ? VIEW.width - 2 * MARGIN - NUM_W : NAME_W),
+    level: fitLabel(row.level, VIEW.width - MARGIN - (L.narrow ? MARGIN : LEVEL_X) - NUM_W),
     line: fitLabel(row.line, VIEW.width - 2 * MARGIN),
   };
 }
@@ -107,6 +114,7 @@ export function drawSkills(ctx: CanvasRenderingContext2D, view: SkillsView): voi
     }
     const t = rowTexts(view.skills[index]);
     drawText(ctx, t.name, MARGIN, rect.y + 1, { color: here ? COLOR.butter : COLOR.paper, shadow: null });
+    drawText(ctx, levelText(view.skills[index]), VIEW.width - MARGIN, rect.y + 1, { color: COLOR.mist, shadow: null, align: "right" });
     if (L.narrow) drawText(ctx, t.level, MARGIN, rect.y + 10, { color: COLOR.mist, shadow: null });
     else drawText(ctx, t.level, LEVEL_X, rect.y + 1, { color: COLOR.mist, shadow: null });
   }
@@ -131,6 +139,7 @@ export function drawSkills(ctx: CanvasRenderingContext2D, view: SkillsView): voi
   if (picked) {
     const t = rowTexts(picked);
     drawText(ctx, picked.name, MARGIN, L.footerTop, { color: COLOR.butter });
+    drawText(ctx, levelText(picked), VIEW.width - MARGIN, L.footerTop, { color: COLOR.mist, shadow: null, align: "right" });
     drawText(ctx, t.line, MARGIN, L.footerTop + 10, { color: COLOR.paper });
   }
   drawText(ctx, skillsHint(), VIEW.width / 2, VIEW.height - 9, { color: COLOR.mist, align: "center" });

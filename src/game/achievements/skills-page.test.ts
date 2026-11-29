@@ -11,7 +11,8 @@ import { SKILLS_HINT, SYNC_HINT, THINGS_HINT, OUTFITS_HINT, TRANSFER_HINT, PAUSE
 import { AchievementsFeature, type KeyEventLike, type Listenable } from "./feature";
 import { FakeStorage } from "./fake-storage";
 import { ACHIEVEMENTS } from "./data";
-import { drawSkills, rowTexts, skillsButtons, skillsHint, skillsLayout, skillsRows, SKILLS_EMPTY, type SkillsRow } from "./skills-draw";
+import { drawSkills, levelText, rowTexts, skillsButtons, skillsHint, skillsLayout, skillsRows, SKILLS_EMPTY, type SkillsRow } from "./skills-draw";
+import { levelCount, levelNumber } from "../skills";
 import { skillsFromSearch } from "./skills-dev";
 
 vi.mock("../../render/font", async (original) => ({ ...(await original<typeof import("../../render/font")>()), drawText: vi.fn() }));
@@ -47,7 +48,7 @@ function render(feature: AchievementsFeature) {
   feature.drawHud(ctx);
   return drawn();
 }
-const many = (n: number): SkillsRow[] => Array.from({ length: n }, (_, i) => ({ name: "CONTEMPLATING", level: "OPEN TUNING, A PERSONALITY".slice(0, 26), line: `A LINE ${i}`.padEnd(40, "X") }));
+const many = (n: number): SkillsRow[] => Array.from({ length: n }, (_, i) => ({ name: "CONTEMPLATING", level: "OPEN TUNING, A PERSONALITY".slice(0, 26), line: `A LINE ${i}`.padEnd(40, "X"), number: 99, of: 99 }));
 
 describe("the skills table and the guitar's lines", () => {
   it("every level of every skill has a name and a plain line: font-safe, no digits, a sentence, and each fits the screen", () => {
@@ -63,8 +64,12 @@ describe("the skills table and the guitar's lines", () => {
         expect(l.line, l.line).not.toMatch(/NEXT|LEVEL|UNTIL|MORE|BETTER|SKILL/);
         for (const view of [DESKTOP_VIEW, NARROW_VIEW]) {
           setView(view);
-          const t = rowTexts({ name: s.name, level: l.name, line: l.line });
+          const t = rowTexts({ name: s.name, level: l.name, line: l.line, number: 1, of: s.levels.length });
           expect(t, `${s.id} ${l.id} at ${view.width}`).toEqual({ name: s.name, level: l.name, line: l.line });
+          // The number at the right never touches the name (narrow) or the level's name (wide).
+          const numLeft = view.width - 6 - textWidth(levelText({ number: s.levels.length, of: s.levels.length }));
+          const textEnd = view.width < 300 ? 6 + textWidth(s.name) : 96 + textWidth(l.name);
+          expect(textEnd + 4, `${s.id} ${l.id} number at ${view.width}`).toBeLessThanOrEqual(numLeft);
         }
       }
     }
@@ -73,6 +78,22 @@ describe("the skills table and the guitar's lines", () => {
   it("the guitar's six levels each have their own line", () => {
     expect(GUITAR_SKILL.levels).toHaveLength(6);
     expect(new Set(GUITAR_SKILL.levels.map((l) => l.line)).size).toBe(6);
+  });
+});
+
+describe("the level number", () => {
+  const guitar = SKILLS.find((k) => k.id === "guitar")!;
+  it("is the 1-based place of skillLevel's level, over the table's level count, for junk counts too", () => {
+    expect(levelCount(guitar.levels)).toBe(6);
+    const at = (n: number) => levelNumber(n, guitar.levels);
+    expect([0, 3, 4, 9, 10, 19, 20, 34, 35, 54, 55, 9999].map(at)).toEqual([1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6]);
+    for (const junk of [NaN, -5, Infinity, 0.9]) expect(at(junk)).toBe(1);
+    for (let n = 0; n < 100; n++) expect(guitar.levels[at(n) - 1].id).toBe(skillLevel(n, guitar.levels));
+  });
+  it("follows the table: another level raises the ceiling", () => {
+    const more = [...guitar.levels, { id: "x", from: 100, name: "X", line: "X." }];
+    expect(levelCount(more)).toBe(7);
+    expect(levelNumber(100, more)).toBe(7);
   });
 });
 
@@ -88,7 +109,7 @@ describe("the SKILLS page drawing", () => {
           const L = skillsLayout();
           for (const t of drawn()) {
             const w = textWidth(t.text);
-            const left = t.align === "center" ? t.x - w / 2 : t.x;
+            const left = t.align === "center" ? t.x - w / 2 : t.align === "right" ? t.x - w : t.x;
             expect(left, t.text).toBeGreaterThanOrEqual(0);
             expect(left + w, t.text).toBeLessThanOrEqual(view.width);
           }
@@ -106,14 +127,14 @@ describe("the SKILLS page drawing", () => {
     }
   }
 
-  it("shows no number, bar, count or next level: only the title, rows, footer and hint", () => {
+  it("shows the level as current/ceiling and no bar, percent or next level: only the title, rows, footer and hint", () => {
     for (const view of [DESKTOP_VIEW, NARROW_VIEW]) {
       setView(view);
       vi.mocked(drawText).mockClear();
-      drawSkills(ctx, { skills: [{ name: "GUITAR", level: "SEVENTHS, ON PURPOSE", line: "THE CHORDS HAVE SEVENTHS IN THEM." }], cursor: 0, touch: true });
+      drawSkills(ctx, { skills: [{ name: "GUITAR", level: "SEVENTHS, ON PURPOSE", line: "THE CHORDS HAVE SEVENTHS IN THEM.", number: 3, of: 6 }], cursor: 0, touch: true });
       const texts = drawn().map((t) => t.text);
-      expect(texts).toEqual(["SKILLS", "BACK", "GUITAR", "SEVENTHS, ON PURPOSE", "GUITAR", "THE CHORDS HAVE SEVENTHS IN THEM.", skillsHint()]);
-      for (const t of texts) expect(t).not.toMatch(/\d|\/|%|PAGE/);
+      expect(texts).toEqual(["SKILLS", "BACK", "GUITAR", "3/6", "SEVENTHS, ON PURPOSE", "GUITAR", "3/6", "THE CHORDS HAVE SEVENTHS IN THEM.", skillsHint()]);
+      for (const t of texts) if (t !== "3/6") expect(t).not.toMatch(/\d|\/|%|PAGE/);
     }
   });
 
@@ -184,6 +205,7 @@ describe("the SKILLS page in the pause screen", () => {
       const t = render(s.feature).map((x) => x.text);
       expect(t, `count ${n}`).toContain(want.name);
       expect(t, `count ${n}`).toContain(want.line);
+      expect(t.filter((x) => x === `${GUITAR_SKILL.levels.indexOf(want) + 1}/6`), `count ${n}`).toHaveLength(2);
       for (const other of GUITAR_SKILL.levels) if (other !== want) expect(t, `count ${n}`).not.toContain(other.name);
     }
   });

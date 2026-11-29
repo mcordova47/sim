@@ -21,7 +21,7 @@ import { drawThings, moveThingsCursor, thingsButtons, thingsCells, thingsPage, t
 import { OUTFIT_SLOTS, outfitByItem } from "../outfits";
 import { OutfitsPage } from "./outfits-page";
 import { clampCursor, drawSkills, skillsButtons, skillsRows, type SkillsView } from "./skills-draw";
-import { SKILLS, skillCount, skillLevel } from "../skills";
+import { SKILLS, levelCount, levelNumber, skillCount } from "../skills";
 import { drawOutfits, outfitsButtons, outfitsLayout, outfitsRows, type OutfitsView } from "./outfits-draw";
 import { drawList, drawSync, drawToasts, drawTransfer, listRows, pageButton, pauseButtons, syncButtons, touchPageSize, transferButtons, type ListView, type SyncView, type TransferView } from "./draw";
 import { ProgressStore, parseWorld, type KeyValueStorage, type WorldSave } from "./progress";
@@ -562,8 +562,9 @@ export class AchievementsFeature implements Layer {
   private skillsView(): SkillsView {
     const counts = this.stats.toJSON().taskCounts;
     const skills = SKILLS.filter((s) => skillCount(s, counts) >= 1).map((s) => {
-      const level = s.levels.find((l) => l.id === skillLevel(skillCount(s, counts), s.levels)) ?? s.levels[0];
-      return { name: s.name, level: level.name, line: level.line };
+      const number = levelNumber(skillCount(s, counts), s.levels);
+      const level = s.levels[number - 1] ?? s.levels[0];
+      return { name: s.name, level: level.name, line: level.line, number, of: levelCount(s.levels) };
     });
     return { skills, cursor: clampCursor(this.skillsCursor, skills.length), touch: touchHints() };
   }

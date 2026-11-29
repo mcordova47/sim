@@ -17,7 +17,10 @@ decisions:
       - "the calendar date: a month and day, like 20 MAY (so the player can see the occasions coming)"
       - "both, on one line: DAY 37, 20 MAY"
     recommendation: "the day count: DAY 37"
-    status: open
+    status: answered
+    answer: "the day count: DAY 37 (counting from day zero, which is your birthday)"
+    by: marc
+    on: 2026-11-28
 ---
 
 ## Goal

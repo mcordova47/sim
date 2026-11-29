@@ -21,6 +21,14 @@ decisions:
     answer: "normal"
     by: planner
     on: 2026-11-29
+  - id: d2
+    who: marc
+    q: "Add a one-press tap on the glass (a tiny reaction, no points)?"
+    options:
+      - "leave it out; add later as its own small issue if wanted"
+      - "add it now"
+    recommendation: "leave it out; add later as its own small issue if wanted"
+    status: open
 ---
 
 ## Goal

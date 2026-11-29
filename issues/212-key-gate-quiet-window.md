@@ -8,6 +8,7 @@ depends_on: []
 summary: "The key gate after a typing task lets go the moment no key is held; make it wait for a short quiet pause."
 kind: fix
 changelog: "Mashing keys at the end of a typing task no longer leaks into the pause menu or the next task."
+needs: [{who: marc, kind: try, why: "Feel the quiet window after typing: cd ~/Dev/repos/mcordova47/sim-worktrees/212-key-gate-quiet-window && npm run dev; Work in bed, mash keys, let the task end while mashing, stop and press L within half a second (should not open), wait a second and press L (opens at once); also the sofa; Escape mid-task leaves cleanly. Tune DIALOG.gateQuietSeconds (0.3) in src/game/config.ts", since: 2026-11-29}]
 ---
 
 ## Goal

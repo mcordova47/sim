@@ -8,6 +8,7 @@ depends_on: ["209"]
 summary: "The birthday and the four solstice and equinox boxes arrive as wrapped presents; plain packages stay cardboard."
 kind: build
 changelog: "Birthday, solstice and equinox gifts now arrive as wrapped presents with a ribbon."
+needs: [{who: marc, kind: try, why: "Look at the five wrapped presents by the door (autumn has least contrast): cd ~/Dev/repos/mcordova47/sim-worktrees/210-wrapped-present-art && npm run dev, wait about a minute after load; fresh game = birthday, ?days=37 plain cardboard box, ?days=69 summer, ?days=162 autumn, ?days=252 winter, ?days=341 spring, ?days=365 birthday", since: 2026-11-28}]
 ---
 
 ## Goal

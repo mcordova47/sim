@@ -280,6 +280,7 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 211 | [Day in pause menu](issues/211-show-the-day.md) | marc + claude | done | 209 |
 | 212 | [Debounce keys after typing](issues/212-key-gate-quiet-window.md) | marc + claude | done | |
 | 213 | [NPC research](issues/213-npcs-research.md) | marc + claude | todo | |
+| 214 | [Stove animations](issues/214-stove-animations.md) | marc + claude | todo | |
 <!-- issues:table:end -->
 
 ## Order of work

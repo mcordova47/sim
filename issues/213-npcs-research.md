@@ -51,7 +51,10 @@ decisions:
       - "Through the ad and gift ladder like other items"
       - "A special delivery"
     recommendation: "Through the ad and gift ladder like other items"
-    status: open
+    status: answered
+    answer: "Through the ad and gift ladder like other items"
+    by: planner
+    on: 2026-11-29
   - id: d5
     who: marc
     q: "Should you be able to pet it?"

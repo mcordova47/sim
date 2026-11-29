@@ -16,7 +16,10 @@ decisions:
       - "leave it (moving the banner is a separate issue)"
       - "move the banner now"
     recommendation: "leave it (moving the banner is a separate issue)"
-    status: open
+    status: answered
+    answer: "leave it (moving the banner is a separate issue)"
+    by: planner
+    on: 2026-11-29
 ---
 
 ## Goal

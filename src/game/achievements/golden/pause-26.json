@@ -278,7 +278,7 @@
   ],
   [
    "I: THINGS",
-   67,
+   56,
    155,
    {
     "color": "#a9adc9",
@@ -287,7 +287,7 @@
   ],
   [
    "F: OUTFITS",
-   140,
+   119,
    155,
    {
     "color": "#a9adc9",
@@ -295,8 +295,17 @@
    }
   ],
   [
-   "T: TRANSFER SAVE",
-   219,
+   "K: SKILLS",
+   187,
+   155,
+   {
+    "color": "#a9adc9",
+    "shadow": null
+   }
+  ],
+  [
+   "T: TRANSFER",
+   249,
    155,
    {
     "color": "#a9adc9",

@@ -3,7 +3,7 @@ import { drawText, textWidth } from "../../render/font";
 import { VIEW } from "../config";
 import golden from "./golden/pause-26.json";
 import { ACHIEVEMENTS, type Achievement } from "./data";
-import { LEGEND_TEXT, PRODUCT_NAME, OUTFITS_HINT, SYNC_HINT, THINGS_HINT, TRANSFER_HINT, LIST_LAYOUT, drawList, listRows, desktopPageLabel, type ListView } from "./draw";
+import { LEGEND_TEXT, PRODUCT_NAME, OUTFITS_HINT, SKILLS_HINT, SYNC_HINT, THINGS_HINT, TRANSFER_HINT, LIST_LAYOUT, drawList, listRows, desktopPageLabel, type ListView } from "./draw";
 
 vi.mock("../../render/font", async (original) => ({ ...(await original<typeof import("../../render/font")>()), drawText: vi.fn() }));
 
@@ -31,11 +31,11 @@ describe("the desktop pause list with many achievements", () => {
     expect(got).toEqual(golden);
   });
 
-  it("keeps all four page hints for 26, 27, 40 and 100 achievements, with the cursor anywhere", () => {
+  it("keeps all five page hints for 26, 27, 40 and 100 achievements, with the cursor anywhere", () => {
     for (const n of [26, 27, 40, 100]) {
       for (const cursor of [0, 13, 26, n - 1]) {
         const t = texts(record(make(n), cursor));
-        for (const h of [SYNC_HINT, THINGS_HINT, OUTFITS_HINT, TRANSFER_HINT]) expect(t, `${n}/${cursor}`).toContain(h);
+        for (const h of [SYNC_HINT, THINGS_HINT, OUTFITS_HINT, SKILLS_HINT, TRANSFER_HINT]) expect(t, `${n}/${cursor}`).toContain(h);
       }
     }
   });

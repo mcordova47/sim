@@ -10,7 +10,7 @@ import { OUTFITS, OUTFIT_SLOTS, outfitByItem } from "../outfits";
 import { ApartmentState } from "../state";
 import { STATE_VARS } from "../state-vars";
 import { ACHIEVEMENTS } from "./data";
-import { OUTFITS_HINT, SYNC_HINT, THINGS_HINT, TRANSFER_HINT, drawList, listRows, pauseButtons } from "./draw";
+import { OUTFITS_HINT, SKILLS_HINT, SYNC_HINT, THINGS_HINT, TRANSFER_HINT, PAUSE_TOUCH, drawList, listRows, pauseButtons } from "./draw";
 import { AchievementsFeature, type KeyEventLike, type Listenable } from "./feature";
 import { FakeStorage } from "./fake-storage";
 import { paletteColor, COLOR } from "../../render/colors";
@@ -493,14 +493,14 @@ describe.each([
 
 describe("the pause screen's desktop hint line with the fourth hint", () => {
   const ctx = { fillRect: () => {} } as unknown as CanvasRenderingContext2D;
-  it("draws F: OUTFITS between THINGS and TRANSFER SAVE with readable gaps (the line is still drawn only while the rows leave it free, issue 178)", () => {
+  it("draws F: OUTFITS between THINGS and SKILLS, and TRANSFER last, with readable gaps (9 or more) (the line is still drawn only while the rows leave it free, issue 178)", () => {
     setView(DESKTOP_VIEW);
     vi.mocked(drawText).mockClear();
     drawList(ctx, { achievements: ACHIEVEMENTS, unlocked: () => false, cursor: 0, message: null, adBlocker: false, voice: null, touch: false });
-    const calls = vi.mocked(drawText).mock.calls.filter((c) => [SYNC_HINT, THINGS_HINT, OUTFITS_HINT, TRANSFER_HINT].includes(String(c[1])));
-    expect(calls.map((c) => c[1])).toEqual([SYNC_HINT, THINGS_HINT, OUTFITS_HINT, TRANSFER_HINT]);
-    for (let i = 1; i < calls.length; i++) expect(Number(calls[i][2]) - (Number(calls[i - 1][2]) + textWidth(String(calls[i - 1][1])))).toBeGreaterThanOrEqual(10);
-    const last = calls[3];
+    const calls = vi.mocked(drawText).mock.calls.filter((c) => [SYNC_HINT, THINGS_HINT, OUTFITS_HINT, SKILLS_HINT, TRANSFER_HINT].includes(String(c[1])));
+    expect(calls.map((c) => c[1])).toEqual([SYNC_HINT, THINGS_HINT, OUTFITS_HINT, SKILLS_HINT, TRANSFER_HINT]);
+    for (let i = 1; i < calls.length; i++) expect(Number(calls[i][2]) - (Number(calls[i - 1][2]) + textWidth(String(calls[i - 1][1])))).toBeGreaterThanOrEqual(9);
+    const last = calls[4];
     expect(Number(last[2]) + textWidth(String(last[1]))).toBeLessThanOrEqual(VIEW.width - 6 + 1);
   });
 });
@@ -592,12 +592,12 @@ describe("the OUTFITS page in the pause screen", () => {
     setTouchHints(true);
     const view = { achievements: [], unlocked: () => false, cursor: 0, message: null, adBlocker: false, voice: "DIALOG VOICE: BEEP", touch: true } as unknown as Parameters<typeof pauseButtons>[0];
     const b = pauseButtons(view);
-    expect(b.map((x) => x.id)).toEqual(["adBlocker", "voice", "transfer", "sync", "things", "outfits", "reset", "close"]);
+    expect(b.map((x) => x.id)).toEqual(["adBlocker", "voice", "transfer", "sync", "things", "outfits", "skills", "reset", "close"]);
     const things = b.find((x) => x.id === "things")!.rect;
     const outfits = b.find((x) => x.id === "outfits")!.rect;
     expect(outfits.y).toBe(things.y);
     expect(outfits.x).toBeGreaterThan(things.x);
-    expect(outfits.y + outfits.h).toBeLessThanOrEqual(89);
+    expect(outfits.y + outfits.h).toBeLessThanOrEqual(PAUSE_TOUCH.pageTop);
     for (const x of b) for (const y of b) if (x !== y) expect(x.rect.x < y.rect.x + y.rect.w && y.rect.x < x.rect.x + x.rect.w && x.rect.y < y.rect.y + y.rect.h && y.rect.y < x.rect.y + x.rect.h).toBe(false);
     void listRows;
   });

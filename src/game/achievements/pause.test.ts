@@ -242,11 +242,11 @@ describe("the pause screen without PHOTOS (issue 180) and with OUTFITS (issue 18
   const view = { achievements: ACHIEVEMENTS, unlocked: () => false, cursor: 0, message: null, adBlocker: false, voice: "DIALOG VOICE: BEEP", touch: true };
 
   for (const [name, size] of [["320 x 192", DESKTOP_VIEW], ["224 x 208", NARROW_VIEW]] as const) {
-    it(`touch buttons at ${name}: eight, none overlapping, all above the page control, OUTFITS in the cell PHOTOS had left free`, () => {
+    it(`touch buttons at ${name}: nine, none overlapping, all above the page control (five rows of 14 px, issue 219)`, () => {
       setView(size);
       try {
         const buttons = pauseButtons(view);
-        expect(buttons.map((b) => b.id)).toEqual(["adBlocker", "voice", "transfer", "sync", "things", "outfits", "reset", "close"]);
+        expect(buttons.map((b) => b.id)).toEqual(["adBlocker", "voice", "transfer", "sync", "things", "outfits", "skills", "reset", "close"]);
         for (const [i, a] of buttons.entries()) {
           expect(a.rect.x + a.rect.w).toBeLessThanOrEqual(size.width);
           expect(a.rect.y + a.rect.h).toBeLessThanOrEqual(pageButton(view)!.rect.y);
@@ -255,7 +255,8 @@ describe("the pause screen without PHOTOS (issue 180) and with OUTFITS (issue 18
             expect(apart).toBe(true);
           }
         }
-        // THINGS is row 3's left cell and OUTFITS its right cell (where PHOTOS was); RESET and CLOSE are row 4.
+        // THINGS is row 3's left cell and OUTFITS its right cell; SKILLS is row 4's left; RESET and CLOSE are row 5.
+        for (const b of buttons) expect(b.rect.h).toBe(14);
         const things = buttons.find((b) => b.id === "things")!.rect;
         const reset = buttons.find((b) => b.id === "reset")!.rect;
         expect(reset.y).toBeGreaterThan(things.y + things.h);
@@ -272,7 +273,8 @@ describe("the pause screen without PHOTOS (issue 180) and with OUTFITS (issue 18
     const texts = vi.mocked(drawText).mock.calls.map((c) => String(c[1]));
     expect(texts).toContain("P: SYNC");
     expect(texts).toContain("I: THINGS");
-    expect(texts).toContain("T: TRANSFER SAVE");
+    expect(texts).toContain("T: TRANSFER");
+    expect(texts).toContain("K: SKILLS");
     expect(texts.some((t) => /PHOTO/.test(t))).toBe(false);
     const { feature, press } = setup();
     press("KeyL");

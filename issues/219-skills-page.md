@@ -2,7 +2,7 @@
 id: "219"
 title: "A skills page on the pause screen"
 short: "Skills page"
-status: todo
+status: in-progress
 owner: marc + claude
 depends_on: ["218"]
 summary: "A calm pause page on K listing each started skill with a plain line for what it is like now: no numbers, bars or ranks."
@@ -20,3 +20,4 @@ Stage 2 of the skills plan (docs/skills-research.md sections 4 and 7, issue B; d
 
 ## Progress log
 - 2026-11-29 (planner): filed on main from the skills research (issue 217, docs/skills-research.md; all its decisions are answered in issues/217-skills-research.md: the plant skill is BOTANY, the page is its own page on K, a skill shows after its first completion, name plus one plain line, no numbers).
+- 2026-11-29 (agent): started in worktree sim-worktrees/219-skills-page. Plan: `SkillLevel.line` (a plain description of the current level, guitar's six written), `UI.skillsKey` K, `skills-draw.ts` (layout, rows, hint, buttons, draw; desktop one-line rows, narrow two-line rows), a SKILLS branch in `feature.ts` (key, view, taps, draw), the pause hint `T: TRANSFER` plus `K: SKILLS`, the touch grid as five rows of 14 px buttons (page header and rows shift down by 8), a dev-only `?skills=guitar:12` shortcut (no existing way to set task counts), tests, docs/text-review.md and the ideas entry closed.

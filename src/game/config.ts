@@ -606,6 +606,8 @@ export const ACHIEVEMENTS_UI = {
   thingsKey: "KeyI",
   // Opens the OUTFITS page (issue 181), where the outfit slots are filled. Free on the pause list; the transfer page's F is its own page's key.
   outfitsKey: "KeyF",
+  // Opens the SKILLS page (issue 219), a calm list of the skills you have started.
+  skillsKey: "KeyK",
   // How long "AD BLOCKER: ON" shows after the key is pressed, in seconds.
   flashSeconds: 1.5,
   // Progress is saved this often as well as when a task finishes, an achievement
@@ -1013,13 +1015,13 @@ const JAZZ: GuitarChordSet = {
 export const GUITAR_SKILL = {
   taskIds: ["guitar"],
   levels: [
-    { id: "notes", from: 0, name: "STILL THREE CHORDS" },
-    { id: "chords", from: 4, name: "A FOURTH CHORD, TECHNICALLY", chords: SIMPLE },
-    { id: "sevenths", from: 10, name: "SEVENTHS, ON PURPOSE", chords: SEVENTHS },
-    { id: "open", from: 20, name: "OPEN TUNING, A PERSONALITY", chords: OPEN },
-    { id: "jazz", from: 35, name: "JAZZ CHORDS, UNPROVOKED", chords: JAZZ },
-    { id: "groove", from: 55, name: "FINGERS, SOMEHOW", chords: JAZZ },
-  ] as { id: "notes" | "chords" | "sevenths" | "open" | "jazz" | "groove"; from: number; name: string; chords?: GuitarChordSet }[],
+    { id: "notes", from: 0, name: "STILL THREE CHORDS", line: "THE ARROWS PLAY SINGLE NOTES." },
+    { id: "chords", from: 4, name: "A FOURTH CHORD, TECHNICALLY", line: "THE ARROWS PLAY CHORDS.", chords: SIMPLE },
+    { id: "sevenths", from: 10, name: "SEVENTHS, ON PURPOSE", line: "THE CHORDS HAVE SEVENTHS IN THEM.", chords: SEVENTHS },
+    { id: "open", from: 20, name: "OPEN TUNING, A PERSONALITY", line: "THE CHORDS RING OPEN.", chords: OPEN },
+    { id: "jazz", from: 35, name: "JAZZ CHORDS, UNPROVOKED", line: "THE CHORDS ARE JAZZ CHORDS.", chords: JAZZ },
+    { id: "groove", from: 55, name: "FINGERS, SOMEHOW", line: "A LOOP PLAYS UNDER THE ARROWS.", chords: JAZZ },
+  ] as { id: "notes" | "chords" | "sevenths" | "open" | "jazz" | "groove"; from: number; name: string; line: string; chords?: GuitarChordSet }[],
   // The plain chords by name (for the groove's progression, issue 114b, and the pattern strums).
   chords: Object.fromEntries(Object.values(SIMPLE).map((c) => [c.name, { root: c.root, voicing: c.voicing }])) as Record<string, { root: number; voicing: number[] }>,
   tempo: 116, // beats per minute (only the dropped pattern strums use it; the groove has `pluckBpm`)
@@ -1109,7 +1111,8 @@ export const GUITAR_SKILL = {
 export interface SkillLevel {
   id: string;
   from: number;
-  name: string;
+  name: string; // the level's own name: the skills page's row (issue 219)
+  line: string; // one plain sentence about what the skill is like at this level: the skills page's footer (issue 219)
 }
 export interface Skill {
   id: string; // never shown

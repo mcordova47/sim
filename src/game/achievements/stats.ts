@@ -111,6 +111,12 @@ export class Stats {
     if (seconds > 0 && Number.isFinite(seconds)) this.data.playSeconds += seconds;
   }
 
+  // Dev only (issue 219, `?skills=`): sets one task's count; nothing else changes.
+  setTaskCount(id: string, n: number): void {
+    if (n > 0) this.data.taskCounts[id] = count(n);
+    else delete this.data.taskCounts[id];
+  }
+
   taskCount(id: string): number {
     return this.data.taskCounts[id] ?? 0;
   }

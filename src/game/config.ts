@@ -1100,6 +1100,27 @@ export const GUITAR_SKILL = {
   },
 };
 
+// The skills table (issue 218, docs/skills-research.md section 2): one row per skill. A skill's
+// count is the sum of the finished-task counts (`stats.taskCounts`) of the ids it lists, so
+// nothing new is saved or merged, and its level is the highest one whose `from` is at most that
+// count. `name` on a level is the line a skills page will show (none does yet). A level changes
+// texture only (text, a nicer result, a small variant): never points, never a gate. The guitar
+// row reads its task ids and levels from `GUITAR_SKILL`, so they have one source.
+export interface SkillLevel {
+  id: string;
+  from: number;
+  name: string;
+}
+export interface Skill {
+  id: string; // never shown
+  name: string; // plain words, shown
+  accrues: { kind: "tasks"; ids: readonly string[] };
+  levels: readonly SkillLevel[]; // the first is from 0; thresholds strictly increase
+}
+export const SKILLS: readonly Skill[] = [
+  { id: "guitar", name: "GUITAR", accrues: { kind: "tasks", ids: GUITAR_SKILL.taskIds }, levels: GUITAR_SKILL.levels },
+];
+
 export const SOUND = {
   // Whole-game loudness, 0 to 1. Kept modest on purpose.
   master: 0.35,

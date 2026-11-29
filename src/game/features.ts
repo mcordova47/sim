@@ -1,7 +1,7 @@
 import { attachAchievements } from "./achievements/feature";
 import type { Game } from "./game";
 import { attachParticles } from "./particles/feature";
-import { guitarSessions } from "./sound/guitar-skill";
+import { skillById, skillCount } from "./skills";
 import { attachSound } from "./sound/feature";
 import { attachTimeOfDay } from "./time-of-day/feature";
 
@@ -14,7 +14,8 @@ export function attachFeatures(game: Game): { unlockAudio(): void; offerPairing(
   let sessions = () => 0;
   const sound = attachSound(game, { guitarSessions: () => sessions() });
   const achievements = attachAchievements(game);
-  sessions = () => guitarSessions(achievements.stats.toJSON().taskCounts);
+  const guitar = skillById("guitar")!;
+  sessions = () => skillCount(guitar, achievements.stats.toJSON().taskCounts);
   attachTimeOfDay(game);
   // After the time of day, so particles are drawn over its tint and stay bright at night.
   // The notes from the record player stop while the record is ducked for the night's sleep.

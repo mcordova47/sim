@@ -1,4 +1,5 @@
 import { GUITAR_SKILL, SOUND } from "../config";
+import { skillCount, skillLevel as tableSkillLevel } from "../skills";
 
 // The guitar skill's pure parts (issue 114a): no audio, no clock, no DOM. A level is a
 // function from an arrow to a list of timed notes, so it can be tested without a speaker.
@@ -14,17 +15,15 @@ export interface Note {
   kind: Kind;
 }
 
-// The highest level whose threshold is at most `sessions` (junk counts as none).
+// The guitar's level and session count, through the skills table (issue 218; the generic
+// functions are in `../skills`). `sessions` junk counts as none.
 export function skillLevel(sessions: number, levels = GUITAR_SKILL.levels): Level {
-  const n = Number.isFinite(sessions) ? Math.floor(sessions) : 0;
-  let found = levels[0].id;
-  for (const level of levels) if (n >= level.from) found = level.id;
-  return found;
+  return tableSkillLevel(sessions, levels);
 }
 
 // Finished guitar sessions, from the per-task counts.
 export function guitarSessions(taskCounts: Record<string, number>, ids: readonly string[] = GUITAR_SKILL.taskIds): number {
-  return ids.reduce((sum, id) => sum + (taskCounts[id] ?? 0), 0);
+  return skillCount({ accrues: { kind: "tasks", ids } }, taskCounts);
 }
 
 // The definition of a level.

@@ -230,3 +230,11 @@ Each is in the issue file with a recommended default. The first answer unblocks 
 - Whether 14 pixel touch buttons are comfortable on a real phone.
 - The thresholds and every level line are first guesses and untested by play.
 - The Spanish flashcards app's own progress was not read (it is in a separate repository that this work never touches).
+
+## What issue 218 built
+Stage 1 of the plan above: the skills table, with the guitar read through it. Nothing visible changed and nothing saved changed.
+- **The table.** `SKILLS` in `src/game/config.ts`, after `GUITAR_SKILL`: rows of `{ id, name, accrues: { kind: "tasks", ids }, levels: [{ id, from, name }] }`. Only the `tasks` kind exists (no tally, no items; see section 2). One row so far: `guitar`, named GUITAR. Its `accrues.ids` and `levels` are `GUITAR_SKILL.taskIds` and `GUITAR_SKILL.levels` themselves, so thresholds (0/4/10/20/35/55) and level names have one source and the chords stay on the levels.
+- **The functions.** `src/game/skills.ts`: `skillCount(skill, taskCounts)` sums the counts of the row's task ids; `skillLevel(count, levels)` returns the highest level id whose `from` is at most the count (junk, NaN or negative, counts as 0); `skillById`. `features.ts` feeds the sound feature `skillCount(guitar row, stats.taskCounts)`; the sound feature still calls `skillLevel` and `guitarSessions` from `sound/guitar-skill.ts`, which are now thin wrappers over the generic ones (kept so the 114 tests and call sites are unchanged).
+- **Tests.** `src/game/skills.test.ts`: guitar identity against a frozen copy of the old code (counts 0 to 100, plus NaN, negatives, infinity, fractions, huge), table validation (unique ids, every counted task id is a real task and counted by one skill only, levels start at 0 and strictly increase), monotonic levels, no throw on junk.
+- **Not built (later stages).** Any page, text or sound change, the font and width checks on names (they matter once something draws them), a merge test for derived skills (no merge change was made), `skills` in the save.
+- **Check it by hand.** `cd ~/Dev/repos/mcordova47/sim-worktrees/218-skills-table && npx vitest run src/game/skills.test.ts src/game/sound/guitar-skill.test.ts`

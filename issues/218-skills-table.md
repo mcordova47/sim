@@ -8,6 +8,7 @@ depends_on: []
 summary: "One data table of skills that the guitar skill is read through, with no change to the save or to what anyone hears."
 kind: build
 changelog: none
+needs: [{who: marc, kind: try, why: "Confirm the guitar skill is unchanged: cd ~/Dev/repos/mcordova47/sim-worktrees/218-skills-table && npx vitest run src/game/skills.test.ts src/game/sound/guitar-skill.test.ts (optionally npm run dev and ?guitarskill=2 by ear)", since: 2026-11-29}]
 ---
 
 ## Goal

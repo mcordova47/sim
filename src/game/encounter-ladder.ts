@@ -94,6 +94,8 @@ export const LADDER: readonly LadderEntry[] = [
   ["trinket-alebrije-coil-dragon"],
   ["trinket-alebrije-dragon-cat", "hard"],
   ["trinket-alebrije-xolo-wolf", "hard"],
+  // The goldfish bowl (issue 215, the first living item, no gift): normal, a find but not a rare one (Marc may move it).
+  ["trinket-goldfish-bowl"],
   // Four low plants for the bowl (issue 188), no gift: the plant shop. The common small ones are easy, the bonsai (a whole tree) is hard.
   ["plant-succulent", "easy"],
   ["plant-cactus", "easy"],

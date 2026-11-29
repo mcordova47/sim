@@ -1,5 +1,6 @@
 import type { COLOR } from "../render/colors";
 import type { Rect } from "./world";
+import type { Swimmer } from "./goldfish";
 
 // What can be changed in the apartment and what you can put there (issue 062,
 // docs/decor.md). Like state-vars.ts this is data: adding an item is a line
@@ -107,6 +108,10 @@ export interface DecorItem {
   // An item without `glow` gives no light, whatever its sprite or slot.
   // `flicker` (the candle) makes the light wander a little over game time, see `flickerAt`.
   glow?: { radius: number; alpha: number; flicker?: GlowFlicker };
+  // A fish that swims inside the item (issue 215, goldfish.ts): the room draws `swimmer.under` and then the fish over it, at a place
+  // that is a function of game time. The item's own `sprite` is the still picture (a fish resting), used everywhere that is not the room
+  // and in the room with reduced motion.
+  swimmer?: Swimmer;
   // One short deadpan line, capitals, at most NOTE_MAX characters (issue 109a). Shown in the
   // browsable inventory. Add one for every new real item.
   note?: string;
@@ -387,6 +392,21 @@ export const SLEEPER_ALEBRIJE_ITEMS: DecorItem[] = [
   { id: "trinket-alebrije-xolo-wolf", name: "XOLO WOLF", kind: "trinket", sprite: "trinket-alebrije-xolo-wolf", taskName: "xolo wolf", w: 16, h: 16, color: "dusk", how: "gift", from: "A PACKAGE", note: "HOWLING AT THE MOON. THE MOON HAS NOT ONCE ANSWERED." },
 ];
 
+// The first living item (issue 215, docs/npcs-research.md): a goldfish in a small bowl on the desk's trinket slot. It fits the trinket box (10x8, the foot
+// on row 12); the fish (3x2) swims inside the glass on a slow seeded wander of game time and drifts to the bottom from 22 to 7. No needs: nothing to feed.
+// It has no gift day: it comes through the Odds and Ends Shop (the trinket pool). Cell coordinates: the bowl is cols 3 to 12, rows 5 to 12; the water
+// is cols 5 to 10 (cols 4 to 11 in the middle rows), rows 6 to 10; the fish's top left stays in x 5 to 8, y 6 to 9.
+export const GOLDFISH_ITEMS: DecorItem[] = [
+  {
+    id: "trinket-goldfish-bowl", name: "GOLDFISH BOWL", kind: "trinket", sprite: "trinket-goldfish-bowl", taskName: "goldfish bowl", w: 16, h: 16, color: "tangerine", how: "gift", from: "A PACKAGE",
+    note: "ONE FISH, NO OPINIONS. IT HAS SEEN THIS CORNER OF THE DESK BEFORE.",
+    swimmer: {
+      under: "trinket-goldfish-bowl-empty", sheet: "trinket-goldfish-fish", frame: { w: 3, h: 2 }, right: { x: 0, y: 0 }, left: { x: 0, y: 3 }, step: 4, bubble: { x: 12, y: 0 },
+      swim: { x0: 5, y0: 6, x1: 8, y1: 9 }, still: { x: 6, y: 8 }, seed: 215, rest: { from: 22, to: 7 },
+    },
+  },
+];
+
 // Four low plants for the bowl (issue 188, stage B of docs/plant-pots-design.md): still items of `plantKind: "low"`, so only the `pot-bowl` slot takes
 // them. Like the alebrijes they have no gift day: they come through the random-encounter pool (the plant shop, `line-plants`) in the ladder's order.
 // Still for now: they use none of the plant care variables; a later stage (issue 190) may make them live, very slow and never punished.
@@ -397,12 +417,12 @@ export const LOW_PLANT_ITEMS: DecorItem[] = [
   { id: "plant-bonsai", name: "SMALL BONSAI", kind: "plant", plantKind: "low", sprite: "plant-bonsai", w: 16, h: 16, color: "leaf", how: "gift", from: "A PACKAGE", note: "A TREE THAT AGREED TO FIT. IT STILL THINKS ABOUT THE FOREST." },
 ];
 
-export const DECOR_DATA: DecorData = { slots: DECOR_SLOTS, items: [...DECOR_ITEMS, ...GIFT_ITEMS, ...FURNITURE_ITEMS, ...ALEBRIJE_ITEMS, ...SLEEPER_ALEBRIJE_ITEMS, ...LOW_PLANT_ITEMS, ...TEST_ITEMS], families: FAMILIES };
+export const DECOR_DATA: DecorData = { slots: DECOR_SLOTS, items: [...DECOR_ITEMS, ...GIFT_ITEMS, ...FURNITURE_ITEMS, ...ALEBRIJE_ITEMS, ...SLEEPER_ALEBRIJE_ITEMS, ...GOLDFISH_ITEMS, ...LOW_PLANT_ITEMS, ...TEST_ITEMS], families: FAMILIES };
 
 // Every sprite name an item can ask for, so they are loaded before the first frame.
 export function itemSprites(item: DecorItem, families: DecorData["families"] = FAMILIES): string[] {
   const rules = item.family ? families[item.family] : undefined;
-  if (!item.family || !rules) return [item.sprite];
+  if (!item.family || !rules) return item.swimmer ? [item.sprite, item.swimmer.under, item.swimmer.sheet] : [item.sprite];
   const names = new Set<string>();
   for (let i = 0; i < rules.stages; i++) names.add(`${item.family}-${i}`);
   if (rules.droops) names.add(`${item.family}-wilted`);

@@ -2,12 +2,19 @@
 id: "215"
 title: "A goldfish swimming in a bowl (first living item)"
 short: "Goldfish bowl"
-status: todo
+status: done
 owner: marc + claude
 depends_on: ["213"]
 summary: "A goldfish bowl you can own and place; the fish swims about on its own. The first item that is alive."
 kind: build
 changelog: "A goldfish bowl: a little fish that swims around by itself."
+unverified:
+  - "How the fish feels in motion at real play speed and whether it reads as alive (a reviewer sampled headless-Chrome frames every 2 s over 60 s, and saw it move, turn, wag and bubble, but no human watched it)."
+  - "The fish at night under the real night wash and the lamp glow (the reviewer's browser run was at game clock 1:00 to 4:30 and showed no visible wash on the bowl)."
+  - "The Examine card and the THINGS page entry for the bowl as drawn on screen (neither was reached in the browser; data, sprites and layout functions are tested)."
+  - "Phone-sized narrow view (14 x 13 tiles): a 420 px mobile emulation still drew the wide room, so the narrow layout was not seen."
+  - "Reduced motion with the operating-system setting (checked only by Chrome's emulated prefers-reduced-motion)."
+  - "No sound (out of scope, silent)."
 decisions:
   - id: d1
     who: marc
@@ -32,7 +39,6 @@ decisions:
     answer: "leave it out; add later as its own small issue if wanted"
     by: planner
     on: 2026-11-29
-needs: [{who: marc, kind: try, why: "Watch the fish for a minute: cd ~/Dev/repos/mcordova47/sim-worktrees/215-goldfish-bowl && npm run dev, open ?own=trinket-goldfish-bowl, walk to the desk (col 9 row 3 facing up), Tab to Display trinket and E, watch the right corner; Tab to Examine for the close-up; after clock 22 it settles low", since: 2026-11-29}]
 ---
 
 ## Goal
@@ -48,3 +54,12 @@ Stage 1 of the NPC idea (issue 213, docs/npcs-research.md; Marc's decisions d1 t
 
 ## Progress log
 - 2026-11-29 (planner): filed on main from Marc's go-ahead after the research (213) and started once the research note is on main.
+- 2026-11-29 (agent): started. Read the 213 note and its answered decisions, docs/decor.md and docs/reduced-motion.md, `flickerAt`, the prop drawing in `Game.drawWorld`. Plan: the bowl is a `trinket` item for the existing desk trinket slot (so Display, Examine, swap, THINGS and the trinket size box all exist already); the fish is a second layer drawn over an empty-bowl sprite from a pure function of game time (`src/game/goldfish.ts`), nothing saved; the plain `item.sprite` is the bowl with a resting fish, so every still place (THINGS, swap list, ads, reduced motion) shows a fish.
+- 2026-11-29 (claude): built and verified; status review. Slot chosen: the desk's existing trinket slot (`trinket-desk`), no new slot, because it is a trinket in size (10x8 box), so Display, Examine, the swap list, THINGS and the shop pool exist already; nightstand and shelf cubbies are not slots yet and the sill needs window art.
+  - Files: `src/game/goldfish.ts` (new: `Swimmer`, `fishAt`, `frameRegion`), `src/game/decor-data.ts` (`DecorItem.swimmer`, `GOLDFISH_ITEMS`, `itemSprites`), `src/game/decor.ts` (`DecorLook.swimmer`), `src/game/game.ts` (the prop draw: empty bowl, fish layer, bubble; reduced motion draws the item's own still sprite), `src/game/encounter-ladder.ts` (normal, after the alebrijes), `art/src/trinket-goldfish-bowl.sprite`, `-bowl-empty`, `-fish` (sheet), `-bowl-close` (48x48) and their PNGs (`npm run sprites`), generator `art/options/goldfish/gen.mjs`, `src/game/decor-goldfish-215.test.ts` (17 tests), `src/game/examine-185.test.ts` (trinket count 23 to 24), `docs/decor.md` ('What issue 215 built'), `docs/text-review.md`. The docs/npcs-research.md pointer was skipped on the planner's instruction (the note is not on main yet).
+  - Criteria: item data (name, note within 80, from A PACKAGE, no gift day, pool and ladder normal, shop lines by kind, close-up, THINGS entry) checked by tests; the fish wander checked over a simulated day (every 1/60 s) and week (every 0.5 s): every fish pixel on water, bubbles on water, at most one pixel per frame, turn frame only on a change of facing, lower at night (clock 22 to 7); reduced motion pose test and a Game render test; save keeps only `owned` and `placed` and an old save loads; golden frames unchanged (slot empty on a fresh game). Sample frames over time: 25 frames over 60 s of play (every 2.5 s) by day and by night, drawn from the real Game's draw calls: the fish crosses the bowl, turns, wags and a bubble rises; at night it stays low. Checks: `npm run build`, `npm test` (195 files, 4566 passed), `npm run issues:check -- --validate`.
+  - Not built: the tap on the glass (open decision d2). Fish is 3x2 pixels in a 6x5 pixel patch of water (the trinket box caps the bowl at 10x8), so in the room it is a small orange glint; the close-up shows it large.
+- 2026-11-29 (reviewer, independent): verdict APPROVE, status done. Checked in the worktree: `npm run build` ok, `npx vitest run` 195 files 4566 passed, `npm run issues:check -- --validate` valid. Own checks outside the repo: the wander over 2 days at 1/1800 game hours (60 fps) with the clock running through 22:00, 7:00 and midnight, plus hours near 1e6, 9.99e6, 1e7 and clocks of -3, 25, 1e9: no sample out of the swim box, no step bigger than one pixel (no jumps across the window edges), bubbles always on water; sleep-style skips of 3 to 8 hours move the fish to a new place (a skip is a jump by nature, fine); average height is lower at night (8.5 against 7.5); about 63 facing changes a day and the turn frame only on a change; reduced motion gives the fixed pose and no bubble. Only non-finite game hours give NaN (Deliveries cannot produce them: it clamps to 1e7), so no action. Headless Chrome on the dev server (`?own=trinket-goldfish-bowl`, placed through Display trinket at the desk): 30 zoomed frames over 60 s showed the fish crossing the bowl, turning, wagging and a pale bubble rising, staying in the glass, low in the water at clock 1 to 4; with `prefers-reduced-motion: reduce` emulated, 6 frames over 15 s were identical (resting pose, no bubble). Owning without placing leaves the slot empty (desk unchanged); swapping to NOTHING removes it; the swap list showed GOLDFISH BOWL.
+  - Criteria: slot choice and item data pass (tests, and the swap list as seen); fish moves on its own, separate layers, rests at night, no needs: pass; reduced motion: pass (emulated); tests: pass (a day and a week, frames, hold, owning, placing, saving, an old save, ladder and pool, golden frames); dev server look at 1x with sampled frames: pass (4x not tried); docs/decor.md section: pass; pointer in docs/npcs-research.md: deliberately skipped; standard checks: pass. Examine card, THINGS page, narrow view, night wash, a human watching at play speed: can't verify (listed above).
+  - Standing rules: sprites have no readable text and no brands; nothing from reference photos; commit has the trailer; no flashcards changes; quiet-collecting kept (no care, no death, the tap on the glass left out as open decision d2). Scope: only the files the author listed plus docs/text-review.md; PLAN.md untouched.
+  - Notes, no action needed: the fish is a 3x2 orange glint in the room (as the author said); at the lowest water row it overlaps the teal waterline and sand band slightly, which reads as swimming low. Planner: the PLAN.md table needs updating; Marc's decisions d1 (rarity) and d2 (tap) and the try need stay open.

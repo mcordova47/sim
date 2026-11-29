@@ -8,6 +8,58 @@ depends_on: []
 summary: "Research how items that are alive (a roomba, a dog) could roam the apartment without being in the way."
 kind: research
 changelog: none
+decisions:
+  - id: d1
+    who: marc
+    q: "What should 'not in the way' mean for a creature that walks about?"
+    options:
+      - "Swap places: walk into it and it scoots aside; it only rests on tiles chosen for that"
+      - "Never solid: you walk through it and it draws under you"
+      - "Solid, with a Move option to relocate it"
+    recommendation: "Swap places: walk into it and it scoots aside; it only rests on tiles chosen for that"
+    status: open
+  - id: d2
+    who: marc
+    q: "Which living thing should come first?"
+    options:
+      - "A cat that sleeps on a spot (walks later)"
+      - "A goldfish bowl (never moves)"
+      - "A roomba"
+    recommendation: "A cat that sleeps on a spot (walks later)"
+    status: open
+  - id: d3
+    who: marc
+    q: "Where may a walking creature go?"
+    options:
+      - "Only its home room, kitchen first"
+      - "Every room"
+    recommendation: "Only its home room, kitchen first"
+    status: open
+  - id: d4
+    who: marc
+    q: "How do you get one?"
+    options:
+      - "Through the ad and gift ladder like other items"
+      - "A special delivery"
+    recommendation: "Through the ad and gift ladder like other items"
+    status: open
+  - id: d5
+    who: marc
+    q: "Should you be able to pet it?"
+    options:
+      - "Yes: one press, no points, nothing lost if you never do"
+      - "No interaction at all"
+    recommendation: "Yes: one press, no points, nothing lost if you never do"
+    status: open
+  - id: d6
+    who: marc
+    q: "What should it sound like? (by ear)"
+    options:
+      - "Silent, except a very soft chirp when petted"
+      - "Fully silent"
+    recommendation: "Silent, except a very soft chirp when petted"
+    status: open
+needs: [{who: marc, kind: try, why: "Read the research: ~/Dev/repos/mcordova47/sim-worktrees/213-npcs-research/docs/npcs-research.md (headline and section 4.1 first)", since: 2026-11-29}]
 ---
 
 ## Goal

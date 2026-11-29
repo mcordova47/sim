@@ -27,7 +27,10 @@ decisions:
       - "no: keep the page quiet"
       - "yes"
     recommendation: "no: keep the page quiet"
-    status: open
+    status: answered
+    answer: "no: keep the page quiet"
+    by: planner
+    on: 2026-11-29
 ---
 
 ## Goal

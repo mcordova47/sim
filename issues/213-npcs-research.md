@@ -73,7 +73,10 @@ decisions:
       - "Silent, except a very soft chirp when petted"
       - "Fully silent"
     recommendation: "Silent, except a very soft chirp when petted"
-    status: open
+    status: answered
+    answer: "Silent, except a very soft chirp when petted"
+    by: planner
+    on: 2026-11-29
 needs: [{who: marc, kind: try, why: "Read the research: ~/Dev/repos/mcordova47/sim-worktrees/213-npcs-research/docs/npcs-research.md (headline and section 4.1 first)", since: 2026-11-29}]
 ---
 

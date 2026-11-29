@@ -31,6 +31,14 @@ decisions:
     answer: "NOTHING YET."
     by: planner
     on: 2026-11-29
+  - id: d3
+    who: marc
+    q: "On the phone grid, leave the empty cell right of SKILLS or make SKILLS full width?"
+    options:
+      - "leave the empty cell"
+      - "make SKILLS full width"
+    recommendation: "leave the empty cell"
+    status: open
 ---
 
 ## Goal

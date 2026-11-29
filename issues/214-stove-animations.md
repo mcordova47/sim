@@ -8,6 +8,15 @@ depends_on: []
 summary: "Little animations at the stove while you cook and while you make stovetop coffee (percolator, moka pot, briki), like the ones for making coffee."
 kind: build
 changelog: "Cooking and stovetop coffee now show a little animation at the stove while you do them."
+decisions:
+  - id: d1
+    who: marc
+    q: "The task banner covers the top of the pot when you stand east of the stove, and the top of the microwave while you sit to reheat (the lit window stays visible). Move the banner?"
+    options:
+      - "leave it (moving the banner is a separate issue)"
+      - "move the banner now"
+    recommendation: "leave it (moving the banner is a separate issue)"
+    status: open
 ---
 
 ## Goal

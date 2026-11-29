@@ -17,7 +17,10 @@ decisions:
       - "harder plants gated on skill: some plants can only be placed or kept in a pot once your skill is high enough (you can own them from the start)"
       - "both: new actions and a couple of harder plants"
     recommendation: "new things to do: botany levels unlock extra plant actions (for example misting the low plants, taking a cutting, repotting), and the plants themselves are never locked"
-    status: open
+    status: answered
+    answer: "both: new actions and a couple of harder plants"
+    by: marc
+    on: 2026-11-29
 ---
 
 ## Goal

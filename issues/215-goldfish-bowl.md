@@ -17,7 +17,10 @@ decisions:
       - "easy"
       - "hard"
     recommendation: "normal"
-    status: open
+    status: answered
+    answer: "normal"
+    by: planner
+    on: 2026-11-29
 ---
 
 ## Goal

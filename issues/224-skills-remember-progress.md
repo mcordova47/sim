@@ -31,6 +31,7 @@ decisions:
     answer: "no: keep the page quiet"
     by: planner
     on: 2026-11-29
+needs: [{who: marc, kind: try, why: "Check the saved progress: cd ~/Dev/repos/mcordova47/sim-worktrees/224-skills-remember-progress && npm run dev; open /?skills=guitar:100 then L, K (6/6); open /?skilladd=guitar then L, K (6/7, same level name); open /?skilladd=guitar&skills=guitar:108 (7/7, 8 sessions after the level appeared)", since: 2026-11-29}]
 ---
 
 ## Goal

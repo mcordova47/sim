@@ -2,14 +2,14 @@
 id: "216"
 title: "Plate on the table but Eat dinner refused until the dishes are done"
 short: "Eat with a plate out"
-status: review
+status: done
 owner: marc + claude
 depends_on: []
 summary: "With a plate already on the table, Eat dinner is refused while there are many dirty dishes; it should not be."
 kind: fix
 changelog: "You can now eat a plate of food that is already on the table even when the dishes have piled up."
 unverified:
-  - "Not looked at in a browser: Eat dinner with the dishes high was proven in the game tests only, not seen in the dev server."
+  - "Not looked at in a browser (author and reviewer): Eat dinner with the dishes high was proven in the game tests only, not seen in the dev server."
 needs:
   - who: marc
     kind: try
@@ -44,3 +44,12 @@ Marc (2026-11-29), while checking the microwave animation: found a case where a 
   - Table matrix (plate / takeout / mug, at 8 and 9 dishes): plate 1, no takeout: Eat dinner offered (was refused at 9). plate 1 + takeout 1: Eat dinner refused (TAKEOUT IS WAITING), Eat takeout offered (needs only takeout). Mug waiting: Drink coffee has no plate requirement, so it is offered. Plate 0: nothing to eat; Cook and Reheat refused at 9 (NO CLEAN PLATES, unchanged) and washing up at the sink is always available with at least 1 dirty dish. No state with food out and nothing to eat it.
   - Review of other requires: Cook, Reheat: make a plate, so need a clean one: correct. Coffee and coffee-stove: make a mug, need NO_CLEAN_PLATES: correct (coffee needs a clean mug; left as is). Drink coffee: needs only the mug: correct. Eat takeout: needs only takeout: correct. Order takeout: no plate needs: correct. Do dishes: needs 1+ dirty: correct. Flatten boxes: needs boxes: correct. No other mismatch; only Eat dinner changed. Note: src/game/placeholder-level.ts has an old demo task with dishes max 8; it is not part of the apartment, untouched.
   - Docs: docs/tasks.md (plate row and the cooldown table), docs/state.md (plate), docs/text-review.md (eat-dinner reasons). Checks: npm test (196 files pass), npm run build.
+- 2026-11-29 (review, fresh agent): verdict approve. Evidence:
+  - Diff main...branch touches only tasks.ts (eat-dinner requires), the new test, docs/state.md, docs/tasks.md, docs/text-review.md and this issue file. No PLAN.md or other issue edits; nothing from reference-photos.
+  - Reproduce-first / fix: `eat-dinner` requires are now [NO_TAKEOUT, FOOD_ON_TABLE]; cook, reheat, coffee, coffee-stove keep NO_CLEAN_PLATES. pass.
+  - My own exhaustive check (dishes 0,1,7,8,9 x plate x takeout x mug, real Game and apartment tables, outside the repo): whenever plate is 1, Eat dinner (no takeout) or Eat takeout (takeout waiting) is offered; Do dishes is offered at every dishes >= 1; at dishes 9 with no plate only Do dishes, Order takeout, Drink coffee (mug) and Eat takeout are offered (Cook, Reheat, both coffee makers refused, unchanged); Cook and Reheat never offered with a plate out. No stuck state. pass.
+  - Clamp: dishes max is 9; adding 2 at 9 stays 9, eating at 8 or 9 leaves 9, Do dishes still works. Pre-existing behaviour kept (eating at 8 loses one dirty dish to the clamp, harmless). pass.
+  - Review of other requires: agree with the author's list; no other task consumes a made thing while requiring something only needed to make it (drink-coffee and eat-takeout need only their item). Placeholder-level demo task untouched, not in the apartment. pass.
+  - Docs: tasks.md, state.md, text-review.md match the code. pass.
+  - Checks: `npm run build` ok; `npm test` 196 files, 4577 passed, 1 skipped.
+  - Dev server: not looked at by me either; recorded as unverified. Marc's `try` need stays open.

@@ -2,7 +2,7 @@
 id: "214"
 title: "Stove animations for cooking and stovetop coffee"
 short: "Stove animations"
-status: review
+status: done
 owner: marc + claude
 depends_on: []
 summary: "Cooking and stovetop coffee animate at the stove, and the microwave lights up while you reheat leftovers."
@@ -11,6 +11,7 @@ unverified:
   - "How the animations feel in a real browser at play speed (the author saw still frames from a headless Chrome at 1x and 4x, not motion)."
   - "That the stove and microwave read well on a phone-sized narrow view (checked 1x desktop only)."
   - "No sound was added or heard (out of scope; a stove simmer is a possible follow-up)."
+  - "Reviewer (2026-11-29) also saw only still frames from headless Chrome: motion feel at real play speed, and whether the small steam puffs read against the pale kitchen wall in motion, are unchecked."
 decisions:
   - id: d1
     who: marc
@@ -48,3 +49,14 @@ Marc (2026-11-29), using the percolator: we should have little stove animations,
   - Reheat is the microwave light only (Marc's note), not a lighter stove version.
   - Seen in the dev server (headless Chrome, `?own=coffee-percolator,coffee-moka-pot,coffee-briki`), 1x and 4x: the pan sits on the left burner with food and two rim flames, steam and a few spit dots rise; the percolator's knob bubble moves and a wisp rises from the spout; the moka pot hops one pixel with steam above; the briki's foam rises with a foam dot; the microwave window shows warm orange with the glimmer in a new corner each frame. With reduced motion everything held one frame and the steam stood still. After each task the stove and window were plain again. The banner hides the top of the pot (east of the stove) and of the microwave (the seated pose); standing north of the stove shows the pot clearly (decision d1).
   - Checks: `npx tsc --noEmit`, the whole `npx vitest run` (195 files pass, including the golden frames unchanged: no stove task or Reheat is on screen in them), new tests in `stove-214.test.ts`.
+- 2026-11-29 (claude, independent review): verdict **approve**. Nothing was fixed by the reviewer.
+  - Checks: `npx tsc --noEmit` clean; whole `npx vitest run` 195 files, 4569 passed (goldens included); `npm run build` ok; `npm run issues:check -- --validate` ok; `npm run sprites` re-rendered 508 sprites with no change to `public/sprites/` (the PNGs match the sources), no new files. Diff `main...HEAD` touches only the issue file, config, game, particles feature, sprite-names, the 7 new sprites (sources and PNGs), the test and docs/decor.md; no PLAN.md or other issue edits. Sprite sources read: 16x16, palette letters only, no text (comment line only).
+  - My own edge tests (kept outside the repo, run against the worktree): Escape mid-Cook cancels it (Cook shows "ESC TO STOP") and the pan is gone at once and no particles are left after 1.5 s; reduced motion flipped on mid-task holds one frame for Cook and the percolator, and flipping it off again after the task leaves no frame behind; after each pot's task the pot steam is gone within about 1.2 s (the steam still seen later is the carried-mug steam, which is old behaviour); swapping the pot mid-task shows the new pot's frame, emptying the slot mid-task draws nothing and does not throw; with an empty stove slot the Tab list at the stove has only Cook and Change coffee gear (no stovetop coffee choice); Reheat draws a single `table` sprite plus one microwave frame, the overlay piece is found once; a fresh game draws no working frames.
+  - Seen in the dev server with headless Chrome (`?own=coffee-percolator,coffee-moka-pot,coffee-briki`), 1x and 4x (device scale 4, cropped), standing at col 5, row 2 facing down; each task run started with E after Tab, and again with `prefers-reduced-motion: reduce`:
+    - Cook: the pan sits on the top-left burner with food and rim flames in different spots frame to frame, a few spit dots and steam puffs above it; the task banner sits above the player, clear of the stove. After it ends the stove is plain. Pass.
+    - Percolator: the bubble in the glass knob moves, a small wisp rises from the top; the wisp is faint against the pale wall. Moka pot: the pot drops and rises one pixel, steam above. Briki: the foam in the cup changes and a foam dot rises, orange ring unchanged. All three return to their plain sprite when the task ends. Pass.
+    - Reduced motion: percolator, moka pot and briki hold on the second frame with a still puff, no change between shots; Cook holds on one pan frame. Pass.
+    - Reheat (at the table, seated pose): the microwave window goes warm orange and butter with a cream glimmer that is in a different corner each frame; with reduced motion it is the same lit frame in every shot; after the task the microwave is dark again and the table shows the plate. The banner covers the top of the microwave and the desk items but not the window (this is decision d1). Pass.
+  - Criteria: 1 (how coffee works today, documented in decor.md and the log) pass. 2 (stove animations for Cook and each pot, palette only, no text, reuse of the particle machinery; no stir or watch pose added, stated as such) pass. 3 reduced motion pass. 4 tests pin the frames and the hold, goldens unchanged and the new test file passes; dev-server look done at 1x and 4x, sound out of scope and flagged as a follow-up pass. 5 Reheat microwave light pass. 6 docs section present, standard checks pass.
+  - Could not verify (added to `unverified`): motion feel in real play, a phone-narrow view, sound (none).
+  - Open for Marc, not blocking: decision d1 (banner over the pot east of the stove and over the microwave while seated) and the `try` need. PLAN.md needs updating by the planner.

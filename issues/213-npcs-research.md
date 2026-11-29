@@ -29,7 +29,10 @@ decisions:
       - "A goldfish bowl (never moves)"
       - "A roomba"
     recommendation: "A cat that sleeps on a spot (walks later)"
-    status: open
+    status: answered
+    answer: "something that moves on its own (a candle already animates, so a still creature reads as an object); confined at first: a goldfish swimming in a bowl, a bunny in a cage, or a cat that moves between a couple of spots or stays on the sofa or bed; a roomba works too; not being solid is fine if that is simpler; the choice depends on what it derisks (planner: first the thing that derisks the moving-on-its-own part without the in-the-way problem)"
+    by: marc
+    on: 2026-11-29
   - id: d3
     who: marc
     q: "Where may a walking creature go?"

@@ -2,7 +2,7 @@
 id: "213"
 title: "Research: NPC items that do their own thing"
 short: "NPC research"
-status: review
+status: done
 owner: marc + claude
 depends_on: []
 summary: "Research how items that are alive (a roomba, a dog) could roam the apartment without being in the way."
@@ -11,6 +11,8 @@ unverified:
   - How a creature feels to walk past (step speed, the swap) was not played in a browser; the note is research only.
   - The simulation is a model of the real rooms with an invented player, so its numbers size the problem and do not predict play.
   - The sound is proposed and was not heard; it is Marc's to judge by ear.
+  - Reviewer: whether swap places feels right, and what step speed reads well, is untried; no browser was run in review.
+  - Reviewer: the art cost and the stage sizes are estimates; no sprite was drawn and nothing was built.
 needs:
   - who: marc
     kind: decide
@@ -87,3 +89,16 @@ From docs/ideas.md ('NPCs', Marc, 2026-11-07): you can acquire certain items tha
 ## Progress log
 - 2026-11-29 (planner): filed on main from Marc's request and started.
 - 2026-11-29 (claude): worked in ~/Dev/repos/mcordova47/sim-worktrees/213-npcs-research. Wrote docs/npcs-research.md (engine facts with files, candidate creatures, 14 hard problems with options and a recommendation, a staged plan). Ran a throwaway simulation outside the repo (scratchpad npc-sim.ts: real APARTMENT grids, 40 simulated days per policy, five policies) and put the numbers in section 4.1: the main room is one lane (21 of 45 walkable tiles cut the room), so a solid wandering creature stalls the player about 283 s of a 720 s day there; swap places gives zero stalls in all rooms. Added six open decisions (d1 to d6) with `npm run issues -- ask`. No game code changed. Left over: nothing. Status review.
+- 2026-11-29 (reviewer, independent): verdict APPROVE. Verified in the worktree on branch issue/213-npcs-research.
+  - Scope: `git diff main...HEAD` touches only docs/npcs-research.md and this file; no game code. `npm run issues:check -- --validate` passes (248 valid; warnings only on other issues' summaries). No real brands, living artists, real people's pets or reference-photo description found (the word "roomba" is Marc's own from docs/ideas.md and the issue; the note glosses it as a small round cleaning robot). Quiet-collecting rule is stated and kept (no needs, no dying, petting pays nothing). Decisions d1 to d6 are in the front matter, open, each with a recommended default. Status pass.
+  - Section 2 checked against code, all hold: TILE 16, DESKTOP_VIEW 20x12, NARROW_VIEW 14x13, WALK.stepTime 0.16, turnTime 0.08, TIMESTEP 1/60, CLOCK.minutesPerSecond 2, lateFrom 22, DIALOG.pauseClock true, `clock` var initial 8; Grid.setSolids/isBlocked; player startStep asks only grid.isBlocked and reports bumpedThisUpdate once; update order (tickClock, interaction, player.update, step/bump events, enterDoor); routeTo is a BFS avoiding door tiles; drawWorld stable sort with the player added last; Game.addLayer; flickerAt; DecorKind list; LADDER tiers easy/normal/hard; sync merge unions owned and keeps placed/hours/fired/encounters with the more recently played side; Examine (48x48 close-up at 3x, holdsClock, completed false quiet true); EXAMINES in tasks.ts; Interaction.setItems; game `random` option; room sizes 19x10, 13x10, 9x6 and the doors (main west wall two tiles, kitchen to bath one).
+  - Section 4.1 table recomputed with my own script (outside the repo): walkable 45/40/12, standing tiles 38/15/8, cut tiles 21/0/2, tiles left 3/25/4. All match exactly. The author's script also reproduces (main: free solid 7.7 stalls, 283 s; swap 0 stalls, 12.7 swaps). My own simpler stall simulation (random task, random-step creature, 40 days) agrees on the shape but not the size: main solid 10.8 stalls and 152 s (note: 283 s), kitchen 3.3 stalls and 10 s (note: 16 s), bath 9.3 stalls and 152 s (note: 88 s); swap places 0 stalls everywhere (14.1 / 9.4 / 20.3 swaps a day). So the conclusion holds (main and bath are bad for a solid wanderer, kitchen is fine, swap places fixes it) and the second-level numbers are model-sensitive, as the note says.
+  - Non-blocking wording problems in the note (none changes a recommendation; fix at the next touch):
+    - [ ] Section 1 and 4.1 say a free solid wanderer is on a cut tile "about two thirds of the day". The author's script gives 67.7% because the stalled creature lingers on the lane; a freely walking one in my model sits on a cut tile 49% of the time (21 of 45 tiles is 47%). Say "about half to two thirds".
+    - [ ] Section 2 lists `render/player-sprite.ts` but the file is `src/render/player-sprite.ts` (the section says paths are under `src/game/` unless they start with `src/`, so this one points at a path that does not exist). Same for any other `render/` path.
+    - [ ] Section 4.1 option C says `bumpedThisUpdate` is the hook for the swap. Today that event fires only when `grid.isBlocked` is true, and a creature is not in the Grid, so a bump would never fire for a creature; the build needs either the creature's tile added to the blocked check or a separate occupancy check in `Player.startStep`. Say so.
+    - [ ] Headline 4 and section 4.11 say position is a pure function of (creature, hour, seed). That holds for resting spots and schedule windows, but wandering inside a window with swap places depends on the player's route, so it is not derivable; the note's own 4.3 says "inside a window it is the wander rule". Say which part is derived and what is not saved (the in-window wander position is simply not kept across a load).
+    - [ ] Stage 1 says "everything else exists" for the Examine card, but `tasks.ts` EXAMINES only builds a task for slots whose kinds include trinket or instrument; a new decor kind needs that filter widened.
+    - [ ] The "reserved" and "rest" policies in the 4.1 results give 0 stalls only because the creature never moves (the note says so for reserved; say it for rest as well, which is in the table as 0 and never moves).
+  - Could not verify (added to `unverified:`): how swap places and a creature's step speed feel in a browser; sound by ear; art and size estimates.
+

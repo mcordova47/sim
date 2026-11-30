@@ -13,11 +13,6 @@ unverified:
   - "The player model in the timing simulation is an assumption; no human or device latency was measured."
   - "Real audio output latency (Bluetooth, phone touch, outputLatency reporting) was not measured."
   - "Review: the reviewer also saw and heard nothing: the lane fit on the 224 x 208 picture, the stepped reduced-motion cue, the tick and thunk, and whether the empty slots are audible enough to play into are all unverified."
-needs:
-  - who: marc
-    kind: decide
-    why: "Answer the five fingerstyle decisions (d1 to d5), in order, then file the five build issues from the note."
-    since: 2026-11-29
 decisions:
   - id: d1
     who: marc
@@ -26,8 +21,10 @@ decisions:
       - "a second task, 'Play fingerstyle', at the same guitar; the notes task stays"
       - "it replaces the notes task at the new level"
     recommendation: "a second task, 'Play fingerstyle', at the same guitar; the notes task stays"
-    doc: "docs/fingerstyle-research.md"
-    status: open
+    status: answered
+    answer: "changed 2026-11-29 (Marc): neither: the timing game takes over the role of the level 6 groove (the looping groove with arrow-key melody notes played over it in the notes task did not work well without correct timing); so the timing game is where the groove's melody-over-a-groove lives, and the plain notes task no longer plays a groove"
+    by: marc
+    on: 2026-11-29
   - id: d2
     who: marc
     q: "How many more finished guitar sessions does the new level take once it appears (you start from the moment it appears)?"
@@ -36,8 +33,10 @@ decisions:
       - "12"
       - "40"
     recommendation: "25"
-    doc: "docs/fingerstyle-research.md"
-    status: open
+    status: answered
+    answer: "25"
+    by: marc
+    on: 2026-11-29
   - id: d3
     who: marc
     q: "What does a miss do? (A wrong key, or no key, at a cue. Never a penalty or a lost point either way.)"
@@ -46,8 +45,10 @@ decisions:
       - "a soft muted-string thunk on a wrong key; a right key a little early or late just plays where it fell"
       - "the note always plays, wherever it fell"
     recommendation: "a soft muted-string thunk on a wrong key; a right key a little early or late just plays where it fell"
-    doc: "docs/fingerstyle-research.md"
-    status: open
+    status: answered
+    answer: "a soft muted-string thunk on a wrong key; a right key a little early or late just plays where it fell"
+    by: planner
+    on: 2026-11-29
   - id: d4
     who: marc
     q: "Add a timing nudge for slow speakers, Bluetooth or a laggy phone? My simulation says 80 ms of lag takes a steady player from 98% to 74% hits."
@@ -56,8 +57,10 @@ decisions:
       - "automatic only, no setting"
       - "no, the plain notes task is the relaxed way to play"
     recommendation: "yes, in the first build: automatic from the audio device's reported latency plus a manual nudge on the pause screen"
-    doc: "docs/fingerstyle-research.md"
-    status: open
+    status: answered
+    answer: "yes, in the first build: automatic from the audio device's reported latency plus a manual nudge on the pause screen"
+    by: planner
+    on: 2026-11-29
   - id: d5
     who: marc
     q: "Does the mode get harder inside itself, or does each session pick any pattern at random?"
@@ -65,6 +68,18 @@ decisions:
       - "no tiers: each session picks any pattern at random; the new guitar level is the only progress"
       - "three tiers by fingerstyle sessions done, saved as a second skill"
     recommendation: "no tiers: each session picks any pattern at random; the new guitar level is the only progress"
+    status: answered
+    answer: "no tiers: each session picks any pattern at random; the new guitar level is the only progress"
+    by: planner
+    on: 2026-11-29
+  - id: d6
+    who: marc
+    q: "Where is the timing game unlocked, and is it the guitar task itself? (Your d1 answer changes the shape.)"
+    options:
+      - "at level 6, as what the one guitar task does at that level: everyone at 55 or more sessions has it at once, replacing the groove they already had; no new level, no second task"
+      - "at level 6, as a second task next to a plain notes task that plays the level 5 chords"
+      - "at a new level 7 (25 more sessions from when it appears), as a second task, keeping the old groove until then"
+    recommendation: "at level 6, as what the one guitar task does at that level: everyone at 55 or more sessions has it at once, replacing the groove they already had; no new level, no second task"
     doc: "docs/fingerstyle-research.md"
     status: open
 ---
@@ -99,3 +114,4 @@ Marc (2026-11-29) asked for a research agent to file the fingerstyle issue. The 
   - [x] Smaller fixes: (a) lead-in now one bar, 2.09 s; two passes 16.7 s plus 2.09 is about 19 s, consistent across sections 2.1, 8 and 9. (b) Lane arithmetic holds: 12 px per pluck = 92 px/s (0.1304 s a pluck); 12 plucks = 144 px = 1.56 s; `h` slots at plucks 3, 5, 11, 13 give up to 4 cues in 12 plucks, 3 on average; the marker at 224/3 is about 75 px, so 75 + 144 = 219 leaves 5 px, less than a scale-2 glyph, so "too wide on the phone" is right; 8 plucks = 96 px = 1.04 s, 2 to 3 cues. (c) Cooldown wording fixed (a greyed fingerstyle can no longer occur: hidden tasks never grey). (d) Who judges a press is stated (the activity; the sound feature asks it). (e) 83 points is 55 x 1.5 at best quality, with the mood bonus and hours multiplier now mentioned; 25 percent quality pays 0.75x (interaction.ts 333, config.ts 478 to 479).
   - New claims checked: `ARROW` and the colours (`butter`, `dusk`, `leaf`, `brick`) match notes.ts; the `NICE`/`SLOPPY` text is game.ts 212; the level table and union are config.ts 1015 to 1024; feature.ts 229 and 265 still test `=== "groove"`. Whole-note re-scan: no real songs, brands or living artists (A, E, F#m, D is just a progression; "Travis-style" is a technique), no penalty, streak, grade or scarcity design (such words appear only as "none"), no remaining inconsistency found. `npm run issues:check -- --validate`: 260 files valid, older warnings only.
   - Scope: only the note and this file; no game code, PLAN.md or reference-photos. The earlier numbers, simulation and migration checks stand (the author's edit did not touch them). Still unverified (in `unverified`): everything heard or seen, the player model, real device latency. Status done; the PLAN.md table needs updating by the planner. Open decisions d1 to d5 remain Marc's (the `needs` entry stays).
+- 2026-11-29 (claude): revised docs/fingerstyle-research.md for Marc's change to d1 (the timing game takes the groove's role; front matter now matches main, plus unverified). Recommended plan: no new level; at level 6 the one guitar task (same id) runs the timing game; the notes task loses its groove path (feature.ts 229, 265, snap) but the loop is kept. New decision d6 asked (where it is unlocked; options 2 and 3 kept in the note). Build issues recomputed as 228 to 232; d2 applies only to option 3.

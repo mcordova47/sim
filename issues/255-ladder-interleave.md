@@ -15,28 +15,38 @@ unverified:
 decisions:
   - id: d1
     who: marc
-    q: "Seven tests already fail on alt-hoodies since the alt-hoodie commit (outfit counts 12 to 15, the outfits page showing 8 not 5, a name missing from the page, outfit-main design values, a sprite and slot count in the checkpoint test, the decor entries count). Fix them in a follow-up commit on this branch?"
+    q: "Your alt hoodie commit raises the outfit count from 12 to 15, which fails 7 tests (outfit counts, the outfits page, the outfit-main design values, the checkpoint and decor-entries counts). Fix them in a follow-up commit on alt-hoodies?"
     options:
-      - "yes: a follow-up commit on alt-hoodies updates those counts and the outfits page test"
-      - "no: Marc fixes them with the hoodie work"
-    recommendation: "yes: a follow-up commit on alt-hoodies updates those counts and the outfits page test"
-    status: open
+      - "yes: update the counts and lists in a follow-up commit on alt-hoodies"
+      - "no: you will fix them with the hoodie work"
+    recommendation: "yes: update the counts and lists in a follow-up commit on alt-hoodies"
+    status: answered
+    answer: "yes: update the counts and lists in a follow-up commit on alt-hoodies"
+    by: planner
+    on: 2026-11-30
   - id: d2
     who: marc
-    q: "Is a run of at most 2 of one kind (3 allowed by the test) the right spread, or should the stricter rule be a test too?"
+    q: "Keep the spread test at runs of at most 3 (the data has 2) rather than testing at 2?"
     options:
-      - "keep: 3 allowed in the test, the data has 2 today"
+      - "keep 3"
       - "test at 2"
-    recommendation: "keep: 3 allowed in the test, the data has 2 today"
-    status: open
+    recommendation: "keep 3"
+    status: answered
+    answer: "keep 3"
+    by: planner
+    on: 2026-11-30
   - id: d3
     who: marc
-    q: "The three alternate hoodies are easy and spread among the other outfits (places 40, 47 and 62 of 113). Keep them there, or put them closer to the grey hoodie (place 18)?"
+    q: "Keep the alt hoodies spread out (positions 40, 47 and 62) rather than next to the grey hoodie?"
     options:
-      - "keep them spread"
-      - "move them next to the grey hoodie, each with another kind between"
-    recommendation: "keep them spread"
-    status: open
+      - "keep spread"
+      - "move them next to the grey hoodie"
+    recommendation: "keep spread"
+    status: answered
+    answer: "keep spread"
+    by: planner
+    on: 2026-11-30
+needs: [{who: marc, kind: try, why: "Look at the new ladder order: ~/Dev/repos/mcordova47/sim-worktrees/alt-hoodies/docs/random-encounters.md (113-row table) and the kind sequence; the branch alt-hoodies is yours: push it from ~/Dev/repos/mcordova47/sim-worktrees/alt-hoodies with git push -u origin alt-hoodies, or tell me to merge it", since: 2026-11-30}]
 ---
 
 ## Goal

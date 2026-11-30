@@ -35,7 +35,10 @@ decisions:
       - "Timed like the journal: press E, wait, see it"
       - "An arrow-key mini-game choosing strokes"
     recommendation: "A calm draw-in: pick a subject, the page draws itself, a card shows it"
-    status: open
+    status: answered
+    answer: "A calm draw-in: pick a subject, the page draws itself, a card shows it"
+    by: marc
+    on: 2026-11-30
   - id: d3
     who: marc
     q: "Where do you draw?"

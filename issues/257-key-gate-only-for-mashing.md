@@ -42,6 +42,7 @@ decisions:
     answer: "keep"
     by: planner
     on: 2026-11-30
+needs: [{who: marc, kind: try, why: "Feel the menu fix: cd ~/Dev/repos/mcordova47/sim-worktrees/257-gate-only-mashing && npm run dev; open a swap list (for example the art on the table), choose with E and press an arrow right away: you should walk at once; then Work in bed, mash, let it end: keys stay quiet (L must not open the pause screen mid-mash). If the 0.5 s pause after a dialog also feels stuck, say so (d3)", since: 2026-11-30}]
 ---
 
 ## Goal

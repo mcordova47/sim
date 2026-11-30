@@ -157,7 +157,7 @@ The rules every proposal follows (Marc's, from the issue and `PLAN.md`): nothing
 
 **Today.** `charge-phone` sets `battery` to 100 with a 60 second timer; nothing reads the battery, so the timer is standing in for a state that already exists (`docs/tasks.md`: "nothing in the state stops repeats, so it keeps one").
 
-**Proposal.** Gate it on the battery: `requires: [{ var: "battery", max: 80, reason: "PHONE IS CHARGED" }]` and `...STATE_GATED`. The threshold lives in `BATTERY` in `config.ts` (`chargeBelow: 80`, to tune). The battery already falls an hour at a time (1 per game hour, 6 per Doomscroll, `config.ts`), so the charger becomes available about when it matters: after a few Doomscrolls or half a game day. The ribbon already shows the level, so the player sees why. No new art is needed.
+**Proposal.** Gate it on the battery: `requires: [{ var: "battery", max: 80, reason: "PHONE IS CHARGED" }]` and `...STATE_GATED`. The threshold lives in `BATTERY` in `config.ts` (`chargeBelow: 80`, to tune). The battery already falls an hour at a time (1 per game hour, 6 per Doomscroll, `config.ts`), so the charger becomes available about when it matters: after a few Doomscrolls or most of a game day (it starts at 40, so it is offered at once on a fresh game). The ribbon already shows the level, so the player sees why. No new art is needed.
 
 **Quiet check.** A low battery still does nothing to you (nothing reads it); a charged phone only hides one task. No penalty, no dead end. A dead phone refusing tasks stays a postponed idea and this does not start it.
 
@@ -167,7 +167,7 @@ The rules every proposal follows (Marc's, from the issue and `PLAN.md`): nothing
 
 **Proposal.** A variable `deskPile` 0 to 2. Writing in the journal and opening a package each add 1 (loose pages, packing slips); Clean desk requires 1 or more (`THE DESK IS TIDY`), sets 0, and its cooldown goes to 0 (`STATE_GATED`). The desk shows it with two props with a `when`, exactly how the mug prop works (`apartment.ts`, `MAIN_PROPS`, `when: [{ var: "mug", max: 0 }]`): a small paper pile at 1, a larger one at 2 (two new small sprites). The pile sits on the desk's left half, away from the trinket slot (`trinket-desk` at x 44, y 1). The gag line can stay if it is ever shown.
 
-**Risk to settle in the build:** the desk is a furniture slot with five alternative desks (`furniture-desk` in `decor-data.ts`), so the pile must sit well on each desk top; check them all. This is why it is M and comes after the garbage. **Quiet check:** a pile is only a picture; no task needs the desk clean; the one refusal is plain.
+**Risk to settle in the build:** the desk is a furniture slot with several alternative desks (`furniture-desk` in `decor-data.ts`), so the pile must sit well on each desk top; check them all. This is why it is M and comes after the garbage. **Quiet check:** the pile starts at 0, so Clean desk (needed once for "Desk Job") is hidden until you journal or open a package; it stays reachable. A pile is only a picture; no task needs the desk clean; the one refusal is plain.
 
 ### 3.4 Refill humidifier (size M, optional)
 

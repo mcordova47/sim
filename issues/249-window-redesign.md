@@ -2,10 +2,11 @@
 id: "249"
 title: "Redesign the east windows in true top-down, with a sill that holds things"
 short: "Window redesign"
-status: todo
+status: done
 owner: marc + claude
 depends_on: ["235"]
 summary: "Mockups of the east windows as seen from above (frame, glass, blinds, sill) so the sill and the blinds read correctly."
+superseded_by: "250"
 kind: design
 changelog: none
 decisions:
@@ -22,7 +23,6 @@ decisions:
     answer: "H: G with an explicit frame (dusk jamb, mist glass edge, a bar across the glass making two panes) and the stack at the top; the most window-like at 8x"
     by: marc
     on: 2026-11-29
-needs: [{who: marc, kind: try, why: "Look at the window designs: cd ~/Dev/repos/mcordova47/sim-worktrees/249-window-redesign && npm run tools -- options, group East windows redrawn from above (the three side-by-side strips at 8x for F, G and H beside NOW, A and your example); at 1x all six look alike (two white boxes with a dab of tan); then answer d1 in the issues tool", since: 2026-11-29}]
 ---
 
 ## Goal
@@ -35,3 +35,4 @@ Marc (2026-11-29), after seeing the flat sill (issues 235 and 248): look D reads
 
 ## Progress log
 - 2026-11-29 (planner): filed on main from Marc's feedback on issue 248; started.
+- 2026-11-30 (planner): the mockups were brought over to main by issue 250 (design H shipped); this branch is left unmerged and can be deleted.

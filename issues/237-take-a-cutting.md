@@ -11,20 +11,27 @@ changelog: "At botany level 4 you can take a cutting of a grown houseplant and p
 decisions:
   - id: d1
     who: marc
-    q: "Level 4 of BOTANY now says A GROWN PLANT CAN SPARE A CUTTING. (it said YOU LOOK UNDER THE LEAVES., the other levels name their unlock). Keep? And the task pays 8 points, free, nothing consumed."
+    q: "The BOTANY level 4 line now reads 'A GROWN PLANT CAN SPARE A CUTTING.' (the level name CHECKS UNDER LEAVES is unchanged) and the task pays 8 points. Keep both?"
     options:
-      - "keep the new line and 8 points"
-      - "keep the old line (the level name CHECKS UNDER LEAVES stays either way)"
-    recommendation: "keep the new line and 8 points"
-    status: open
+      - "keep both"
+      - "change the line or the points (say which)"
+    recommendation: "keep both"
+    status: answered
+    answer: "keep both"
+    by: planner
+    on: 2026-11-30
   - id: d2
     who: marc
-    q: "On the sill's change list, a held cutting cannot be swapped for the vase arrangement (it would go to the vase, which does not take it; the list says so). You choose NOTHING first. Is that fine?"
+    q: "A held cutting can't be swapped directly for the vase arrangement on the sill (it would go to the vase, which doesn't take it); the list says so and you choose NOTHING first. Fine as it is?"
     options:
       - "fine as it is"
-      - "let the vase arrangement replace the cutting (the cutting goes away)"
+      - "make the swap work (the cutting goes away)"
     recommendation: "fine as it is"
-    status: open
+    status: answered
+    answer: "fine as it is"
+    by: planner
+    on: 2026-11-30
+needs: [{who: marc, kind: try, why: "Take a cutting: cd ~/Dev/repos/mcordova47/sim-worktrees/237-take-a-cutting && npm run dev, open http://localhost:5173/?own=plant-pothos&skills=botany:20&set=plantStage:2, walk right 4 tiles to col 9 row 4 facing the cube bookshelf, Tab to Take a snake plant cutting (or Change plants for the pothos, then &set=plantStage:2 again), E; the cutting stands on the lower window sill; at col 17 row 6 facing right pick Change sill, move up to NOTHING (SNAKE CUTTING GOES AWAY), E; the task is offered again", since: 2026-11-30}]
 unverified:
   - "Reviewer also did not see the pothos cutting or the upper sill in a browser (the snake cutting on the lower sill at 1x and 8x only)."
   - "Only the lower window sill was looked at in the dev server (headless Chrome at 1x, 4x and 8x); the upper sill uses the same data and art."

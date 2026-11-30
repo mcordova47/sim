@@ -22,12 +22,12 @@ const reload = (d: Decor) => {
 };
 
 describe("the four cutting items", () => {
-  it("are fixed, ephemeral, of the window kind, on existing stage 2 art, with a FROM line", () => {
+  it("are fixed, ephemeral, of the window kind, on existing stage 0 art (a cutting starts small), with a FROM line", () => {
     const items = DECOR_DATA.items.filter((i) => i.ephemeral);
     expect(items.map((i) => i.id)).toEqual(CUTTINGS);
     for (const i of items) {
       expect(i).toMatchObject({ kind: "plant", plantKind: "window", how: "cutting", w: 16, h: 16, from: "A CUTTING" });
-      expect(i.sprite).toMatch(/^(plant|pothos|monstera|spider)-2$/);
+      expect(i.sprite).toMatch(/^(plant|pothos|monstera|spider)-0$/);
       expect(i.note!.length).toBeLessThanOrEqual(80);
     }
     expect(new Decor().entries()).toEqual(expect.not.arrayContaining([expect.objectContaining({ item: expect.objectContaining({ ephemeral: true }) })]));

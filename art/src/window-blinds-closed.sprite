@@ -1,19 +1,7 @@
-# Window with the blinds down (issue 036): tan slats edge to edge, a pull cord at the bottom. Issue 235: a flat sill seen from above on the lower part (x 0 to 11, rows 13 to 30: ink outline, a pale top, a front lip), shared by both east windows; the glass strip (x 12 to 15) and the blinds are as they were. A place for small things. Other looks: art/options/window-sill-top/.
+# Top-down east window, design H (issue 250, from the issue 249 mockups): the sill is the window's full length (x 1 to 10, rows 2 to 29: an ink outline, a paper top, a mist front lip), a dusk jamb at x 11, a bar across the glass at row 11 (two panes) and the glass strip at x 12 to 14 with a mist edge; the item cells (x 288, abs y 60 and 108) are unchanged. Shared by both east windows. Other looks: art/options/window-redesign/. The blinds are down: slats the whole length of the strip, the pull cord at the bottom.
 size: 16x32
-..........111111
-..........416661
-..........41aaa1
-..........419991
-..........41aaa1
-..........419991
-..........41aaa1
-..........419991
-..........41aaa1
-..........419991
-..........41aaa1
-..........419991
-..........41aaa1
-1111111111119991
+................
+1111111111111111
 166666666661aaa1
 1666666666619991
 166666666661aaa1
@@ -27,8 +15,20 @@ size: 16x32
 166666666661aaa1
 1666666666619991
 166666666661aaa1
-1666666666619961
+1666666666619991
 166666666661aaa1
-1555555555518881
-1111111111116661
-..........111111
+1666666666619991
+166666666661aaa1
+1666666666619991
+166666666661aaa1
+1666666666619991
+166666666661aaa1
+1666666666619991
+166666666661aaa1
+1666666666619991
+166666666661aaa1
+1666666666619991
+166666666661aaa1
+1555555555519991
+1111111111111111
+................

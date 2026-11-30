@@ -84,7 +84,7 @@ describe("taking one", () => {
     expect(game.decor.heldIn(UPPER)).toBeUndefined();
     expect(game.decor.heldIn("plant-shelf")?.id).toBe("plant-pothos");
     expect(["plantStage", "plantGrowth", "plantDry"].map((v) => game.state.get(v))).toEqual(before.map((v, i) => (i === 2 ? expect.closeTo(5, 0) : v)));
-    expect(game.decor.look(LOWER, game.state).sprite).toBe("pothos-2");
+    expect(game.decor.look(LOWER, game.state).sprite).toBe("pothos-0");
   });
 
   it("uses a place that is empty, not the first one by name: the lower first, the upper when the lower holds something", () => {

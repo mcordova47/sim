@@ -307,16 +307,16 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 238 | [Sill water](issues/238-sill-water.md) | marc + claude | todo | 236 |
 | 239 | [Care clock](issues/239-per-slot-care-clock.md) | marc + claude | todo | |
 | 240 | [Static options](issues/240-static-issues-page-options.md) | marc + claude | done | |
-| 241 | [Sprite converter](issues/241-sprite-converter.md) | marc + claude | todo | |
+| 241 | [Sprite converter](issues/241-sprite-converter.md) | marc + claude | done | |
 | 242 | [Sprite editor core](issues/242-sprite-editor-core.md) | marc + claude | todo | 241 |
 | 243 | [Sprite editor previews](issues/243-sprite-editor-previews.md) | marc + claude | todo | 242 |
 | 244 | [Sprite editor extras](issues/244-sprite-editor-extras.md) | marc + claude | todo | 242 |
 | 245 | [Charge phone follows battery](issues/245-charge-phone-battery.md) | marc + claude | todo | |
 | 246 | [Clean desk pile](issues/246-clean-desk-pile.md) | marc + claude | todo | |
 | 247 | [Botany follow-ups](issues/247-botany-followups.md) | marc + claude | done | 220 |
-| 248 | [Sill look A](issues/248-window-sill-look-a.md) | marc + claude | todo | 235, 249 |
-| 249 | [Window redesign](issues/249-window-redesign.md) | marc + claude | todo | 235 |
-| 250 | [Framed window H](issues/250-window-h-build.md) | marc + claude | todo | 235, 249 |
+| 248 | [Sill look A](issues/248-window-sill-look-a.md) | marc + claude | done | 235, 249 |
+| 249 | [Window redesign](issues/249-window-redesign.md) | marc + claude | done | 235 |
+| 250 | [Framed window H](issues/250-window-h-build.md) | marc + claude | done | 235, 249 |
 <!-- issues:table:end -->
 
 ## Order of work

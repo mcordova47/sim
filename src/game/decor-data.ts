@@ -452,13 +452,13 @@ export const TREE_ITEMS: DecorItem[] = [
 ];
 
 // Four cuttings for the window sills (issue 236, stage B of docs/window-sill-design.md): one fixed item per houseplant, drawn with that plant's
-// third look (stage 2, 16x16), so there is no new art. Ephemeral: you hold one only while you have it, it is never sold or on the ladder,
+// first look (stage 0, 16x16: a cutting starts small, issue 237), so there is no new art. Ephemeral: you hold one only while you have it, it is never sold or on the ladder,
 // and replacing it (or choosing NOTHING for its place) makes it go. No source yet; the botany task (issue 237) will give one, and `?own=` holds one.
 export const CUTTING_ITEMS: DecorItem[] = [
-  { id: "plant-snake-cutting", cuttingOf: "plant-snake", name: "SNAKE CUTTING", kind: "plant", plantKind: "window", ephemeral: true, sprite: "plant-2", taskName: "snake cutting", w: 16, h: 16, color: "leaf", how: "cutting", from: "A CUTTING", note: "A SMALL ONE OF THE SNAKE PLANT. IT STANDS UP BY ITSELF." },
-  { id: "plant-pothos-cutting", cuttingOf: "plant-pothos", name: "POTHOS CUTTING", kind: "plant", plantKind: "window", ephemeral: true, sprite: "pothos-2", taskName: "pothos cutting", w: 16, h: 16, color: "leaf", how: "cutting", from: "A CUTTING", note: "A BIT OF POTHOS IN A TINY POT. IT HAS NOT NOTICED THE MOVE." },
-  { id: "plant-monstera-cutting", cuttingOf: "plant-monstera", name: "MONSTERA CUTTING", kind: "plant", plantKind: "window", ephemeral: true, sprite: "monstera-2", taskName: "monstera cutting", w: 16, h: 16, color: "leaf", how: "cutting", from: "A CUTTING", note: "A YOUNG MONSTERA. THE HOLES ARE STILL ON ORDER." },
-  { id: "plant-spider-cutting", cuttingOf: "plant-spider", name: "SPIDER CUTTING", kind: "plant", plantKind: "window", ephemeral: true, sprite: "spider-2", taskName: "spider cutting", w: 16, h: 16, color: "leaf", how: "cutting", from: "A CUTTING", note: "THE SMALLER ONE THAT NOBODY ASKED FOR. NOW IT HAS A POT." },
+  { id: "plant-snake-cutting", cuttingOf: "plant-snake", name: "SNAKE CUTTING", kind: "plant", plantKind: "window", ephemeral: true, sprite: "plant-0", taskName: "snake cutting", w: 16, h: 16, color: "leaf", how: "cutting", from: "A CUTTING", note: "A SMALL ONE OF THE SNAKE PLANT. IT STANDS UP BY ITSELF." },
+  { id: "plant-pothos-cutting", cuttingOf: "plant-pothos", name: "POTHOS CUTTING", kind: "plant", plantKind: "window", ephemeral: true, sprite: "pothos-0", taskName: "pothos cutting", w: 16, h: 16, color: "leaf", how: "cutting", from: "A CUTTING", note: "A BIT OF POTHOS IN A TINY POT. IT HAS NOT NOTICED THE MOVE." },
+  { id: "plant-monstera-cutting", cuttingOf: "plant-monstera", name: "MONSTERA CUTTING", kind: "plant", plantKind: "window", ephemeral: true, sprite: "monstera-0", taskName: "monstera cutting", w: 16, h: 16, color: "leaf", how: "cutting", from: "A CUTTING", note: "A YOUNG MONSTERA. THE HOLES ARE STILL ON ORDER." },
+  { id: "plant-spider-cutting", cuttingOf: "plant-spider", name: "SPIDER CUTTING", kind: "plant", plantKind: "window", ephemeral: true, sprite: "spider-0", taskName: "spider cutting", w: 16, h: 16, color: "leaf", how: "cutting", from: "A CUTTING", note: "THE SMALLER ONE THAT NOBODY ASKED FOR. NOW IT HAS A POT." },
 ];
 
 export const DECOR_DATA: DecorData = { slots: DECOR_SLOTS, items: [...DECOR_ITEMS, ...GIFT_ITEMS, ...FURNITURE_ITEMS, ...ALEBRIJE_ITEMS, ...SLEEPER_ALEBRIJE_ITEMS, ...GOLDFISH_ITEMS, ...CUTTING_ITEMS, ...LOW_PLANT_ITEMS, ...TREE_ITEMS, ...TEST_ITEMS], families: FAMILIES };

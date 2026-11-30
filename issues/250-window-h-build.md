@@ -8,6 +8,7 @@ depends_on: ["235", "249"]
 summary: "Put design H (frame, two panes, blinds stack at the top, a sill that holds items) into the game for both east windows."
 kind: build
 changelog: "The two east windows are redrawn as framed windows seen from above, with a sill that holds small things."
+needs: [{who: marc, kind: try, why: "Look at the framed window H: cd ~/Dev/repos/mcordova47/sim-worktrees/250-window-h && npm run dev, open http://localhost:5173/?own=trinket-goose-egg,plant-pampas,plant-bonsai,plant-lavender (add &set=blinds:0 for closed blinds), stand at col 17 row 6 (lower) or row 4 (upper) facing east, Tab to Change sill; options page: npm run tools -- options, open the 'East windows redrawn from above (issues 249 and 250)' entry under Gone through", since: 2026-11-30}]
 ---
 
 ## Goal

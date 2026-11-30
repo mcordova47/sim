@@ -2,7 +2,7 @@
 id: "237"
 title: "Take a cutting from a grown houseplant (botany level 4)"
 short: "Take a cutting"
-status: review
+status: done
 owner: marc + claude
 depends_on: ["236", "220"]
 summary: "At the cube bookshelf a free task makes a cutting of the grown plant in the pot and puts it on the sill; the parent is untouched."

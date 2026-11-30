@@ -2,10 +2,11 @@
 id: "248"
 title: "Switch the window sill to look A"
 short: "Sill look A"
-status: todo
+status: done
 owner: marc + claude
 depends_on: ["235", "249"]
 summary: "Marc picked look A (pale, 12x24) for the window sills; the build has look D (12x18)."
+superseded_by: "250"
 kind: fix
 changelog: none
 decisions:
@@ -20,7 +21,6 @@ decisions:
     note: "Marc (2026-11-29): superseded by the window redesign (issue 249); 248 waits for it"
     by: marc
     on: 2026-11-29
-needs: [{who: planner, kind: wait, why: "Waiting for the window redesign mockups and Marc's pick (issue 249); the sill look may change or A may stay", on: "issue 249", since: 2026-11-29}]
 ---
 
 ## Goal
@@ -34,3 +34,4 @@ Issue 235 shipped the window sills with look D (a shorter pale sill, 12x18). Mar
 
 ## Progress log
 - 2026-11-29 (planner): filed on main from Marc's correction (he meant A) and started.
+- 2026-11-30 (planner): superseded by issue 250 (the framed window H; Marc picked it). The branch issue/248-sill-look-a is left unmerged and can be deleted.

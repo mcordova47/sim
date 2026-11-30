@@ -27,6 +27,7 @@ const TOOLS = {
     run: () => run("node", ["scripts/options.mjs"]) || openFile(resolve(root, "dist-options/index.html")),
   },
   issues: { what: "the issue pages: build them from main and open them (add --branches to also show branch work; add --serve to serve them locally with Answer buttons)", run: () => process.argv.includes("--serve") ? run("node", ["scripts/issues-serve.mjs", ...process.argv.slice(3).filter((a) => a !== "--serve")]) : run("node", ["scripts/issues-site.mjs", ...process.argv.slice(3)]) || openFile(resolve(root, "dist-issues/index.html")) },
+  "fingerstyle-tab": { what: "a fingerstyle pattern as guitar tab: [pattern-id|all] (add --write to rewrite docs/fingerstyle-patterns.md)", run: () => run("npx", ["vite-node", "scripts/fingerstyle-tab.ts", "--", ...process.argv.slice(3)]) },
   dev: { what: "the game itself on the dev server", run: () => run("npx", ["vite"]) },
   sprites: { what: "rebuild public/sprites from art/src/*.sprite", run: () => run("node", ["scripts/sprites.mjs"]) },
   brand: { what: "rebuild the favicon and link-preview images (add --check to only verify)", run: () => run("node", ["scripts/brand.mjs", ...process.argv.slice(3)]) },

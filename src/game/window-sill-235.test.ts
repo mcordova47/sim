@@ -164,7 +164,7 @@ describe("using a sill", () => {
 });
 
 describe("feet on the sill (round 4)", () => {
-  // The sprites as drawn: the sill in the window sprites is an ink outline, a top surface and a one-row front lip (mist) above the bottom outline.
+  // The sprites as drawn (design H): the sill in the window sprites is an ink outline, a top surface (x 1 to 10) and a one-row front lip (mist) above the bottom outline.
   const files = import.meta.glob("/art/src/*.sprite", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
   const rows = (name: string) => files[`/art/src/${name}.sprite`].split("\n").filter((l) => l && !l.startsWith("#") && !l.startsWith("size"));
   const lipRow = (win: string[]) => win.findIndex((r) => r.slice(1, 11) === "5555555555");
@@ -182,5 +182,53 @@ describe("feet on the sill (round 4)", () => {
         }
       }
     }
+  });
+});
+
+describe("design H, the framed window (issue 250)", () => {
+  const files = import.meta.glob("/art/src/*.sprite", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+  const rows = (name: string) => files[`/art/src/${name}.sprite`].split("\n").filter((l) => l && !l.startsWith("#") && !l.startsWith("size"));
+  const LOOKS = ["window-blinds-open", "window-blinds-closed", "window-blinds"];
+
+  it("every look is 16x32 with the sill the full window length, a dusk jamb, a mist glass edge and an ink outline all round", () => {
+    for (const look of LOOKS) {
+      const r = rows(look);
+      expect(r.length, look).toBe(32);
+      for (const row of r) expect(row.length, look).toBe(16);
+      expect(r[0], look).toBe("................");
+      expect(r[1], look).toBe("1111111111111111"); // the top outline, the whole width
+      expect(r[30], look).toBe("1111111111111111"); // the bottom outline
+      expect(r[31], look).toBe("................");
+      for (let y = 2; y <= 29; y++) {
+        expect(r[y][0], `${look} row ${y}`).toBe("1"); // the sill's left outline
+        expect(r[y][15], `${look} row ${y}`).toBe("1"); // the frame's outer edge
+        expect(r[y].slice(1, 11).replace(/[56]/g, ""), `${look} row ${y}: only the top and the lip`).toBe("");
+        expect(r[y][11], `${look} row ${y}: the jamb`).toMatch(/[16]/);
+      }
+    }
+  });
+
+  it("has the blinds stack at the top when open (rows 2 to 10, above the item cells) and the bar across the glass", () => {
+    const open = rows("window-blinds-open");
+    for (let y = 2; y <= 10; y++) expect(open[y].slice(12, 15), `open row ${y}`).toMatch(/^[a98]{3}$/);
+    expect(open[11].slice(11, 16)).toBe("11111"); // the bar between the two panes
+    expect(open[12].slice(12, 15)).toBe("4i5"); // glass below the bar
+    const closed = rows("window-blinds-closed");
+    for (let y = 2; y <= 29; y++) expect(closed[y].slice(12, 15), `closed row ${y}`).toMatch(/^[a9]{3}$/);
+  });
+
+  it("every item a sill takes stands inside the sill art: on the top surface, never on the left outline or past the glass into the ink edge", () => {
+    for (const id of SILLS) {
+      for (const i of DECOR_DATA.items.filter((i) => fits(slot(id), i))) {
+        const cols = rows(i.sprite).flatMap((r) => [...r].flatMap((c, x) => (c === "." ? [] : [x])));
+        // The four cuttings (issue 236) reuse the 16 px wide stage 2 plant art, so they reach x 0 and x 15: allowed for them only (a visual check, not a fit check).
+        expect(Math.min(...cols), `${i.id} on ${id}`).toBeGreaterThanOrEqual(i.ephemeral ? 0 : 1);
+        expect(Math.max(...cols), `${i.id} on ${id}`).toBeLessThanOrEqual(i.ephemeral ? 15 : 14);
+      }
+    }
+  });
+
+  it("covers the cuttings once they exist: every item of plantKind window fits both sills", () => {
+    for (const i of DECOR_DATA.items.filter((i) => i.plantKind === "window")) expect(SILLS.filter((s) => fits(slot(s), i)), i.id).toEqual([...SILLS]);
   });
 });

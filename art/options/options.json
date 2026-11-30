@@ -5,8 +5,8 @@
       "id": "window-sill",
       "title": "Window ledge (issue 235)",
       "kind": "sill",
-      "state": "open",
-      "blurb": "The two east windows share two sprites (blinds open, blinds closed), so one sill drawn into them gives both windows a place to stand small things. Round two, after Marc's example: the east wall is a side wall, so the sill follows the near top-down rule (art-style.md): a flat shelf that projects into the room from the window, seen from above, with an ink outline and a thin front lip along the bottom, 12 px wide and 24 rows tall (rows 7 to 30 of the 32-row sprite, x 0 to 11, the proportions of the example Marc drew), and the glass strip beside it (x 12 to 15) with the vertical blinds above and beside the sill is exactly as before (the slats pushed to the side when open, drawn across when closed; the pull cord shows again). The 16x16 item cell sits 4 px above the half of the window (sprite rows 12 to 27, abs y 60 and 108), so every item's lowest drawn row (a trinket row 12 of its cell, a low plant row 9, a dried arrangement or the vase row 15) is on the sill's top surface and not on the front lip. Each card shows the window sprites at 8x (blinds open and closed), a fresh game, then the likely contents: a trinket low and a dried arrangement high, a low plant low and a trinket high, a vase and a low plant, and the whole room at 1x. The build uses D, the short pale sill (it keeps more of the window visible and still holds every item); A is the proportions of your example. It is not final: switching is copying that look's three files from art/options/window-sill-top/ over art/src/window-blinds-open.sprite, -closed.sprite and window-blinds.sprite and running npm run sprites. Say the letter you want. No text or brand in any of it.",
+      "state": "decided",
+      "blurb": "Superseded by the framed window H (issue 250): D is no longer in the game. The two east windows share two sprites (blinds open, blinds closed), so one sill drawn into them gives both windows a place to stand small things. Round two, after Marc's example: the east wall is a side wall, so the sill follows the near top-down rule (art-style.md): a flat shelf that projects into the room from the window, seen from above, with an ink outline and a thin front lip along the bottom, 12 px wide and 24 rows tall (rows 7 to 30 of the 32-row sprite, x 0 to 11, the proportions of the example Marc drew), and the glass strip beside it (x 12 to 15) with the vertical blinds above and beside the sill is exactly as before (the slats pushed to the side when open, drawn across when closed; the pull cord shows again). The 16x16 item cell sits 4 px above the half of the window (sprite rows 12 to 27, abs y 60 and 108), so every item's lowest drawn row (a trinket row 12 of its cell, a low plant row 9, a dried arrangement or the vase row 15) is on the sill's top surface and not on the front lip. Each card shows the window sprites at 8x (blinds open and closed), a fresh game, then the likely contents: a trinket low and a dried arrangement high, a low plant low and a trinket high, a vase and a low plant, and the whole room at 1x. The build used D, the short pale sill (it keeps more of the window visible and still holds every item); A is the proportions of your example. (History: switching is copying that look's three files from art/options/window-sill-top/ over art/src/window-blinds-open.sprite, -closed.sprite and window-blinds.sprite and running npm run sprites. This round is closed.) No text or brand in any of it.",
       "now": {
         "prefix": "window-sill/sill-now",
         "label": "Now: the windows with no ledge (what a fresh game looked like before this issue)."
@@ -49,7 +49,70 @@
           "build": true,
           "differs": "Differs from Marc's example: 18 rows tall, not 26, sitting on the lower half only (rows 13 to 30), so a wall and the blinds show above it and the window keeps its shape; the item cell is still fully on the sill (a dried arrangement fills it); otherwise the same colours, outline and lip as the example."
         }
-      ]
+      ],
+      "picked": "Superseded by the framed window H (issue 250, group below). D was built in issue 235 and is gone; A and the others were not picked."
+    },
+    {
+      "id": "window-redesign",
+      "title": "East windows redrawn from above (issues 249 and 250)",
+      "kind": "sill",
+      "state": "shipped",
+      "blurb": "Marc's reading: the room is near top-down (the bed is shown almost straight down), so a window has to be drawn from above too. Seen from above, a window is a strip along the wall: the glass, the vertical blinds just inside it (open: bunched in a short stack at one end; closed: the whole length, the slats showing as short creases that run across the strip), and the sill, a slab that projects from the wall into the room. The blinds must not run past the sill. These are whole-window designs (the 16 x 32 tile each east window uses), drawn from scratch to the room's style and shown the way Marc looks at them: the east wall strip with the bed beside it at 8x, open and closed, items on both sills, then the whole room at 1x, all in the game's draw order. Same item cells as the game (x 288, y 60 and 108, 16 x 16), so every design is tested with the real items. What 'fits' means here: no item touches the sill's left outline, front lip or bottom outline (checked for all 31 trinkets, low plants and dried arrangements: none do in F, G or H). The items do stand in front of the back strip: they are 10 to 14 px wide and the tile is 16 px, so every sill leaves them overlapping the strip at the wall by 1 to 2 pixel columns (the pampas, the eucalyptus and the 14 px dried arrangement by up to 4 to 6 in F, which has the deeper sill; the others by the back edge and the frame column), the way a vase in front of a window hides part of it. Comparison cards first: the window the game had before H (look D) and look A (the issue 248 mockup, not built), then Marc's example redrawn from his measurements (not in the game), then three designs: F (a deep sill, the blinds hang over its back when bunched), G (Marc's example at the full window length, the stack at the bottom, the glass beside it) and H (G with an explicit frame and the stack at the top). At 1x none of these (nor A or D) reads strongly as a window: the tile is 16 px wide and the sill needs most of it, so at 1x each is a pale box on the east wall with a dab of tan and a sliver of blue; the 8x views are where they differ, and only a wider piece (a floor-plan change) would change the 1x. Closed, G and H put items 1 px over the 3 px blinds strip. H is now in the game (issue 250); the other looks are the ones not picked. Dropped while drawing, with the reason: a short window (a 20-row window and sill with the wall above) reads as a plain box, and a stack hung over the sill's back at the bottom lands under the items. No text or brand in any of it.",
+      "now": {
+        "prefix": "window-sill-top/sill-d-pale-short",
+        "label": "Before H: look D (a pale 12 x 18 sill on the lower half; the blinds stack above it and runs past it)."
+      },
+      "crop": {
+        "x": 240,
+        "y": 32,
+        "w": 64,
+        "h": 112
+      },
+      "player": true,
+      "compare": true,
+      "contents": {
+        "trinket": "trinket-alebrije",
+        "dried": "plant-pampas",
+        "vase": "plant-vase-dried",
+        "low": "plant-bonsai"
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "file": "window-sill-top/sill-a-pale",
+          "label": "Comparison: look A (the 12 x 24 pale sill, six rows lower than the example; the issue 248 mockup, not built).",
+          "differs": "Shown only for comparison. The sill covers the lower three quarters, the blinds stack sits above and beside it, the glass is 4 px."
+        },
+        {
+          "letter": "Ex",
+          "file": "window-redesign/x-example",
+          "label": "Comparison: Marc's example redrawn from its measurements (sill 12 x 26 at rows 1 to 26, glass strip beside it).",
+          "differs": "Not a candidate. Put in the game's item cells (rows 12 to 27 of the tile) the dried arrangement and the vase hang over its lip, which is why A and D sit lower; F, G and H keep the cells and fit the sill to them."
+        },
+        {
+          "letter": "F",
+          "file": "window-redesign/f-full-length",
+          "label": "F: the whole window length (rows 1 to 30), a 12 px deep sill top (x 1 to 12) under all of it and a 2 px glass strip; the bunched blinds are a 3 px block hanging over the back of the sill at the top (ink edge on the room side, creases across it); closed, the slats are a thin 2 px strip along the glass.",
+          "why": "The sill is as long as the window and as deep as the items need, and the bunched blinds sit on its back, above the item cell, so nothing runs past the sill and nothing stands in the blinds.",
+          "differs": "Differs from A, D and the example: a deeper sill (13 px with the outline, not 12) and a thinner glass strip (2 px, not 4); the stack is a thick block on the sill's back rather than beside it, ending above the items. Weakness: closed, the blinds are only a 2 px stripe, so they read less as blinds than in G and H; and the pampas, eucalyptus and dried arrangement overlap the glass by up to 6 px."
+        },
+        {
+          "letter": "G",
+          "file": "window-redesign/g-example-bottom",
+          "label": "G: Marc's example at the full window length (rows 1 to 30: sill, ink jamb, frame, glass strip), the blinds bunched at the bottom beside the glass; closed they run the whole strip, 3 px wide.",
+          "why": "It is the example Marc drew, extended to the whole window, with the blinds strip kept beside the glass. The bottom stack (rows 20 to 29) overlaps the lower part of the item cell by a pixel column or two, where H's top stack does not.",
+          "differs": "Differs from A and D: the sill starts where the window starts (row 1, not 7 or 13), so the blinds never extend past it; the stack is at the bottom, not the top. Differs from the example: the full length of the tile, the stack at the bottom, and the outline is the palette ink. Items overlap the jamb and frame columns (x 11 and 12) by one or two pixels, as in A and D."
+        },
+        {
+          "letter": "H",
+          "file": "window-redesign/h-framed-top",
+          "label": "H: G with an explicit frame: a dusk jamb and a mist glass edge with a bar across the glass (two panes), the stack at the top.",
+          "why": "An explicit frame and panes are the strongest cue that the strip is a window, and the stack at the top is where the example has it.",
+          "differs": "Differs from G: the stack at the top (rows 2 to 11, above the item cell), a dusk frame column instead of paper, and a bar across the glass. Differs from A, D and the example in the same way as G (full length).",
+          "shipped": true
+        }
+      ],
+      "picked": "H, in the game (issue 250): the full-length sill, a dusk jamb, a bar across the glass (two panes) and the blinds stack at the top. Marc picked it on 2026-11-29."
     },
     {
       "id": "window-sill-edge-on",

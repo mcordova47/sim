@@ -80,7 +80,10 @@ decisions:
       - "SKETCHING"
       - "DOODLING"
     recommendation: "DRAWING"
-    status: open
+    status: answered
+    answer: "ART: the skill is ART, which starts as drawing and may later unlock other mediums (painting, maybe sculpting down the line); these need not be implemented at first"
+    by: marc
+    on: 2026-11-30
 ---
 
 ## Goal

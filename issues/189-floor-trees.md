@@ -2,13 +2,14 @@
 id: "189"
 title: "Plant pots, stage E: small trees in the floor nook"
 short: "Floor trees"
-status: review
+status: done
 owner: marc + claude
 depends_on: ["172", "182"]
 summary: "A floor slot in the shut-in square next to the sofa, lamp and record stand, for small trees."
 kind: build
 unverified:
   - "Nothing was played by hand: every look was a headless Chrome screenshot of the dev server (340x260 at 1x, 1300x900 at about 4x and 8x via device scale 2, 390x800 phone), driven by script (keys for the walk, Tab, E and the list); how the trees feel on Marc's own screen and phone is unverified."
+  - "Reviewer (2026-11-29): same limits as the worker. Only headless Chrome and scripted keys were used; how the trees feel on Marc's own screen and phone (a real touch device) is unverified, and the d1 ladder tiers are Marc's call."
   - "At 1x each tree is about 14x14 pixels: colour and silhouette read (a fan of fronds in a terracotta pot, dark leaves in a grey pot, light leaves on a trunk in a white pot) but not the detail."
 decisions:
   - id: d1
@@ -35,3 +36,13 @@ Stage E of `docs/plant-pots-design.md` (issue 179, section 7), with Marc's answe
 - 2026-11-25 (planner): filed on main from the merged designs; not started (Marc asked to file the remaining build issues without starting them).
 - 2026-11-29 (worker): started. Plan: slot `tree-floor` at col 8 row 7 as a prop on the record stand, a third task on the stand (Change tree), three 16x16 trees, pool and ladder entries, tests and docs.
 - 2026-11-29 (worker): built. `PlantKind` gains `tree`; slot `tree-floor` (no default) and `TREE_ITEMS` in `decor-data.ts`; prop `tree` on `R` at (-16, 0) and `swap-tree-floor` in `R.tasks` (`apartment.ts`); "Change tree" in `tasks.ts`; ladder (palm easy, rubber plant normal, fig hard, after the low plants); three sprites `art/src/plant-tree-{palm,rubber,fig}.sprite`; tests in `decor-floor-trees-189.test.ts` and three existing tests updated for the new slot and items (`decor.test.ts`, `plant-pots.test.ts`, `encounter-draw.test.ts`); docs/decor.md and docs/text-review.md. The map is untouched: the nook is still enclosed and unreachable (tested by flood fill); golden frames unchanged (the slot starts empty). Looked at all three trees in the running game at 1x, about 4x and 8x with the sofa, lamp table, stand, player and bookshelf plants around: the crown stays in the tile and the lamp is clear; the trees draw after the lamp table. Open decision d1 (ladder tiers) records the recommended default.
+- 2026-11-29 (reviewer): independent review. Verdict: **approve**.
+  - Checks run: `npm test` (201 files, 4686 passed), `npx tsc --noEmit`, `npm run build`, `npm run check:dist`, `npm run issues:check -- --validate` (263 valid), `npm run sprites` (git clean afterwards): all pass.
+  - Slot, prop, task: pass. My own vite-node script: no solid touches the nook rect (128,112,16,16) and the map is untouched; flood fill shows it enclosed (lamp table above, stand right, walls left and below), so it stays unreachable (it was never a solid tile, only shut in, as before). Walking in the running game from col 9 row 6 and col 10 row 7 never reached it. Change tree is offered only with a spare tree, with Tab cycling beside Choose a record (2 choices at 1x with trees owned, no Change record stand without a spare stand).
+  - Draw order: pass. Props sort by the stand's bottom (128) and the lamp table's bottom is 112, so the tree draws after the lamp table; the player at col 9 row 6 (bottom 112) draws before it and never overlaps the tile. Seen at 1x, 4x, 8x: lamp clear, crown inside the tile.
+  - Trees, sprites, notes: pass. Three 16x16 palette-only sprites (read as a palm in a terracotta pot, rubber plant in a grey pot, fig in a white pot at 8x); names and notes deadpan, FROM: A PACKAGE, no checkpoint (no gift day). Fit only `tree-floor`.
+  - Save: pass. Old save with no tree key loads with the slot empty and no tree owned; a save placing a non-tree or an unknown id there is cut down to empty; round trip of a placed tree tested.
+  - Pool and ladder: pass (palm easy, rubber normal, fig hard after plant-bonsai; in `itemPool`). Tiers stay open decision d1.
+  - Look at the game: pass at 340x260 (1x), 1300x900 and 2400x1600 at device scale 2 (about 4x and 8x), and 390x800 phone viewport with touch emulation: no console errors, swap list TREE IN THE NOOK works, tree appears next to the stand.
+  - Scope: the branch is behind main (the three-dot diff touches only issue 189's files; two-dot shows main's later issue files, not this branch's). Docs (decor.md, text-review.md) updated. No privacy problems.
+  - Unverified: feel on Marc's own screen and phone.

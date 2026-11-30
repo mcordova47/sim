@@ -26,6 +26,7 @@ decisions:
     recommendation: "fine as it is"
     status: open
 unverified:
+  - "Reviewer also did not see the pothos cutting or the upper sill in a browser (the snake cutting on the lower sill at 1x and 8x only)."
   - "Only the lower window sill was looked at in the dev server (headless Chrome at 1x, 4x and 8x); the upper sill uses the same data and art."
   - "How it feels to take a cutting by hand (2 seconds, no line, the cutting just appears) was not judged by a person."
   - "The window art is the old art; issue 250 replaces it on another branch, so how the cutting sits in the new frame was not looked at."

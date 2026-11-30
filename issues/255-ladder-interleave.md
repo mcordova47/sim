@@ -27,7 +27,10 @@ decisions:
       - "keep 3"
       - "test at 2"
     recommendation: "keep 3"
-    status: open
+    status: answered
+    answer: "keep 3"
+    by: planner
+    on: 2026-11-30
 ---
 
 ## Goal

@@ -20,6 +20,14 @@ decisions:
     answer: "one skill with one set of levels; later mediums are tasks its levels unlock (like botany's mist and cutting)"
     by: planner
     on: 2026-11-30
+  - id: d2
+    who: marc
+    q: "Where does the snake-with-a-lump unlock?"
+    options:
+      - "SNAKE is an ordinary subject at ART level 3, and about one snake in six has the lump"
+      - "a rare surprise subject at a higher level"
+    recommendation: "SNAKE is an ordinary subject at ART level 3, and about one snake in six has the lump"
+    status: open
 ---
 
 ## Goal

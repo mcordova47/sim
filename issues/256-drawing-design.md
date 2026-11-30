@@ -2,7 +2,7 @@
 id: "256"
 title: "Design: drawing as a task and a skill, with drawings you can keep"
 short: "Drawing design"
-status: in-progress
+status: review
 owner: marc + claude
 depends_on: []
 summary: "A drawing task and skill: each time you draw you see the result, drawings improve with skill, and you can put them on the fridge or in a frame."
@@ -112,3 +112,4 @@ Marc's idea (2026-11-30): drawing as a thing to do and a skill. After each time 
     - [ ] Delete the last bullet of docs/drawing-design.md section 13 (the line about the private reference photo folder, whose name appears in it). That folder must never be named or described in the repo, even to say it was not used. Nothing else is required.
   - Suggested, not required: say in section 4.7 or stage A that `draw` must clamp a fractional or NaN level and reject an unknown subject; add the 16x12 house smudge and the level 6 dither noise to the flaws list; shorten this issue's summary to about 120 characters to clear the validate warning; say whether the fridge papers sit over the handles (the sprite's handle columns are 13 to 17).
   - Not verified (also added to `unverified:`): browser feel of the draw-in, whether the level lines fit the toast, Math.sin agreement across browsers, and in-room placement of the 16x12 and 8x6 renders.
+- 2026-11-30 (worker): round 2 after the review: removed the section 13 bullet that named a private folder; fixed the table task line number; added the reviewer's extra flaws (16x12 house smudge, level 6 dither noise) and the input-validation note to the note. Status review again.

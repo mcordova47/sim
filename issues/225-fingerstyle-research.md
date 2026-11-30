@@ -67,6 +67,15 @@ decisions:
     answer: "no tiers: each session picks any pattern at random; the new guitar level is the only progress"
     by: planner
     on: 2026-11-29
+  - id: d6
+    who: marc
+    q: "Where is the timing game unlocked, and is it the guitar task itself? (Your d1 answer changes the shape.)"
+    options:
+      - "at level 6, as what the one guitar task does at that level: everyone at 55 or more sessions has it at once, replacing the groove they already had; no new level, no second task"
+      - "at level 6, as a second task next to a plain notes task that plays the level 5 chords"
+      - "at a new level 7 (25 more sessions from when it appears), as a second task, keeping the old groove until then"
+    recommendation: "at level 6, as what the one guitar task does at that level: everyone at 55 or more sessions has it at once, replacing the groove they already had; no new level, no second task"
+    status: open
 ---
 
 ## Goal

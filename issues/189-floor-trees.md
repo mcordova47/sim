@@ -8,6 +8,15 @@ depends_on: ["172", "182"]
 summary: "A floor slot in the shut-in square next to the sofa, lamp and record stand, for small trees."
 kind: build
 changelog: "Small trees can stand in the nook next to the sofa, the lamp and the record stand."
+decisions:
+  - id: d1
+    who: marc
+    q: "How easy should each floor tree be to find in the ad shop?"
+    options:
+      - "palm easy, rubber plant normal, fiddle-leaf fig hard"
+      - "all normal"
+    recommendation: "palm easy, rubber plant normal, fiddle-leaf fig hard"
+    status: open
 ---
 
 ## Goal

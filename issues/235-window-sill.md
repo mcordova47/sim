@@ -30,7 +30,7 @@ decisions:
       - "C: slate"
     recommendation: "A: pale painted (closest to your example; matches the frame, radiator and bed linen; in the build)"
     status: open
-needs: [{who: marc, kind: try, why: "Look at the ledge: cd ~/Dev/repos/mcordova47/sim-worktrees/235-window-sill && npm run tools -- options (group Window ledge, first on the page); game: npm run dev, open ?own=trinket-goose-egg,plant-pampas,plant-bonsai (add &set=blinds:0 to close the blinds), stand at col 17 row 6 (lower window) or col 17 row 4 (upper), face east, Tab to Change sill, E. Then answer d1 (ledge look) in the issues tool", since: 2026-11-29}]
+needs: [{who: marc, kind: try, why: "Look at the ledge: cd ~/Dev/repos/mcordova47/sim-worktrees/235-window-sill && npm run tools -- options (group Window ledge, first on the page); game: npm run dev, open ?own=trinket-goose-egg,plant-pampas,plant-bonsai (add &set=blinds:0 to close the blinds), stand at col 17 row 6 (lower window) or col 17 row 4 (upper), face east, Tab to Change sill, E. Then answer d1 (ledge look) in the issues tool", since: 2026-11-29}, {who: marc, kind: try, why: "Look at the flat sill: cd ~/Dev/repos/mcordova47/sim-worktrees/235-window-sill && npm run tools -- options (group Window ledge, first); game: npm run dev, open ?own=trinket-goose-egg,plant-pampas,plant-bonsai (&set=blinds:0 closes the blinds), stand at col 17 row 6 (lower) or col 17 row 4 (upper) facing east, Tab to Change sill, E. Then answer d2 (look). Note: your example art art/window-sill-example.png (1.2 MB) is committed on the branch (c2ccac20) and would merge into main: say if you want it dropped", since: 2026-11-29}]
 ---
 
 ## Goal

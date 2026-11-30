@@ -17,6 +17,14 @@ decisions:
       - "off (&tick=on compares it)"
     recommendation: "on, at gain 0.08"
     status: open
+  - id: d2
+    who: marc
+    q: "Does pausing end the timing-game session (like Escape: nothing paid, nothing counted), or hold it and resume the loop on the beat?"
+    options:
+      - "a pause ends the session (the audio clock can't be held and a session is about 19 s)"
+      - "hold it and resume the loop on the beat"
+    recommendation: "a pause ends the session (the audio clock can't be held and a session is about 19 s)"
+    status: open
 ---
 
 ## Goal

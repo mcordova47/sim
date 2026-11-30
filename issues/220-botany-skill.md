@@ -75,6 +75,14 @@ decisions:
       - "it counts as a watering toward the next plant stage"
     recommendation: "the pot changes colour (terracotta, teal, blush, then the original) and the soil is fresh (the dry clock restarts, no growth counted)"
     status: open
+  - id: d7
+    who: marc
+    q: "At which botany levels do the harder plants unlock?"
+    options:
+      - "pothos at level 3, bonsai at level 5"
+      - "pothos at level 2, bonsai at level 4"
+    recommendation: "pothos at level 3, bonsai at level 5"
+    status: open
 ---
 
 ## Goal

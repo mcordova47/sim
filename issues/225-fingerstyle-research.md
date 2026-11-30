@@ -8,6 +8,50 @@ depends_on: []
 summary: "Look into the fingerstyle timing game for the guitar and write up ready-to-file build issues."
 kind: research
 changelog: none
+decisions:
+  - id: d1
+    who: marc
+    q: "Where does fingerstyle live: a second task at the same guitar (Tab to cycle), or does it replace the plain notes task once unlocked?"
+    options:
+      - "a second task, 'Play fingerstyle', at the same guitar; the notes task stays"
+      - "it replaces the notes task at the new level"
+    recommendation: "a second task, 'Play fingerstyle', at the same guitar; the notes task stays"
+    status: open
+  - id: d2
+    who: marc
+    q: "How many more finished guitar sessions does the new level take once it appears (you start from the moment it appears)?"
+    options:
+      - "25"
+      - "12"
+      - "40"
+    recommendation: "25"
+    status: open
+  - id: d3
+    who: marc
+    q: "What does a miss do? (A wrong key, or no key, at a cue. Never a penalty or a lost point either way.)"
+    options:
+      - "silence only: the slot stays empty and the cue fades"
+      - "a soft muted-string thunk on a wrong key; a right key a little early or late just plays where it fell"
+      - "the note always plays, wherever it fell"
+    recommendation: "a soft muted-string thunk on a wrong key; a right key a little early or late just plays where it fell"
+    status: open
+  - id: d4
+    who: marc
+    q: "Add a timing nudge for slow speakers, Bluetooth or a laggy phone? My simulation says 80 ms of lag takes a steady player from 98% to 74% hits."
+    options:
+      - "yes, in the first build: automatic from the audio device's reported latency plus a manual nudge on the pause screen"
+      - "automatic only, no setting"
+      - "no, the plain notes task is the relaxed way to play"
+    recommendation: "yes, in the first build: automatic from the audio device's reported latency plus a manual nudge on the pause screen"
+    status: open
+  - id: d5
+    who: marc
+    q: "Does the mode get harder inside itself, or does each session pick any pattern at random?"
+    options:
+      - "no tiers: each session picks any pattern at random; the new guitar level is the only progress"
+      - "three tiers by fingerstyle sessions done, saved as a second skill"
+    recommendation: "no tiers: each session picks any pattern at random; the new guitar level is the only progress"
+    status: open
 ---
 
 ## Goal

@@ -8,6 +8,71 @@ depends_on: []
 summary: "Audit every task for whether it changes or reads game state, and propose which meaningless ones should become stateful."
 kind: research
 changelog: none
+decisions:
+  - id: d1
+    who: marc
+    q: "Garbage: should Marc build the first version himself as learn module 5 (a 0 or 1 trash variable on learn/full-bin), or should it be a normal build issue for the full version (empty, some, full; cooking and takeout fill it)?"
+    options:
+      - "a normal build issue for the full version; update learn module 5 afterwards to point at the real result"
+      - "Marc builds the 0 or 1 version as learn module 5; a follow-up issue adds the third look and the takeout fill"
+    recommendation: "a normal build issue for the full version; update learn module 5 afterwards to point at the real result"
+    status: open
+  - id: d2
+    who: marc
+    q: "Should the bin also fill with the passing of time, or only with what you do (cooking, eating takeout)?"
+    options:
+      - "only what you do"
+      - "also a little with time (about one level a game week)"
+    recommendation: "only what you do"
+    status: answered
+    answer: "only what you do"
+    by: planner
+    on: 2026-11-29
+  - id: d3
+    who: marc
+    q: "Should a fuller bin pay more points for Take out trash (10 per level, like the dishes in the sink)?"
+    options:
+      - "yes, 10 per level"
+      - "no, a flat 50"
+    recommendation: "yes, 10 per level"
+    status: answered
+    answer: "yes, 10 per level"
+    by: planner
+    on: 2026-11-29
+  - id: d4
+    who: marc
+    q: "Should Charge your phone be offered by the battery (when it is at 80 or less) instead of a 60 second cooldown?"
+    options:
+      - "yes, at 80 or less"
+      - "no, keep the timer"
+    recommendation: "yes, at 80 or less"
+    status: answered
+    answer: "yes, at 80 or less"
+    by: planner
+    on: 2026-11-29
+  - id: d5
+    who: marc
+    q: "Should the desk collect a small pile (from journaling and opening packages) that Clean desk clears?"
+    options:
+      - "yes, after the garbage is built"
+      - "no, leave Clean desk a gag"
+    recommendation: "yes, after the garbage is built"
+    status: answered
+    answer: "yes, after the garbage is built"
+    by: planner
+    on: 2026-11-29
+  - id: d6
+    who: marc
+    q: "Should the fridge humidifier get a water level that falls with game time and a Refill humidifier that needs it low?"
+    options:
+      - "not yet; it needs a small engine change first"
+      - "yes, build it after the desk"
+      - "no, leave it a gag"
+    recommendation: "not yet; it needs a small engine change first"
+    status: answered
+    answer: "not yet; it needs a small engine change first"
+    by: planner
+    on: 2026-11-29
 ---
 
 ## Goal

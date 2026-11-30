@@ -16,7 +16,10 @@ decisions:
       - "palm easy, rubber plant normal, fiddle-leaf fig hard"
       - "all normal"
     recommendation: "palm easy, rubber plant normal, fiddle-leaf fig hard"
-    status: open
+    status: answered
+    answer: "palm easy, rubber plant normal, fiddle-leaf fig hard"
+    by: planner
+    on: 2026-11-29
 ---
 
 ## Goal

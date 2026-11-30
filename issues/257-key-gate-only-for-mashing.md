@@ -2,11 +2,18 @@
 id: "257"
 title: "The extra key quiet window only for key-mashing tasks, not menus"
 short: "Quiet window only for mashing"
-status: todo
+status: review
 owner: marc + claude
 depends_on: ["212"]
 summary: "After a menu or list closes the player feels stuck for a second; only mashing tasks need the extra quiet window."
 kind: fix
+unverified:
+  - "How it feels in a real browser (walking away right after a swap list; Work in bed with real mashing): no browser was driven, only tests."
+needs:
+  - who: marc
+    kind: try
+    why: "Feel check: pick something in a swap list and walk away at once; Work in bed, mash, let it end, and the quiet window still holds."
+    since: "2026-11-30"
 changelog: "Walking away right after choosing something in a menu no longer feels stuck."
 ---
 
@@ -21,3 +28,26 @@ Marc (2026-11-30): the key-mashing protection (issue 212: after a key game ends 
 
 ## Progress log
 - 2026-11-30 (planner): filed on main from Marc's report and started.
+- 2026-11-30 (worker): worktree issue/257-gate-only-mashing. Plan: failing test first (src/game/key-gate-menus.test.ts), then a `mashesKeys` flag on the activity and the gate in `Game.update` using the quiet window only when the activity that raised it has the flag.
+- 2026-11-30 (worker): classification (flags read from src/game/activities/*):
+
+  | Activity | Flags before | Class | `mashesKeys` |
+  |---|---|---|---|
+  | typing | readsKeys | mashing | true |
+  | notes | strayKeys | mashing | true |
+  | fingerstyle | strayKeys | mashing | true |
+  | flashcards | readsKeys, readsLetters (key screen only) | mashing (typed key, grading card after card) | true |
+  | make-track (editor) | readsKeys, readsLetters while naming | mashing only while a name is typed; menu/arrows otherwise | getter: naming !== null |
+  | swap-decor (swap lists) | readsKeys, readsLetters false | menu | false |
+  | pot-slots (Change plants) | readsKeys, readsLetters false | menu | false |
+  | pot-look | readsKeys, readsLetters false | menu | false |
+  | outfit-slots | readsKeys, readsLetters false | menu | false |
+  | examine (card) | readsKeys, readsLetters false | menu | false |
+  | encounter | readsKeys false, staleKeys (getter) | no gate of its own; its dialog choices are menus | false |
+  | wait, sleep, dialog, cutscene, take-cutting, collect-delivery, record-player | none | no key gate (not key games) | false |
+
+  Only activities with `readsKeys` or `strayKeys` raise the gate at all; the flag only picks the rule after they end.
+- 2026-11-30 (worker): cause proven by the failing test (on unchanged game.ts): after a swap list closes with E, a 100 ms all-keys-up gap, then an arrow does not walk (2 of the new tests fail: player stays on the same tile), because the gate waited `gateQuietSeconds` = 0.3 s regardless of the activity.
+- 2026-11-30 (worker): fix. `Activity.mashesKeys` (activity.ts); `Game.update` records `keysGateMash` from the running key game and lifts the gate when `age >= gateMaxSeconds` or (a real key is not active this frame and the quiet time has reached `mashesKeys ? gateQuietSeconds : 0`). So menus get the pre-212 rule (lift on the first frame with no key held, cap `gateMaxSeconds`, now 2 s as 212 left it). Kept for both classes: `hotkeyBlocked` while the gate is up (blocks hotkeys; a key arriving restarts the quiet time, which only matters for mashing), the dialog `inputDelay`/`strayWindow` (a dialog opening during or just after any key activity, menus included, still ignores keys 0.5 s: that protects the chooser key, not walking), Escape free. Added `registeredActivityTypes()` for the pin test. Docs: paragraph in docs/mobile.md. Existing 212 tests unchanged and pass.
+- 2026-11-30 (worker): checks: tsc clean; full vitest 212 files, 4999 passed, 1 skipped; npm run build ok; issues:check validate ok. New tests (6): walk at once after list closes with a 100 ms gap; chooser key held does nothing, next press walks; cap for a stuck key; hotkey not fired while the chooser key is down; table of every registered activity type (must match the registry, so a new one must choose); flag matches class for types real tasks use. Not checked: feel in a browser.
+- Open decision (recommended default in brackets): flashcards as mashing [yes, keep: grading is rapid key presses]; make-track outside naming as menu [yes]; a dialog opening right after a menu keeping the 0.5 s `inputDelay` [keep; say if the pause after a menu dialog also feels stuck, then it can be skipped for menus].

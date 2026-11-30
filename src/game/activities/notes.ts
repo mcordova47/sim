@@ -17,6 +17,7 @@ export class NotesActivity extends BaseActivity {
   cancellable = true;
   // Arrows are still being pressed as it ends, so a menu after it waits a moment (issue 081).
   readonly strayKeys = true;
+  readonly mashesKeys = true;
 
   readonly outcomes: (Outcome | null)[];
 

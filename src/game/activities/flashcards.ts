@@ -54,6 +54,8 @@ export class FlashcardsActivity extends BaseActivity {
   cancellable = true;
   // E and the letters are this screen's keys.
   readonly readsKeys = true;
+  // Typing the key and grading card after card are key-heavy (issue 257).
+  readonly mashesKeys = true;
   readonly holdsClock = true;
   // The choice screen's cursor: 0 is "Study without a key", 1 is "Enter a sync key".
   chosen = 0;

@@ -21,6 +21,7 @@ export function isTypingKey(code: string): boolean {
 export class TypingActivity extends BaseActivity {
   cancellable = true;
   readonly readsKeys = true;
+  readonly mashesKeys = true;
 
   readonly lines: string[];
   private readonly total: number;

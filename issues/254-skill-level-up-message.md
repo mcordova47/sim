@@ -42,6 +42,7 @@ decisions:
     answer: "no"
     by: planner
     on: 2026-11-30
+needs: [{who: marc, kind: try, why: "See the level-up toast: cd ~/Dev/repos/mcordova47/sim-worktrees/254-skill-level-up && npm run dev; guitar: open /?skills=guitar:3 and do Play guitar once (GUITAR 2/6, THE ARROWS PLAY CHORDS.); botany: open /?skills=botany:3 and water once (BOTANY 2/6, THE LOW PLANTS CAN BE MISTED.; it arrives ~4 s late behind the Green Thumb and Same Three Chords achievement toasts). Mark the wording in docs/text-review.md, section Skill level-up toast (issue 254)", since: 2026-11-30}]
 ---
 
 ## Goal

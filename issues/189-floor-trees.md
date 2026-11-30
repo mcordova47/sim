@@ -2,12 +2,13 @@
 id: "189"
 title: "Plant pots, stage E: small trees in the floor nook"
 short: "Floor trees"
-status: review
+status: done
 owner: marc + claude
 depends_on: ["172", "182"]
 summary: "A floor slot in the shut-in square next to the sofa, lamp and record stand, for small trees."
 kind: build
 unverified:
+  - "Third review (2026-11-29): the round-2 redraw was looked at in headless Chrome only (1x at 340x260, about 4x crop); Marc's own screen and phone are unverified and whether he likes the trees is his call."
   - "Second review (2026-11-29): the redraw was looked at in headless Chrome only (1x, about 4x, 8x), no phone viewport; Marc's own screen is unverified and whether the leaf clusters read as the plants is his call."
   - "Nothing was played by hand: every look was a headless Chrome screenshot of the dev server (340x260 at 1x, 1300x900 at about 4x and 8x via device scale 2, 390x800 phone), driven by script (keys for the walk, Tab, E and the list); how the trees feel on Marc's own screen and phone is unverified."
   - "Reviewer (2026-11-29): same limits as the worker. Only headless Chrome and scripted keys were used; how the trees feel on Marc's own screen and phone (a real touch device) is unverified, and the d1 ladder tiers are Marc's call."
@@ -66,3 +67,14 @@ Stage E of `docs/plant-pots-design.md` (issue 179, section 7), with Marc's answe
   - Scope: only art, one test, docs/decor.md and this file in the redraw commit. No privacy problems.
   - Unverified: how the redraw looks on Marc's own screen and phone (headless Chrome only, no phone viewport or touch this time); whether Marc finds the leaf clusters recognisable is his call. The look verdict above is my reading of screenshots.
 - 2026-11-29 (worker, round 2): worked the reviewer's checklist. Rubber plant is now a six-point star of long dark leaves with a red centre leaf and the grey pot rim showing between; the fig is three big bright leaves fanned from a short trunk with the white rim and soil showing, and the stray pixel is gone (the fig no longer has a fifth leaf). Looked again at 1x, 4x and 8x with the sofa, lamp table, stand, player and shelf plants: palm = fan on a terracotta pot, rubber = dark star on grey, fig = three broad light leaves on white. Checklist ticked: [x] more pot top, [x] stray pixel, [x] rubber vs fig distinct, [x] looked again. Needs a new review.
+- 2026-11-29 (reviewer, third review, final): verdict **approve**; status `done`.
+  - Checks run: `npm test` (201 files, 4686 passed), `npx tsc --noEmit`, `npm run build`, `npm run check:dist`, `npm run issues:check -- --validate` (263 valid), `npm run sprites` (git clean): all pass.
+  - Looked at the running game (`?own=` the three trees, dev server on 5190) at 1x (340x260) and about 4x (1300x900, device scale 2, cropped on the nook), with the sofa, lamp table, record stand and player around.
+    - Palm: a fan of green fronds over an orange terracotta rim, reads as a potted palm from above.
+    - Rubber plant: a dark green six-point star with a red centre leaf on a grey pot rim, reads as a plant in a pot from above; no longer a clover.
+    - Fiddle-leaf fig: three broad light-green leaves fanned from a short brown trunk on a white rim with soil; reads as a leafy plant from above and is clearly different from the dark star. The stray pixel is gone.
+    - The three are distinct by colour and shape at 1x and 4x (orange fan, dark star on grey, light three-leaf on white). At 1x each is a small green blob in the nook, as expected at 16x16, but it reads as a plant.
+  - Perspective (south-wall rule), palette only, crown inside the tile (nothing crosses the lamp table, stand or sofa), draw order after lamp table, sofa and player, item picture in lists is the same sprite: pass (as in the second review; the round-2 commit touched only two sprites, their PNGs, one docs line and this file).
+  - Scope and privacy: fine.
+  - Decent, not perfect: hand-drawn 16x16; Marc can ask for more. Open decision d1 (ladder tiers) stays his.
+  - PLAN.md table needs updating by the planner.

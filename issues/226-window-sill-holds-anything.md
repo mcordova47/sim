@@ -76,7 +76,10 @@ decisions:
       - "the plant in the plant pot, once it is grown (its third look, stage 2, or later)"
       - "any houseplant you own, even in your things"
     recommendation: "the plant in the plant pot, once it is grown (its third look, stage 2, or later)"
-    status: open
+    status: answered
+    answer: "the plant in the plant pot, once it is grown (its third look, stage 2, or later)"
+    by: marc
+    on: 2026-11-29
   - id: d7
     who: marc
     q: "Does a cutting take time before it is a plant?"

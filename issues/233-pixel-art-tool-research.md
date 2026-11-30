@@ -2,12 +2,80 @@
 id: "233"
 title: "Research: a pixel art tool that keeps to the game's palette"
 short: "Pixel art tool research"
-status: todo
+status: review
 owner: marc + claude
 depends_on: []
 summary: "Look into whether and how Marc could draw pixel art with the right palette, sizes and file format, in a tool of our own or an existing one."
 kind: research
 changelog: none
+unverified:
+  - "No editor was installed or run; palette lock, touch support and the web builds are from project pages only."
+  - "Aseprite palette formats beyond .gpl, and LibreSprite and Piskel palette formats, were not confirmed against official docs."
+  - "The feel of a canvas tool in a browser; no tool code was written."
+needs:
+  - who: marc
+    kind: decide
+    why: "Seven open decisions on the pixel art tool; the first is whether you already have an editor you like and what you draw on."
+    since: 2026-11-29
+decisions:
+  - id: d1
+    who: marc
+    q: "Do you already own or like a pixel editor, and what will you draw on (laptop with mouse, trackpad, tablet with pencil)?"
+    options:
+      - "laptop, no preferred editor"
+      - "I have an editor I like (say which)"
+      - "tablet with pencil"
+    recommendation: "laptop, no preferred editor"
+    status: open
+  - id: d2
+    who: marc
+    q: "Which route should we take?"
+    options:
+      - "converter first, then the web tool in stages (a)"
+      - "converter plus an existing editor only (c)"
+      - "web tool only"
+    recommendation: "converter first, then the web tool in stages (a)"
+    status: open
+  - id: d3
+    who: marc
+    q: "Where should the web tool's save server live?"
+    options:
+      - "a standalone node server, like the issue pages (no build config change)"
+      - "a dev-only plugin in vite.config.ts"
+    recommendation: "a standalone node server, like the issue pages (no build config change)"
+    status: open
+  - id: d4
+    who: marc
+    q: "Should the tool let you edit the description comment line and keep it on save?"
+    options:
+      - "yes"
+      - "no"
+    recommendation: "yes"
+    status: open
+  - id: d5
+    who: marc
+    q: "Generated outfit sprites (they carry a GENERATED header): open read-only in the tool?"
+    options:
+      - "read-only, showing that art/outfits.json is the place to change them"
+      - "editable"
+    recommendation: "read-only, showing that art/outfits.json is the place to change them"
+    status: open
+  - id: d6
+    who: marc
+    q: "Does drawing on a phone or tablet matter now?"
+    options:
+      - "no, keep pointer events so it mostly works later"
+      - "yes, make it a stage"
+    recommendation: "no, keep pointer events so it mostly works later"
+    status: open
+  - id: d7
+    who: marc
+    q: "On save, should the tool re-render the PNG in public/sprites itself (never committing)?"
+    options:
+      - "yes"
+      - "no, I run npm run sprites"
+    recommendation: "yes"
+    status: open
 ---
 
 ## Goal
@@ -19,3 +87,5 @@ Marc (2026-11-29): have a research agent look into the feasibility of a tool for
 
 ## Progress log
 - 2026-11-29 (planner): filed on main from Marc's request and started.
+- 2026-11-29 (agent): started in worktree ~/Dev/repos/mcordova47/sim-worktrees/233-pixel-art-tool-research. Plan: read the pipeline, write a throwaway .sprite/PNG converter and palette checker in the scratchpad and run it over every sprite, verify candidate editors on the web, then write docs/pixel-art-tool-research.md with the options, a staged plan and open decisions.
+- 2026-11-29 (agent): wrote docs/pixel-art-tool-research.md (pipeline, needs, options a/b/c with verified editors, measurements, staged plan with five paste-ready issues) and recorded seven open decisions here. Throwaway converter in the scratchpad: all 512 sprites round-trip exactly through RGBA and indexed PNG, 512 of 512 committed PNGs match their source, 509 have a comment header that a PNG route would lose, off-palette and semi-transparent pixels are caught with positions. Web checks (project pages fetched 2026-11-29): Pixelorama (MIT), Piskel (Apache-2.0), LibreSprite (GPL-2.0), Aseprite (EULA, source for personal compile, 19.99 USD binary), Lospec editor (unmaintained, desktop only). `npm run issues -- ask` also regenerated the PLAN.md table; I reverted that, since the planner owns it. Not checked: see unverified. Recommendation: converter first, then the in-repo web tool in stages.

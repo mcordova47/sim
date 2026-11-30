@@ -65,7 +65,10 @@ decisions:
       - "the houseplants and also the succulent and the moss"
       - "only the pothos and the monstera"
     recommendation: "the four houseplants: snake plant, pothos, monstera, spider plant"
-    status: open
+    status: answered
+    answer: "the four houseplants: snake plant, pothos, monstera, spider plant"
+    by: marc
+    on: 2026-11-29
   - id: d6
     who: marc
     q: "What do you need to take a cutting?"

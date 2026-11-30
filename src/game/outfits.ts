@@ -43,6 +43,10 @@ export const OUTFITS: readonly OutfitDef[] = [
   { id: "pajamas-robe", name: "BATHROBE", style: "robe", prefix: "player-pajamas-robe", main: "paper" },
   // Issue 184: the bath towel, owned from the start, so the ROBE slot is never empty (and a shower ends in a towel).
   { id: "towel", name: "BATH TOWEL", style: "robe", prefix: "player-towel", main: "sky" },
+  // Alternate hoodie colours (issue 255 branch): at the END, after the towel, because `outfit` saves the index.
+  { id: "casual-hoodie-blue", name: "BLUE HOODIE", style: "casual", prefix: "player-casual-hoodie-blue", main: "sky" },
+  { id: "casual-hoodie-green", name: "GREEN HOODIE", style: "casual", prefix: "player-casual-hoodie-green", main: "fern" },
+  { id: "casual-hoodie-pink", name: "PINK HOODIE", style: "casual", prefix: "player-casual-hoodie-pink", main: "blush" },
 ];
 
 // Outfit slots (issue 175, docs/outfit-slots-design.md): a preference list over the worn outfit. Each slot takes

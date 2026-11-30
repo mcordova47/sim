@@ -42,7 +42,7 @@ describe("the pool is data", () => {
     ]);
     expect(byKind("plant")).toEqual(["plant-dried", "plant-pothos", "plant-pampas", "plant-monstera", "plant-lavender", "plant-spider", "plant-eucalyptus", "plant-moss", "plant-succulent", "plant-cactus", "plant-bonsai", "plant-tree-palm", "plant-tree-rubber", "plant-tree-fig"]);
     expect(byKind("lamp")).toEqual(["lamp-warm", "lamp-stool-lamp", "lamp-candle"]);
-    expect(byKind("outfit")).toHaveLength(12);
+    expect(byKind("outfit")).toHaveLength(15);
     expect(byKind("coffee")).toEqual(["coffee-french-press", "coffee-drip-machine", "coffee-pod-machine", "coffee-percolator", "coffee-moka-pot", "coffee-briki"]);
   });
 
@@ -170,19 +170,19 @@ describe("the window and the draw (issue 183)", () => {
   const ownedFirst = (items: PoolItem[], count: number) => items.slice(0, count).map((i) => i.id);
 
   it("the window is the next five items that are not owned, in ladder order, and it slides as items are owned", () => {
-    const items = [item("plant-pothos", "plant"), item("art-robin"), item("lamp-warm", "lamp"), item("plant-dried", "plant"), item("art-snow-wagon"), item("lamp-stool-lamp", "lamp"), item("art-serenity-now")];
-    // The ladder order is robin, warm lamp, dried flowers, snow wagon, stool lamp, serenity, pothos (whatever order the pool lists them in).
+    // Real ladder ids (issue 255 woven order: poster, warm lamp, dried flowers, finger skateboard, casual clothes, a frog-turtle alebrije, pothos, ...), listed here out of order.
+    const items = [item("plant-pothos", "plant"), item("trinket-alebrije-frog-turtle", "trinket"), item("art-concert-poster"), item("outfit-casual", "outfit"), item("lamp-warm", "lamp"), item("trinket-finger-skateboard", "trinket"), item("plant-dried", "plant")];
     const w0 = windowOf(poolOf(items), undefined);
-    expect(w0.window.map((i) => i.id)).toEqual(["art-robin", "lamp-warm", "plant-dried", "art-snow-wagon", "lamp-stool-lamp"]);
+    expect(w0.window.map((i) => i.id)).toEqual(["art-concert-poster", "lamp-warm", "plant-dried", "trinket-finger-skateboard", "outfit-casual"]);
     expect(w0.owned).toEqual([]);
-    const w1 = windowOf(poolOf(items, ["art-robin", "plant-dried"]), undefined);
-    expect(w1.window.map((i) => i.id)).toEqual(["lamp-warm", "art-snow-wagon", "lamp-stool-lamp", "art-serenity-now", "plant-pothos"]);
-    expect(w1.owned.map((i) => i.id)).toEqual(["art-robin", "plant-dried"]);
+    const w1 = windowOf(poolOf(items, ["art-concert-poster", "plant-dried"]), undefined);
+    expect(w1.window.map((i) => i.id)).toEqual(["lamp-warm", "trinket-finger-skateboard", "outfit-casual", "trinket-alebrije-frog-turtle", "plant-pothos"]);
+    expect(w1.owned.map((i) => i.id)).toEqual(["art-concert-poster", "plant-dried"]);
     // An item owned out of order (a later one) is skipped too, and a window near the end is short.
-    const w2 = windowOf(poolOf(items, ["art-robin", "lamp-warm", "plant-dried", "art-snow-wagon", "lamp-stool-lamp", "plant-pothos"]), undefined);
-    expect(w2.window.map((i) => i.id)).toEqual(["art-serenity-now"]);
+    const w2 = windowOf(poolOf(items, ["art-concert-poster", "lamp-warm", "plant-dried", "trinket-finger-skateboard", "outfit-casual", "plant-pothos"]), undefined);
+    expect(w2.window.map((i) => i.id)).toEqual(["trinket-alebrije-frog-turtle"]);
     // An item with no art is in neither side.
-    expect(windowOf(poolOf(items), (i) => i.id !== "art-robin").window[0].id).toBe("lamp-warm");
+    expect(windowOf(poolOf(items), (i) => i.id !== "art-concert-poster").window[0].id).toBe("lamp-warm");
   });
 
   it("an item the ladder does not list goes after the ones it does", () => {

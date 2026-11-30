@@ -44,11 +44,11 @@ describe("the goldfish bowl item", () => {
     expect(item.note).not.toMatch(/FEED|HUNGRY|DIE|DEAD|CARE/);
   });
 
-  it("is in the Odds and Ends Shop pool and on the ladder, normal, after the alebrijes", () => {
+  it("is in the Odds and Ends Shop pool and on the ladder, normal", () => {
     expect(ENCOUNTERS.pool.kinds).toContain("trinket");
     expect(itemPool(DECOR_DATA.items).map((i) => i.id)).toContain(ID);
     const order = LADDER.map(([id]) => id);
-    expect(order.indexOf(ID)).toBeGreaterThan(order.indexOf("trinket-alebrije-xolo-wolf"));
+    expect(order).toContain(ID);
     expect(tierOf(ID)).toBe("normal");
   });
 

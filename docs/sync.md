@@ -41,7 +41,8 @@ The synced **document** is `{ app: "life", format: 1, device, activeAt, progress
 | `stats.taskCounts` | per task, the larger |
 | other `stats` numbers (`totalPoints`, bests, `steps`, `bumps`, `cancelled`, `minAwards`, `playSeconds`) | the larger of each (two devices' play time is not added: shared past cannot be told from new) |
 | `stats.rooms` | union |
-| `decor.owned` | union |
+| `decor.owned` | union (never holds a cutting: an ephemeral id is stripped, issue 236) |
+| `decor.cuttings` (the cuttings held now, issue 236) | the winner's, like `decor.placed`; only known ephemeral ids |
 | the **world group**: `world` (vars, room, position, facing), `decor.placed`, `deliveries`, `encounters` | **taken whole from the winner**, then two repairs: a placed slot whose item is not in the unioned `owned` is dropped, and any item in the unioned `owned` is removed from the winner's `pending` and `waiting` deliveries |
 | `tracks` | union by content (4.2) |
 | `activeAt`, `device` | the winner's |

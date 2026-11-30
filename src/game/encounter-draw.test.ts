@@ -34,7 +34,7 @@ describe("the pool is data", () => {
   it("lists every item of a sellable kind that is not a starting item and not a TEST item (so a new item is not forgotten)", () => {
     // When an item is added, this list changes on purpose: a new item joins the random pool by existing.
     expect(pool.map((i) => i.id)).toEqual(
-      DECOR_DATA.items.filter((i) => i.how !== "start" && !i.tags?.includes("test") && ENCOUNTERS.pool.kinds.includes(i.kind)).map((i) => i.id),
+      DECOR_DATA.items.filter((i) => i.how !== "start" && !i.tags?.includes("test") && !i.ephemeral && ENCOUNTERS.pool.kinds.includes(i.kind)).map((i) => i.id),
     );
     const byKind = (k: string) => pool.filter((i) => i.kind === k).map((i) => i.id);
     expect(byKind("art")).toEqual([

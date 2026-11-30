@@ -32,7 +32,7 @@ export type DecorKind = "art" | "plant" | "lamp" | "prop" | "rug" | "instrument"
 // What a plant item is, so a pot takes only its own kind (issue 182, docs/plant-pots-design.md section 3): `house` for the plants
 // that grow and are watered (and the empty pot), `dried` for dried arrangements (and later cut flowers) and the empty vase,
 // `low` for the bowl's low plants and the empty bowl, `tree` for the floor tree, and `window` (issue 235) for the cuttings that will
-// stand on the window sills (docs/window-sill-design.md; no item has it yet). Later kinds are one more word here.
+// stand on the window sills (docs/window-sill-design.md; the four cuttings, issue 236). Later kinds are one more word here.
 export type PlantKind = "house" | "dried" | "low" | "tree" | "window";
 
 // A place that holds one item. `area` is where the item's sprite is drawn, in
@@ -130,7 +130,10 @@ export interface DecorItem {
   // never hints at how to get anything else. Without it the entry falls back to `how`.
   from?: string;
   // Where it came from, in broad terms. The inventory falls back to this when there is no `from`.
-  how?: "start" | "gift" | "find" | "delivery" | "browse";
+  how?: "start" | "gift" | "find" | "delivery" | "browse" | "cutting";
+  // A copy you hold only while you have it (issue 236, docs/window-sill-design.md section 4): never sold or on the ladder, never in the
+  // saved `owned` list (the save's `cuttings` list holds it), and gone from your things once something takes its place.
+  ephemeral?: boolean;
   // "test" marks an item that only exists so the swap can be tried before there
   // is a way to get anything (stage 2). Stage 4 removes them; `?own=` is the only way to get one.
   tags?: string[];
@@ -446,7 +449,17 @@ export const TREE_ITEMS: DecorItem[] = [
   { id: "plant-tree-fig", name: "FIDDLE-LEAF FIG", kind: "plant", plantKind: "tree", sprite: "plant-tree-fig", w: 16, h: 16, color: "leaf", how: "gift", from: "A PACKAGE", note: "IT DROPS A LEAF IF YOU LOOK AT IT WRONG. YOU LOOK AT IT RIGHT." },
 ];
 
-export const DECOR_DATA: DecorData = { slots: DECOR_SLOTS, items: [...DECOR_ITEMS, ...GIFT_ITEMS, ...FURNITURE_ITEMS, ...ALEBRIJE_ITEMS, ...SLEEPER_ALEBRIJE_ITEMS, ...GOLDFISH_ITEMS, ...LOW_PLANT_ITEMS, ...TREE_ITEMS, ...TEST_ITEMS], families: FAMILIES };
+// Four cuttings for the window sills (issue 236, stage B of docs/window-sill-design.md): one fixed item per houseplant, drawn with that plant's
+// third look (stage 2, 16x16), so there is no new art. Ephemeral: you hold one only while you have it, it is never sold or on the ladder,
+// and replacing it (or choosing NOTHING for its place) makes it go. No source yet; the botany task (issue 237) will give one, and `?own=` holds one.
+export const CUTTING_ITEMS: DecorItem[] = [
+  { id: "plant-snake-cutting", name: "SNAKE CUTTING", kind: "plant", plantKind: "window", ephemeral: true, sprite: "plant-2", taskName: "snake cutting", w: 16, h: 16, color: "leaf", how: "cutting", from: "A CUTTING", note: "A SMALL ONE OF THE SNAKE PLANT. IT STANDS UP BY ITSELF." },
+  { id: "plant-pothos-cutting", name: "POTHOS CUTTING", kind: "plant", plantKind: "window", ephemeral: true, sprite: "pothos-2", taskName: "pothos cutting", w: 16, h: 16, color: "leaf", how: "cutting", from: "A CUTTING", note: "A BIT OF POTHOS IN A TINY POT. IT HAS NOT NOTICED THE MOVE." },
+  { id: "plant-monstera-cutting", name: "MONSTERA CUTTING", kind: "plant", plantKind: "window", ephemeral: true, sprite: "monstera-2", taskName: "monstera cutting", w: 16, h: 16, color: "leaf", how: "cutting", from: "A CUTTING", note: "A YOUNG MONSTERA. THE HOLES ARE STILL ON ORDER." },
+  { id: "plant-spider-cutting", name: "SPIDER CUTTING", kind: "plant", plantKind: "window", ephemeral: true, sprite: "spider-2", taskName: "spider cutting", w: 16, h: 16, color: "leaf", how: "cutting", from: "A CUTTING", note: "THE SMALLER ONE THAT NOBODY ASKED FOR. NOW IT HAS A POT." },
+];
+
+export const DECOR_DATA: DecorData = { slots: DECOR_SLOTS, items: [...DECOR_ITEMS, ...GIFT_ITEMS, ...FURNITURE_ITEMS, ...ALEBRIJE_ITEMS, ...SLEEPER_ALEBRIJE_ITEMS, ...GOLDFISH_ITEMS, ...CUTTING_ITEMS, ...LOW_PLANT_ITEMS, ...TREE_ITEMS, ...TEST_ITEMS], families: FAMILIES };
 
 // Every sprite name an item can ask for, so they are loaded before the first frame.
 export function itemSprites(item: DecorItem, families: DecorData["families"] = FAMILIES): string[] {

@@ -24,6 +24,9 @@ export interface DecorSave {
   // Which outfit is equipped in each outfit slot (issue 175). Optional: left out when nothing is equipped, so an
   // older save reads as before. Only known slots, and owned outfits of a style the slot takes.
   outfits?: { equipped: Equipped };
+  // The cuttings you hold now (issue 236, docs/window-sill-design.md section 4): ids of known `ephemeral` items. Never in `owned`.
+  // Optional: left out when you hold none, so a save with no cutting is the same text as before.
+  cuttings?: string[];
 }
 
 // What to draw for a slot right now.
@@ -69,6 +72,7 @@ const FROM_BY_HOW: Record<NonNullable<DecorItem["how"]>, string> = {
   find: "A FIND",
   delivery: "A DELIVERY",
   browse: "SOME BROWSING",
+  cutting: "A CUTTING",
 };
 
 export const sameSize = (a: Rect, b: { w: number; h: number }) => a.w === b.w && a.h === b.h;
@@ -96,6 +100,7 @@ export function validateDecorData(data: DecorData): void {
     if (!(item.w > 0 && item.h > 0)) bad.push(`item "${item.id}" has no size`);
     for (const id of item.slots ?? []) if (!data.slots.some((s) => s.id === id)) bad.push(`item "${item.id}" names the unknown slot "${id}"`);
     if (item.plantKind !== undefined && item.kind !== "plant") bad.push(`item "${item.id}" has a plantKind but is not a plant`);
+    if (item.ephemeral && (item.kind !== "plant" || item.how === "start" || item.empty)) bad.push(`item "${item.id}" is ephemeral but is not a plant that is neither a starting item nor an empty pot`);
     if (item.empty && item.kind !== "plant" && item.kind !== "outfit") bad.push(`item "${item.id}" is marked empty but is not a plant or an outfit`);
     if (item.kind === "plant" && item.plantKind === undefined && data.slots.some((s) => s.plantKinds)) bad.push(`plant item "${item.id}" has no plantKind`);
     if (item.family && !data.families[item.family]) bad.push(`item "${item.id}" uses the unknown family "${item.family}"`);
@@ -143,6 +148,8 @@ export class Decor {
   private readonly slots = new Map<string, DecorSlot>();
   private readonly items = new Map<string, DecorItem>();
   private owned = new Set<string>();
+  // The cuttings held now (issue 236): a subset of `owned`, the ephemeral items you have. Saved apart from `owned`.
+  private held = new Set<string>();
   // Shown in an ad and not taken, in the order seen. Never holds an owned item.
   private seen = new Set<string>();
   // Slot to item, only for slots that differ from their default (an empty slot, which has none, is absent). At most one slot shows an item.
@@ -179,6 +186,7 @@ export class Decor {
   // Back to today's room, nothing extra owned.
   reset(announce = true): void {
     this.owned = new Set(this.starting());
+    this.held = new Set();
     this.seen = new Set();
     this.placed = new Map();
     this.equipped = {};
@@ -353,7 +361,7 @@ export class Decor {
   // owned, a TEST item or already seen.
   markSeen(itemId: string): boolean {
     const item = this.items.get(itemId);
-    if (!item || isTestItem(item) || this.owned.has(itemId) || this.seen.has(itemId) || this.seen.size >= DECOR.maxSeen) return false;
+    if (!item || isTestItem(item) || item.ephemeral || this.owned.has(itemId) || this.seen.has(itemId) || this.seen.size >= DECOR.maxSeen) return false;
     this.seen.add(itemId);
     this.onChange?.();
     return true;
@@ -421,8 +429,26 @@ export class Decor {
     return this.owned.has(itemId);
   }
 
-  // Adds a known item to what you own. False if it is unknown or already owned.
+  // Takes a cutting (issue 236): adds a known `ephemeral` item to what you own and to the held list. False if it is unknown, not
+  // ephemeral or already held. Free of the `maxOwned` cap (there are four at most).
+  hold(itemId: string): boolean {
+    if (!this.items.get(itemId)?.ephemeral || this.owned.has(itemId)) return false;
+    this.owned.add(itemId);
+    this.held.add(itemId);
+    this.fillSlots();
+    this.seen.delete(itemId);
+    this.onChange?.();
+    return true;
+  }
+
+  // Whether you hold this cutting now.
+  holds(itemId: string): boolean {
+    return this.held.has(itemId);
+  }
+
+  // Adds a known item to what you own. False if it is unknown or already owned. An ephemeral item (a cutting) is held instead.
   own(itemId: string): boolean {
+    if (this.items.get(itemId)?.ephemeral) return this.hold(itemId);
     if (!this.items.has(itemId) || this.owned.has(itemId) || this.owned.size >= DECOR.maxOwned) return false;
     this.owned.add(itemId);
     this.fillSlots();
@@ -481,9 +507,17 @@ export class Decor {
     const plan = this.plan(slotId, itemId);
     this.previewed = null;
     if (!plan.ok) return false;
+    // A cutting that no slot shows once the change is done is released (issue 236): replaced, or its place set to NOTHING.
+    // Moving it between two places leaves it shown, so it stays.
+    const leaving = plan.changes.flatMap((c) => this.heldBy(c.slot) ?? []).filter((id) => this.held.has(id));
     for (const c of plan.changes) {
       if ((c.item ?? undefined) === this.slots.get(c.slot)!.default) this.placed.delete(c.slot);
       else this.placed.set(c.slot, c.item!);
+    }
+    for (const id of leaving) {
+      if (this.displayedAt(id)) continue;
+      this.held.delete(id);
+      this.owned.delete(id);
     }
     if (plan.changes.length) this.onChange?.();
     return true;
@@ -612,7 +646,8 @@ export class Decor {
   // Reads a saved `decor` value and replaces the store's contents with what is usable.
   load(raw: unknown): void {
     const parsed = parseDecor(raw, this.data);
-    this.owned = new Set(parsed.owned);
+    this.held = new Set(parsed.cuttings ?? []);
+    this.owned = new Set([...parsed.owned, ...this.held]);
     this.seen = new Set(parsed.seen ?? []);
     this.placed = new Map(Object.entries(parsed.placed));
     this.equipped = { ...(parsed.outfits?.equipped ?? {}) };
@@ -622,8 +657,9 @@ export class Decor {
   }
 
   toJSON(): DecorSave {
-    const save: DecorSave = { owned: [...this.owned], placed: Object.fromEntries(this.placed) };
+    const save: DecorSave = { owned: [...this.owned].filter((id) => !this.held.has(id)), placed: Object.fromEntries(this.placed) };
     if (this.seen.size > 0) save.seen = [...this.seen];
+    if (this.held.size > 0) save.cuttings = [...this.held];
     // Left out while it is only what auto-fill would pick anyway, so a fresh game saves what it always did.
     const plain: Equipped = {};
     autoFill(plain, this.owned);
@@ -648,9 +684,17 @@ export function parseDecor(raw: unknown, data: DecorData = DECOR_DATA): DecorSav
   if (isRecord(raw) && Array.isArray(raw.owned)) {
     for (const id of raw.owned.slice(0, DECOR.maxOwned)) {
       if (owned.size >= DECOR.maxOwned) break;
-      if (typeof id === "string" && id.length > 0 && id.length <= DECOR.maxIdLength) owned.add(id);
+      // An ephemeral id in `owned` is dropped (issue 236): only `cuttings` can make a cutting held.
+      if (typeof id === "string" && id.length > 0 && id.length <= DECOR.maxIdLength && !items.get(id)?.ephemeral) owned.add(id);
     }
   }
+  // The cuttings held (issue 236): known ephemeral ids, no repeats. They count as owned for what is placed and seen below, and
+  // are left out of the `owned` that is returned.
+  const cuttings: string[] = [];
+  if (isRecord(raw) && Array.isArray(raw.cuttings)) {
+    for (const id of raw.cuttings.slice(0, data.items.length)) if (typeof id === "string" && items.get(id)?.ephemeral && !cuttings.includes(id)) cuttings.push(id);
+  }
+  const have = new Set([...owned, ...cuttings]);
   const asked = new Map<string, unknown>(isRecord(raw) && isRecord(raw.placed) ? Object.entries(raw.placed).slice(0, DECOR.maxPlaced) : []);
   // Issue 182: before the pots, the plant pot took dried items too. An item placed in a slot it no longer fits moves to the
   // sibling pot (one changed via this slot) that takes it, if that pot has nothing asked for. Anything else falls out as
@@ -667,7 +711,7 @@ export function parseDecor(raw: unknown, data: DecorData = DECOR_DATA): DecorSav
   for (const slot of data.slots) {
     const id = asked.get(slot.id);
     const item = typeof id === "string" ? items.get(id) : undefined;
-    if (!item || !fits(slot, item) || !owned.has(item.id) || used.has(item.id)) continue;
+    if (!item || !fits(slot, item) || !have.has(item.id) || used.has(item.id)) continue;
     shows.set(slot.id, item.id);
     used.add(item.id);
   }
@@ -676,7 +720,7 @@ export function parseDecor(raw: unknown, data: DecorData = DECOR_DATA): DecorSav
     if (shows.has(slot.id)) continue;
     // A slot without a default is simply empty when nothing valid was placed in it.
     if (slot.default === undefined) continue;
-    const pick = !used.has(slot.default) ? slot.default : data.items.find((i) => owned.has(i.id) && !used.has(i.id) && fits(slot, i))?.id;
+    const pick = !used.has(slot.default) ? slot.default : data.items.find((i) => have.has(i.id) && !used.has(i.id) && fits(slot, i))?.id;
     if (pick === undefined) complete = false;
     else {
       shows.set(slot.id, pick);
@@ -694,11 +738,12 @@ export function parseDecor(raw: unknown, data: DecorData = DECOR_DATA): DecorSav
   if (isRecord(raw) && Array.isArray(raw.seen)) {
     for (const id of raw.seen.slice(0, DECOR.maxSeen * 2)) {
       if (seen.length >= DECOR.maxSeen) break;
-      if (typeof id === "string" && id.length > 0 && id.length <= DECOR.maxIdLength && !owned.has(id) && !seen.includes(id)) seen.push(id);
+      if (typeof id === "string" && id.length > 0 && id.length <= DECOR.maxIdLength && !have.has(id) && !items.get(id)?.ephemeral && !seen.includes(id)) seen.push(id);
     }
   }
   const save: DecorSave = { owned: [...owned], placed };
   if (seen.length > 0) save.seen = seen;
+  if (cuttings.length > 0) save.cuttings = cuttings;
   // Equipped outfits (issue 175): repaired against what is owned. A save with no such field is an older one:
   // EVERYDAY is seeded with the outfit worn now when its style fits it, so a player in a hoodie stays in it.
   const equipped = parseEquipped(isRecord(raw) && isRecord(raw.outfits) ? raw.outfits.equipped : undefined, owned);

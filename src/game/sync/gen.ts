@@ -44,6 +44,7 @@ export function randomDoc(r: ReturnType<typeof rng>, opts: { devices?: string[];
   const seen = r.some(items, 0.15);
   const placed: Record<string, string> = {};
   for (const slot of r.some(slots, 0.3)) placed[slot.id] = r.pick(items);
+  const cuttings = r.some(DECOR_DATA.items.filter((i) => i.ephemeral).map((i) => i.id), 0.4);
   const queue = r.some(items, 0.2);
   const hours = r.int(4) * 24 + r.int(24);
   const vars: Record<string, number> = {};
@@ -77,7 +78,7 @@ export function randomDoc(r: ReturnType<typeof rng>, opts: { devices?: string[];
         skills: r.pick([undefined, {}, { guitar: { level: 1 + r.int(8), base: r.pick([null, 0, 3, 50]) } }, { guitar: { level: 1 + r.int(8), base: r.int(60) }, gone: { level: 1 + r.int(3), base: null } }, { guitar: "x", other: { level: -1 } }]),
       },
       world: { vars, room: r.pick(["main", "kitchen"]), col: r.int(8), row: r.int(8), facing: r.pick(["up", "down", "left", "right"]) },
-      decor: { owned, placed, ...(seen.length ? { seen } : {}) },
+      decor: { owned, placed, ...(seen.length ? { seen } : {}), ...(cuttings.length ? { cuttings } : {}) },
       deliveries: {
         hours,
         pending: queue.slice(0, 3).map((id) => ({ id, at: hours + r.int(30) })),

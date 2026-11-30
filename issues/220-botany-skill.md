@@ -86,6 +86,15 @@ decisions:
     answer: "pothos at level 3, bonsai at level 5"
     by: planner
     on: 2026-11-29
+  - id: d8
+    who: marc
+    q: "How does misting look and how long does it last? (Built with the default.)"
+    options:
+      - "small drops over the plant for 8 game hours"
+      - "drops until the next sleep"
+      - "a second fresher picture per low plant (four more sprites)"
+    recommendation: "small drops over the plant for 8 game hours"
+    status: open
 ---
 
 ## Goal

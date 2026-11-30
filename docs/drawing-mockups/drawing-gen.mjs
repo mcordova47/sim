@@ -9,7 +9,7 @@ import { encodeIndexedPng } from "../../scripts/sprite-tool.mjs";
 
 export const W = 32;
 export const H = 24;
-export const SUBJECTS = ["cat", "plant", "mug", "house", "sun", "face", "fish", "lamp"];
+export const SUBJECTS = ["cat", "plant", "mug", "house", "sun", "face", "fish", "lamp", "snake-lump"];
 export const LEVELS = 6;
 
 // A small seeded random generator (mulberry32). The same seed always gives the same run of numbers.
@@ -108,13 +108,13 @@ export function draw(subject, seed, level, out = { w: W, h: H }) {
 
   // Paint a filled shape. Levels 1: outline in the pen only. Level 2: a pen outline, the fill slipping out of it. Level 3 on: fill, then an ink
   // (level 5 on: a darker shade of the fill) outline. `line: false` leaves the outline out (a shine, a shadow).
-  const shape = (test, fill, { line = true, wob = 1, ring } = {}) => {
+  const shape = (test, fill, { line = true, wob = 1, ring, holes = true } = {}) => {
     const m = mask(test, wob);
     const inside = new Set(cells(m).map(([x, y]) => y * OW + x));
     const edge = [...inside].filter((i) => { const x = i % OW, y = (i / OW) | 0; return [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => !inside.has((y + b) * OW + x + a) || x + a < 0 || x + a >= OW); });
     if (look.fill === "off") {
       const ox = R.pick([-1, 1]), oy = R.pick([0, 1]);
-      for (const i of inside) if (((i * 2654435761) >>> 0) % 11 !== 0) set((i % OW) + ox, ((i / OW) | 0) + oy, fill);
+      for (const i of inside) if (!holes || ((i * 2654435761) >>> 0) % 11 !== 0) set((i % OW) + ox, ((i / OW) | 0) + oy, fill);
     } else if (look.fill === "on") for (const i of inside) set(i % OW, (i / OW) | 0, fill);
     if (!line) return inside;
     // on a small render a tiny shape would be all outline, so it has none, and the rest are outlined in a shade of their own colour
@@ -306,6 +306,58 @@ const SUBJECT = {
     if (D >= 5) stroke(path([[17.8, 12.4], [18.2, 16], [18.2, 17.6]], 1), K.dusk, 0.2);
     if (L >= 6) border(K.cream);
   },
+
+  // A snake that has had a big meal, drawn three ways as the drawer improves. Levels 1 and 2: a smooth dome with a tiny head and a
+  // thin tail, which looks like a hat. Levels 3 and 4: the same dome as a thin snake skin round a clearly drawn elephant in profile.
+  // Levels 5 and 6: the snake coiled in a short stack of rings round a small elephant whose head sticks out of the top.
+  // Nothing in the picture says what; the shapes do. Made for the 32 x 24 page only (the elephant cannot be read smaller).
+  "snake-lump"({ R, L, D, shape, stroke, dot, dither, tint, border }) {
+    const skin = R.pick([K.fern, K.teal, K.leaf]);
+    const hat = R.pick([K.oak, K.walnut, K.denim]);
+    const trunkSkin = L <= 2 ? hat : skin;
+    if (L >= 4) tint(0, 20, 31, 23, K.cream);
+    if (L >= 5) tint(0, 0, 31, 19, K.sky) && tint(0, 13, 31, 19, K.paper);
+    if (L >= 5) shape(ell(16, 21.2, 11, 1), K.putty, { line: false });
+    const grey = K.mist, edge = K.slate;
+    if (L <= 4) {
+      const w = L <= 2 ? 1 : 0;
+      // the thin tail on the left and the small head on the right, either side of the dome
+      shape(union(path([[0.6, 19], [3.4, 19.1]], 1.1), path([[3.4, 19.1], [8, 19.2]], 1.7)), trunkSkin, { wob: w, holes: false });
+      shape(union(ell(29.4, 18.3, 2.2, 1.7), path([[26, 18.8], [28, 18.6]], 2.2)), trunkSkin, { wob: w, holes: false });
+      dot(30, 17.7, K.ink); if (D >= 3) stroke(seg(31, 18.4, 31.9, 18.4, 0.7), K.brick, 0);
+      // the dome: a smooth round back, a rounder front, and a flat base down to the ground
+      const dome = union(ell(17.2, 13, 8.8, 6.3), ell(11.2, 12.8, 4.4, 4.8), box(7, 15, 26, 19.6));
+      shape(dome, trunkSkin, { wob: w, holes: false });
+      if (D >= 3) {
+        // inside the skin: a pale space and the elephant, every part inside the dome
+        shape(union(ell(17.2, 13.2, 7.1, 4.7), ell(11.2, 12.9, 3.6, 3.7), box(8.6, 15, 24.8, 19)), K.paper, { wob: 0, line: false, holes: false });
+        const back = ell(17.6, 12.8, 6.2, 3.6), head = ell(11.4, 12.8, 3, 3.2);
+        const trunk = path([[10, 14.8], [8.9, 17.4], [9.2, 18.8], [10.4, 18.8]], 1.6);
+        const legs = [box(12.6, 15.4, 14.8, 18.8), box(15.4, 15.4, 17.6, 18.8), box(19.4, 15.4, 21.6, 18.8), box(22.2, 15.4, 24.4, 18.8)];
+        const tail = path([[23.4, 11.6], [24.2, 15]], 1);
+        for (const l of legs) shape(l, grey, { wob: 0, ring: edge, holes: false });
+        shape(union(back, head, trunk, tail), grey, { wob: 0, ring: edge, holes: false });
+        shape(ell(13.6, 13, 2.1, 3), K.putty, { wob: 0, ring: edge, holes: false }); // the big ear
+        dot(10.8, 11.8, K.ink);
+      }
+      if (D >= 4) for (const x of [3, 5.2]) stroke(seg(x, 18.6, x, 19.6, 0.5), dark(trunkSkin), 0.1); // bands on the tail
+    } else {
+      // the coil: a calf behind, then three rings of snake, bottom to top, so the top ring holds it round the middle
+      shape(ell(16, 10.2, 3.7, 3.4), grey, { wob: 0.4, ring: edge, holes: false });
+      shape(ell(16, 6.6, 3.3, 3.1), grey, { wob: 0.4, ring: edge, holes: false });
+      shape(ell(13.4, 7, 1.7, 2.5), K.putty, { wob: 0.4, ring: edge, holes: false });
+      shape(path([[18.6, 7.8], [20, 9.6], [19.2, 11.2]], 1.5), grey, { wob: 0.4, ring: edge, holes: false });
+      dot(15.2, 5.8, K.ink);
+      stroke(path([[10, 19], [6.6, 19.6], [3.4, 18.8], [1.2, 17], [0.8, 15.2]], 1.3), skin, 0.2); // the tail trailing off
+      const rings = [[17.4, 8], [14.6, 7.4], [11.8, 6.6]];
+      const sets = rings.map(([y, rx]) => shape(ell(16, y, rx, 2.3), skin, { wob: 0.4, holes: false }));
+      shape(union(path([[10, 11.8], [8.4, 9.4], [8.8, 6.8]], 2.4), ell(9.4, 6.4, 2.6, 1.9)), skin, { wob: 0.4, holes: false }); // the neck and the head turned to the calf
+      dot(9, 5.8, K.ink); stroke(seg(11.8, 6.6, 12.8, 6.8, 0.6), K.brick, 0);
+      for (const m of sets) dither(m, (x) => x % 4 < 2, light(skin));
+      if (D >= 6) for (const m of sets) dither(m, (x) => x > 19, shade(skin));
+    }
+    if (L >= 6) border(K.cream);
+  },
 };
 
 // --- Rendering ----------------------------------------------------------------------------------------------------------------
@@ -341,10 +393,10 @@ function ladder() {
   SUBJECTS.forEach((s, r) => { for (let l = 1; l <= LEVELS; l++) paste(sheet, draw(s, 11 + r, l), gap + (l - 1) * cw, gap + r * ch); });
   savePng("01-ladder-all-subjects-by-level-4x.png", sheet, 4);
   // six subjects, two levels per image, bigger, so each drawing can be judged on its own
-  [["cat", 21], ["house", 22], ["plant", 23]].forEach(([s, seed], i) => {
+  [["cat", 21], ["house", 22], ["plant", 23], ["snake-lump", 24]].forEach(([s, seed], i) => {
     const sh = blank(cw * 3 + gap, ch * 2 + gap);
     for (let l = 1; l <= LEVELS; l++) paste(sh, draw(s, seed, l), gap + ((l - 1) % 3) * cw, gap + Math.floor((l - 1) / 3) * ch);
-    savePng(`0${2 + i}-${s}-levels-1-to-6-8x.png`, sh, 8);
+    savePng(`${i < 3 ? "0" + (2 + i) : "09"}-${s}-levels-1-to-6-8x.png`, sh, 8);
   });
 }
 

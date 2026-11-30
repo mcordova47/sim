@@ -16,7 +16,10 @@ decisions:
       - "no: show the plain line; the names stay on the skills page"
       - "yes, if it fits (shorten or wrap)"
     recommendation: "no: show the plain line; the names stay on the skills page"
-    status: open
+    status: answered
+    answer: "no: show the plain line; the names stay on the skills page"
+    by: planner
+    on: 2026-11-30
 ---
 
 ## Goal

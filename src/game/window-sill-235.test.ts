@@ -221,9 +221,9 @@ describe("design H, the framed window (issue 250)", () => {
     for (const id of SILLS) {
       for (const i of DECOR_DATA.items.filter((i) => fits(slot(id), i))) {
         const cols = rows(i.sprite).flatMap((r) => [...r].flatMap((c, x) => (c === "." ? [] : [x])));
-        // The four cuttings (issue 236) reuse the 16 px wide stage 2 plant art, so they reach x 0 and x 15: allowed for them only (a visual check, not a fit check).
-        expect(Math.min(...cols), `${i.id} on ${id}`).toBeGreaterThanOrEqual(i.ephemeral ? 0 : 1);
-        expect(Math.max(...cols), `${i.id} on ${id}`).toBeLessThanOrEqual(i.ephemeral ? 15 : 14);
+        // Every item that fits a sill stays inside x 1 to 14, the cuttings too (they use the stage 0 art, issue 237).
+        expect(Math.min(...cols), `${i.id} on ${id}`).toBeGreaterThanOrEqual(1);
+        expect(Math.max(...cols), `${i.id} on ${id}`).toBeLessThanOrEqual(14);
       }
     }
   });

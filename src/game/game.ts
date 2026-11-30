@@ -21,7 +21,7 @@ import { tierOf } from "./encounter-ladder";
 import { drawAd, drawLineAd, itemPool, type ItemPool } from "./encounter-draw";
 import { lineById } from "./encounter-lines";
 import { Encounters } from "./encounters";
-import { CLOCK, DEBUG, DELIVERIES, DIALOG, ENERGY, MOOD, OUTFIT_OCCASIONS, TASK_FRAMES, TASK_PHASES, TILE, TURN_AWAY_AFTER, VIEW } from "./config";
+import { BOTANY_SKILL, CLOCK, DEBUG, DELIVERIES, DIALOG, ENERGY, MOOD, OUTFIT_OCCASIONS, TASK_FRAMES, TASK_PHASES, TILE, TURN_AWAY_AFTER, VIEW } from "./config";
 import type { ActivityHost, RecordState } from "./activity";
 import type { Interactable } from "./interactable";
 import { DialogRunner, say, type DialogNode, type DialogResult, type DialogView } from "./dialog";
@@ -242,7 +242,7 @@ export class Game {
     this.interaction.host = this.activityHost();
     // A swap with nothing to swap to is not offered (no prompt, not in the choice cycle).
     this.interaction.hidden = (item) =>
-      (item.decorSlot !== undefined && !this.decor.canChange(item.decorSlot)) || (item.liveSlot !== undefined && !this.decor.isLive(item.liveSlot)) || (item.heldSlot !== undefined && (!this.decor.heldIn(item.heldSlot) || (item.fullSlot === true && this.decor.heldIn(item.heldSlot)!.empty === true))) || (item.heldSlot !== undefined && item.heldKinds !== undefined && !item.heldKinds.includes(this.decor.heldIn(item.heldSlot)!.kind)) || (item.skill !== undefined && !this.decor.skillAtLeast(item.skill.id, item.skill.level)) || (item.delivery === true && !this.deliveries.waiting) ||
+      (item.decorSlot !== undefined && !this.decor.canChange(item.decorSlot)) || (item.liveSlot !== undefined && !this.decor.isLive(item.liveSlot)) || (item.heldSlot !== undefined && (!this.decor.heldIn(item.heldSlot) || (item.fullSlot === true && this.decor.heldIn(item.heldSlot)!.empty === true))) || (item.heldSlot !== undefined && item.heldKinds !== undefined && !item.heldKinds.includes(this.decor.heldIn(item.heldSlot)!.kind)) || (item.skill !== undefined && !this.decor.skillAtLeast(item.skill.id, item.skill.level)) || (item.cutsSlot !== undefined && !this.canCut(item.cutsSlot)) || (item.delivery === true && !this.deliveries.waiting) ||
       // Taking out the recycling is only offered at the boxes when they are flat (issues 070 and 071); otherwise Flatten the boxes is what shows.
       (item.id === "recycle-boxes" && this.state.has("boxes") && this.state.get("boxes") !== 0);
     this.dialog = new DialogRunner({
@@ -432,6 +432,15 @@ export class Game {
       k = v.from;
     }
     return steps;
+  }
+
+  // Whether the plant in this slot can have a cutting taken now (issue 237): it has one, the plant is grown (stage 2 or later) and you do not
+  // hold that cutting already.
+  private canCut(slotId: string): boolean {
+    const cutting = this.decor.cuttingFor(slotId);
+    const stageVar = this.decor.slot(slotId)?.stageVar;
+    if (!cutting || !stageVar || this.decor.holds(cutting.id)) return false;
+    return this.decor.isLive(slotId) && this.state.get(stageVar) >= BOTANY_SKILL.cuttingStage;
   }
 
   // The solids that block right now: those with no condition, or whose condition holds.

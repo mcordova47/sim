@@ -134,6 +134,8 @@ export interface DecorItem {
   // A copy you hold only while you have it (issue 236, docs/window-sill-design.md section 4): never sold or on the ladder, never in the
   // saved `owned` list (the save's `cuttings` list holds it), and gone from your things once something takes its place.
   ephemeral?: boolean;
+  // For a cutting (issue 237): the id of the houseplant it is taken from. Taking one needs that plant in the plant pot, grown.
+  cuttingOf?: string;
   // "test" marks an item that only exists so the swap can be tried before there
   // is a way to get anything (stage 2). Stage 4 removes them; `?own=` is the only way to get one.
   tags?: string[];
@@ -450,13 +452,13 @@ export const TREE_ITEMS: DecorItem[] = [
 ];
 
 // Four cuttings for the window sills (issue 236, stage B of docs/window-sill-design.md): one fixed item per houseplant, drawn with that plant's
-// third look (stage 2, 16x16), so there is no new art. Ephemeral: you hold one only while you have it, it is never sold or on the ladder,
+// first look (stage 0, 16x16: a cutting starts small, issue 237), so there is no new art. Ephemeral: you hold one only while you have it, it is never sold or on the ladder,
 // and replacing it (or choosing NOTHING for its place) makes it go. No source yet; the botany task (issue 237) will give one, and `?own=` holds one.
 export const CUTTING_ITEMS: DecorItem[] = [
-  { id: "plant-snake-cutting", name: "SNAKE CUTTING", kind: "plant", plantKind: "window", ephemeral: true, sprite: "plant-2", taskName: "snake cutting", w: 16, h: 16, color: "leaf", how: "cutting", from: "A CUTTING", note: "A SMALL ONE OF THE SNAKE PLANT. IT STANDS UP BY ITSELF." },
-  { id: "plant-pothos-cutting", name: "POTHOS CUTTING", kind: "plant", plantKind: "window", ephemeral: true, sprite: "pothos-2", taskName: "pothos cutting", w: 16, h: 16, color: "leaf", how: "cutting", from: "A CUTTING", note: "A BIT OF POTHOS IN A TINY POT. IT HAS NOT NOTICED THE MOVE." },
-  { id: "plant-monstera-cutting", name: "MONSTERA CUTTING", kind: "plant", plantKind: "window", ephemeral: true, sprite: "monstera-2", taskName: "monstera cutting", w: 16, h: 16, color: "leaf", how: "cutting", from: "A CUTTING", note: "A YOUNG MONSTERA. THE HOLES ARE STILL ON ORDER." },
-  { id: "plant-spider-cutting", name: "SPIDER CUTTING", kind: "plant", plantKind: "window", ephemeral: true, sprite: "spider-2", taskName: "spider cutting", w: 16, h: 16, color: "leaf", how: "cutting", from: "A CUTTING", note: "THE SMALLER ONE THAT NOBODY ASKED FOR. NOW IT HAS A POT." },
+  { id: "plant-snake-cutting", cuttingOf: "plant-snake", name: "SNAKE CUTTING", kind: "plant", plantKind: "window", ephemeral: true, sprite: "plant-0", taskName: "snake cutting", w: 16, h: 16, color: "leaf", how: "cutting", from: "A CUTTING", note: "A SMALL ONE OF THE SNAKE PLANT. IT STANDS UP BY ITSELF." },
+  { id: "plant-pothos-cutting", cuttingOf: "plant-pothos", name: "POTHOS CUTTING", kind: "plant", plantKind: "window", ephemeral: true, sprite: "pothos-0", taskName: "pothos cutting", w: 16, h: 16, color: "leaf", how: "cutting", from: "A CUTTING", note: "A BIT OF POTHOS IN A TINY POT. IT HAS NOT NOTICED THE MOVE." },
+  { id: "plant-monstera-cutting", cuttingOf: "plant-monstera", name: "MONSTERA CUTTING", kind: "plant", plantKind: "window", ephemeral: true, sprite: "monstera-0", taskName: "monstera cutting", w: 16, h: 16, color: "leaf", how: "cutting", from: "A CUTTING", note: "A YOUNG MONSTERA. THE HOLES ARE STILL ON ORDER." },
+  { id: "plant-spider-cutting", cuttingOf: "plant-spider", name: "SPIDER CUTTING", kind: "plant", plantKind: "window", ephemeral: true, sprite: "spider-0", taskName: "spider cutting", w: 16, h: 16, color: "leaf", how: "cutting", from: "A CUTTING", note: "THE SMALLER ONE THAT NOBODY ASKED FOR. NOW IT HAS A POT." },
 ];
 
 export const DECOR_DATA: DecorData = { slots: DECOR_SLOTS, items: [...DECOR_ITEMS, ...GIFT_ITEMS, ...FURNITURE_ITEMS, ...ALEBRIJE_ITEMS, ...SLEEPER_ALEBRIJE_ITEMS, ...GOLDFISH_ITEMS, ...CUTTING_ITEMS, ...LOW_PLANT_ITEMS, ...TREE_ITEMS, ...TEST_ITEMS], families: FAMILIES };
@@ -493,3 +495,6 @@ export function flickerAt(flicker: GlowFlicker, hours: number): { alpha: number;
   const r = (wave(4, 0.0167, hours) + wave(5, 0.0267, hours) + wave(6, 0.05, hours)) / 3;
   return { alpha: 1 + flicker.alpha * a, radius: 1 + flicker.radius * r };
 }
+
+// Where a new cutting goes, first free first (issue 237): the lower sill, then the upper. When both are full it stays in your things.
+export const CUTTING_PLACES = ["sill-window-lower", "sill-window-upper"];

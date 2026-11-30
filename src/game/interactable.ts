@@ -65,6 +65,9 @@ export interface Interactable {
   // With `heldSlot` (issue 220): an empty pot, vase or bowl (`DecorItem.empty`) does not count as holding something, so a task about
   // the plant in it is not offered for nothing.
   fullSlot?: boolean;
+  // Taking a cutting (issue 237): the decor slot of the plant it is taken from. Only offered while that slot holds a houseplant with a
+  // cutting, grown to `BOTANY_SKILL.cuttingStage`, and you do not already hold that cutting.
+  cutsSlot?: string;
   // A skill level the task waits for (issue 220): not offered, no prompt, until the skill is at this level (1-based). A game with no
   // skill records (tests, a build that left them out) offers it.
   skill?: { id: string; level: number };

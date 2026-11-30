@@ -16,7 +16,10 @@ decisions:
       - "yes, keep"
       - "no, treat as a menu"
     recommendation: "yes, keep"
-    status: open
+    status: answered
+    answer: "yes, keep"
+    by: planner
+    on: 2026-11-30
 ---
 
 ## Goal

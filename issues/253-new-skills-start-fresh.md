@@ -2,12 +2,32 @@
 id: "253"
 title: "New skills start from the moment they ship; reset botany for existing saves"
 short: "Skills start fresh"
-status: todo
+status: review
 owner: marc + claude
 depends_on: ["224", "220"]
 summary: "Botany took the old watering history and put Marc at the top level on release; new skills must start at level 1, and botany must be reset."
 kind: fix
 changelog: none
+unverified:
+  - "Nothing was looked at in a browser: the skills page was rendered through the feature in a test with a mocked text drawer, and the Change plants list through its activity in tests; the dev server pages were not opened."
+  - "The dev shortcut ?skillrecord= was checked against a fake storage in tests and confirmed absent from the build, not loaded in a dev server."
+decisions:
+  - id: d1
+    who: marc
+    q: "After the reset, two devices that each played botany on their own record can merge to a record with more progress than either made (same epoch and level: the smaller base wins, as for the guitar). Keep that, or take the larger base so a merge never credits more than one device did?"
+    options:
+      - "keep the guitar's rule (smaller base wins)"
+      - "the larger base wins (a merge never credits unearned progress, but can lose real progress)"
+    recommendation: "keep the guitar's rule (smaller base wins)"
+    status: open
+  - id: d2
+    who: marc
+    q: "Issue 224's d1 answer note should say the planner's default was wrong. I could not edit issue 224 from this branch (blocked); add the line there on main?"
+    options:
+      - "yes, the planner adds one progress line to issue 224"
+      - "no, issue 253 and docs/skills-research.md are enough"
+    recommendation: "yes, the planner adds one progress line to issue 224"
+    status: open
 ---
 
 ## Goal
@@ -24,3 +44,7 @@ Marc (2026-11-30), after deploying: he is already at the top botany level althou
 
 ## Progress log
 - 2026-11-30 (planner): filed on main from Marc's report after deploying; started.
+- 2026-11-30 (claude): started in worktree ~/Dev/repos/mcordova47/sim-worktrees/253-skills-start-fresh. Wrote the failing test first (60 `water-plant` counts, no record: botany loads at level 6, test expects 1), then built the rule and the epoch.
+- 2026-11-30 (claude): built, status review. Cause (proved by the failing test, received level 6): `settleSkill` with no record and no `legacyFrom` gave `{ level: 1, base: 0 }`, so the loop caught up from the lifetime count; the loader (`Stats.load` through `settleSkills`) writes that record on first load, and it then rides the save and the sync. Fix: no record (or a discarded one) and no `legacyFrom` gives `{ level: 1, base: count }`. Epoch: `Skill.epoch` (default 0; botany 1), `SkillRecord.epoch` (left out at 0, so guitar records are byte-for-byte as before). `settleSkill` discards a record whose epoch is below the row's and starts fresh, keeps one of a higher epoch, and legacy applies at epoch 0 only. `mergeRecords` compares epoch first, then level, then base (a lexicographic join: still commutative, associative, idempotent; tested over a pool and 150 random documents with epochs added to `sync/gen.ts`). `epochOf` reads a whole number from 1 to a million, anything else as 0, so junk, negative and huge values cannot reset or pin a skill. First-session detail: a skill with a count of 0 has no record, so `Stats.completed` settles with `touch` before the count moves (a record `{1, 0, epoch}` is made, so the first watering counts), and `setTaskCount` (dev `?skills=`) does the same, so `?skills=botany:12` still shows level 3. Fresh devices make no record until the first watering (a count-0 record with base 0 would merge to the top against a reset device). Dev: `?skillrecord=botany:6:0` writes an old-shaped record into the saved game before it is read (`skillRecordFromSearch`, called in main.ts before the features load; check:dist forbids it). Files: src/game/{skills,config,skills-fresh-253.test,skills.test,botany-220.test}.ts, achievements/{stats,skills-dev,skills-page.test}.ts, sync/gen.ts, src/main.ts, scripts/check-dist.mjs, docs/skills-research.md ('Progress model': the rule, the epoch, known edges).
+- 2026-11-30 (claude): Marc's case: a save with `taskCounts water-plant 70, water-plant-droop 12` and `skills.botany {6, null}` loads as `{ level: 1, base: 82, epoch: 1 }`, counts and guitar untouched; reloaded it stays; the 4th watering after gives level 2 (the row's first increment is 4), 6 more give level 3. Skills page (rendered in a test): BOTANY 1/6, A MUG OF WATER. Reset locks (all read the level live, none stored): misting (2), pothos (3), cutting (4), bonsai (5), repotting (6); a placed pothos or bonsai stays placed and the plant in the pot stays (existing test: "stay placed when the level is lower"); the Change plants list shows `TOO FUSSY UNTIL BOTANY 3` or `5` for a new placing; cuttings held stay held, nothing is removed. Other places the old lifetime count could max a new thing: the skills table has two rows only; the guitar keeps `legacyFrom` (unchanged, its tests untouched) and botany; achievements keyed by counts (Green Thumb and the like) read `taskCounts` directly and are separate and untouched; the guitar sound reads the saved level; `levelIdForCount` is the guitar's only. Any future skill is now fresh by the rule.
+- 2026-11-30 (claude): sync results: a stale device with `{6, null}` (no epoch) merges with the reset `{1, 82, epoch 1}` and the reset wins in both directions (records, and whole documents through `mergeSaves`, with the guitar kept); an old build's own merge that drops the epoch is undone on the next load by the new build (the loader discards any record below the row's epoch); a record from a future epoch is kept as it is. Known edges (documented, d1 asks about one): a second device that played on its own record merges to the smaller base, and a device whose count is far ahead of the reset device's credits the gap as progress. Not done: I could not add a progress line to issue 224 (editing another issue was blocked); d2 asks the planner to. Checks: `npx tsc --noEmit`, full `npx vitest run` (210 files, 4915 passed), `npm run build`, `npm run check:dist`.

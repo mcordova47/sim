@@ -1197,6 +1197,9 @@ export interface Skill {
   // sessions. Used once, to give a save with no record the level it already had, and never changed afterwards.
   // A skill added after issue 224 has none.
   legacyFrom?: readonly number[];
+  // Issue 253: bumped when records made under an older rule must be thrown away once. A record with a lower epoch is
+  // discarded on load (the skill starts fresh) and loses every merge. Default 0; leave it out for a skill never reset.
+  epoch?: number;
 }
 // BOTANY (issue 220): the plant skill. It counts the two watering tasks and unlocks small things, never points or growth: a spray bottle
 // for the low plants at level 2, repotting at level 6, and the two fussier plants (the pothos, the small bonsai) becoming placeable.
@@ -1228,7 +1231,7 @@ export const BOTANY_SKILL = {
 
 export const SKILLS: readonly Skill[] = [
   { id: "guitar", name: "GUITAR", accrues: { kind: "tasks", ids: GUITAR_SKILL.taskIds }, levels: GUITAR_SKILL.levels, legacyFrom: [0, 4, 10, 20, 35, 55] },
-  { id: "botany", name: "BOTANY", accrues: { kind: "tasks", ids: BOTANY_SKILL.taskIds }, levels: BOTANY_SKILL.levels },
+  { id: "botany", name: "BOTANY", accrues: { kind: "tasks", ids: BOTANY_SKILL.taskIds }, levels: BOTANY_SKILL.levels, epoch: 1 },
 ];
 
 export const SOUND = {

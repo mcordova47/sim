@@ -2,7 +2,7 @@ import { DESKTOP_VIEW, NARROW, NARROW_VIEW, SYNC, VIEW, setView } from "./game/c
 import { keyFromText } from "./game/sync/client";
 import { APARTMENT } from "./game/apartment";
 import { attachFeatures } from "./game/features";
-import { skillAddFromSearch, skillsFromSearch } from "./game/achievements/skills-dev";
+import { skillAddFromSearch, skillRecordFromSearch, skillsFromSearch } from "./game/achievements/skills-dev";
 import { deliverFromSearch, encounterOnFirstKey, failFromSearch, ownFromSearch, skipDaysFromSearch } from "./game/decor-dev";
 import { fingerstyleFromSearch } from "./game/fingerstyle-dev";
 import { Game } from "./game/game";
@@ -24,6 +24,8 @@ removeOldPhotos();
 // Dev only (issue 224): `?skilladd=guitar` adds a level to the skill's table before the save is read.
 try {
   if (import.meta.env.DEV) skillAddFromSearch(location.search);
+  // Dev only (issue 253): `?skillrecord=botany:6:0` writes an old-shaped record into the save, to see the reset.
+  if (import.meta.env.DEV) skillRecordFromSearch(location.search, localStorage);
 } catch {
   // No address to read.
 }

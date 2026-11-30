@@ -152,10 +152,11 @@ describe("parseRecord and settleSkills", () => {
   it("makes no record for a skill with no count and none saved", () => {
     expect(settleSkills({}, { guitar: 0 })).toEqual({});
   });
-  it("a skill with no legacy thresholds starts at level 1 and counts its history", () => {
+  it("a skill with no legacy thresholds starts at level 1 from now (issue 253: its history does not count)", () => {
     const fresh: Skill = { id: "z", name: "Z", accrues: { kind: "tasks", ids: ["a"] }, levels: [{ id: "a", more: 0, name: "A", line: "A." }, { id: "b", more: 3, name: "B", line: "B." }] };
-    expect(settleSkill(fresh, undefined, 2)).toEqual({ level: 1, base: 0 });
-    expect(settleSkill(fresh, undefined, 3)).toEqual({ level: 2, base: null });
+    expect(settleSkill(fresh, undefined, 2)).toEqual({ level: 1, base: 2 });
+    expect(settleSkill(fresh, undefined, 500)).toEqual({ level: 1, base: 500 });
+    expect(settleSkill(fresh, { level: 1, base: 2 }, 5)).toEqual({ level: 2, base: null });
   });
 });
 

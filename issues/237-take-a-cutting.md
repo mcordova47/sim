@@ -16,7 +16,10 @@ decisions:
       - "keep both"
       - "change the line or the points (say which)"
     recommendation: "keep both"
-    status: open
+    status: answered
+    answer: "keep both"
+    by: planner
+    on: 2026-11-30
 ---
 
 ## Goal

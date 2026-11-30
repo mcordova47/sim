@@ -31,6 +31,14 @@ decisions:
     answer: "no"
     by: planner
     on: 2026-11-30
+  - id: d3
+    who: marc
+    q: "Should the dev ?skills= counts toast?"
+    options:
+      - "no"
+      - "yes"
+    recommendation: "no"
+    status: open
 ---
 
 ## Goal

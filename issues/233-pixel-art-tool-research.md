@@ -2,12 +2,16 @@
 id: "233"
 title: "Research: a pixel art tool that keeps to the game's palette"
 short: "Pixel art tool research"
-status: todo
+status: done
 owner: marc + claude
 depends_on: []
 summary: "Look into drawing pixel art with the game's palette, sizes and file format, in a tool of our own or an existing one."
 kind: research
 changelog: none
+unverified:
+  - "No editor was installed or run; palette lock, touch support and the web builds are from project pages only."
+  - "Aseprite palette formats beyond .gpl, and LibreSprite and Piskel palette formats, were not confirmed against official docs."
+  - "The feel of a canvas tool in a browser; no tool code was written."
 decisions:
   - id: d1
     who: marc
@@ -99,3 +103,6 @@ Marc (2026-11-29): have a research agent look into the feasibility of a tool for
 
 ## Progress log
 - 2026-11-29 (planner): filed on main from Marc's request and started.
+- 2026-11-29 (agent): started in worktree ~/Dev/repos/mcordova47/sim-worktrees/233-pixel-art-tool-research. Plan: read the pipeline, write a throwaway .sprite/PNG converter and palette checker in the scratchpad and run it over every sprite, verify candidate editors on the web, then write docs/pixel-art-tool-research.md with the options, a staged plan and open decisions.
+- 2026-11-29 (agent): wrote docs/pixel-art-tool-research.md (pipeline, needs, options a/b/c with verified editors, measurements, staged plan with five paste-ready issues) and recorded seven open decisions here. Throwaway converter in the scratchpad: all 512 sprites round-trip exactly through RGBA and indexed PNG, 512 of 512 committed PNGs match their source, 509 have a comment header that a PNG route would lose, off-palette and semi-transparent pixels are caught with positions. Web checks (project pages fetched 2026-11-29): Pixelorama (MIT), Piskel (Apache-2.0), LibreSprite (GPL-2.0), Aseprite (EULA, source for personal compile, 19.99 USD binary), Lospec editor (unmaintained, desktop only). `npm run issues -- ask` also regenerated the PLAN.md table; I reverted that, since the planner owns it. Not checked: see unverified. Recommendation: converter first, then the in-repo web tool in stages.
+- 2026-11-29 (reviewer): independent review, verdict approve. Checked: diff vs main touches only docs/pixel-art-tool-research.md and this file (PLAN.md untouched). My own script (own PNG decoder) over art/src: 512 files, all canonical (size line, exact rows, no CRLF, no stray whitespace), 0 off-palette characters, 512 of 512 public/sprites PNGs decode to exactly the source pixels (no missing or extra PNGs), 509 start with a comment header (the three without are view-side-project, view-side-project-frame, view-side-project-frame-tall), 185 carry GENERATED in a first-line header. Size histogram matches the note exactly (21 sizes, 10 icon sprites as 7x7 and 9x9). The 11 palette table rows match art/palette.json (22 colours). sprite-lib rules, npm scripts (sprites, tools -- options/pixel/walk/room, issues:check), contact sheet (4x, checkerboard, gitignored, --sheet), check:dist, sync fake, issues-serve 127.0.0.1 and token, all linked files resolve. `npm run issues:check -- --validate`: 263 valid (only summary-length warnings). The seven decisions d1 to d7 exist here and match the note. No username, paths or photo descriptions in the note. Web check 2026-11-29: Pixelorama MIT with web build, palette import .json/.gpl/.pal/image, no palette lock described; Piskel Apache-2.0, offline builds; LibreSprite GPL-2.0, Aseprite fork, "Ready to use palettes"; Aseprite EULA, personal compile allowed, no redistribution, 19.99 USD; Lospec editor no longer developed, desktop only. All match the note. Nits, not blocking: (1) the note says night has the most pixels (135,469) but paper has 135,623 (transparent excluded), so night is second; (2) the note says the Lospec editor licence is not stated, but the page says the code is on GitHub under GPL-3; (3) the note does not give the 185 GENERATED count. Unverified by me as well: no editor run, browser canvas feel, LibreSprite/Piskel/Aseprite palette formats beyond .gpl (kept in unverified). Marc still has the open decide need. PLAN.md table needs updating by the planner.

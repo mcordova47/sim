@@ -8,6 +8,16 @@ depends_on: []
 summary: "A script that checks a sprite against the game's palette and size and converts it to an indexed PNG and back."
 kind: build
 changelog: none
+decisions:
+  - id: d1
+    who: marc
+    q: "Where does the converter put the PNG you edit, and should it be scaled up?"
+    options:
+      - "art/edit/<name>.png at real size (as built); zoom in your editor"
+      - "a scaled-up copy so it opens big (needs scaling back)"
+      - "a folder you name"
+    recommendation: "art/edit/<name>.png at real size (as built); zoom in your editor"
+    status: open
 ---
 
 ## Goal

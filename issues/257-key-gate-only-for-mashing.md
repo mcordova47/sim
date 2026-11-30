@@ -20,6 +20,14 @@ decisions:
     answer: "yes, keep"
     by: planner
     on: 2026-11-30
+  - id: d2
+    who: marc
+    q: "Does the track editor outside naming count as a menu (no quiet window)?"
+    options:
+      - "yes"
+      - "no"
+    recommendation: "yes"
+    status: open
 ---
 
 ## Goal

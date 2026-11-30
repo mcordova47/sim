@@ -73,14 +73,14 @@ describe("the four low plants", () => {
     }
   });
 
-  it("are in the plant shop's pool and on the ladder (succulent and cactus easy, the bonsai hard), after the alebrijes", () => {
+  it("are in the plant shop's pool and on the ladder (succulent and cactus easy, the bonsai hard)", () => {
     const pool = itemPool(DECOR_DATA.items).map((i) => i.id);
     expect(ENCOUNTERS.pool.kinds).toContain("plant");
     const order = LADDER.map(([id]) => id);
     for (const id of IDS) {
       expect(pool, id).toContain(id);
       expect(order, id).toContain(id);
-      expect(order.indexOf(id), id).toBeGreaterThan(order.indexOf("trinket-alebrije-bat-dragon"));
+      expect(order, id).toContain(id);
     }
     expect([tierOf("plant-succulent"), tierOf("plant-cactus"), tierOf("plant-moss"), tierOf("plant-bonsai")]).toEqual(["easy", "easy", "normal", "hard"]);
   });

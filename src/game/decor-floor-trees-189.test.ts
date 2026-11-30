@@ -97,13 +97,13 @@ describe("the three trees", () => {
     }
   });
 
-  it("are in the plant shop's pool and on the ladder (palm easy, rubber normal, fig hard), after the low plants", () => {
+  it("are in the plant shop's pool and on the ladder (palm easy, rubber normal, fig hard)", () => {
     const pool = itemPool(DECOR_DATA.items).map((i) => i.id);
     const order = LADDER.map(([id]) => id);
     for (const id of IDS) {
       expect(pool, id).toContain(id);
       expect(order, id).toContain(id);
-      expect(order.indexOf(id), id).toBeGreaterThan(order.indexOf("plant-bonsai"));
+      expect(order, id).toContain(id);
     }
     expect(IDS.map(tierOf)).toEqual(["easy", "normal", "hard"]);
   });

@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ENCOUNTERS } from "./config";
 import { DECOR_DATA } from "./decor-data";
-import { CHECKPOINTS } from "./delivery-checkpoints";
 import { itemPool } from "./encounter-draw";
 import { LADDER, failChanceOf, ladderOrder, tierOf } from "./encounter-ladder";
 
@@ -23,17 +22,37 @@ describe("the ladder", () => {
     expect(ids).toHaveLength(pool.length);
   });
 
-  it("starts from the gift-day order: the checkpoint gifts of a kind keep their order, and Marc's example order holds", () => {
-    const gifts = CHECKPOINTS.filter((c) => c.stat === "days").flatMap((c) => [c.item].flat()).filter((id) => ids.includes(id));
-    for (const kind of ["art", "plant", "outfit", "trinket", "coffee"]) {
-      const positions = gifts.filter((g) => g.startsWith(`${kind}-`)).map((g) => ids.indexOf(g));
-      expect(positions, kind).toEqual([...positions].sort((a, b) => a - b));
+  it("is woven (issue 255): no kind runs more than 3 in a row, and every kind of 8 or more items is in the first 20", () => {
+    const kindOf = new Map(DECOR_DATA.items.map((i) => [i.id, i.kind]));
+    const kinds = ids.map((id) => kindOf.get(id)!);
+    // Longest run per kind. Furniture (32 items) needs the same limit as the rest: it is spread over the whole ladder.
+    const longest = new Map<string, number>();
+    for (let i = 0, run = 0; i < kinds.length; i++) {
+      run = i > 0 && kinds[i] === kinds[i - 1] ? run + 1 : 1;
+      longest.set(kinds[i], Math.max(longest.get(kinds[i]) ?? 0, run));
     }
+    for (const [kind, run] of longest) expect(run, `${kind} runs ${run} in a row`).toBeLessThanOrEqual(3);
+    const count = (k: string) => kinds.filter((x) => x === k).length;
+    for (const kind of new Set(kinds)) if (count(kind) >= 8) expect(kinds.slice(0, 20), `${kind} is not in the first 20`).toContain(kind);
+    // The starting window is a mix, not one kind.
+    expect(new Set(kinds.slice(0, 5)).size).toBeGreaterThanOrEqual(4);
+    // No kind is used up early: its last item is in the last fifth of the ladder.
+    for (const kind of new Set(kinds)) expect(kinds.lastIndexOf(kind), `${kind} runs out early`).toBeGreaterThanOrEqual(Math.floor(kinds.length * 0.8));
+  });
+
+  it("puts the small things before the big in a kind: the sofas, the couch and the famous paintings come late in their kind", () => {
     const at = (id: string) => ids.indexOf(id);
-    expect(at("plant-pothos")).toBeLessThan(at("outfit-pajamas"));
-    expect(at("outfit-pajamas")).toBeLessThan(at("rug-shag"));
-    expect(at("rug-shag")).toBeLessThan(at("trinket-alebrije-cat"));
-    expect(at("rug-shag")).toBeGreaterThan(at("trinket-alebrije"));
+    expect(at("furniture-record-stand-crate")).toBeLessThan(at("furniture-sofa-analyst-slate"));
+    expect(at("furniture-sofa-fern-velvet")).toBeGreaterThan(at("furniture-bookshelf-white"));
+    expect(at("art-concert-poster")).toBeLessThan(at("art-great-wave"));
+    expect(at("art-robin")).toBeLessThan(at("art-starry-night"));
+  });
+
+  it("has Marc's alternate hoodies, as outfits, each with another kind between", () => {
+    const alt = ["outfit-casual-hoodie-blue", "outfit-casual-hoodie-green", "outfit-casual-hoodie-pink"];
+    for (const id of alt) expect(ids, id).toContain(id);
+    const places = ["outfit-casual-hoodie", ...alt].map((id) => ids.indexOf(id)).sort((a, b) => a - b);
+    for (let i = 1; i < places.length; i++) expect(places[i] - places[i - 1], "hoodies are neighbours").toBeGreaterThan(1);
   });
 
   it("puts an item that is not listed at the end, in the order given, and leaves the listed ones in ladder order", () => {

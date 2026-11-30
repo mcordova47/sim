@@ -61,13 +61,13 @@ describe("the nine new alebrijes", () => {
     }
   });
 
-  it("are in the Odds and Ends Shop pool and on the ladder after the cat, the peacock and the bat dragon hard", () => {
+  it("are in the Odds and Ends Shop pool and on the ladder, the peacock and the bat dragon hard", () => {
     const pool = itemPool(DECOR_DATA.items).map((i) => i.id);
     expect(ENCOUNTERS.pool.kinds).toContain("trinket");
     const order = LADDER.map(([id]) => id);
     for (const id of IDS) {
       expect(pool, id).toContain(id);
-      expect(order.indexOf(id), id).toBeGreaterThan(order.indexOf("trinket-alebrije-cat"));
+      expect(order, id).toContain(id);
     }
     expect(tierOf("trinket-alebrije-peacock")).toBe("hard");
     expect(tierOf("trinket-alebrije-bat-dragon")).toBe("hard");

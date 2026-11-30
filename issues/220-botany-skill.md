@@ -67,6 +67,14 @@ decisions:
     answer: "six levels: 0, 4, 6, 10, 15, 20 more sessions (the guitar's pattern)"
     by: marc
     on: 2026-11-29
+  - id: d6
+    who: marc
+    q: "What does repotting do and show? (Built with the default.)"
+    options:
+      - "the pot changes colour (terracotta, teal, blush, then the original) and the soil is fresh (the dry clock restarts, no growth counted)"
+      - "it counts as a watering toward the next plant stage"
+    recommendation: "the pot changes colour (terracotta, teal, blush, then the original) and the soil is fresh (the dry clock restarts, no growth counted)"
+    status: open
 ---
 
 ## Goal

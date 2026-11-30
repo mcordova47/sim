@@ -89,6 +89,10 @@ export class MakeTrackActivity extends BaseActivity {
   get readsLetters(): boolean {
     return this.naming !== null;
   }
+  // Only a typed name is mashing; the editor's arrows and menus are not (issue 257).
+  get mashesKeys(): boolean {
+    return this.naming !== null;
+  }
   // Naming wants typing: on the touch layer that raises the phone's keyboard (issue 106c, as in 093).
   get wantsText(): boolean {
     return !this.done && this.phase === "edit" && (this.naming !== null || this.pasting !== null);

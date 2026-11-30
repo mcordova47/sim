@@ -49,6 +49,7 @@ export class FingerstyleActivity extends BaseActivity {
   cancellable = true;
   // Arrows are still being pressed as it ends (as in the notes game).
   readonly strayKeys = true;
+  readonly mashesKeys = true;
 
   readonly cues: Cue[];
   readonly outcomes: (CueOutcome | null)[];

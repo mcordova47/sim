@@ -125,6 +125,10 @@ export interface Activity {
   // without it reading raw letters (the notes game reads arrows). Together with
   // `readsKeys`, a dialog opening during or just after it ignores keys for a moment.
   readonly strayKeys?: boolean;
+  // True for a key-mashing activity (typing, notes, fingerstyle, flashcards, the track editor while
+  // naming): after it ends the key gate also waits for `DIALOG.gateQuietSeconds` with no key (issue 212).
+  // A menu or list leaves it false: its gate lifts as soon as no key is held (issue 257).
+  readonly mashesKeys?: boolean;
   // True while the player may still be pressing keys from a key game that ended just before it
   // began (an ad encounter after a typing game), so the dialog it opens next ignores keys for a
   // moment too (issue 081). Unlike `strayKeys` it does not gate hotkeys or movement.
@@ -224,6 +228,10 @@ export function registerActivity(
 
 export function unregisterActivity(type: string): void {
   registry.delete(type);
+}
+
+export function registeredActivityTypes(): string[] {
+  return [...registry.keys()];
 }
 
 export function hasActivity(type: string): boolean {

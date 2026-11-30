@@ -738,6 +738,8 @@ export class Game {
   private keysGateAge = 0;
   // Seconds since the last real key activity while the gate is up (issue 212).
   private keysGateQuiet = 0;
+  // The activity that raised the gate mashes keys (issue 257): the quiet window applies only then.
+  private keysGateMash = false;
 
   // Seconds since an activity that reads keys last ran (large when none has).
   private sinceKeyGame = Infinity;
@@ -790,6 +792,8 @@ export class Game {
     const running = this.interaction.active?.activity;
     const keyGame = !!running && (running.readsKeys || running.strayKeys);
     this.sinceKeyGame = keyGame ? 0 : this.sinceKeyGame + dt;
+    // Only a mashing activity gets the quiet window; a menu keeps the earlier rule (issue 257).
+    if (keyGame) this.keysGateMash = running.mashesKeys === true;
     // Escape backs out on purpose: the player is not mashing, so the gate is not needed.
     if (escaped) this.keysGate = false;
     if (keyGame) {
@@ -801,8 +805,9 @@ export class Game {
       this.keysGateAge += dt;
       const active = controls.keysDown.some(isRealKey) || controls.keys.some(isRealKey) || controls.dir !== null || controls.dirPressed !== null || controls.interactPressed;
       this.keysGateQuiet = active ? 0 : this.keysGateQuiet + dt;
-      // The gate lifts after a quiet pause (mashing leaves gaps), or at the cap if a key is stuck.
-      const held = this.keysGateAge < DIALOG.gateMaxSeconds && this.keysGateQuiet < DIALOG.gateQuietSeconds;
+      // After a mashing activity the gate lifts after a quiet pause (mashing leaves gaps); after a menu as soon
+      // as no key is held; and at the cap if a key is stuck.
+      const held = this.keysGateAge < DIALOG.gateMaxSeconds && (active || this.keysGateQuiet < (this.keysGateMash ? DIALOG.gateQuietSeconds : 0));
       if (held) controls = NO_INPUT;
       else this.keysGate = false;
     }

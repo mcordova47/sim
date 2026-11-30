@@ -253,6 +253,8 @@ Skipped on phones at first: the track editor (its touch look is drawn since 106a
 
 **Stray-key gates (issue 081).** `Game.strayKeysPossible`, `keysGate` and `DIALOG.strayWindow` stop a menu from hearing the keys a player is still pressing right after a typing, notes or flashcards game. They are driven by `controls.keysDown`, `keys`, `dir` and `dirPressed`, so they work for touch **because the touch layer raises ordinary keys**: a thumb still on the d-pad after a notes game counts as a held direction, and the gate waits for it to lift (`DIALOG.gateMaxSeconds` caps the wait). Two things to check on a phone: (1) tap-to-count in the typing game ends with a stream of A taps (`KeyE` is in `keys`), so the gate must treat a press of the typing tap area as a "real" key (`real` in `game.ts` filters out some codes; verify E counts); (2) lost `pointerup`s (a thumb sliding off the screen edge, a system gesture, a call) leave a key stuck down: the touch layer must release everything on `pointercancel`, on `blur`, on `visibilitychange` and `touchcancel` (the existing `Keyboard` blur handler handles only real blur events). A stuck key would otherwise hold the gate until `gateMaxSeconds`. Add a test for each.
 
+**Quiet window only for mashing (issues 212, 257).** After a key game the gate also waits for `DIALOG.gateQuietSeconds` with no key, but only when the activity sets `mashesKeys` (typing, notes, fingerstyle, flashcards, the track editor while naming). After a menu or list (swap lists, pot-look, outfit, examine) the gate lifts as soon as no key is held. `inputDelay` for a dialog that opens during or just after any key activity is unchanged.
+
 ## 6. Mocks at real size
 
 Sizes are CSS pixels; the game is 320 x 192 game pixels. `#` is the game picture.

@@ -2,7 +2,7 @@
 id: "189"
 title: "Plant pots, stage E: small trees in the floor nook"
 short: "Floor trees"
-status: done
+status: review
 owner: marc + claude
 depends_on: ["172", "182"]
 summary: "A floor slot in the shut-in square next to the sofa, lamp and record stand, for small trees."
@@ -10,6 +10,7 @@ kind: build
 unverified:
   - "Nothing was played by hand: every look was a headless Chrome screenshot of the dev server (340x260 at 1x, 1300x900 at about 4x and 8x via device scale 2, 390x800 phone), driven by script (keys for the walk, Tab, E and the list); how the trees feel on Marc's own screen and phone is unverified."
   - "Reviewer (2026-11-29): same limits as the worker. Only headless Chrome and scripted keys were used; how the trees feel on Marc's own screen and phone (a real touch device) is unverified, and the d1 ladder tiers are Marc's call."
+  - "Redrawn near top-down (2026-11-29): looked at in headless Chrome only; Marc has not yet seen the redraw. The rubber plant and fig leaves read as leaf clusters rather than detailed leaves."
   - "At 1x each tree is about 14x14 pixels: colour and silhouette read (a fan of fronds in a terracotta pot, dark leaves in a grey pot, light leaves on a trunk in a white pot) but not the detail."
 decisions:
   - id: d1
@@ -46,3 +47,4 @@ Stage E of `docs/plant-pots-design.md` (issue 179, section 7), with Marc's answe
   - Look at the game: pass at 340x260 (1x), 1300x900 and 2400x1600 at device scale 2 (about 4x and 8x), and 390x800 phone viewport with touch emulation: no console errors, swap list TREE IN THE NOOK works, tree appears next to the stand.
   - Scope: the branch is behind main (the three-dot diff touches only issue 189's files; two-dot shows main's later issue files, not this branch's). Docs (decor.md, text-review.md) updated. No privacy problems.
   - Unverified: feel on Marc's own screen and phone.
+- 2026-11-29 (worker): Marc: the trees were drawn from the front, but the nook is on the south wall, so they must be near top-down. Redrew all three (`plant-tree-*.sprite`): a round pot top seen from above (terracotta, grey, white) with soil and an ink rim, and the crown seen from above spreading over it: palm = thin fronds from a hub, rubber plant = broad dark ink-edged leaves with a light midrib, fiddle-leaf fig = four big violin leaves with dark veins around a short trunk. Still 16x16, palette only, crown inside the tile, same draw order; ids unchanged. The item picture in the lists is the same sprite. Pinned sprite test relaxed from front-view rows to 'fills the tile'; docs updated. Looked at the room again at 1x, about 4x and 8x with sofa, lamp table, stand, player and bookshelf plants: the three read apart (fan, dark rosette, X of big bright leaves) and nothing crosses the lamp table. Needs a fresh review.

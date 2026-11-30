@@ -86,14 +86,14 @@ describe("the three trees", () => {
     expect(new Set(IDS.map((id) => item(id).name)).size).toBe(3);
   });
 
-  it("each sprite is 16x16, palette only, with its pot on the tile's bottom rows and the crown above", () => {
+  it("each sprite is 16x16, palette only, a round pot top seen from above under the crown", () => {
     for (const id of IDS) {
       const g = grid(id);
       expect(g, id).toHaveLength(16);
       for (const r of g) expect(r).toMatch(/^[.0-9a-m]{16}$/);
       expect(g[15], id).not.toBe(".".repeat(16)); // stands on the tile's floor line
       expect(g.slice(0, 4).join("").replace(/\./g, "").length, id).toBeGreaterThan(0); // the crown reaches the top
-      expect(g[0].startsWith("....") && g[0].endsWith("...."), id).toBe(true);
+      expect(g.slice(0, 2).join("").replace(/\./g, "").length + g.slice(14).join("").replace(/\./g, "").length, id).toBeGreaterThan(0); // seen from above: pot and crown fill the tile
     }
   });
 

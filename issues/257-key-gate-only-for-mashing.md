@@ -2,7 +2,7 @@
 id: "257"
 title: "The extra key quiet window only for key-mashing tasks, not menus"
 short: "Quiet window only for mashing"
-status: review
+status: done
 owner: marc + claude
 depends_on: ["212"]
 summary: "After a menu or list closes the player feels stuck for a second; only mashing tasks need the extra quiet window."
@@ -51,3 +51,16 @@ Marc (2026-11-30): the key-mashing protection (issue 212: after a key game ends 
 - 2026-11-30 (worker): fix. `Activity.mashesKeys` (activity.ts); `Game.update` records `keysGateMash` from the running key game and lifts the gate when `age >= gateMaxSeconds` or (a real key is not active this frame and the quiet time has reached `mashesKeys ? gateQuietSeconds : 0`). So menus get the pre-212 rule (lift on the first frame with no key held, cap `gateMaxSeconds`, now 2 s as 212 left it). Kept for both classes: `hotkeyBlocked` while the gate is up (blocks hotkeys; a key arriving restarts the quiet time, which only matters for mashing), the dialog `inputDelay`/`strayWindow` (a dialog opening during or just after any key activity, menus included, still ignores keys 0.5 s: that protects the chooser key, not walking), Escape free. Added `registeredActivityTypes()` for the pin test. Docs: paragraph in docs/mobile.md. Existing 212 tests unchanged and pass.
 - 2026-11-30 (worker): checks: tsc clean; full vitest 212 files, 4999 passed, 1 skipped; npm run build ok; issues:check validate ok. New tests (6): walk at once after list closes with a 100 ms gap; chooser key held does nothing, next press walks; cap for a stuck key; hotkey not fired while the chooser key is down; table of every registered activity type (must match the registry, so a new one must choose); flag matches class for types real tasks use. Not checked: feel in a browser.
 - Open decision (recommended default in brackets): flashcards as mashing [yes, keep: grading is rapid key presses]; make-track outside naming as menu [yes]; a dialog opening right after a menu keeping the 0.5 s `inputDelay` [keep; say if the pause after a menu dialog also feels stuck, then it can be skipped for menus].
+- 2026-11-30 (reviewer, independent): verdict APPROVE. Checked against the criteria:
+  - Classification table: pass. Re-read the flags in src/game/activities/*; typing, notes, fingerstyle, flashcards, make-track (naming getter) mash; swap-decor, pot-slots, pot-look, outfit-slots, examine are menus; encounter has only `staleKeys`; the rest raise no gate. Matches the author's table.
+  - Reproduction test fails on old code: pass. Copied the branch to a scratch dir outside the repo with main's `game.ts`: `key-gate-menus.test.ts` gives 2 failed (walk at once after a 100 ms gap; next press after the chooser key lifts), 4 passed (cap, hotkey and the two pin tests, which do not depend on game.ts).
+  - Fix as an activity flag: pass. `mashesKeys` on the activity, no name list in game.ts. Gate condition `age < max && (active || quiet < (mash ? gateQuietSeconds : 0))`: for mashing it is identical to 212; for menus it lifts on the first frame with no key held. `hotkeyBlocked`, `inputDelay`/`strayWindow` and Escape are untouched (diff confirms).
+  - Mashing unchanged: pass. Full vitest 212 files, 4999 passed, 1 skipped; tsc clean; `npm run build` ok. No existing test edited.
+  - Tests and pin of every class: pass (registered types must equal the table).
+  - Docs: pass (paragraph in docs/mobile.md).
+  - My own edge checks (scratch dir, not committed), all passed: Escape out of a swap list then walk at once; arrow held through the close is ignored until lifted, then walks with no 0.3 s wait; a stuck key lifts at `gateMaxSeconds` then walking works; typing still holds the arrow after a 100 ms gap and releases after a longer quiet; `make-track` flag is false in the editor and true while `naming` is set, and after cancelling out of the editor an arrow walks at once, after cancelling while naming it is held through a 100 ms gap; flashcards `mashesKeys` is true.
+  - Scope: pass. Only the issue file, docs/mobile.md, activity flags, game.ts, activity.ts (`registeredActivityTypes`) and the new test changed; PLAN.md untouched; no privacy concerns.
+  - Not verified: feel in a real browser (swap list then walk away; Work in bed mashing). Left in `unverified:` and the `try` need for Marc.
+  - Notes, not blockers: (1) the flag is the last one set by a running key game, so naming in the editor ending with Enter then leaving the editor counts as a menu; fine. (2) a dialog opening right after a menu keeps its 0.5 s `inputDelay` (the author's open decision); Marc can say if that pause still feels stuck.
+  - PLAN.md table needs updating by the planner.
+

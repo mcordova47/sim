@@ -82,7 +82,10 @@ decisions:
       - "pothos at level 3, bonsai at level 5"
       - "pothos at level 2, bonsai at level 4"
     recommendation: "pothos at level 3, bonsai at level 5"
-    status: open
+    status: answered
+    answer: "pothos at level 3, bonsai at level 5"
+    by: planner
+    on: 2026-11-29
 ---
 
 ## Goal

@@ -31,6 +31,14 @@ decisions:
     answer: "keep 3"
     by: planner
     on: 2026-11-30
+  - id: d3
+    who: marc
+    q: "Keep the alt hoodies spread out (positions 40, 47 and 62) rather than next to the grey hoodie?"
+    options:
+      - "keep spread"
+      - "move them next to the grey hoodie"
+    recommendation: "keep spread"
+    status: open
 ---
 
 ## Goal

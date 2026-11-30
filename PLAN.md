@@ -301,7 +301,7 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 232 | [Fingerstyle: docs and tuning](issues/232-fingerstyle-docs.md) | marc + claude | todo | 230, 234 |
 | 233 | [Pixel art tool research](issues/233-pixel-art-tool-research.md) | marc + claude | done | |
 | 234 | [Notes task without the groove](issues/234-fingerstyle-notes-chords.md) | marc + claude | todo | 230 |
-| 235 | [Window sill places](issues/235-window-sill.md) | marc + claude | todo | |
+| 235 | [Window sill places](issues/235-window-sill.md) | marc + claude | done | |
 | 236 | [Ephemeral cuttings](issues/236-ephemeral-cuttings.md) | marc + claude | todo | 235 |
 | 237 | [Take a cutting](issues/237-take-a-cutting.md) | marc + claude | todo | 236, 220 |
 | 238 | [Sill water](issues/238-sill-water.md) | marc + claude | todo | 236 |

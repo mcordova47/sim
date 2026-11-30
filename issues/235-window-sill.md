@@ -42,7 +42,10 @@ decisions:
       - "C: slate, cool stone top (the heaviest object on the wall)"
       - "D: shorter pale sill, 12x18, so wall, blinds and glass show above it and the window stays a window (in the build)"
     recommendation: "D: shorter pale sill, 12x18, so wall, blinds and glass show above it and the window stays a window (in the build)"
-    status: open
+    status: answered
+    answer: "D: shorter pale sill, 12x18, so wall, blinds and glass show above it and the window stays a window (in the build)"
+    by: marc
+    on: 2026-11-29
 unverified:
   - "How the oak ledge reads in a long play session and on a phone-size screen (looked at 1x and 8x on desktop only)."
   - "The Change sill list opened in a browser and a trinket put on the sill by hand; the swap and Examine are checked by tests and by the prompts in a headless browser, not by pressing E through the list."

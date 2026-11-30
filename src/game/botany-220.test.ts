@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { NO_INPUT, type Controls } from "../input/controls";
 import { unsupportedChars } from "../render/font";
 import { spriteNames } from "../render/sprite-names";
+import { PotLookActivity, POT_LOOKS, footer } from "./activities/pot-look";
 import { PotSlotsActivity } from "./activities/pot-slots";
 import type { ActivityHost } from "./activity";
 import { APARTMENT } from "./apartment";
@@ -104,13 +105,32 @@ describe("the misting (level 2)", () => {
     expect(game.state.get("plantGrowth")).toBe(plant[1]);
   });
 
-  it("is drawn: the drops show while misted, and are not drawn on a fresh game", () => {
-    const prop = rooms.main.props!.find((p) => p.slot === "prop-bowl-mist")!;
-    const game = new Game(rooms.main, { rooms, random: () => 0.5 });
-    expect(game.state.matchesAll(prop.when!)).toBe(false);
-    game.state.applyEffects([{ var: "bowlMist", set: BOTANY_SKILL.mistHours }]);
-    expect(game.state.matchesAll(prop.when!)).toBe(true);
-    expect(spriteNames([rooms.main])).toContain("bowl-mist");
+  it("is drawn: each low plant has a fresher picture shown only while misted, and the plain one everywhere else", () => {
+    const game = withBowl(6);
+    for (const id of ["plant-moss", "plant-succulent", "plant-cactus", "plant-bonsai"]) {
+      game.decor.own(id);
+      game.decor.place("pot-bowl", id);
+      const item = game.decor.item(id)!;
+      expect(item.misted, id).toBe(`${id}-misted`);
+      game.state.applyEffects([{ var: "bowlMist", set: 0 }]);
+      expect(game.decor.look("pot-bowl", game.state).sprite).toBe(item.sprite);
+      game.state.applyEffects([{ var: "bowlMist", set: BOTANY_SKILL.mistHours }]);
+      expect(game.decor.look("pot-bowl", game.state).sprite).toBe(item.misted);
+      expect(game.decor.spriteNames()).toEqual(expect.arrayContaining([item.sprite, item.misted!]));
+      expect(spriteNames([rooms.main])).not.toContain("bowl-mist");
+    }
+  });
+
+  it("a plant only previewed in the bowl while another is misted shows plain, and the empty bowl never looks misted", () => {
+    const game = withBowl(2);
+    game.decor.own("plant-moss");
+    game.state.applyEffects([{ var: "bowlMist", set: 8 }]);
+    expect(game.decor.look("pot-bowl", game.state).sprite).toBe("plant-cactus-misted");
+    game.decor.preview("pot-bowl", "plant-moss");
+    expect(game.decor.look("pot-bowl", game.state).sprite).toBe("plant-moss");
+    game.decor.clearPreview();
+    game.decor.place("pot-bowl", "plant-bowl-empty");
+    expect(game.decor.look("pot-bowl", game.state).sprite).toBe("plant-bowl-empty");
   });
 
   it("a night's sleep dries it and a new plant in the bowl starts dry", () => {
@@ -130,24 +150,83 @@ describe("the misting (level 2)", () => {
 });
 
 describe("the repotting (level 6)", () => {
-  it("is offered only at level 6 with a live plant, steps the pot's colour on (wrapping to the first), and starts the soil over without growing it", () => {
+  const hostFor = (game: Game) =>
+    ({ setState: (id: string, v: number) => game.state.applyEffects([{ var: id, set: v }]), getState: (id: string) => game.state.get(id) }) as unknown as ActivityHost;
+
+  it("is offered only at level 6 with a live plant, and only once the soil has dried a little (a repot always does something)", () => {
     expect(shelfTasks(gameAt(5))).toEqual([]);
     const game = gameAt(6);
     expect(shelfTasks(game)).toEqual(["repot-plant"]);
+    const item = rooms.main.interactables.find((i) => i.id === "repot-plant")!;
+    expect(item.activity).toEqual({ type: "pot-look" });
+    expect(item.cooldown).toBe(0);
+    game.state.applyEffects([{ var: "plantDry", set: 0 }]);
+    expect(game.state.unmetReason(item.requires ?? [])).toBe("SOIL IS FRESH");
+    game.state.tick(hoursToSeconds(1));
+    expect(game.state.unmetReason(item.requires ?? [])).toBeNull();
+  });
+
+  it("opens a list of the original and three colours; up and down preview the pot at once; E repots into it with fresh soil and no growth", () => {
+    const game = gameAt(6);
     game.state.applyEffects([{ var: "plantDry", set: 50 }]);
     const growth = game.state.get("plantGrowth");
     const stage = game.state.get("plantStage");
-    const seen: number[] = [];
-    for (let i = 0; i < 4; i++) {
-      game.state.applyEffects([{ var: "clock", add: 3 }]);
-      run(game, "repot-plant");
-      seen.push(game.state.get("potLook"));
-      (game.interaction as unknown as { readyAt: Map<string, number> }).readyAt.clear();
-    }
-    expect(seen.slice(0, 3)).toEqual([1, 2, 3]);
+    const mood = game.state.get("mood");
+    const spot = taskSpots(rooms.main).find((s) => s.id === "repot-plant")!;
+    game.player.placeAt(spot.stand.col, spot.stand.row, spot.face);
+    game.update(dt, NO_INPUT);
+    const tab: Controls = { ...NO_INPUT, keys: ["Tab"], keysDown: ["Tab"] };
+    for (let i = 0; i < 8 && game.interaction.nearby?.id !== "repot-plant"; i++) game.update(dt, tab);
+    game.update(dt, press);
+    expect(game.interaction.active?.item.id).toBe("repot-plant");
+    expect(game.interaction.active?.activity).toBeInstanceOf(PotLookActivity);
+    game.update(dt, dir("down"));
+    expect(game.state.get("potLook")).toBe(1);
+    game.update(dt, dir("down"));
+    expect(game.state.get("potLook")).toBe(2);
+    game.update(dt, press);
+    expect(game.interaction.active).toBeNull();
+    expect(game.state.get("potLook")).toBe(2);
     expect(game.state.get("plantDry")).toBeLessThan(10);
     expect(game.state.get("plantGrowth")).toBe(growth);
     expect(game.state.get("plantStage")).toBe(stage);
+    expect(game.state.get("mood")).toBeGreaterThan(mood);
+  });
+
+  it("Escape changes nothing: the pot and the soil stay as they were", () => {
+    const game = gameAt(6);
+    game.state.applyEffects([{ var: "potLook", set: 3 }, { var: "plantDry", set: 50 }]);
+    const a = new PotLookActivity(hostFor(game));
+    expect(a.cursor).toBe(3);
+    a.update(dt, dir("up"));
+    a.update(dt, dir("up"));
+    expect(game.state.get("potLook")).toBe(1);
+    a.update(dt, { ...NO_INPUT, cancelPressed: true });
+    expect(a.done).toBe(true);
+    expect(a.result).toEqual({ completed: false, quiet: true });
+    expect(game.state.get("potLook")).toBe(3);
+    expect(game.state.get("plantDry")).toBe(50);
+  });
+
+  it("the list wraps and starts on the pot it is in; confirming the same pot still completes (the soil effect)", () => {
+    const game = gameAt(6);
+    const a = new PotLookActivity(hostFor(game));
+    expect(a.cursor).toBe(0);
+    a.update(dt, dir("up"));
+    expect(a.cursor).toBe(POT_LOOKS.length - 1);
+    a.update(dt, dir("down"));
+    expect(a.cursor).toBe(0);
+    a.update(dt, press);
+    expect(a.result).toEqual({ completed: true });
+    expect(game.state.get("potLook")).toBe(0);
+  });
+
+  it("the pots' names are plain capitals the font can draw", () => {
+    for (const n of POT_LOOKS) {
+      expect(unsupportedChars(n), n).toEqual([]);
+      expect(n).toBe(n.toUpperCase());
+    }
+    expect(unsupportedChars(footer())).toEqual([]);
   });
 
   it("is hidden when the pot holds something still", () => {

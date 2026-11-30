@@ -2,11 +2,15 @@
 id: "247"
 title: "Botany follow-ups: a pot picker for repotting and a fresher look for misted low plants"
 short: "Botany follow-ups"
-status: todo
+status: review
 owner: marc + claude
 depends_on: ["220"]
 summary: "Repotting opens a menu to pick the pot; misting swaps a low plant for a fresher picture."
 kind: build
+unverified:
+  - "The pothos at stages 4 and 5 over a repotted pot was not looked at in a browser (only the first stage)."
+  - "Not seen on a real phone or the touch buttons; the REPOT list was seen in a desktop browser only."
+  - "How the fresher pictures feel at 1x on a real screen: seen in a headless browser, where the difference is small at 1x."
 changelog: "Repotting now lets you pick the pot, and misted low plants look fresher."
 ---
 
@@ -20,3 +24,9 @@ Marc (2026-11-29), after trying botany (issue 220), answered d6 and d8 of that i
 
 ## Progress log
 - 2026-11-29 (planner): filed on main from Marc's answers to issue 220 d6 and d8, and started.
+- 2026-11-29 (agent): started in the worktree on branch issue/247-botany-followups.
+  - Misting: `DecorItem.misted` and `DecorSlot.mistVar`, `Decor.look` shows the fresher picture; four new sprites; the drop overlay (prop, sprite) removed because the fresh pictures read on their own (plumper, greener, paper glints), small but clear at 1x.
+  - Repotting: `pot-look` activity (REPOT list: ORIGINAL, TERRACOTTA, TEAL, BLUSH), preview in the room, E repots, Escape changes nothing. State rule instead of the cooldown: the task needs soil that has dried a little (`plantDry` above 0, reason SOIL IS FRESH); no no-op is offered. Confirming the same pot still gives fresh soil.
+  - Looked at in a headless browser (dev server, `?own=...&skills=botany:55`): each of the four plants dry vs misted at 3x (a 3x scaled 1280 wide window) and the cactus at about 1x; the REPOT list with the teal pick previewed, Escape putting the white pot back. Pothos only at its first stage (larger stages not grown in the browser).
+  - Docs: decor.md 'What issue 247 built', text-review.md, plant-pots-design.md.
+  - Checks: npm test (4735 pass), npm run build, npm run sprites (only the new/removed sprite files), check:dist, issues:check --validate. Golden frames unchanged. Status set to review.

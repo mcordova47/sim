@@ -498,6 +498,9 @@ export class Decor {
     const item = this.itemIn(slotId);
     const rules = item.family ? this.data.families[item.family] : undefined;
     const base: DecorLook = { sprite: item.sprite, color: item.color, label: item.name, ...(item.swimmer && { swimmer: item.swimmer }) };
+    // A low plant in a misted slot (issue 247) shows its fresher picture while the slot's variable is above 0. A plant only being
+    // previewed in its place is not the one that was misted (a new plant starts dry), so it shows plain.
+    if (item.misted && this.heldBy(slotId) === item.id && slot?.mistVar && state.has(slot.mistVar) && state.get(slot.mistVar) > 0.001) return { ...base, sprite: item.misted };
     if (!item.family || !rules) return base;
     const dry = slot?.dryVar && state.has(slot.dryVar) ? state.get(slot.dryVar) : 0;
     const raw = slot?.stageVar && state.has(slot.stageVar) ? Math.floor(state.get(slot.stageVar)) : 0;

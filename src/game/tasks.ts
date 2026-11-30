@@ -63,8 +63,8 @@ const CONTENT: Task[] = [
   // the level, never mentioned before it. Neither counts toward BOTANY (the two watering tasks do) and neither is ever required.
   { id: 'mist-bowl', name: 'Mist plant', prompt: 'Mist plant', duration: 1, points: 6, itemWord: 'plant',
     heldSlot: 'pot-bowl', fullSlot: true, skill: { id: 'botany', level: BOTANY_SKILL.unlocks.mist } },
-  { id: 'repot-plant', name: 'Repot plant', prompt: 'Repot plant', duration: 4, points: 25, cooldown: 120, itemWord: 'plant',
-    liveSlot: 'plant-shelf', skill: { id: 'botany', level: BOTANY_SKILL.unlocks.repot } },
+  { id: 'repot-plant', name: 'Repot plant', prompt: 'Repot plant', duration: 0, points: 25, itemWord: 'plant',
+    liveSlot: 'plant-shelf', skill: { id: 'botany', level: BOTANY_SKILL.unlocks.repot }, activity: { type: 'pot-look' } },
   { id: 'sort-records', name: 'Alphabetize records', prompt: 'Alphabetize records', duration: 6, points: 60 },
 
   { id: 'sort-records-year', name: 'Arrange records by year', prompt: 'Records by year', duration: 6, points: 60 },
@@ -230,11 +230,13 @@ const STATE_RULES: Record<string, Partial<Task>> = {
   "water-plant": { ...STATE_GATED, requires: WATER_REQUIRES, effects: [...WATER_EFFECTS, { var: "mood", add: 3 }] },
   // Offered only when the other two are not (the soil is damp), so it never lies.
   "check-plant": {},
-  // The spray bottle: the low plant in the bowl gets a misted look for a while (a drop overlay, `bowlMist`). Offered only while it is
+  // The spray bottle: the low plant in the bowl gets a fresher picture for a while (`bowlMist`). Offered only while it is
   // not misted, so it never lies; the soil rules of the plant pot are not touched. Nothing is lost when the look wears off.
   "mist-bowl": { ...STATE_GATED, requires: [{ var: "bowlMist", max: 0, reason: "STILL MISTY" }], effects: [{ var: "bowlMist", set: BOTANY_SKILL.mistHours }, { var: "mood", add: 1 }] },
-  // Repotting: fresh soil (the dry clock starts over, no growth counted) and a new pot colour, stepping on from the one before.
-  "repot-plant": { effects: [{ var: "potLook", add: 1 }, { var: "plantDry", set: 0 }, { var: "mood", add: 3 }] },
+  // Repotting (issue 247): the pot list (activities/pot-look.ts) sets `potLook` to the pick when you confirm; the effects here are the soil
+  // (the dry clock starts over, no growth counted). Offered only once the soil has dried a little, so a repot always does something: right
+  // after watering or a repot the soil is fresh already and the task says so (the same idea as STILL MISTY).
+  "repot-plant": { ...STATE_GATED, requires: [{ var: "plantDry", min: 0.001, reason: "SOIL IS FRESH" }], effects: [{ var: "plantDry", set: 0 }, { var: "mood", add: 3 }] },
   "take-trash": { effects: [{ var: "mood", add: 2 }] },
   sit: { effects: [{ var: "mood", add: 2 }] },
   // A gag: moves piles around and changes nothing, so it pays points and little

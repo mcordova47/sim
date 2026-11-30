@@ -66,6 +66,9 @@ export interface DecorSlot {
   // The variable counting waterings toward the next stage. A swapped-in plant
   // starts small, so the swap puts the stage, this and the dry count back to 0.
   growthVar?: string;
+  // For a slot that can look fresher for a while (issue 247, misting the bowl): the state variable that holds the hours left. While it is
+  // above 0, an item with a `misted` picture shows that one in this slot.
+  mistVar?: string;
   // The map piece you stand at to change it (its name in the room's legend). The
   // swap task (`swap-<slot id>`, issue 062 stage 2) is offered there, only when
   // there is something else to put in the slot. Checked against the room at startup.
@@ -102,6 +105,9 @@ export interface DecorItem {
   // A skill level the item waits for before it can be placed (issue 220: the pothos and the small bonsai, BOTANY). You own it from the
   // start; it stays where it is if already placed; `reason` is what the list says, plain, capitals.
   needs?: { skill: string; level: number; reason: string };
+  // A second, fresher picture of a low plant (issue 247): shown in the room while the slot's `mistVar` is above 0, and nowhere else (the
+  // inventory, the lists and the shop keep the plain `sprite`). Same size and footprint as `sprite`.
+  misted?: string;
   // Pixels. Must equal the slot's area size to fit.
   w: number;
   h: number;
@@ -170,7 +176,7 @@ export const DECOR_SLOTS: DecorSlot[] = [
   // (so saves stay valid) and the only one that is live (the care tasks and the three variables stay on it). One Change plants list
   // (the task on `plant-shelf`) changes all three.
   { id: "pot-vase", label: "VASE", where: "IN THE VASE", room: "main", name: "VASE ON THE SHELF", area: { x: 160, y: 16, w: 16, h: 16 }, kinds: ["plant"], plantKinds: ["dried"], default: "plant-vase-dried", object: "cube bookshelf", via: "plant-shelf" },
-  { id: "pot-bowl", label: "BOWL", where: "IN THE BOWL", room: "main", name: "BOWL ON THE SHELF", area: { x: 160, y: 32, w: 16, h: 16 }, kinds: ["plant"], plantKinds: ["low"], default: "plant-bowl-empty", object: "cube bookshelf", via: "plant-shelf" },
+  { id: "pot-bowl", label: "BOWL", where: "IN THE BOWL", room: "main", name: "BOWL ON THE SHELF", area: { x: 160, y: 32, w: 16, h: 16 }, kinds: ["plant"], plantKinds: ["low"], default: "plant-bowl-empty", mistVar: "bowlMist", object: "cube bookshelf", via: "plant-shelf" },
   { id: "plant-shelf", label: "PLANT POT", where: "ON THE SHELF", room: "main", name: "PLANT ON THE SHELF", area: { x: 160, y: 52, w: 16, h: 16 }, kinds: ["plant"], plantKinds: ["house"], default: "plant-snake", stageVar: "plantStage", dryVar: "plantDry", growthVar: "plantGrowth", object: "cube bookshelf" },
   { id: "lamp-sofa", where: "BY THE SOFA", room: "main", name: "LAMP BY THE SOFA", area: { x: 128, y: 96, w: 16, h: 16 }, kinds: ["lamp"], default: "lamp-table", object: "lamp table" },
   // The rugs (issue 166, step E of decor-expansion-design.md): floor props, drawn under every piece and the player. No default, so a
@@ -426,10 +432,10 @@ export const GOLDFISH_ITEMS: DecorItem[] = [
 // them. Like the alebrijes they have no gift day: they come through the random-encounter pool (the plant shop, `line-plants`) in the ladder's order.
 // Still for now: they use none of the plant care variables; a later stage (issue 190) may make them live, very slow and never punished.
 export const LOW_PLANT_ITEMS: DecorItem[] = [
-  { id: "plant-moss", name: "MOSS POT", kind: "plant", plantKind: "low", sprite: "plant-moss", w: 16, h: 16, color: "leaf", taskName: "moss", how: "gift", from: "A PACKAGE", note: "A GREEN HILL WITH ONE MUSHROOM. IT ASKS FOR NOTHING AND GETS IT." },
-  { id: "plant-succulent", name: "SUCCULENT", kind: "plant", plantKind: "low", sprite: "plant-succulent", w: 16, h: 16, color: "leaf", taskName: "succulent", how: "gift", from: "A PACKAGE", note: "IT SAVES WATER FOR A RAINY DAY. THE DAY IS NOT SCHEDULED." },
-  { id: "plant-cactus", name: "CACTUS", kind: "plant", plantKind: "low", sprite: "plant-cactus", w: 16, h: 16, color: "leaf", taskName: "cactus", how: "gift", from: "A PACKAGE", note: "ONE FLOWER AND A HARD LIMIT ON HUGS. YOU RESPECT BOTH." },
-  { id: "plant-bonsai", name: "SMALL BONSAI", kind: "plant", plantKind: "low", sprite: "plant-bonsai", w: 16, h: 16, color: "leaf", needs: { skill: "botany", level: BOTANY_SKILL.unlocks.bonsai, reason: `TOO FUSSY UNTIL BOTANY ${BOTANY_SKILL.unlocks.bonsai}` }, taskName: "bonsai", how: "gift", from: "A PACKAGE", note: "A TREE THAT AGREED TO FIT. IT STILL THINKS ABOUT THE FOREST." },
+  { id: "plant-moss", name: "MOSS POT", kind: "plant", plantKind: "low", sprite: "plant-moss", misted: "plant-moss-misted", w: 16, h: 16, color: "leaf", taskName: "moss", how: "gift", from: "A PACKAGE", note: "A GREEN HILL WITH ONE MUSHROOM. IT ASKS FOR NOTHING AND GETS IT." },
+  { id: "plant-succulent", name: "SUCCULENT", kind: "plant", plantKind: "low", sprite: "plant-succulent", misted: "plant-succulent-misted", w: 16, h: 16, color: "leaf", taskName: "succulent", how: "gift", from: "A PACKAGE", note: "IT SAVES WATER FOR A RAINY DAY. THE DAY IS NOT SCHEDULED." },
+  { id: "plant-cactus", name: "CACTUS", kind: "plant", plantKind: "low", sprite: "plant-cactus", misted: "plant-cactus-misted", w: 16, h: 16, color: "leaf", taskName: "cactus", how: "gift", from: "A PACKAGE", note: "ONE FLOWER AND A HARD LIMIT ON HUGS. YOU RESPECT BOTH." },
+  { id: "plant-bonsai", name: "SMALL BONSAI", kind: "plant", plantKind: "low", sprite: "plant-bonsai", misted: "plant-bonsai-misted", w: 16, h: 16, color: "leaf", needs: { skill: "botany", level: BOTANY_SKILL.unlocks.bonsai, reason: `TOO FUSSY UNTIL BOTANY ${BOTANY_SKILL.unlocks.bonsai}` }, taskName: "bonsai", how: "gift", from: "A PACKAGE", note: "A TREE THAT AGREED TO FIT. IT STILL THINKS ABOUT THE FOREST." },
 ];
 
 // Three small trees for the floor nook (issue 189): still items of `plantKind: "tree"`, so only `tree-floor` takes them; no care variable,
@@ -445,7 +451,7 @@ export const DECOR_DATA: DecorData = { slots: DECOR_SLOTS, items: [...DECOR_ITEM
 // Every sprite name an item can ask for, so they are loaded before the first frame.
 export function itemSprites(item: DecorItem, families: DecorData["families"] = FAMILIES): string[] {
   const rules = item.family ? families[item.family] : undefined;
-  if (!item.family || !rules) return item.swimmer ? [item.sprite, item.swimmer.under, item.swimmer.sheet] : [item.sprite];
+  if (!item.family || !rules) return item.swimmer ? [item.sprite, item.swimmer.under, item.swimmer.sheet] : item.misted ? [item.sprite, item.misted] : [item.sprite];
   const names = new Set<string>();
   for (let i = 0; i < rules.stages; i++) names.add(`${item.family}-${i}`);
   if (rules.droops) names.add(`${item.family}-wilted`);

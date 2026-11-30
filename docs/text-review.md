@@ -630,7 +630,8 @@ The plant skill (counts the two watering tasks; wired in `src/game/config.ts` `B
 - A STEADY HAND: THE SMALL BONSAI CAN BE PLACED. - 
 - OWNS A GOOD TROWEL: A PLANT CAN BE REPOTTED. - 
 - Task: Mist plant (worded with the plant in the bowl: Mist moss, Mist succulent, Mist cactus, Mist bonsai); blocked reason STILL MISTY - 
-- Task: Repot plant (worded with the plant on the shelf: Repot snake plant) - 
+- Task: Repot plant (worded with the plant on the shelf: Repot snake plant); blocked reason SOIL IS FRESH (issue 247) - 
+- The repotting list (issue 247): title REPOT; rows ORIGINAL, TERRACOTTA, TEAL, BLUSH; keys line ARROWS: PICK   E: REPOT   ESC: BACK - 
 - The Change plants list, in place of the keys while a waiting plant is picked: TOO FUSSY UNTIL BOTANY 3 (the pothos), TOO FUSSY UNTIL BOTANY 5 (the small bonsai) - 
 - The low plants' task words: moss, succulent, cactus, bonsai - 
 - Stage 0: IT IS VERY SMALL AND VERY GREEN. - 

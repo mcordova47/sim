@@ -765,7 +765,7 @@ export class Game {
     this.syncOutfit();
     this.syncBotany();
     // A swap preview lasts only while the swap list is open, whatever closed it.
-    if (this.decor.previewing && !this.interaction.active) this.decor.clearPreview();
+    if ((this.decor.previewing || this.decor.potLookPreview !== null) && !this.interaction.active) this.decor.clearPreview();
     // Escape backs out of the running action even while its text or menu is up
     // (the dialog would otherwise own the key). The action is cancelled first, so
     // when the dialog's close reaches it, it is already over.
@@ -1094,10 +1094,15 @@ export class Game {
 
     // Props sit on top of their piece: drawn with it, in front of it.
     for (const prop of level.props ?? []) {
-      if (prop.when && !this.state.matchesAll(prop.when)) continue;
-      const variant = this.decor.hasSlot(prop.slot)
-        ? this.decor.lookAt(prop.slot, this.state)
-        : pickVariant(prop.variants ?? [], this.state);
+      // The repotted pot (issue 247): the list's unconfirmed pick shows in place of the saved look while it is open.
+      const potPick = prop.slot === "prop-pot-look" ? this.decor.potLookPreview : null;
+      if (potPick === null && prop.when && !this.state.matchesAll(prop.when)) continue;
+      if (potPick === 0) continue;
+      const variant = potPick !== null
+        ? { sprite: `pot-look-${potPick}` }
+        : this.decor.hasSlot(prop.slot)
+          ? this.decor.lookAt(prop.slot, this.state)
+          : pickVariant(prop.variants ?? [], this.state);
       // An empty slot (issue 151) draws nothing, not even the prop's own placeholder.
       if (!variant && this.decor.hasSlot(prop.slot)) continue;
       // While the stovetop coffee is made, the pot shows its working frame (issue 214).

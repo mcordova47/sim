@@ -55,9 +55,6 @@ const MAIN_PROPS: PropDef[] = [
   // draw order) so the plant and its overhang are on top. They were baked into the bookshelf sprite until then.
   { name: "vase", slot: "pot-vase", on: "H", at: { x: 0, y: 0 }, size: { w: 16, h: 16 }, sprite: "plant-vase-dried", color: "dusk" },
   { name: "bowl", slot: "pot-bowl", on: "H", at: { x: 0, y: 16 }, size: { w: 16, h: 16 }, sprite: "plant-bowl-empty", color: "paper" },
-  // Misted (issue 220): drops over the bowl's plant while `bowlMist` (hours of misted look left) is above 0. Scenery: its slot id is not
-  // registered for swapping. Drawn after the bowl, before the plant, like the bowl itself.
-  { name: "bowl mist", slot: "prop-bowl-mist", on: "H", at: { x: 0, y: 16 }, size: { w: 16, h: 16 }, sprite: "bowl-mist", when: [{ var: "bowlMist", min: 0.001 }], color: "mist" },
   {
     name: "snake plant",
     slot: "plant-shelf",

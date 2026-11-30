@@ -73,7 +73,7 @@ describe("the three pots (data)", () => {
     expect(() => new Decor().checkLevel(main)).not.toThrow();
     const order = main.props!.filter((p) => p.on.name === "cube bookshelf").map((p) => p.slot);
     // The misted drops (after the bowl) and the repotted colour (after the plant) are scenery on top of them (issue 220).
-    expect(order).toEqual(["pot-vase", "pot-bowl", "prop-bowl-mist", "plant-shelf", "prop-pot-look"]);
+    expect(order).toEqual(["pot-vase", "pot-bowl", "plant-shelf", "prop-pot-look"]);
     expect(new Decor().swapProblems(main)).toEqual([]);
   });
 });

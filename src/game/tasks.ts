@@ -1,4 +1,4 @@
-import { BATTERY, CLOCK, ENERGY, MIRROR, NAP, SLEEP_WAKE } from "./config";
+import { BATTERY, BOTANY_SKILL, CLOCK, ENERGY, MIRROR, NAP, SLEEP_WAKE } from "./config";
 import { CONTEMPLATE, MIRROR_DAY, MIRROR_MORNING, MIRROR_NIGHT, MIRROR_TIRED } from "./dialog-data";
 import { ART_SCENES } from "./art-pieces";
 import { DECOR_SLOTS, type DecorKind } from "./decor-data";
@@ -17,6 +17,27 @@ import { CODE_LINES, EMAIL_LINES, MIXED_LINES } from "./typing-text";
 // personal task list (issue 024) will replace and extend this.
 export type Task = Omit<Interactable, "zones">;
 
+// The check-plant lines (issue 220). By stage: true of any plant that can be at it (the snake plant has four stages, the pothos six).
+const CHECK_STAGE = [
+  "IT IS VERY SMALL AND VERY GREEN.",
+  "IT IS SMALL AND DOING FINE.",
+  "IT HAS FILLED OUT.",
+  "IT IS BIG FOR ITS POT.",
+  "IT HAS GROWN PAST THE POT.",
+  "IT HAS GROWN PAST THE SHELF.",
+];
+// By BOTANY level (one to six): what you do while you look. All true whatever the stage: the soil is damp (this is only offered then).
+const CHECK_LEVEL = [
+  "YOU POKE THE SOIL. IT IS SOIL.",
+  "YOU POKE THE SOIL. IT IS THE GOOD KIND OF DAMP.",
+  "THE TOP GIVES AND BELOW HOLDS. THAT IS RIGHT.",
+  "YOU LOOK UNDER THE LEAVES. NOTHING IS WRONG.",
+  "YOU TURN THE POT A QUARTER. IT HAS OPINIONS ABOUT LIGHT.",
+  "YOU KNOW ITS HABITS NOW. TODAY IT IS FINE.",
+];
+const CHECK_PLANT_STEPS = [{ pick: { var: "plantStage", scenes: CHECK_STAGE.map((line) => [{ say: line }]) } },
+  { pick: { var: "botanyLevel", scenes: CHECK_LEVEL.map((line) => [{ say: line }]) } }];
+
 const CONTENT: Task[] = [
   // Bed nook
   { id: 'make-bed', name: 'Make bed', prompt: 'Make bed', duration: 3, points: 30 },
@@ -32,9 +53,18 @@ const CONTENT: Task[] = [
     exclusive: 'plant', liveSlot: 'plant-shelf', itemWord: 'plant' },
   { id: 'water-plant', name: 'Water plant', prompt: 'Water plant', duration: 2, points: 20,
     exclusive: 'plant', liveSlot: 'plant-shelf', itemWord: 'plant' },
+  // What it says follows the real plant and your BOTANY level (issue 220): the first line by `plantStage`, the second by `botanyLevel`
+  // (derived, game.ts syncBotany). Both only state what is true: this task is only offered while the soil is damp and the plant is not
+  // drooping (see below), so nothing here says otherwise. The lines are in docs/text-review.md.
   { id: 'check-plant', name: 'Check plant', prompt: 'Check plant', duration: 0, points: 2, cooldown: 60,
     exclusive: 'plant', liveSlot: 'plant-shelf', itemWord: 'plant',
-    activity: { type: 'cutscene', steps: [{ say: 'The soil is still damp. The plant is doing fine.' }] } },
+    activity: { type: 'cutscene', steps: CHECK_PLANT_STEPS } },
+  // BOTANY unlocks (issue 220): a spray bottle for the low plant in the bowl (level 2) and repotting the plant pot (level 6). Hidden until
+  // the level, never mentioned before it. Neither counts toward BOTANY (the two watering tasks do) and neither is ever required.
+  { id: 'mist-bowl', name: 'Mist plant', prompt: 'Mist plant', duration: 1, points: 6, itemWord: 'plant',
+    heldSlot: 'pot-bowl', fullSlot: true, skill: { id: 'botany', level: BOTANY_SKILL.unlocks.mist } },
+  { id: 'repot-plant', name: 'Repot plant', prompt: 'Repot plant', duration: 4, points: 25, cooldown: 120, itemWord: 'plant',
+    liveSlot: 'plant-shelf', skill: { id: 'botany', level: BOTANY_SKILL.unlocks.repot } },
   { id: 'sort-records', name: 'Alphabetize records', prompt: 'Alphabetize records', duration: 6, points: 60 },
 
   { id: 'sort-records-year', name: 'Arrange records by year', prompt: 'Records by year', duration: 6, points: 60 },
@@ -200,6 +230,11 @@ const STATE_RULES: Record<string, Partial<Task>> = {
   "water-plant": { ...STATE_GATED, requires: WATER_REQUIRES, effects: [...WATER_EFFECTS, { var: "mood", add: 3 }] },
   // Offered only when the other two are not (the soil is damp), so it never lies.
   "check-plant": {},
+  // The spray bottle: the low plant in the bowl gets a misted look for a while (a drop overlay, `bowlMist`). Offered only while it is
+  // not misted, so it never lies; the soil rules of the plant pot are not touched. Nothing is lost when the look wears off.
+  "mist-bowl": { ...STATE_GATED, requires: [{ var: "bowlMist", max: 0, reason: "STILL MISTY" }], effects: [{ var: "bowlMist", set: BOTANY_SKILL.mistHours }, { var: "mood", add: 1 }] },
+  // Repotting: fresh soil (the dry clock starts over, no growth counted) and a new pot colour, stepping on from the one before.
+  "repot-plant": { effects: [{ var: "potLook", add: 1 }, { var: "plantDry", set: 0 }, { var: "mood", add: 3 }] },
   "take-trash": { effects: [{ var: "mood", add: 2 }] },
   sit: { effects: [{ var: "mood", add: 2 }] },
   // A gag: moves piles around and changes nothing, so it pays points and little
@@ -210,7 +245,7 @@ const STATE_RULES: Record<string, Partial<Task>> = {
     activity: { type: "sleep", kind: "nap" },
     requires: [{ var: "energy", max: NAP.below, reason: "NOT SLEEPY ENOUGH" }],
     // The bed stays as it is: this is the sofa.
-    effects: [{ var: "energy", add: NAP.energy }, { var: "clock", add: NAP.hours }, { var: "plantDry", add: NAP.hours }, { var: "mood", add: 3 }],
+    effects: [{ var: "energy", add: NAP.energy }, { var: "clock", add: NAP.hours }, { var: "plantDry", add: NAP.hours }, { var: "bowlMist", add: -NAP.hours }, { var: "mood", add: 3 }],
   },
   "admire-art": {
     cooldown: 60,
@@ -427,6 +462,7 @@ const EXTRA: Task[] = [
       { var: "bedMade", set: 0 },
       { var: "clock", wake: SLEEP_WAKE },
       { var: "plantDry", addSkipped: true },
+      { var: "bowlMist", set: 0 },
       { var: "mood", add: 10 },
     ],
   },

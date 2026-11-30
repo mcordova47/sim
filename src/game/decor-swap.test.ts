@@ -239,7 +239,7 @@ describe("the swap list", () => {
     game.state.applyEffects([{ var: "clock", add: 3 }, { var: "plantDry", add: 3 }]);
     expect(game.state.get("plantDry")).toBe(5);
     const plantTasks = APARTMENT.rooms.main.interactables.filter((i) => i.liveSlot);
-    expect(plantTasks.map((i) => i.id).sort()).toEqual(["check-plant", "water-plant", "water-plant-droop"]);
+    expect(plantTasks.map((i) => i.id).sort()).toEqual(["check-plant", "repot-plant", "water-plant", "water-plant-droop"]);
     for (const t of plantTasks) expect(game.interaction.hidden?.(t)).toBe(true);
     // Back to the snake plant: its state is as it was, it dries again and the tasks return.
     standAt(game, "swap-plant-shelf");

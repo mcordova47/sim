@@ -26,6 +26,10 @@ export const STATE_VARS: StateVar[] = [
   { id: "plantStage", initial: 1, min: 0, max: 5, meaning: "How far the plant on the shelf has grown: 0 sprout, 1 small, 2 full, 3 flowering; the pothos goes on to 4 and 5, the monstera to 4 (issue 149)." },
   { id: "plantGrowth", initial: 0, min: 0, max: 9, meaning: "Waterings that counted toward the next stage of the snake plant." },
   { id: "plantDry", initial: 12, min: 0, max: 999, meaning: "Game hours since the snake plant was last watered. Past PLANT.droopAfterHours it droops; watering fixes it." },
+  // Issue 220 (BOTANY, config.ts BOTANY_SKILL). The low plant in the bowl and the pot's colour; `botanyLevel` is derived.
+  { id: "bowlMist", initial: 0, min: 0, max: 24, meaning: "Game hours the low plant in the bowl still looks misted (drops on it): misting sets BOTANY_SKILL.mistHours and time runs it down to 0, when the plain look is back and the task is offered again. Nothing is due and nothing is lost." },
+  { id: "potLook", initial: 0, min: 0, max: 4, wrap: true, meaning: "The plant pot's colour: 0 the pot it always had, then 1 to 3 the colours repotting gives, round to 0. Repotting steps it on; the plant in it does not matter." },
+  { id: "botanyLevel", initial: 0, min: 0, max: 5, meaning: "BOTANY level minus one (0 to 5). Derived from the saved skill record every frame (game.ts syncBotany); no task sets it. The check-plant lines pick by it." },
   // Derived, never set by a task: 1 while a delivered package waits by the front door (issue 062).
   { id: "parcel", initial: 0, min: 0, max: 1, meaning: "1 while a package waits by the front door, 0 if not. Follows the delivery queue (deliveries.ts); no task sets it." },
   // Derived, never set by a task (issue 154): which thing is drawn at the door. Both "parcel" and this are 1 when only the takeout waits.

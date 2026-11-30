@@ -61,6 +61,12 @@ export interface Interactable {
   // A task about the apparatus in a decor slot (issue 168, the coffee stations): only offered while the slot holds
   // an item, and its `itemWord` follows that item's `taskName` like `liveSlot`'s does. No growth is involved.
   heldSlot?: string;
+  // With `heldSlot` (issue 220): an empty pot, vase or bowl (`DecorItem.empty`) does not count as holding something, so a task about
+  // the plant in it is not offered for nothing.
+  fullSlot?: boolean;
+  // A skill level the task waits for (issue 220): not offered, no prompt, until the skill is at this level (1-based). A game with no
+  // skill records (tests, a build that left them out) offers it.
+  skill?: { id: string; level: number };
   // Narrows the task to the one tile of its object that holds this x (a decor slot's centre, issue 185): the prompt only
   // appears where the item is, not along the whole desk.
   zoneX?: number;

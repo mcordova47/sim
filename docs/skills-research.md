@@ -276,3 +276,6 @@ Junk (a level that is not a number or below 1, a negative or non-number base, Na
 **Known edge.** A stale record paired with a much higher merged count (a device that never opened the game for a long time, merged after another device's table got a new level) catches up through every level its sessions pay for, including a level added in between, because those sessions really were done after that record's base. It cannot happen on one device, where settling runs at every load.
 
 **Not built.** Showing progress toward the next level (open decision in the issue), a tally kind, and moving a skill's task ids.
+
+## What issue 220 built
+Stage 3: BOTANY, the second skill. One row in `SKILLS` (`BOTANY_SKILL` in `config.ts`), six levels (0, 4, 6, 10, 15, 20), counting the watering tasks; it unlocks plant actions and the harder plants, it does not change points or growth. Details and the dev shortcut are in [decor.md](decor.md) ("What issue 220 built"). Not built: the cutting (issue 237) and drying cut flowers (waits for issue 171).

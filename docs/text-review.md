@@ -619,3 +619,29 @@ The SKILLS pause page (K). A row shows the skill's name and the level's own name
 - OPEN TUNING, A PERSONALITY: THE CHORDS RING OPEN. - 
 - JAZZ CHORDS, UNPROVOKED: THE CHORDS ARE JAZZ CHORDS. - 
 - FINGERS, SOMEHOW: A LOOP PLAYS UNDER THE ARROWS. - 
+
+## BOTANY (issue 220)
+The plant skill (counts the two watering tasks; wired in `src/game/config.ts` `BOTANY_SKILL`, shown on the SKILLS page). Level names and plain lines, then what the new tasks say, and the two lines Check plant now says: the first by the real stage the plant is at, the second by your level. Marc to mark: keep / soften / rewrite.
+- BOTANY (the skill's name) - 
+- A MUG OF WATER: YOU WATER IT WHEN IT LOOKS SAD. - 
+- A SPRAY BOTTLE, NOW: THE LOW PLANTS CAN BE MISTED. - 
+- READS THE SOIL: THE POTHOS CAN BE PLACED. - 
+- CHECKS UNDER LEAVES: YOU LOOK UNDER THE LEAVES. - 
+- A STEADY HAND: THE SMALL BONSAI CAN BE PLACED. - 
+- OWNS A GOOD TROWEL: A PLANT CAN BE REPOTTED. - 
+- Task: Mist plant (worded with the plant in the bowl: Mist moss, Mist succulent, Mist cactus, Mist bonsai); blocked reason STILL MISTY - 
+- Task: Repot plant (worded with the plant on the shelf: Repot snake plant) - 
+- The Change plants list, in place of the keys while a waiting plant is picked: TOO FUSSY UNTIL BOTANY 3 (the pothos), TOO FUSSY UNTIL BOTANY 5 (the small bonsai) - 
+- The low plants' task words: moss, succulent, cactus, bonsai - 
+- Stage 0: IT IS VERY SMALL AND VERY GREEN. - 
+- Stage 1: IT IS SMALL AND DOING FINE. - 
+- Stage 2: IT HAS FILLED OUT. - 
+- Stage 3: IT IS BIG FOR ITS POT. - 
+- Stage 4: IT HAS GROWN PAST THE POT. - 
+- Stage 5: IT HAS GROWN PAST THE SHELF. - 
+- Level 1: YOU POKE THE SOIL. IT IS SOIL. - 
+- Level 2: YOU POKE THE SOIL. IT IS THE GOOD KIND OF DAMP. - 
+- Level 3: THE TOP GIVES AND BELOW HOLDS. THAT IS RIGHT. - 
+- Level 4: YOU LOOK UNDER THE LEAVES. NOTHING IS WRONG. - 
+- Level 5: YOU TURN THE POT A QUARTER. IT HAS OPINIONS ABOUT LIGHT. - 
+- Level 6: YOU KNOW ITS HABITS NOW. TODAY IT IS FINE. - 

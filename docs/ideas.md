@@ -98,3 +98,5 @@ Graduated to [issue 133](../issues/133-issue-pages-theme.md) (2026-11-15).
 
 ## Alebrijes that sleep well (idea)
 *Marc, 2026-11-28.* He liked the sleeping pose (the goat's asleep drafts) but it read as a sheep and the shipped goat has a raised head. Ideas for creatures that read clearly curled or lying down, no raised head: an axolotl-cat lying flat with feathery gills; a dragon-cat curled around its own tail; an armadillo-lizard curled into a patterned ball; a xolo-style hairless dog curled up with a painted coat; a bear-butterfly loaf with its wings folded like a blanket; a hedgehog with petal spines curled up; a fox with a peacock-style tail curled nose to tail; a snail-rooster tucked in its shell; a long dragon in a coil with a tiny head on its coils; a turtle with its head tucked in and a cactus shell. Next step: Marc marks favourites, then rough close-ups in a sleeping pose.
+
+Note (issue 220): BOTANY is built and has no level reserved for drying flowers. When issue 171 builds cut flowers, make the drying task wait for a BOTANY level (a `skill: { id: "botany", level }` on the task, as the mist and the repot do) and name the level then.

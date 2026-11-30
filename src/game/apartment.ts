@@ -55,6 +55,9 @@ const MAIN_PROPS: PropDef[] = [
   // draw order) so the plant and its overhang are on top. They were baked into the bookshelf sprite until then.
   { name: "vase", slot: "pot-vase", on: "H", at: { x: 0, y: 0 }, size: { w: 16, h: 16 }, sprite: "plant-vase-dried", color: "dusk" },
   { name: "bowl", slot: "pot-bowl", on: "H", at: { x: 0, y: 16 }, size: { w: 16, h: 16 }, sprite: "plant-bowl-empty", color: "paper" },
+  // Misted (issue 220): drops over the bowl's plant while `bowlMist` (hours of misted look left) is above 0. Scenery: its slot id is not
+  // registered for swapping. Drawn after the bowl, before the plant, like the bowl itself.
+  { name: "bowl mist", slot: "prop-bowl-mist", on: "H", at: { x: 0, y: 16 }, size: { w: 16, h: 16 }, sprite: "bowl-mist", when: [{ var: "bowlMist", min: 0.001 }], color: "mist" },
   {
     name: "snake plant",
     slot: "plant-shelf",
@@ -63,6 +66,16 @@ const MAIN_PROPS: PropDef[] = [
     size: { w: 16, h: 16 },
     sprite: "plant-0",
     color: "leaf",
+  },
+  // The plant pot repotted (issue 220): the pot's body in the colour repotting chose (`potLook` 1 to 3), over whatever plant is in it.
+  {
+    name: "pot look",
+    slot: "prop-pot-look",
+    on: "H",
+    at: { x: 0, y: 36 },
+    size: { w: 16, h: 16 },
+    when: [{ var: "potLook", min: 1 }],
+    variants: [1, 2, 3].map((n) => ({ sprite: `pot-look-${n}`, when: [{ var: "potLook", min: n, max: n }] })),
   },
   // The floor tree (issue 189): the shut-in tile just west of the record stand (col 8, row 7), drawn with the stand's sort (so after the lamp
   // table, the sofa and the player above it). Empty until a tree is owned; the tile stays solid and unreachable.
@@ -138,7 +151,7 @@ const MAIN: Record<string, ObjectDef> = {
   },
   D: { name: "standing desk", sprite: "desk", color: "butter", slot: "furniture-desk", tasks: ["work", "side-project-game", "journal", "tidy-desk", "make-track", "study-spanish", "swap-art-desk", "swap-furniture-desk", "examine-trinket-desk", "swap-trinket-desk"] },
   C: { name: "desk chair", sprite: "desk-chair", color: "ink" },
-  H: { name: "cube bookshelf", sprite: "bookshelf", color: "butter", slot: "furniture-bookshelf", tasks: ["water-plant-droop", "water-plant", "check-plant", "sort-records", "sort-records-year", "sort-records-fav", "sort-records-color", "swap-plant-shelf", "swap-worn", "swap-furniture-bookshelf"] },
+  H: { name: "cube bookshelf", sprite: "bookshelf", color: "butter", slot: "furniture-bookshelf", tasks: ["water-plant-droop", "water-plant", "check-plant", "mist-bowl", "repot-plant", "sort-records", "sort-records-year", "sort-records-fav", "sort-records-color", "swap-plant-shelf", "swap-worn", "swap-furniture-bookshelf"] },
   N: { name: "nightstand", sprite: "nightstand", color: "tangerine", slot: "furniture-nightstand", tasks: ["charge-phone", "order-takeout", "swap-art-bed", "swap-furniture-nightstand"] },
   B: {
     name: "queen bed",

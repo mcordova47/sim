@@ -130,6 +130,11 @@ export class Stats {
     this.settle();
   }
 
+  // One skill's saved record (issue 220: the game asks BOTANY's level each frame, so this does not copy the whole save).
+  skillRecord(id: string): SkillRecord | undefined {
+    return this.data.skills[id];
+  }
+
   taskCount(id: string): number {
     return this.data.taskCounts[id] ?? 0;
   }

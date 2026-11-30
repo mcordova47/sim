@@ -2,7 +2,7 @@
 id: "220"
 title: "Botany: a plant skill"
 short: "Botany skill"
-status: todo
+status: review
 owner: marc + claude
 depends_on: ["218"]
 summary: "Watering counts toward BOTANY and the plant lines get more particular as you go; never points or growth."
@@ -67,6 +67,44 @@ decisions:
     answer: "six levels: 0, 4, 6, 10, 15, 20 more sessions (the guitar's pattern)"
     by: marc
     on: 2026-11-29
+  - id: d6
+    who: marc
+    q: "Repotting (level 6) is built with a default so you can see it: what should it do and show?"
+    options:
+      - "the pot changes colour (terracotta, teal, blush, then the pot it always had) and the soil is fresh (the dry clock starts over, no growth counted); the colour stays when you change plants"
+      - "the plant grows a step sooner (counts as a watering toward its next stage)"
+      - "something else (say what)"
+    recommendation: "the pot changes colour (terracotta, teal, blush, then the pot it always had) and the soil is fresh (the dry clock starts over, no growth counted); the colour stays when you change plants"
+    status: open
+  - id: d7
+    who: marc
+    q: "The pothos and the small bonsai need a botany level to be placed. Built with the pothos at level 3 (ten waterings, easy once you know the soil) and the bonsai at level 5 (thirty-five waterings, the fussiest). Keep?"
+    options:
+      - "pothos at level 3, small bonsai at level 5"
+      - "pothos at level 2, small bonsai at level 4 (sooner)"
+    recommendation: "pothos at level 3, small bonsai at level 5"
+    status: open
+  - id: d8
+    who: marc
+    q: "Misting (level 2) shows small drops over the low plant in the bowl for 8 game hours, then the plain look is back and you can mist again (nothing due, nothing lost, a night's sleep dries it). Keep that look and length?"
+    options:
+      - "drops for 8 game hours"
+      - "drops until the next sleep"
+      - "a second, fresher picture of each low plant instead of drops (four more sprites)"
+    recommendation: "drops for 8 game hours"
+    status: open
+  - id: d9
+    who: marc
+    q: "Does Check plant count toward BOTANY? And should a line be said after watering?"
+    options:
+      - "no, only the two watering tasks count; no line after watering (it would show on every watering)"
+      - "check-plant counts too"
+    recommendation: "no, only the two watering tasks count; no line after watering (it would show on every watering)"
+    status: open
+unverified:
+  - "Not seen on a phone: the Change plants reason line at the narrow view and the touch layer."
+  - "Pothos at stages 4 and 5 over a repotted pot (the vine may cross the new pot colour); only the small pothos was looked at."
+  - "How the misted drops and the three pot colours feel at 1x on a real screen; looked at in a headless browser at 1x and 4x."
 ---
 
 ## Goal
@@ -82,3 +120,13 @@ Stage 3 of the skills plan (docs/skills-research.md, issue C; decision d2: the s
 ## Progress log
 - 2026-11-29 (planner): filed on main from the skills research (issue 217, docs/skills-research.md; all its decisions are answered in issues/217-skills-research.md: the plant skill is BOTANY, the page is its own page on K, a skill shows after its first completion, name plus one plain line, no numbers).
 - 2026-11-29 (planner): the cutting task is now issue 237 (built on 236, ephemeral cuttings, after this skill exists); this issue keeps misting, repotting, drying cut flowers (if 171 exists) and the harder plants (bonsai and pothos need a botany level). Do not build duplicates or the sill here.
+- 2026-11-29 (agent): built BOTANY on the merged skills system, with defaults for the open questions (d6 to d9 above, which the planner copies to main).
+  - Skill: `BOTANY_SKILL` and a row in `SKILLS` (config.ts): six levels 0, 4, 6, 10, 15, 20 over `water-plant` and `water-plant-droop`; check-plant does not count (d9). Names and lines in docs/text-review.md ("BOTANY").
+  - Mist (level 2): task `mist-bowl` hidden below the level and with an empty bowl (new `Interactable.skill` and `fullSlot`), worded with the bowl's plant (new `taskName` on moss, succulent, cactus, bonsai). Effect: `bowlMist` hours, drops drawn over the plant (`bowl-mist` sprite, prop `prop-bowl-mist`), wearing off with time; a new plant in the bowl starts dry.
+  - Repot (level 6): task `repot-plant` on a live plant: `potLook` steps the pot colour (`pot-look-1..3` over the pot's body rows) and the soil starts fresh (`plantDry` 0, no growth).
+  - Harder plants (d2, d3): `DecorItem.needs` on the pothos (3) and bonsai (5); `Decor.plan` refuses a new placing with `locked` and the plain reason, already placed stays, the Change plants list keeps them in the cycle and shows TOO FUSSY UNTIL BOTANY N in the footer, E places nothing.
+  - Check plant: two lines now, by real stage and by derived `botanyLevel` (syncBotany), 12 lines in all; tests run the task at every stage and level.
+  - Not built: the cutting (issue 237), drying cut flowers (waits for 171; note in docs/ideas.md), a line after watering, any change to growth or points.
+  - Files: config.ts, state-vars.ts, state.ts, tasks.ts, interactable.ts, apartment.ts (one task-list edit and two scenery props: expect a merge with issue 235 there), decor.ts, decor-data.ts, game.ts, features.ts, achievements/stats.ts, activities/pot-slots.ts, four sprites, tests (botany-220.test.ts new; four older tests adjusted for the new tasks, props and the bowl reset), docs (decor.md, skills-research.md, text-review.md, ideas.md, plant-pots-design.md).
+  - Looked at in the dev server (headless Chrome, 1x and 4x, `?own=...&skills=botany:55`): the list with the reason, misted bowl, repotted pot in three colours, pothos in a teal pot.
+  - Checks: `npm test` (4727 pass), `npm run build`, `npm run sprites` leaves git clean, `npm run check:dist`, `npm run issues:check -- --validate`. Golden frames unchanged.

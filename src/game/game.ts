@@ -242,7 +242,7 @@ export class Game {
     this.interaction.host = this.activityHost();
     // A swap with nothing to swap to is not offered (no prompt, not in the choice cycle).
     this.interaction.hidden = (item) =>
-      (item.decorSlot !== undefined && !this.decor.canChange(item.decorSlot)) || (item.liveSlot !== undefined && !this.decor.isLive(item.liveSlot)) || (item.heldSlot !== undefined && !this.decor.heldIn(item.heldSlot)) || (item.delivery === true && !this.deliveries.waiting) ||
+      (item.decorSlot !== undefined && !this.decor.canChange(item.decorSlot)) || (item.liveSlot !== undefined && !this.decor.isLive(item.liveSlot)) || (item.heldSlot !== undefined && (!this.decor.heldIn(item.heldSlot) || (item.fullSlot === true && this.decor.heldIn(item.heldSlot)!.empty === true))) || (item.skill !== undefined && !this.decor.skillAtLeast(item.skill.id, item.skill.level)) || (item.delivery === true && !this.deliveries.waiting) ||
       // Taking out the recycling is only offered at the boxes when they are flat (issues 070 and 071); otherwise Flatten the boxes is what shows.
       (item.id === "recycle-boxes" && this.state.has("boxes") && this.state.get("boxes") !== 0);
     this.dialog = new DialogRunner({
@@ -476,6 +476,14 @@ export class Game {
     if (!this.state.has("guitarOut")) return;
     const out = this.interaction.active?.item.id === "guitar" ? 1 : 0;
     if (this.state.get("guitarOut") !== out) this.state.applyEffects([{ var: "guitarOut", set: out }]);
+  }
+
+  // BOTANY's level (issue 220) as a state variable, so a cutscene can pick its lines by it. Derived like `parcel`: brought in step each
+  // frame from the saved skill record, never set by a task. With no skill records (a bare game) it stays 0.
+  private syncBotany(): void {
+    if (!this.state.has("botanyLevel")) return;
+    const level = Math.max(1, Math.floor(this.decor.skillLevel?.("botany") ?? 1)) - 1;
+    if (this.state.get("botanyLevel") !== level) this.state.applyEffects([{ var: "botanyLevel", set: level }]);
   }
 
   // What you wear follows the decor slot `worn` (issue 152). Derived like `parcel`: brought in step each frame, never
@@ -755,6 +763,7 @@ export class Game {
     this.syncParcel();
     this.syncGuitar();
     this.syncOutfit();
+    this.syncBotany();
     // A swap preview lasts only while the swap list is open, whatever closed it.
     if (this.decor.previewing && !this.interaction.active) this.decor.clearPreview();
     // Escape backs out of the running action even while its text or menu is up

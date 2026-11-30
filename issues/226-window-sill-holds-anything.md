@@ -8,6 +8,84 @@ depends_on: []
 summary: "Let the window sill hold any item (live plants too) and let you have several of a kind, via cuttings."
 kind: design
 changelog: none
+decisions:
+  - id: d1
+    who: marc
+    q: "How do you hold two of one plant?"
+    options:
+      - "copies: a cutting is its own item with its own id, so nothing about the save changes"
+      - "counted ownership: the save says how many of each item you own"
+      - "an id for every plant you place, each with its own state"
+    recommendation: "copies: a cutting is its own item with its own id, so nothing about the save changes"
+    status: open
+  - id: d2
+    who: marc
+    q: "How many places does the window sill have?"
+    options:
+      - "two: one on each east window, sharing one ledge drawing"
+      - "one: the lower window only"
+      - "a long sill of five places down the wall"
+    recommendation: "two: one on each east window, sharing one ledge drawing"
+    status: open
+  - id: d3
+    who: marc
+    q: "How many copies of one plant can you have at most?"
+    options:
+      - "two copies of each plant"
+      - "one copy of each plant"
+      - "no limit"
+    recommendation: "two copies of each plant"
+    status: open
+  - id: d4
+    who: marc
+    q: "Does a plant on the sill need care?"
+    options:
+      - "none at first; one shared watering for the whole sill can come later"
+      - "none, ever"
+      - "its own care for each place, like the plant pot"
+    recommendation: "none at first; one shared watering for the whole sill can come later"
+    status: open
+  - id: d5
+    who: marc
+    q: "Which plants can you take a cutting from?"
+    options:
+      - "the four houseplants: snake plant, pothos, monstera, spider plant"
+      - "the houseplants and also the succulent and the moss"
+      - "only the pothos and the monstera"
+    recommendation: "the four houseplants: snake plant, pothos, monstera, spider plant"
+    status: open
+  - id: d6
+    who: marc
+    q: "What do you need to take a cutting?"
+    options:
+      - "the plant in the plant pot, once it is grown (its third look, stage 2, or later)"
+      - "any houseplant you own, even in your things"
+    recommendation: "the plant in the plant pot, once it is grown (its third look, stage 2, or later)"
+    status: open
+  - id: d7
+    who: marc
+    q: "Does a cutting take time before it is a plant?"
+    options:
+      - "no: it arrives as a small potted plant at once"
+      - "yes: a jar of water for two game days first, then potted"
+    recommendation: "no: it arrives as a small potted plant at once"
+    status: open
+  - id: d8
+    who: marc
+    q: "May a houseplant itself stand on the sill?"
+    options:
+      - "no: only its copies; the plant itself stays in the plant pot where it grows"
+      - "yes: shown at one fixed size, with no growth"
+    recommendation: "no: only its copies; the plant itself stays in the plant pot where it grows"
+    status: open
+  - id: d9
+    who: marc
+    q: "What else may the sill hold besides plant copies?"
+    options:
+      - "trinkets, still dried arrangements and still low plants"
+      - "plant copies only"
+    recommendation: "trinkets, still dried arrangements and still low plants"
+    status: open
 ---
 
 ## Goal

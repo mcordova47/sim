@@ -21,7 +21,7 @@ decisions:
     answer: "art/edit/<name>.png at real size (as built); zoom in your editor"
     by: planner
     on: 2026-11-29
-needs: []
+needs: [{who: marc, kind: try, why: "Try drawing a sprite in Affinity: cd ~/Dev/repos/mcordova47/sim-worktrees/241-sprite-converter && npm run tools -- sprite palette && open ~/Dev/repos/mcordova47/sim-worktrees/241-sprite-converter/art (Affinity: Swatches panel menu, Import Palette, pick palette.ase; if it fails eyedrop from palette-strip.png); then npm run tools -- sprite to-png bin && open ~/Dev/repos/mcordova47/sim-worktrees/241-sprite-converter/art/edit/bin.png, draw with a hard 1px pencil, then npm run tools -- sprite check art/edit/bin.png && npm run tools -- sprite from-png art/edit/bin.png && npm run sprites; new sprite: from-png art/edit/x.png new-name --new", since: 2026-11-30}]
 ---
 
 ## Goal

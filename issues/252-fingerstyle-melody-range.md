@@ -17,6 +17,14 @@ decisions:
       - "frets 0 to 5 only, with a non-chord tone"
     recommendation: "keep fret 7 (chord tones)"
     status: open
+  - id: d2
+    who: marc
+    q: "Leave the melody gain alone until you have heard it (the melody is now 2 to 7 dB under the loudest loop note, was 4 to 13 dB)?"
+    options:
+      - "yes: lower it in a follow-up if it is too loud"
+      - "lower it now"
+    recommendation: "yes: lower it in a follow-up if it is too loud"
+    status: open
 ---
 
 ## Goal

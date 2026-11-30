@@ -28,10 +28,10 @@ export function grooveSlotTime(k: number, pluckBpm = GUITAR_SKILL.groove.pluckBp
   return k * slotLength(pluckBpm) + (k % 2 === 1 ? swing * slotLength(pluckBpm) : 0);
 }
 
-// The semitone (from A4) an arrow plays over a chord of the groove: a chord tone, or the chord's sixth or seventh.
+// The semitone (from A4) an arrow plays over a chord of the groove: a note of the chord on the B or high e string at a
+// low fret (the data is `GUITAR_SKILL.groove.melody`, absolute, issue 252).
 export function melodyNote(chord: string, dir: Direction): number {
   const g = GUITAR_SKILL.groove;
   const order: Direction[] = ["left", "right", "up", "down"];
-  const interval = (g.melody[chord] ?? g.melody.A)[order.indexOf(dir)];
-  return GUITAR_SKILL.chords[chord].root + g.melodyOctave + interval;
+  return (g.melody[chord] ?? g.melody.A)[order.indexOf(dir)];
 }

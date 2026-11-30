@@ -62,7 +62,10 @@ decisions:
       - "read-only, showing that art/outfits.json is the place to change them"
       - "editable"
     recommendation: "read-only, showing that art/outfits.json is the place to change them"
-    status: open
+    status: answered
+    answer: "read-only, showing that art/outfits.json is the place to change them"
+    by: marc
+    on: 2026-11-29
   - id: d6
     who: marc
     q: "Does drawing on a phone or tablet matter now?"

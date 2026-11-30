@@ -38,7 +38,10 @@ decisions:
       - "keep"
       - "skip it for menus"
     recommendation: "keep"
-    status: open
+    status: answered
+    answer: "keep"
+    by: planner
+    on: 2026-11-30
 ---
 
 ## Goal

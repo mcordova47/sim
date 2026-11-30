@@ -2,7 +2,7 @@
 id: "252"
 title: "Bring the fingerstyle melody into a realistic range, and add steady test patterns"
 short: "Melody range"
-status: review
+status: done
 owner: marc + claude
 depends_on: ["228", "251"]
 summary: "The melody sat two octaves up on the high e string; it now lies on the B and e strings at low frets, with steady patterns for timing."
@@ -13,6 +13,7 @@ unverified:
   - "Nobody has played the steady patterns: whether steady-1, steady-2a and steady-2b feel even in the lane and in the ears is Marc's to judge."
   - "Whether the F#m DOWN note (E4, open e string) can be played under the F#m barre shape (244222, which holds the e string at fret 2) cleanly, and whether the fret 5 and fret 7 notes feel reachable: judged from the tab only, not on a guitar."
   - "Whether the shipped notes game's groove level (feature.ts playGroove, which also calls melodyNote) now sounds right with the lower melody: not heard."
+  - "Cues in the lane: the headless screenshot of ?fingerstyle=1&pattern=steady-2a shows the lane in its lead-in only, so the steady cues were not seen in a browser (round 2 review)."
   - "The sound branch of issue 229 (unmerged) was not run against this mapping; its tests that assume the old mapping need a follow-up there."
 decisions:
   - id: d1
@@ -75,3 +76,14 @@ Marc (2026-11-30), reading the tab of a run (issue 251): the melody notes feel u
   - Not checked (nobody can hear): how the melody sounds against the loop and whether it is now too loud (d2), whether the steady patterns feel even, the F#m open e under the barre, and the fret 5 and 7 reaches. Marc's listening and d1, d2 stay open.
   Planner: the PLAN.md table needs updating (issue 252 done). Branch to merge: issue/252-melody-range.
 - 2026-11-30 (claude, after Marc found `npm run tools -- fingerstyle-tab steady-2a` rejected): the script looked ids up only in `FINGERSTYLE.patterns`. Fixed: the CLI now calls `tabsFor(id|all)` in src/lab/fingerstyle-tab.ts, which takes every id of `allPatterns()` (12 plus steady-1, steady-2a, steady-2b), and the unknown-id error lists all 15. docs/fingerstyle-patterns.md already had a tab for each of the 15 (the doc was built from `allPatterns()`); a test now checks that. Tests added: every id prints a tab, `all` prints 15, the error lists the steady ids. Walked literally from the worktree: `npm run tools -- fingerstyle-tab steady-2a`, `steady-2b`, `steady-1`, `full-1`, `all`, `nope` (error), `--write` (doc unchanged); `npm run dev` served `?fingerstyle=1&pattern=steady-2a` and a headless Chrome screenshot showed the lane running in the lead-in (no sound: the sound is issue 229); the headless clock did not advance far enough to see the cues, so the steady cues in the lane are unchecked by eye (the cue data is tested). The status is back to review for a fresh review that runs each command literally.
+- 2026-11-30 (claude, independent review round 2, fresh reviewer): verdict approve. I ran each command literally from the worktree (`npm run tools -- fingerstyle-tab ...`). Outputs, first lines:
+  - `steady-2a`, `steady-2b`, `steady-1`, `full-1`: each printed the tuning line, the legend table (A, E, F#m, D) and then "Pattern steady-2a  (steady: a cue on every other hole, from hole 1 of the session, ...)", "steady-2b ... from hole 2", "steady-1 (steady: a cue on every hole of the session ...)", "full-1  (arrows by bar: LRUD DULR RLDU UDRL)". No error.
+  - `all`: 15 "Pattern ..." headings.
+  - `nope`: "No pattern named "nope". Patterns: sparse-1, sparse-2, sparse-3, sparse-4, medium-1, medium-2, medium-3, medium-4, full-1, full-2, full-3, full-4, steady-1, steady-2a, steady-2b" (all 15).
+  - `--write`: "wrote docs/fingerstyle-patterns.md"; `git status --short` empty afterwards (doc unchanged).
+  - Doc: 15 pattern sections (12 plus the 3 steady), each with session bars 0 to 8 and 5 chord lines (lead-in A, then E F#m / D A twice). I measured the cue columns of the steady tabs: steady-2a cues on plucks 4 and 12 of each bar, steady-2b on 6 and 14, steady-1 on 4, 6, 12 and 14.
+  - Dev shortcut: read src/game/fingerstyle-dev.ts: `allPatterns().find(p => p.id === wanted) ?? FINGERSTYLE.patterns[random]`, so a steady id is reached, and no id (or an unknown one) picks only from the 12. `npm run dev` on port 5199: `?fingerstyle=1&pattern=steady-2a` answered 200 and a headless Chrome screenshot showed the game with the "FINGERSTYLE" label, "ESC TO STOP" and the empty lane (lead-in); no cues seen. Server stopped afterwards.
+  - Checks: `npx vitest run` 209 files, 4890 passed, 1 skipped; `npx tsc --noEmit -p .` clean; `npm run build` ok; `npm run issues:check -- --validate` 287 valid (summary-length warning on this file only, 133 characters).
+  - Guitarist re-check of the mapping against the legend and doc tabs (A x02220: C#4 B2, E4 e0, F#4 e2, A4 e5; E 022100: B3 B0, E4 e0, G#4 e4, B4 e7; F#m 244222: C#4 B2, E4 e0, F#4 e2, A4 e5; D x00232: D4 B3, F#4 e2, A4 e5, B4 e7): consistent, all frets 0 to 7 on the B or e string, pitch order LEFT < DOWN < UP < RIGHT in every chord, four distinct notes a chord. Playability caveat: F#m DOWN is E4 on the open e string, but the F#m 244222 barre holds the e string at fret 2, so it needs a partial barre (or E4 on the B string, fret 5); E and D RIGHT (fret 7) need a hand shift (d1). Nothing else blocks.
+  - Not verified: sound and feel (nobody can hear), the steady cues seen in the lane in a browser, the F#m open e under the barre, the fret 5 and 7 reaches on a guitar. Marc's listening and d1, d2 stay open (needs: try kept).
+  Planner: PLAN.md needs updating (252 done). Branch to merge: issue/252-melody-range.

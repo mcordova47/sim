@@ -50,7 +50,7 @@ describe("the three pots (data)", () => {
 
   it("items that are not plants are not affected, and a plant with no plantKind fits no pot", () => {
     const pots = DECOR_SLOTS.filter((s) => s.plantKinds);
-    expect(pots.length).toBe(3);
+    expect(pots.length).toBe(4); // the vase, the bowl, the plant pot and (issue 189) the floor tree
     const trinketSlot: DecorSlot = { ...slot("trinket-desk"), plantKinds: ["house"] };
     expect(fits(trinketSlot, { id: "trinket-x", name: "X", kind: "trinket", sprite: "x", w: 16, h: 16 })).toBe(true);
     const bare: DecorItem = { id: "plant-x", name: "X", kind: "plant", sprite: "x", w: 16, h: 16 };

@@ -101,6 +101,10 @@ export const LADDER: readonly LadderEntry[] = [
   ["plant-cactus", "easy"],
   ["plant-moss"],
   ["plant-bonsai", "hard"],
+  // Three small trees for the floor nook (issue 189), no gift: the plant shop. The palm is a common find, the rubber plant normal, the fussy fig hard.
+  ["plant-tree-palm", "easy"],
+  ["plant-tree-rubber"],
+  ["plant-tree-fig", "hard"],
   // The record stands (issue 172, Marc: keep them all): no gift, they come through the furniture shop.
   ["furniture-record-stand-crate", "easy"],
   ["furniture-record-stand-wire", "easy"],

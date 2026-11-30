@@ -38,7 +38,10 @@ decisions:
       - "keep spread"
       - "move them next to the grey hoodie"
     recommendation: "keep spread"
-    status: open
+    status: answered
+    answer: "keep spread"
+    by: planner
+    on: 2026-11-30
 ---
 
 ## Goal

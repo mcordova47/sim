@@ -8,6 +8,15 @@ depends_on: ["235"]
 summary: "Four fixed cutting items you hold only while you have one, kept in a small held list in the save; replacing one makes it"
 kind: build
 changelog: none
+decisions:
+  - id: d1
+    who: marc
+    q: "The cutting items' names, notes and FROM line (the design said YOUR OWN CUTTING, but the THINGS page test bans the word OWN, so it is FROM: A CUTTING). Keep as built?"
+    options:
+      - "keep: SNAKE CUTTING 'A SMALL ONE OF THE SNAKE PLANT. IT STANDS UP BY ITSELF.'; POTHOS CUTTING 'A BIT OF POTHOS IN A TINY POT. IT HAS NOT NOTICED THE MOVE.'; MONSTERA CUTTING 'A YOUNG MONSTERA. THE HOLES ARE STILL ON ORDER.'; SPIDER CUTTING 'THE SMALLER ONE THAT NOBODY ASKED FOR. NOW IT HAS A POT.'"
+      - "rewrite some (say which)"
+    recommendation: "keep: SNAKE CUTTING 'A SMALL ONE OF THE SNAKE PLANT. IT STANDS UP BY ITSELF.'; POTHOS CUTTING 'A BIT OF POTHOS IN A TINY POT. IT HAS NOT NOTICED THE MOVE.'; MONSTERA CUTTING 'A YOUNG MONSTERA. THE HOLES ARE STILL ON ORDER.'; SPIDER CUTTING 'THE SMALLER ONE THAT NOBODY ASKED FOR. NOW IT HAS A POT.'"
+    status: open
 ---
 
 ## Goal

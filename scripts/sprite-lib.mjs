@@ -6,9 +6,10 @@ import { fileURLToPath } from "node:url";
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const palette = JSON.parse(readFileSync(join(root, "art", "palette.json"), "utf8"));
-const TILE = palette.tile;
-const TRANSPARENT = palette.transparent;
-const colors = new Map(
+export const TILE = palette.tile;
+export const TRANSPARENT = palette.transparent;
+export const paletteData = palette;
+export const colors = new Map(
   Object.entries(palette.colors).map(([key, c]) => [key, hexToRgb(c.hex)]),
 );
 

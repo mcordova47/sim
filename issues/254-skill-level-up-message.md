@@ -20,6 +20,14 @@ decisions:
     answer: "no: show the plain line; the names stay on the skills page"
     by: planner
     on: 2026-11-30
+  - id: d2
+    who: marc
+    q: "Should a skill's first completion (it appears on the skills page for the first time) toast once?"
+    options:
+      - "no"
+      - "yes, once"
+    recommendation: "no"
+    status: open
 ---
 
 ## Goal

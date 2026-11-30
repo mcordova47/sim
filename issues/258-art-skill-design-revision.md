@@ -8,6 +8,15 @@ depends_on: ["256"]
 summary: "Reframe the skill as ART (drawing first, then maybe painting and sculpting) and add a subtle elephant-in-a-snake drawing."
 kind: design
 changelog: none
+decisions:
+  - id: d1
+    who: marc
+    q: "How does ART work with more than one medium (drawing first; painting and sculpting later)?"
+    options:
+      - "one skill with one set of levels; later mediums are tasks its levels unlock (like botany's mist and cutting)"
+      - "separate skills per medium (DRAWING, PAINTING, SCULPTING)"
+    recommendation: "one skill with one set of levels; later mediums are tasks its levels unlock (like botany's mist and cutting)"
+    status: open
 ---
 
 ## Goal

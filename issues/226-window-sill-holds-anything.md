@@ -98,7 +98,10 @@ decisions:
       - "no: only its copies; the plant itself stays in the plant pot where it grows"
       - "yes: shown at one fixed size, with no growth"
     recommendation: "no: only its copies; the plant itself stays in the plant pot where it grows"
-    status: open
+    status: answered
+    answer: "no: only its copies; the plant itself stays in the plant pot where it grows"
+    by: marc
+    on: 2026-11-29
   - id: d9
     who: marc
     q: "What else may the sill hold besides plant copies?"

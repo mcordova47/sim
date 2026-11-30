@@ -83,7 +83,10 @@ decisions:
       - "Sell for a few points"
       - "An online shop"
     recommendation: "None for now"
-    status: open
+    status: answered
+    answer: "None for now"
+    by: marc
+    on: 2026-11-30
   - id: d7
     who: marc
     q: "What should the skill be called?"

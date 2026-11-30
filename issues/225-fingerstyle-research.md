@@ -81,7 +81,10 @@ decisions:
       - "at a new level 7 (25 more sessions from when it appears), as a second task, keeping the old groove until then"
     recommendation: "at level 6, as what the one guitar task does at that level: everyone at 55 or more sessions has it at once, replacing the groove they already had; no new level, no second task"
     doc: "docs/fingerstyle-research.md"
-    status: open
+    status: answered
+    answer: "at level 6, as a second task next to a plain notes task that plays the level 5 chords"
+    by: marc
+    on: 2026-11-29
 ---
 
 ## Goal

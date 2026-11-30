@@ -8,6 +8,15 @@ depends_on: ["183"]
 summary: "The ladder runs in long single-kind stretches (12 outfits, 15 trinkets, 7 plants, 32 furniture); spread the kinds out."
 kind: build
 changelog: "Random ads now offer a better mix of things instead of long runs of one kind."
+decisions:
+  - id: d1
+    who: marc
+    q: "Your alt hoodie commit raises the outfit count from 12 to 15, which fails 7 tests (outfit counts, the outfits page, the outfit-main design values, the checkpoint and decor-entries counts). Fix them in a follow-up commit on alt-hoodies?"
+    options:
+      - "yes: update the counts and lists in a follow-up commit on alt-hoodies"
+      - "no: you will fix them with the hoodie work"
+    recommendation: "yes: update the counts and lists in a follow-up commit on alt-hoodies"
+    status: open
 ---
 
 ## Goal

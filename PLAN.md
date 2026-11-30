@@ -307,6 +307,12 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 238 | [Sill water](issues/238-sill-water.md) | marc + claude | todo | 236 |
 | 239 | [Care clock](issues/239-per-slot-care-clock.md) | marc + claude | todo | |
 | 240 | [Static options](issues/240-static-issues-page-options.md) | marc + claude | done | |
+| 241 | [Sprite converter](issues/241-sprite-converter.md) | marc + claude | todo | |
+| 242 | [Sprite editor core](issues/242-sprite-editor-core.md) | marc + claude | todo | 241 |
+| 243 | [Sprite editor previews](issues/243-sprite-editor-previews.md) | marc + claude | todo | 242 |
+| 244 | [Sprite editor extras](issues/244-sprite-editor-extras.md) | marc + claude | todo | 242 |
+| 245 | [Charge phone follows battery](issues/245-charge-phone-battery.md) | marc + claude | todo | |
+| 246 | [Clean desk pile](issues/246-clean-desk-pile.md) | marc + claude | todo | |
 <!-- issues:table:end -->
 
 ## Order of work

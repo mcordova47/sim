@@ -59,7 +59,10 @@ decisions:
       - "Fridge and frame both from level 2"
       - "Frame only, no fridge"
     recommendation: "Yes, as written"
-    status: open
+    status: answered
+    answer: "Yes, as written"
+    by: marc
+    on: 2026-11-30
   - id: d5
     who: marc
     q: "Where do frames come from?"

@@ -29,7 +29,10 @@ decisions:
       - "one: the lower window only"
       - "a long sill of five places down the wall"
     recommendation: "two: one on each east window, sharing one ledge drawing"
-    status: open
+    status: answered
+    answer: "two: one on each east window, sharing one ledge drawing"
+    by: marc
+    on: 2026-11-29
   - id: d3
     who: marc
     q: "How many copies of one plant can you have at most?"

@@ -2,7 +2,7 @@
 id: "252"
 title: "Bring the fingerstyle melody into a realistic range, and add steady test patterns"
 short: "Melody range"
-status: done
+status: review
 owner: marc + claude
 depends_on: ["228", "251"]
 summary: "The melody sat two octaves up on the high e string; it now lies on the B and e strings at low frets, with steady patterns for timing."
@@ -74,3 +74,4 @@ Marc (2026-11-30), reading the tab of a run (issue 251): the melody notes feel u
   - 229 sound worktree (read-only): its code calls `melodyNote(chord, dir)` (generic, no use of melodyOctave outside groove-timing.ts, which it still has in its old form), so it keeps working; its fingerstyle-sound.test.ts computes expected pitches from `melodyNote`, so it should survive. Its guitar-groove.test.ts still has the old assertions (root + 24, a fifth between left and up) and the "far louder before" test, which will fail on rebase and conflict with this branch's edit of the same test: needs a follow-up in 229 (take 252's version of that test, re-run the balance numbers).
   - Not checked (nobody can hear): how the melody sounds against the loop and whether it is now too loud (d2), whether the steady patterns feel even, the F#m open e under the barre, and the fret 5 and 7 reaches. Marc's listening and d1, d2 stay open.
   Planner: the PLAN.md table needs updating (issue 252 done). Branch to merge: issue/252-melody-range.
+- 2026-11-30 (claude, after Marc found `npm run tools -- fingerstyle-tab steady-2a` rejected): the script looked ids up only in `FINGERSTYLE.patterns`. Fixed: the CLI now calls `tabsFor(id|all)` in src/lab/fingerstyle-tab.ts, which takes every id of `allPatterns()` (12 plus steady-1, steady-2a, steady-2b), and the unknown-id error lists all 15. docs/fingerstyle-patterns.md already had a tab for each of the 15 (the doc was built from `allPatterns()`); a test now checks that. Tests added: every id prints a tab, `all` prints 15, the error lists the steady ids. Walked literally from the worktree: `npm run tools -- fingerstyle-tab steady-2a`, `steady-2b`, `steady-1`, `full-1`, `all`, `nope` (error), `--write` (doc unchanged); `npm run dev` served `?fingerstyle=1&pattern=steady-2a` and a headless Chrome screenshot showed the lane running in the lead-in (no sound: the sound is issue 229); the headless clock did not advance far enough to see the cues, so the steady cues in the lane are unchecked by eye (the cue data is tested). The status is back to review for a fresh review that runs each command literally.

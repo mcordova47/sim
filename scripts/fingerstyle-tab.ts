@@ -1,8 +1,7 @@
-// Prints the fingerstyle patterns as guitar tab (issue 251). Run: npm run tools -- fingerstyle-tab [pattern-id|all] [--write]
+// Prints the fingerstyle patterns as guitar tab (issue 251). Run: npm run tools -- fingerstyle-tab [pattern-id|all]  (ids: the 12 patterns and steady-1, steady-2a, steady-2b) [--write]
 // With --write it rewrites docs/fingerstyle-patterns.md. Never part of the game; nothing in src imports this.
 import { writeFileSync } from "node:fs";
-import { FINGERSTYLE } from "../src/game/config";
-import { legendText, patternsDoc, patternTab, tabProblems } from "../src/lab/fingerstyle-tab";
+import { legendText, patternsDoc, tabProblems, tabsFor } from "../src/lab/fingerstyle-tab";
 
 const args = process.argv.slice(2).filter((a) => a !== "--");
 const write = args.includes("--write");
@@ -18,13 +17,10 @@ if (write) {
   writeFileSync(url, patternsDoc());
   console.log("wrote docs/fingerstyle-patterns.md");
 } else {
-  const ids = FINGERSTYLE.patterns.map((p) => p.id);
-  const list = which === "all" ? FINGERSTYLE.patterns : FINGERSTYLE.patterns.filter((p) => p.id === which);
-  if (!list.length) {
-    console.error(`No pattern named "${which}". Patterns: ${ids.join(", ")}`);
+  const out = tabsFor(which);
+  if (!out.ok) {
+    console.error(out.error);
     process.exit(1);
   }
-  console.log("Tuning: standard (E A D G B E), no capo. Melody frets are the lowest fret that plays the note.\n");
-  console.log(legendText());
-  for (const p of list) console.log("\n" + patternTab(p));
+  console.log(out.text);
 }

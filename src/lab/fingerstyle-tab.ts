@@ -264,3 +264,13 @@ Pitch rises LEFT, DOWN, UP, RIGHT in every chord, and LEFT is the chord's own B-
 ${patterns}
 `;
 }
+
+// What `npm run tools -- fingerstyle-tab <id|all>` prints: the patterns it names (any id of `allPatterns()`, the steady
+// ones too, or "all"), or an error that lists every id (issue 252).
+export function tabsFor(which: string): { ok: true; text: string } | { ok: false; error: string } {
+  const all = allPatterns();
+  const list = which === "all" ? all : all.filter((p) => p.id === which);
+  if (!list.length) return { ok: false, error: `No pattern named "${which}". Patterns: ${all.map((p) => p.id).join(", ")}` };
+  const head = "Tuning: standard (E A D G B E), no capo. Melody frets are the lowest fret that plays the note.\n\n" + legendText();
+  return { ok: true, text: head + list.map((p) => "\n\n" + patternTab(p)).join("") };
+}

@@ -8,6 +8,15 @@ depends_on: ["235"]
 summary: "Marc picked look A (pale, 12x24) for the window sills; the build has look D (12x18)."
 kind: fix
 changelog: none
+decisions:
+  - id: d1
+    who: marc
+    q: "With look A the window barely reads as a window at 1x (only a 4 px glass strip is left; it can read as a niche or shelf with a blinds stripe), and the dried arrangement's top overlaps the glass strip because the item is 16 px wide and the sill 12. Keep A as you picked, or go back to D (a shorter sill, more window visible)?"
+    options:
+      - "keep A (your pick; D stays on the options page and is one file copy away)"
+      - "switch to D (12x18, more window shows)"
+    recommendation: "keep A (your pick; D stays on the options page and is one file copy away)"
+    status: open
 ---
 
 ## Goal

@@ -8,6 +8,15 @@ depends_on: ["228", "251"]
 summary: "The melody arrows sit 24 semitones above the chord root, far too high; move them onto the B and e strings at low frets, and add steady patterns."
 kind: fix
 changelog: none
+decisions:
+  - id: d1
+    who: marc
+    q: "Keep fret 7 for the RIGHT arrow in E and D (they are chord tones, B4 on the high e), or keep to frets 0 to 5 with a non-chord tone?"
+    options:
+      - "keep fret 7 (chord tones)"
+      - "frets 0 to 5 only, with a non-chord tone"
+    recommendation: "keep fret 7 (chord tones)"
+    status: open
 ---
 
 ## Goal

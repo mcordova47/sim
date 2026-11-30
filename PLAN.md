@@ -318,7 +318,7 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 249 | [Window redesign](issues/249-window-redesign.md) | marc + claude | done | 235 |
 | 250 | [Framed window H](issues/250-window-h-build.md) | marc + claude | done | 235, 249 |
 | 251 | [Fingerstyle tab](issues/251-fingerstyle-tab.md) | marc + claude | done | 228 |
-| 252 | [Melody range](issues/252-fingerstyle-melody-range.md) | marc + claude | todo | 228, 251 |
+| 252 | [Melody range](issues/252-fingerstyle-melody-range.md) | marc + claude | done | 228, 251 |
 <!-- issues:table:end -->
 
 ## Order of work

@@ -380,7 +380,7 @@ export const SWAP_PROMPT: Partial<Record<DecorKind, string>> = {
 export const swapTaskId = (slotId: string) => `swap-${slotId}`;
 // A slot whose kind's prompt would be the same as another slot's at a neighbouring object says more (the rug under the bed).
 // The bookshelf's plant task covers the vase, the bowl and the plant pot (issue 182): one list, so it is plural.
-const SWAP_PROMPT_SLOT: Record<string, string> = { "rug-bed": "Change bed rug", "plant-shelf": "Change plants", "furniture-record-stand": "Change record stand",
+const SWAP_PROMPT_SLOT: Record<string, string> = { "rug-bed": "Change bed rug", "plant-shelf": "Change plants", "tree-floor": "Change tree", "furniture-record-stand": "Change record stand",
   "furniture-nightstand": "Change nightstand", "furniture-desk": "Change desk", "furniture-sofa": "Change sofa", "furniture-bookshelf": "Change bookshelf" };
 const SWAPS: Task[] = DECOR_SLOTS.filter((s) => s.object && !s.via).map((s) => {
   const prompt = SWAP_PROMPT_SLOT[s.id] ?? SWAP_PROMPT[s.kinds[0]] ?? "Change it";

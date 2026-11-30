@@ -474,6 +474,13 @@ Names and drafts of notes for the four low plants (drafts: Marc writes his own f
 - CACTUS: ONE FLOWER AND A HARD LIMIT ON HUGS. YOU RESPECT BOTH. -
 - SMALL BONSAI: A TREE THAT AGREED TO FIT. IT STILL THINKS ABOUT THE FOREST. -
 
+## Three trees for the floor nook (issue 189)
+Names and drafts of notes for the three trees (drafts: Marc writes his own favourites later). FROM: A PACKAGE. No gift day: they come through the plant shop's ads. Wired in `src/game/decor-data.ts` (`TREE_ITEMS`). Marc to mark: keep / soften / rewrite.
+- POTTED PALM: IT FANS ITSELF IN THE NOOK. THE NOOK APPROVES. -
+- RUBBER PLANT: SHINY AND SURE OF ITSELF. IT HAS NEVER ONCE BOUNCED. -
+- FIDDLE-LEAF FIG: IT DROPS A LEAF IF YOU LOOK AT IT WRONG. YOU LOOK AT IT RIGHT. -
+- Prompt: Change tree. List title: TREE IN THE NOOK. -
+
 ## Examine a trinket (issue 185)
 The prompt at a displayed trinket and the close-up card. The card shows the item's own name, its `FROM:` line and its note (all reviewed above), so the only new words are the prompt and the `FROM:` label. Wired in `src/game/tasks.ts` (`EXAMINES`), `src/game/decor-data.ts` (`taskName`) and `src/game/activities/examine.ts`. Marc to mark: keep / soften / rewrite.
 - Prompt and name (the word follows the item, no "the"): Examine trinket, shown as Examine alebrije owl / Examine alebrije cat / Examine little telescope / Examine finger skateboard / Examine painted goose egg / Examine worry doll / Examine raccoon in a can / Examine harmonica / Examine kalimba / Examine jaw harp -

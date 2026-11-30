@@ -40,7 +40,7 @@ describe("the pool is data", () => {
     expect(byKind("art")).toEqual([
       "art-robin", "art-concert-poster", "art-snow-wagon", "art-serenity-now", "art-canoes", "art-great-wave", "art-starry-night", "art-water-lilies", "art-sunflowers",
     ]);
-    expect(byKind("plant")).toEqual(["plant-dried", "plant-pothos", "plant-pampas", "plant-monstera", "plant-lavender", "plant-spider", "plant-eucalyptus", "plant-moss", "plant-succulent", "plant-cactus", "plant-bonsai"]);
+    expect(byKind("plant")).toEqual(["plant-dried", "plant-pothos", "plant-pampas", "plant-monstera", "plant-lavender", "plant-spider", "plant-eucalyptus", "plant-moss", "plant-succulent", "plant-cactus", "plant-bonsai", "plant-tree-palm", "plant-tree-rubber", "plant-tree-fig"]);
     expect(byKind("lamp")).toEqual(["lamp-warm", "lamp-stool-lamp", "lamp-candle"]);
     expect(byKind("outfit")).toHaveLength(12);
     expect(byKind("coffee")).toEqual(["coffee-french-press", "coffee-drip-machine", "coffee-pod-machine", "coffee-percolator", "coffee-moka-pot", "coffee-briki"]);

@@ -31,7 +31,7 @@ export type DecorKind = "art" | "plant" | "lamp" | "prop" | "rug" | "instrument"
 // What a plant item is, so a pot takes only its own kind (issue 182, docs/plant-pots-design.md section 3): `house` for the plants
 // that grow and are watered (and the empty pot), `dried` for dried arrangements (and later cut flowers) and the empty vase,
 // `low` for the bowl's low plants and the empty bowl. Later kinds (a tree, a window plant) are one more word here.
-export type PlantKind = "house" | "dried" | "low";
+export type PlantKind = "house" | "dried" | "low" | "tree";
 
 // A place that holds one item. `area` is where the item's sprite is drawn, in
 // pixels from the room's top left; an item fits only if its size is the same.
@@ -190,6 +190,10 @@ export const DECOR_SLOTS: DecorSlot[] = [
   { id: "furniture-desk", where: "AT THE FAR WALL", room: "main", name: "DESK", area: { x: 96, y: 16, w: 64, h: 32 }, kinds: ["furniture"], default: "furniture-desk-old", object: "standing desk" },
   { id: "furniture-sofa", where: "AGAINST THE FRONT WALL", room: "main", name: "SOFA", area: { x: 32, y: 80, w: 96, h: 32 }, kinds: ["furniture"], default: "furniture-sofa-old", object: "sofa" },
   { id: "furniture-bookshelf", where: "IN THE MIDDLE OF THE ROOM", room: "main", name: "BOOKSHELF", area: { x: 160, y: 16, w: 16, h: 64 }, kinds: ["furniture"], default: "furniture-bookshelf-old", object: "cube bookshelf" },
+  // The floor tree (issue 189, stage E of docs/plant-pots-design.md): the one floor tile you can never stand on (col 8, row 7), shut in by the
+  // lamp table, the record stand and two walls. Starts EMPTY (no default), so a fresh game looks the same. A 16x16 prop on the record stand,
+  // changed from the stand (Change tree, beside Choose a record); a small tree, its crown inside the tile.
+  { id: "tree-floor", where: "IN THE NOOK", room: "main", name: "TREE IN THE NOOK", area: { x: 128, y: 112, w: 16, h: 16 }, kinds: ["plant"], plantKinds: ["tree"], object: "record stand" },
   // The two coffee stations (issue 168): the pour-over cone on the dining table (today's look), and a burner on the stove that starts empty.
   // Each apparatus fits one of them (its item's `slots`). The make-coffee task is offered where an apparatus sits.
   { id: "coffee-table", where: "ON THE TABLE", room: "main", name: "COFFEE ON THE TABLE", area: { x: 62, y: 18, w: 16, h: 16 }, kinds: ["coffee"], default: "coffee-pourover", object: "dining table" },
@@ -417,7 +421,15 @@ export const LOW_PLANT_ITEMS: DecorItem[] = [
   { id: "plant-bonsai", name: "SMALL BONSAI", kind: "plant", plantKind: "low", sprite: "plant-bonsai", w: 16, h: 16, color: "leaf", how: "gift", from: "A PACKAGE", note: "A TREE THAT AGREED TO FIT. IT STILL THINKS ABOUT THE FOREST." },
 ];
 
-export const DECOR_DATA: DecorData = { slots: DECOR_SLOTS, items: [...DECOR_ITEMS, ...GIFT_ITEMS, ...FURNITURE_ITEMS, ...ALEBRIJE_ITEMS, ...SLEEPER_ALEBRIJE_ITEMS, ...GOLDFISH_ITEMS, ...LOW_PLANT_ITEMS, ...TEST_ITEMS], families: FAMILIES };
+// Three small trees for the floor nook (issue 189): still items of `plantKind: "tree"`, so only `tree-floor` takes them; no care variable,
+// no gift day (the pool and the ladder pace them).
+export const TREE_ITEMS: DecorItem[] = [
+  { id: "plant-tree-palm", name: "POTTED PALM", kind: "plant", plantKind: "tree", sprite: "plant-tree-palm", w: 16, h: 16, color: "leaf", how: "gift", from: "A PACKAGE", note: "IT FANS ITSELF IN THE NOOK. THE NOOK APPROVES." },
+  { id: "plant-tree-rubber", name: "RUBBER PLANT", kind: "plant", plantKind: "tree", sprite: "plant-tree-rubber", w: 16, h: 16, color: "slate", how: "gift", from: "A PACKAGE", note: "SHINY AND SURE OF ITSELF. IT HAS NEVER ONCE BOUNCED." },
+  { id: "plant-tree-fig", name: "FIDDLE-LEAF FIG", kind: "plant", plantKind: "tree", sprite: "plant-tree-fig", w: 16, h: 16, color: "leaf", how: "gift", from: "A PACKAGE", note: "IT DROPS A LEAF IF YOU LOOK AT IT WRONG. YOU LOOK AT IT RIGHT." },
+];
+
+export const DECOR_DATA: DecorData = { slots: DECOR_SLOTS, items: [...DECOR_ITEMS, ...GIFT_ITEMS, ...FURNITURE_ITEMS, ...ALEBRIJE_ITEMS, ...SLEEPER_ALEBRIJE_ITEMS, ...GOLDFISH_ITEMS, ...LOW_PLANT_ITEMS, ...TREE_ITEMS, ...TEST_ITEMS], families: FAMILIES };
 
 // Every sprite name an item can ask for, so they are loaded before the first frame.
 export function itemSprites(item: DecorItem, families: DecorData["families"] = FAMILIES): string[] {

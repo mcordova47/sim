@@ -64,6 +64,9 @@ const MAIN_PROPS: PropDef[] = [
     sprite: "plant-0",
     color: "leaf",
   },
+  // The floor tree (issue 189): the shut-in tile just west of the record stand (col 8, row 7), drawn with the stand's sort (so after the lamp
+  // table, the sofa and the player above it). Empty until a tree is owned; the tile stays solid and unreachable.
+  { name: "tree", slot: "tree-floor", on: "R", at: { x: -16, y: 0 }, size: { w: 16, h: 16 }, color: "leaf" },
   // The desk's right corner (issue 167): drawn only when the slot holds a trinket, so there is no sprite here.
   {
     name: "trinket",
@@ -168,7 +171,7 @@ const MAIN: Record<string, ObjectDef> = {
   L: { name: "lamp table", sprite: "lamp-table", color: "butter", slot: "lamp-sofa", tasks: ["swap-lamp-sofa"] },
   // A furniture slot (issue 172): a replacement stand is a new sprite of the same 16x16. The piece keeps its name and sprite
   // name, so record-play, the notes emitter (config.ts, found by sprite name) and the solids still find it.
-  R: { name: "record stand", sprite: "record-stand", color: "paper", slot: "furniture-record-stand", tasks: ["record-play", "swap-furniture-record-stand"] },
+  R: { name: "record stand", sprite: "record-stand", color: "paper", slot: "furniture-record-stand", tasks: ["record-play", "swap-furniture-record-stand", "swap-tree-floor"] },
   M: { name: "mic stand", sprite: "mic-stand", color: "ink" },
   // The paintings are decor slots (issue 062): what hangs there comes from the
   // decor store, and these are today's pictures.

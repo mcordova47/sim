@@ -27,7 +27,10 @@ decisions:
       - "no"
       - "yes, once"
     recommendation: "no"
-    status: open
+    status: answered
+    answer: "no"
+    by: planner
+    on: 2026-11-30
 ---
 
 ## Goal

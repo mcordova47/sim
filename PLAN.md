@@ -255,7 +255,7 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 186 | [Nightstand trinkets](issues/186-trinket-nightstand.md) | marc + claude | todo | 185 |
 | 187 | [Cubby scene](issues/187-trinket-cubbies.md) | marc + claude | todo | 185, 182 |
 | 188 | [Low plants](issues/188-low-plants.md) | marc + claude | done | 182 |
-| 189 | [Floor trees](issues/189-floor-trees.md) | marc + claude | todo | 172, 182 |
+| 189 | [Floor trees](issues/189-floor-trees.md) | marc + claude | done | 172, 182 |
 | 190 | [Live low plants](issues/190-live-low-plants.md) | marc + claude | todo | 188, 171 |
 | 191 | [Coffee second batch](issues/191-coffee-second-batch.md) | marc + claude | todo | 168 |
 | 192 | [Furniture pieces](issues/192-furniture-pieces.md) | marc + claude | done | 172 |

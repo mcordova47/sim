@@ -31,6 +31,7 @@ decisions:
     answer: "fine as it is"
     by: planner
     on: 2026-11-30
+needs: [{who: marc, kind: try, why: "Take a cutting: cd ~/Dev/repos/mcordova47/sim-worktrees/237-take-a-cutting && npm run dev, open http://localhost:5173/?own=plant-pothos&skills=botany:20&set=plantStage:2, walk right 4 tiles to col 9 row 4 facing the cube bookshelf, Tab to Take a snake plant cutting (or Change plants for the pothos, then &set=plantStage:2 again), E; the cutting stands on the lower window sill; at col 17 row 6 facing right pick Change sill, move up to NOTHING (SNAKE CUTTING GOES AWAY), E; the task is offered again", since: 2026-11-30}]
 ---
 
 ## Goal

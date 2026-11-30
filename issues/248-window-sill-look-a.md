@@ -4,7 +4,7 @@ title: "Switch the window sill to look A"
 short: "Sill look A"
 status: todo
 owner: marc + claude
-depends_on: ["235"]
+depends_on: ["235", "249"]
 summary: "Marc picked look A (pale, 12x24) for the window sills; the build has look D (12x18)."
 kind: fix
 changelog: none

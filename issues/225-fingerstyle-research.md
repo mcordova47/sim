@@ -16,7 +16,10 @@ decisions:
       - "a second task, 'Play fingerstyle', at the same guitar; the notes task stays"
       - "it replaces the notes task at the new level"
     recommendation: "a second task, 'Play fingerstyle', at the same guitar; the notes task stays"
-    status: open
+    status: answered
+    answer: "a second task, 'Play fingerstyle', at the same guitar; the notes task stays"
+    by: planner
+    on: 2026-11-29
   - id: d2
     who: marc
     q: "How many more finished guitar sessions does the new level take once it appears (you start from the moment it appears)?"

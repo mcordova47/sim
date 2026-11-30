@@ -510,6 +510,54 @@ export const NOTES = {
   leadIn: 0.6,
 };
 
+// The fingerstyle timing game (issue 228, docs/fingerstyle-research.md): the guitar's loop plays and the
+// game shows which arrow goes on each of the loop's empty slots. A press within `window` seconds either
+// side of a slot is the answer for that slot (the first press in a window decides, right or wrong). Quality
+// is the share of cues hit. Nothing here is a penalty: a miss only means the arrow was not played.
+export const FINGERSTYLE = {
+  window: 0.12,
+  // Bars of the loop alone before the first cue, and passes of the groove's progression (4 bars each).
+  leadInBars: 1,
+  passes: 2,
+  // Data rules for `patterns`: no arrow in more than this share of a pattern's cues, at least this many
+  // cues in each bar, and two cues closer together than `repeatGap` seconds must be different arrows
+  // (the same key needs a release and a second press, which is too quick at that spacing).
+  maxArrowShare: 0.4,
+  minCuesPerBar: 2,
+  repeatGap: 0.3,
+  // The cue lane (screen pixels). `pxPerPluck` is the scroll scale (one pluck of the loop); the lane shows
+  // `ahead` plucks beyond the marker. A narrower picture (the phone's 224 wide) gets less room.
+  lane: {
+    pxPerPluck: 12,
+    margin: 8,
+    height: 36,
+    bottom: 8,
+    narrowBelow: 280,
+    wide: { ahead: 12, marker: 40 },
+    narrow: { ahead: 8, marker: 28 },
+    // Reduced motion: the next few cues stand in a fixed row, this many pixels apart.
+    steppedCount: 3,
+    steppedStride: 28,
+  },
+  // A pattern is one string of four characters for each bar of the progression, one for each of the loop's
+  // four empty slots in a bar: L R U D are the arrows, "." is no cue. Add a pattern by adding a row (the
+  // data test checks it). Named by density (sparse 2 cues a bar, medium 3, full 4); the player never sees a name.
+  patterns: [
+    { id: "sparse-1", bars: [".LU.", ".RD.", ".UL.", ".DR."] },
+    { id: "sparse-2", bars: ["L..R", "U..D", "R..L", "D..U"] },
+    { id: "sparse-3", bars: [".RL.", ".DU.", ".LR.", ".UD."] },
+    { id: "sparse-4", bars: ["L.U.", "R.D.", "U.L.", "D.R."] },
+    { id: "medium-1", bars: ["LRU.", ".UDL", "RLD.", ".DUR"] },
+    { id: "medium-2", bars: ["L.RU", "D.LR", "U.DL", "R.UD"] },
+    { id: "medium-3", bars: ["RLU.", ".LDU", "RDL.", ".URD"] },
+    { id: "medium-4", bars: ["U.LD", "R.UL", "D.RU", "L.DR"] },
+    { id: "full-1", bars: ["LRUD", "DULR", "RLDU", "UDRL"] },
+    { id: "full-2", bars: ["LUDR", "RDUL", "ULRD", "DRLU"] },
+    { id: "full-3", bars: ["LRLD", "UDUR", "RLRU", "DUDL"] },
+    { id: "full-4", bars: ["UDLR", "LRUD", "DURL", "RLDU"] },
+  ] as { id: string; bars: string[] }[],
+};
+
 // Dialog boxes and menus.
 export const DIALOG = {
   // How fast text appears, in characters per second.

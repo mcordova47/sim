@@ -89,6 +89,10 @@ export interface ActivityHost {
   // Tells the sound feature the choice made at the record player (`id` null for
   // silence) and whether it pays. Missing in tests.
   recordChosen?(id: string | null, paid: boolean): void;
+  // The audio clock in seconds, the one the sound is scheduled on, for an activity that must stay in
+  // time with it (the fingerstyle game). Missing in tests and in a game with no sound: the activity then
+  // uses its own clock.
+  audioNow?(): number;
   // Game minutes played so far (the clock held still by an activity does not count).
   gameMinutes?(): number;
 }

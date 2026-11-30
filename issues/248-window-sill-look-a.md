@@ -20,7 +20,7 @@ decisions:
     note: "Marc (2026-11-29): superseded by the window redesign (issue 249); 248 waits for it"
     by: marc
     on: 2026-11-29
-needs: []
+needs: [{who: planner, kind: wait, why: "Waiting for the window redesign mockups and Marc's pick (issue 249); the sill look may change or A may stay", on: "issue 249", since: 2026-11-29}]
 ---
 
 ## Goal

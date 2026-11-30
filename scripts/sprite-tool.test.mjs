@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, mkdtempSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { root, parseSprite, rasterize, encodePng } from "./sprite-lib.mjs";
-import { decodePng, encodeIndexedPng, pixelsToRows, serializeSprite, leadingComments, isGenerated, gplText, gplPath, checkOne } from "./sprite-tool.mjs";
+import { decodePng, encodeIndexedPng, pixelsToRows, serializeSprite, leadingComments, isGenerated, gplText, gplPath, checkOne, suggest, unknownMessage, listNames } from "./sprite-tool.mjs";
 
 const srcDir = join(root, "art", "src");
 const files = readdirSync(srcDir).filter((f) => f.endsWith(".sprite")).sort();
@@ -96,5 +96,26 @@ describe("palette.gpl", () => {
   });
   it("lists 22 colours", () => {
     expect(gplText().split("\n").filter((l) => /^\s*\d+ +\d+ +\d+\t/.test(l))).toHaveLength(22);
+  });
+});
+
+describe("finding names", () => {
+  const names = readdirSync(srcDir).filter((f) => f.endsWith(".sprite")).map((f) => f.replace(".sprite", ""));
+  it("lists all names, or those containing a filter", () => {
+    expect(listNames(undefined)).toHaveLength(names.length);
+    expect(listNames("mug")).toEqual(expect.arrayContaining(["mug-table", "held-mug-down"]));
+    expect(listNames("mug").every((n) => n.includes("mug"))).toBe(true);
+    expect(listNames("zzzz")).toEqual([]);
+  });
+  it("suggests substring matches for a name that is not a sprite", () => {
+    expect(suggest("mug", names)).toEqual(expect.arrayContaining(["mug-table"]));
+    expect(unknownMessage("mug", names)).toMatch(/no sprite called mug in art\/src\. Did you mean: .*mug-table.*sprite list/);
+  });
+  it("suggests by edit distance for a typo", () => {
+    expect(suggest("bim", names)).toContain("bin");
+    expect(suggest("art-robbin", names)).toContain("art-robin");
+  });
+  it("says how to list names even with no close match", () => {
+    expect(unknownMessage("qqqqqqqqqq", names)).toMatch(/^no sprite called qqqqqqqqqq in art\/src\. List names with: npm run tools -- sprite list/);
   });
 });

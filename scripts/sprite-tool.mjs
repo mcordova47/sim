@@ -191,6 +191,40 @@ const spriteFile = (name) => join(srcDir, `${name}.sprite`);
 const nameOf = (arg) => basename(arg).replace(/\.(sprite|png)$/, "");
 const allNames = () => readdirSync(srcDir).filter((f) => f.endsWith(".sprite")).map((f) => f.replace(/\.sprite$/, "")).sort();
 
+const lev = (a, b) => {
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+};
+
+// Close matches for a name that is not a sprite: names containing it (or contained in it), then the nearest by edit distance.
+export function suggest(name, names, max = 6) {
+  const sub = names.filter((n) => n.includes(name) || name.includes(n));
+  const near = names.filter((n) => !sub.includes(n) && lev(name, n) <= Math.max(2, Math.floor(name.length / 3)))
+    .sort((a, b) => lev(name, a) - lev(name, b));
+  return [...sub, ...near].slice(0, max);
+}
+
+export const unknownMessage = (name, names = allNames()) => {
+  const close = suggest(name, names);
+  return `no sprite called ${name} in art/src.${close.length ? ` Did you mean: ${close.join(", ")}?` : ""} List names with: npm run tools -- sprite list [part of a name]`;
+};
+
+export function listNames(filter, names = allNames()) {
+  return filter ? names.filter((n) => n.includes(filter)) : names;
+}
+
+function cmdList(filter) {
+  const found = listNames(filter);
+  for (const n of found) console.log(n);
+  console.log(`${found.length} sprite(s)${filter ? ` containing "${filter}"` : ""}.`);
+  return found.length ? 0 : 1;
+}
+
 function show(problems, limit = 30) {
   for (const p of problems.slice(0, limit)) console.log(`    ${p}`);
   if (problems.length > limit) console.log(`    ...and ${problems.length - limit} more`);
@@ -208,7 +242,7 @@ export function checkOne(arg, log = console.log) {
   }
   const name = nameOf(arg);
   const file = spriteFile(name);
-  if (!existsSync(file)) { log(`${name}: no such sprite in art/src`); return 1; }
+  if (!existsSync(file)) { log(unknownMessage(name)); return 1; }
   const errors = parseSprite(`${name}.sprite`, readFileSync(file, "utf8")).errors;
   if (errors.length) { log(`${name}: ${errors.length} problem(s)`); show(errors); }
   return errors.length;
@@ -216,7 +250,7 @@ export function checkOne(arg, log = console.log) {
 
 function cmdCheck(target) {
   if (!target) throw new Error("usage: sprite check <name | file.png | all>");
-  if (target !== "all") return checkOne(target) ? 1 : (console.log(`${target}: ok`), 0);
+  if (target !== "all") return checkOne(target) ? 1 : (/\.png$/i.test(target) ? 0 : (console.log(`${target}: ok`), 0));
   const names = allNames();
   let bad = 0;
   for (const n of names) bad += checkOne(n) ? 1 : 0;
@@ -228,7 +262,7 @@ function cmdCheck(target) {
 function cmdToPng(name, out) {
   if (!name) throw new Error("usage: sprite to-png <name> [out.png]");
   name = nameOf(name);
-  if (!existsSync(spriteFile(name))) throw new Error(`no sprite called ${name} in art/src`);
+  if (!existsSync(spriteFile(name))) throw new Error(unknownMessage(name));
   const text = readFileSync(spriteFile(name), "utf8");
   const parsed = parseSprite(`${name}.sprite`, text);
   if (parsed.errors.length) { show(parsed.errors); throw new Error(`${name} has problems; fix them first`); }
@@ -252,6 +286,7 @@ function cmdFromPng(png, name, { dryRun = false } = {}) {
     show(result.problems);
     return 1;
   }
+  if (!existing) { const c = suggest(name, allNames()); if (c.length) console.log(`note: ${name} is a new sprite. Did you mean: ${c.join(", ")}?`); }
   const parsed = parseSprite(`${name}.sprite`, serializeSprite(result));
   if (parsed.errors.length) { show(parsed.errors); console.log("nothing written"); return 1; }
   const text = serializeSprite(result, existing ? leadingComments(existing) : []);
@@ -278,14 +313,21 @@ function cmdPalette(check) {
 
 const HELP = `Sprite converter and checker. npm run tools -- sprite <command>
 
+  list [part of a name]           print sprite names (all, or those containing the text)
   check <name|file.png|all>       check a sprite (palette, size) or a PNG you edited (off-palette, semi-transparent, wrong size, with positions)
   to-png <name> [out.png]         write art/edit/<name>.png, an indexed PNG with the game's 22 colours (plus transparent)
   from-png <file.png> [name]      write the PNG back into art/src/<name>.sprite, keeping its # comment lines (name defaults to the file name)
-  palette [--check]               write art/palette.gpl, the palette file for image editors`;
+  palette [--check]               write art/palette.gpl, the palette file for image editors
+
+Example, from the repo folder:
+  npm run tools -- sprite list bin          (find the name: prints bin and others containing "bin")
+  npm run tools -- sprite to-png bin        (writes art/edit/bin.png; open it in your editor, draw, export, save over it)
+  npm run tools -- sprite from-png art/edit/bin.png   (checks it, then writes art/src/bin.sprite)`;
 
 export function main(argv) {
   const [cmd, ...rest] = argv;
   try {
+    if (cmd === "list") return cmdList(rest[0]);
     if (cmd === "check") return cmdCheck(rest[0]);
     if (cmd === "to-png") return cmdToPng(rest[0], rest[1]);
     if (cmd === "from-png") return cmdFromPng(rest[0], rest[1]);

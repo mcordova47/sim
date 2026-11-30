@@ -8,6 +8,17 @@ depends_on: ["235"]
 summary: "Mockups of the east windows as seen from above (frame, glass, blinds, sill) so the sill and the blinds read correctly."
 kind: design
 changelog: none
+decisions:
+  - id: d1
+    who: marc
+    q: "Which window design for the two east windows? (Options page group East windows redrawn from above.)"
+    options:
+      - "F: whole window length, deep sill, a 3 px bunched-blinds block over the sill's back at the top (reads more as a sill or counter; closed blinds weak)"
+      - "G: your example at full window length: sill, ink jamb, frame and 2 px glass; the blinds stack at the bottom beside the glass; reads like your example and the blinds never extend past the sill"
+      - "H: G with an explicit frame (dusk jamb, mist glass edge, a bar across the glass making two panes) and the stack at the top; the most window-like at 8x"
+      - "keep A or D and skip the redesign"
+    recommendation: "H: G with an explicit frame (dusk jamb, mist glass edge, a bar across the glass making two panes) and the stack at the top; the most window-like at 8x"
+    status: open
 ---
 
 ## Goal

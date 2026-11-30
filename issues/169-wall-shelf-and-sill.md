@@ -27,9 +27,9 @@ decisions:
       - "anything that fits, live plants included (a much larger change)"
     recommendation: "still items only (dried arrangements, an empty pot, trinkets), no live plants yet"
     status: answered
-    answer: "still items only (dried arrangements, an empty pot, trinkets), no live plants yet (Marc's answer to Q10 of issue 148)"
+    answer: "changed 2026-11-29 (Marc): the window sill should hold whatever, live plants included, so that wanting more than one plant of the same kind never locks you out; see issue 226 for the design (duplicates through cuttings from the botany skill, issue 220). Until 226 is decided the sill build here stays as planned or waits for 226"
     by: marc
-    on: 2026-11-24
+    on: 2026-11-29
 ---
 
 ## Goal

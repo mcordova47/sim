@@ -17,8 +17,8 @@ decisions:
       - "it replaces the notes task at the new level"
     recommendation: "a second task, 'Play fingerstyle', at the same guitar; the notes task stays"
     status: answered
-    answer: "a second task, 'Play fingerstyle', at the same guitar; the notes task stays"
-    by: planner
+    answer: "changed 2026-11-29 (Marc): neither: the timing game takes over the role of the level 6 groove (the looping groove with arrow-key melody notes played over it in the notes task did not work well without correct timing); so the timing game is where the groove's melody-over-a-groove lives, and the plain notes task no longer plays a groove"
+    by: marc
     on: 2026-11-29
   - id: d2
     who: marc

@@ -294,7 +294,7 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 225 | [Fingerstyle research](issues/225-fingerstyle-research.md) | marc + claude | done | |
 | 226 | [Sill holds anything](issues/226-window-sill-holds-anything.md) | marc + claude | done | |
 | 227 | [Task state audit](issues/227-task-state-audit.md) | marc + claude | done | |
-| 228 | [Fingerstyle: cues and judge](issues/228-fingerstyle-logic.md) | marc + claude | todo | |
+| 228 | [Fingerstyle: cues and judge](issues/228-fingerstyle-logic.md) | marc + claude | done | |
 | 229 | [Fingerstyle: sound](issues/229-fingerstyle-sound.md) | marc + claude | todo | 228 |
 | 230 | [Fingerstyle: second task at level 6](issues/230-fingerstyle-switch.md) | marc + claude | todo | 228, 229 |
 | 231 | [Fingerstyle: phone and nudge](issues/231-fingerstyle-phone.md) | marc + claude | todo | 228, 229 |

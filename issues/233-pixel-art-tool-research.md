@@ -84,7 +84,10 @@ decisions:
       - "yes"
       - "no, I run npm run sprites"
     recommendation: "yes"
-    status: open
+    status: answered
+    answer: "yes"
+    by: marc
+    on: 2026-11-29
 ---
 
 ## Goal

@@ -21,6 +21,15 @@ decisions:
     note: "Marc (2026-11-29): the edge-on ledge makes the whole window look like it is on its side; he had read the windows as vertical blinds pushed to the side. He drew an example (art/window-sill-example.png in the 235 worktree) of a sill seen from above; the ledge looks are being redrawn in that perspective and a new pick will be asked"
     by: marc
     on: 2026-11-29
+  - id: d2
+    who: marc
+    q: "Which look for the flat sill on the two east windows? (Mockup: the options page group Window ledge, issue 235.)"
+    options:
+      - "A: pale painted (closest to your example; matches the frame, radiator and bed linen; in the build)"
+      - "B: oak (more contrast for pale items like the pampas and white vase)"
+      - "C: slate"
+    recommendation: "A: pale painted (closest to your example; matches the frame, radiator and bed linen; in the build)"
+    status: open
 needs: [{who: marc, kind: try, why: "Look at the ledge: cd ~/Dev/repos/mcordova47/sim-worktrees/235-window-sill && npm run tools -- options (group Window ledge, first on the page); game: npm run dev, open ?own=trinket-goose-egg,plant-pampas,plant-bonsai (add &set=blinds:0 to close the blinds), stand at col 17 row 6 (lower window) or col 17 row 4 (upper), face east, Tab to Change sill, E. Then answer d1 (ledge look) in the issues tool", since: 2026-11-29}]
 ---
 

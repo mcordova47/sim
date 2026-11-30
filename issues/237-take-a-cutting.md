@@ -5,7 +5,7 @@ short: "Take a cutting"
 status: review
 owner: marc + claude
 depends_on: ["236", "220"]
-summary: "At the cube bookshelf a free task makes a cutting of the grown plant in the pot and puts it on the sill; the parent is u"
+summary: "At the cube bookshelf a free task makes a cutting of the grown plant in the pot and puts it on the sill; the parent is untouched."
 kind: build
 changelog: "At botany level 4 you can take a cutting of a grown houseplant and put it on the window sill."
 decisions:

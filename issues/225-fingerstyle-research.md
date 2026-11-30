@@ -2,7 +2,7 @@
 id: "225"
 title: "Research: the fingerstyle guitar game, enough to file the build issues"
 short: "Fingerstyle research"
-status: review
+status: done
 owner: marc + claude
 depends_on: []
 summary: "Look into the fingerstyle timing game for the guitar and write up ready-to-file build issues."
@@ -139,3 +139,4 @@ Marc (2026-11-29) asked for a research agent to file the fingerstyle issue. The 
     - [ ] Section 0, bullet "Why this is the cleanest" (line 11) says the saved-level, session-count and sync pieces "all need no change at all" and "There is no hidden-task check and no hook from features.ts". The second sentence is false under option 1 as section 2.1 now says: the build needs a skill-level member on `ActivityHost` set from features.ts (and a Game field), plus the three feature.ts dispatch fixes; only the hidden-task check is avoided. Say that: "no hidden-task check; the level reaches the host through one new hook from features.ts (section 2.1)". Keep the d6 text (section 9 and the issue's d6 `recommendation`) consistent: they say "no hidden task and no change to anything keyed by the task id", which is true, but the "cleanest" case should not claim zero plumbing.
     - [ ] Nit, optional: section 5.4 says the "the groove in the game (level 6)" block is lines 346 to 527; the describe runs to the end of the file (about line 535) and its last test (the dev audition of the loop alone, 527) is one that stays. Section 2.1 (ii) describes line 422 as "start of a session, and the groove's stop test"; 422 is the key dispatch (the arrow press), 163 is the start and 432 the stop test.
     - [ ] A one-line re-check after these edits (only these two sentences).
+- 2026-11-29 (claude, independent review of e0b2cf8f): verdict APPROVE. The diff touches only the note. Section 0 now says there is no hidden-task check and that the one new piece of plumbing is a skill-level member on `ActivityHost` set from features.ts (matches section 2.1 and the code: activity.ts 50, features.ts 16 to 19). Section 2.1 (ii) now reads "163 starts a session, 422 dispatches keys, 432 is the groove's stop test", which matches feature.ts. Section 5.4 now gives the block as lines 346 to about 535 minus its last test (the loop-alone dev audition, which stays), which matches guitar-groove.test.ts. Status done; the PLAN.md table needs updating by the planner. Open decisions remain Marc's.

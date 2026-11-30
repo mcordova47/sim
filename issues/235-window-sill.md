@@ -13,21 +13,32 @@ unverified:
   - "The Change sill list opened in a browser and a trinket put on the sill by hand; the swap and Examine are checked by tests and by the prompts in a headless browser, not by pressing E through the list."
   - "Whether the dried arrangements sitting a little into the ledge (they reach the bottom of their cell) look right to Marc."
   - "Review 2026-11-29: not checked in a real browser either: pressing E through the Change sill list (only the Game-level prompt cycle and the plan/place rules were exercised), a long play session, a phone-size screen, and whether Marc likes the oak plank (open decision d1)."
+  - "Review 2026-11-29 round two: not checked in a real browser: the flat sill on a phone-size screen, pressing E through the Change sill list, and Marc's pick (open decision d2: A pale, B oak, C slate)."
 needs:
   - who: marc
     kind: try
-    why: "Look at the three ledge looks on the options page (npm run tools -- options, group Window ledge) and the game, and pick one; the build uses A, the oak plank."
+    why: "Look at the three flat-sill looks on the options page (npm run tools -- options, group Window ledge) and in the game, and pick one; the build uses A, the pale painted sill."
     since: 2026-11-29
 decisions:
   - id: d1
     who: marc
-    q: "Which ledge look for the two east windows? (Mockup: the options page group Window ledge, issue 235.)"
+    q: "Which ledge look for the two east windows? (first round, edge-on)"
     options:
-      - "A, an oak plank: cream top, tan front lip, the warm wood of the floor (in the build)"
-      - "B, a white painted ledge, flush with the window frame and the radiator"
-      - "C, a narrow slate stone slab, the coolest and shortest"
+      - "A, an oak plank"
+    recommendation: "A, an oak plank"
+    status: dropped
+    note: "replaced by d2: the edge-on ledge was the wrong perspective (Marc reads the windows as vertical blinds)"
+    by: marc
+    on: 2026-11-29
+  - id: d2
+    who: marc
+    q: "Which look for the flat sill on the two east windows? (Mockup: the options page group Window ledge, issue 235, round two.)"
+    options:
+      - "A, a pale painted sill: paper top, mist front lip, the colours of the window frame and the radiator (in the build)"
+      - "B, an oak sill: cream top with grain dots, tan lip, the floor's wood"
+      - "C, a slate stone sill: mist top, dusk lip, the coolest"
       - "something else"
-    recommendation: "A, an oak plank: cream top, tan front lip, the warm wood of the floor (in the build)"
+    recommendation: "A, a pale painted sill: paper top, mist front lip, the colours of the window frame and the radiator (in the build)"
     status: open
 ---
 
@@ -44,7 +55,7 @@ Design: docs/window-sill-design.md (issue 226; all nine decisions are answered i
 - 2026-11-29 (planner): filed on main from the window sill design (issue 226).
 - 2026-11-29 (claude, start): worktree ~/Dev/repos/mcordova47/sim-worktrees/235-window-sill on branch issue/235-window-sill. Plan: draw the ledge first (three candidates, art/options/window-sill/), put a mockup group on the options page (the windows open and closed, a fresh game, a trinket, a dried arrangement, a low plant, the whole room), then, without waiting for the answer, build stage A with the recommended oak plank and keep the other two as open candidates.
 - 2026-11-29 (claude, built, for review): stage A of docs/window-sill-design.md.
-  - Art: the ledge (an oak plank, rows 26 to 31) baked into `window-blinds-open.sprite`, `window-blinds-closed.sprite` and the base `window-blinds.sprite`; candidates A (oak, in the build), B (white) and C (slate) with open, closed and base files each in `art/options/window-sill/`, plus the old windows as `sill-now-*`. The first drawing had a 5-row ledge with the top at cell row 12; low plants end at row 9 of their cell, so they floated 3 px above it. Redrawn 6 rows deep (top surface from cell row 10) so a low plant's pot touches the back edge, a trinket (foot row 12) stands in the middle and a dried arrangement (reaches row 15) stands at the front. The east windows are drawn edge-on (art-style: wall fixtures on side walls stay face-on to the wall), so the ledge is seen from the room, slightly above: ink back edge, three rows of top, a front lip.
+  - Art: the ledge (round one; redrawn in round two, see the log) baked into `window-blinds-open.sprite`, `window-blinds-closed.sprite` and the base `window-blinds.sprite`; candidates A (oak, in the build), B (white) and C (slate) with open, closed and base files each in `art/options/window-sill/`, plus the old windows as `sill-now-*`. The first drawing had a 5-row ledge with the top at cell row 12; low plants end at row 9 of their cell, so they floated 3 px above it. Redrawn 6 rows deep (top surface from cell row 10) so a low plant's pot touches the back edge, a trinket (foot row 12) stands in the middle and a dried arrangement (reaches row 15) stands at the front. The east windows are drawn edge-on (art-style: wall fixtures on side walls stay face-on to the wall), so the ledge is seen from the room, slightly above: ink back edge, three rows of top, a front lip.
   - Options page: group `window-sill` (kind `sill`, open) in `art/options/options.json`, built by `scripts/options.mjs` (`sillCard`): the old windows and each candidate, open and closed at 8x and 1x, a fresh game, a trinket on the lower sill and a dried arrangement on the upper, a low plant and a trinket, the vase and a low plant, and the whole room at 1x. `scripts/room-compose.mjs` got `closed` and `sill` options and learned the two window pieces.
   - Engine: slots `sill-window-upper` and `sill-window-lower` (no default); `PlantKind` `window`; props on the two windows; the window defs split into `upper window` and `lower window`, each with `examine-*` and `swap-*` ("Change sill"); the Examine gate (`heldKinds` on the task, `hidden` in `game.ts`); `slots` lists on the empty vase and bowl.
   - Tests: new `src/game/window-sill-235.test.ts` (13 tests). Changed: `apartment.test.ts` (window names), `side-project-room.test.ts` (ids and the stateful filter), `decor.test.ts`, `plant-pots.test.ts`, `decor-low-plants-188.test.ts`, `decor-plants-147.test.ts`, `decor-trinkets.test.ts`.
@@ -65,3 +76,15 @@ Design: docs/window-sill-design.md (issue 226; all nine decisions are answered i
   - Scope: only the files the issue names plus the mockup builders (`scripts/options.mjs`, `scripts/room-compose.mjs`, `art/options/`); no PLAN.md edit, no other issue edited; nothing from reference-photos; no personal data.
   - Could not verify (listed in `unverified`): the feel over a long session and on a phone-size screen; pressing E through the Change sill list in a real browser; Marc's liking of the oak plank (d1 and the `try` need stay open for Marc; the build is releasable with A).
   - Verdict: approve, status done. PLAN.md table needs updating by the planner.
+- 2026-11-29 (claude, round 2, perspective): Marc saw the first build: the edge-on plank made the windows look on their side (he reads them as vertical blinds pushed aside). Redrawn from his example (not copied pixel for pixel): a flat sill seen from above (x 0 to 13, rows 14 to 31: ink outline, a top, a one-row front lip), the glass and blinds untouched, so the closed blinds' pull cord is no longer covered (it is one pixel at x 14, hard to see at 1x). Candidates A pale, B oak, C slate in `art/options/window-sill-top/`; the old edge-on looks are folded into 'Gone through' as `window-sill-edge-on`. The slots (288, 64) and (288, 112), 16x16 and the item sprites are unchanged: a trinket stands near the front, a low plant mid-sill, a dried arrangement fills the sill to the bottom. In the real game (headless Chrome, seeded save, 8x clips, both windows, blinds open and closed) a goose egg, an alebrije, pampas, lavender, a vase, a bonsai and a succulent look like they stand on a shelf; pale dried arrangements and the white vase are low contrast on the pale top and are held by their ink outlines (the oak or slate looks give them more contrast). d1 (edge-on) dropped, d2 and the try need are new. Tests (`npm test`) and the golden frames unchanged and passing.
+- 2026-11-29 (claude, review round 2): independent re-review of the flat-sill redraw on branch issue/235-window-sill. Verdict: APPROVE (with one process note below).
+  - Process note, not an art problem: the redraw is NOT committed. The branch tip is c2ccac20 ("add example art"); there is no "redraw the sill" commit. The three window sprites and PNGs, `art/options/options.json`, `docs/decor.md` and the new `art/options/window-sill-top/` are uncommitted in the worktree (the issue file's round-two edits too; this review commit carries only the issue file). Merging the branch as committed would ship the first-round edge-on ledge. The author must commit those files before the merge. I reviewed the working tree.
+  - Checks I ran myself: `npm test` 4709 passed, 1 skipped (202 files); `npm run build` ok; `npm run check:dist` ok; `npm run sprites` leaves the tree unchanged (same status, same hashes of `public/sprites/*.png` before and after; the three window PNGs are the pending uncommitted changes); `npm run issues:check -- --validate` ok (281 files; warnings only: summary lengths, and "235 is done but still lists needs", the open try need for Marc, as in round one).
+  - Edge-case script (mine): for each of the three candidates (A pale, B oak, C slate) and for `art/src`, the open, closed and base files equal the originals in fef6f87b at every pixel outside the sill rectangle (x 0 to 13, rows 14 to 31); each candidate's rectangle is identical across its open, closed and base files; `art/src` equals candidate A in all three. The closed blinds' pull cord pixel (x 14, row 27) is intact and equals the original in all four sets.
+  - Art against docs/art-style.md: near top-down rule for side-wall pieces: the sill is a flat shelf seen from above, a 14 x 18 slab with an ink outline, a top and a one-row front lip, projecting west from the east wall into the room; the window stays face-on. Palette only (`npm run sprites` validates); no text or brand. Rendered each candidate in the real room via `scripts/room-compose.mjs`, open and closed, at 8x (crops of both windows) and the whole room at 1x, with a goose egg, an alebrije, pampas, lavender, eucalyptus, the dried vase, a bonsai and a succulent on both windows: items stand sensibly on the top (trinkets near the front, low plants mid-sill, dried arrangements filling it); at 1x the sill reads as a small shelf by the window. Pale pampas and the white vase are low contrast on A's pale top and carried by their ink outlines (the author said so); B and C give them more contrast. The 16x16 items are 2 px wider than the sill, so a tall arrangement's right edge touches the glass sliver: fine.
+  - Small notes, not blockers: (1) the log says the glass and blinds are untouched, but the sill rectangle covers x 0 to 13 of rows 14 to 31, which is most of the window face in the lower half; only a 1 px glass column (x 14) stays there, so open and closed blinds differ only in rows 0 to 13 and that column (the cord, the sliver). The window pieces outside that rectangle are exact; this is the shape of Marc's example, as I understand it, so I judged it as drawn. (2) The old edge-on group is `state: decided` with a "Dropped" picked line, which the options header describes as "Marc picked"; the fold reads fine.
+  - Options page: built with `node scripts/tools.mjs options`; the table of contents lists "Window ledge (issue 235)" as open and "Gone through" (18 groups, folded), and "Window ledge, edge-on (issue 235, first round)" sits inside the fold, after the open group.
+  - Acceptance criteria: round-one results stand (slots, props, window pieces, tasks, Examine gate, plantKinds, tests, quiet collecting) and the tests pass unchanged after the redraw; the sprites and base sprite are in step (script above); a 'What issue 235 built' section in docs/decor.md was updated for the flat sill; golden frames unchanged and passing.
+  - Could not verify (listed in `unverified`): feel on a phone-size screen; pressing E through the Change sill list in a real browser; Marc's pick (open decision d2 and the try need).
+  - Verdict: approve, status done (the planner updates the PLAN.md table), once the redraw files are committed on the branch.
+

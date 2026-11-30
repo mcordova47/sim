@@ -16,7 +16,10 @@ decisions:
       - "repot is offered only once the soil has dried a little (reason SOIL IS FRESH), so a repot always does something"
       - "repot is always offered, with no cooldown or state rule"
     recommendation: "repot is offered only once the soil has dried a little (reason SOIL IS FRESH), so a repot always does something"
-    status: open
+    status: answered
+    answer: "repot is offered only once the soil has dried a little (reason SOIL IS FRESH), so a repot always does something"
+    by: planner
+    on: 2026-11-29
 ---
 
 ## Goal

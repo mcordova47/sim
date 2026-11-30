@@ -1,5 +1,12 @@
 import { SCORING } from "../config";
-import { settleSkills, type SkillRecord } from "../skills";
+import { SKILLS, settleSkills, type SkillRecord } from "../skills";
+
+// A skill that went up a level because of one finished task (issue 254).
+export interface SkillLevelUp {
+  skill: string;
+  from: number;
+  to: number;
+}
 
 // The numbers achievements are judged on. They are lifetime stats: they carry
 // over between visits (see progress.ts). Plain data in, plain data out, so it
@@ -92,16 +99,28 @@ export class Stats {
     return { ...this.data, taskCounts: { ...this.data.taskCounts }, rooms: [...this.data.rooms], skills: Object.fromEntries(Object.entries(this.data.skills).map(([id, r]) => [id, { ...r }])) };
   }
 
-  completed(task: { id: string }, award: { points: number; repeatFactor: number; chain: number }, score: number): void {
+  // Returns the skills whose level this one task raised (issue 254), each once, with the level it came from and the
+  // level it reached (so a task that crosses several says the last only). The "from" is read after the first settle,
+  // which is where a catch-up (a legacy skill's first look, an epoch reset, a table change) happens, so only what this
+  // task earned is reported; a skill's first session (level 1) is not a level-up.
+  completed(task: { id: string }, award: { points: number; repeatFactor: number; chain: number }, score: number): SkillLevelUp[] {
     const d = this.data;
     this.settle(task.id); // before the count moves, so a skill's first session is counted
+    const before = Object.fromEntries(Object.entries(d.skills).map(([id, r]) => [id, r.level]));
     d.taskCounts[task.id] = (d.taskCounts[task.id] ?? 0) + 1;
     this.settle();
+    const ups: SkillLevelUp[] = [];
+    for (const skill of SKILLS) {
+      const from = before[skill.id];
+      const to = d.skills[skill.id]?.level;
+      if (from !== undefined && to !== undefined && to > from) ups.push({ skill: skill.id, from, to: Math.min(to, skill.levels.length) });
+    }
     d.totalPoints += award.points;
     d.bestChain = Math.max(d.bestChain, award.chain);
     d.bestAward = Math.max(d.bestAward, award.points);
     d.bestScore = Math.max(d.bestScore, score);
     if (award.repeatFactor < 1 && award.points <= SCORING.minPoints) d.minAwards++;
+    return ups;
   }
 
   cancel(): void {

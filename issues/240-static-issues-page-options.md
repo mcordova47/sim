@@ -8,6 +8,7 @@ depends_on: []
 summary: "In the static issues build an open decision shows its options again; the served page keeps hiding the duplicate list."
 kind: fix
 changelog: none
+needs: [{who: marc, kind: try, why: "See open decisions in both builds: cd ~/Dev/repos/mcordova47/sim-worktrees/240-static-options && npm run issues:site && open ~/Dev/repos/mcordova47/sim-worktrees/240-static-options/dist-issues/decisions.html (static: options listed, no radios); npm run issues:serve (served: radios and answer form, no duplicate list)", since: 2026-11-29}]
 ---
 
 ## Goal

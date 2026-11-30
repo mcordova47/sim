@@ -42,6 +42,7 @@ decisions:
     answer: "keep spread"
     by: planner
     on: 2026-11-30
+needs: [{who: marc, kind: try, why: "Look at the new ladder order: ~/Dev/repos/mcordova47/sim-worktrees/alt-hoodies/docs/random-encounters.md (113-row table) and the kind sequence; the branch alt-hoodies is yours: push it from ~/Dev/repos/mcordova47/sim-worktrees/alt-hoodies with git push -u origin alt-hoodies, or tell me to merge it", since: 2026-11-30}]
 ---
 
 ## Goal

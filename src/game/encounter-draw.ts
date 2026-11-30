@@ -18,10 +18,10 @@ export interface PoolItem {
 
 // The pool: every real item of a kind an ad can sell that is not a starting item and not a TEST item (the
 // checkpoint gifts and every later item) and not an empty pot, vase or bowl (the `empty` flag of issue 182: never
-// obtainable), in data order. A new item of such a kind joins by existing (and is put in the ladder, which a test insists on).
+// obtainable) or a cutting (`ephemeral`, issue 236: never sold), in data order. A new item of such a kind joins by existing (and is put in the ladder, which a test insists on).
 const isEmptyItem = (item: DecorItem): boolean => (item as { empty?: boolean }).empty === true;
 export function itemPool(items: readonly DecorItem[], kinds: readonly string[] = ENCOUNTERS.pool.kinds): PoolItem[] {
-  return items.filter((i) => i.how !== "start" && !isTestItem(i) && !isEmptyItem(i) && kinds.includes(i.kind)).map(({ id, name, kind }) => ({ id, name, kind }));
+  return items.filter((i) => i.how !== "start" && !isTestItem(i) && !isEmptyItem(i) && !i.ephemeral && kinds.includes(i.kind)).map(({ id, name, kind }) => ({ id, name, kind }));
 }
 
 // What the draw sees of the world: the pool, and whether an item is already yours or on its way.

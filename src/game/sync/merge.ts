@@ -117,6 +117,7 @@ function normaliseTracks(raw: unknown): SyncTrack[] {
 
 const stateIds = new Set(STATE_VARS.map((v) => v.id));
 const knownItems = new Set(DECOR_DATA.items.map((i) => i.id));
+const ephemeralItems = new Set(DECOR_DATA.items.filter((i) => i.ephemeral).map((i) => i.id));
 const goodKey = (k: string) => k.length > 0 && k.length <= 64;
 
 // The skill records are read as saved (tolerantly, in text order) and not settled against the counts: that happens when
@@ -137,7 +138,7 @@ export function normaliseProgress(raw: unknown, env: SyncEnv = {}): SyncProgress
   const decorParsed = parseDecor(r.decor);
   const owned = new Set(decorParsed.owned);
   const d = parseDeliveries(r.deliveries);
-  const usable = (id: string) => knownItems.has(id) && !owned.has(id);
+  const usable = (id: string) => knownItems.has(id) && !ephemeralItems.has(id) && !owned.has(id);
   const deliveries: DeliverySave = {
     hours: d.hours,
     pending: d.pending.filter((p) => usable(p.id)).sort((x, y) => x.at - y.at || byText(x.id, y.id)),
@@ -150,7 +151,7 @@ export function normaliseProgress(raw: unknown, env: SyncEnv = {}): SyncProgress
     unlocked,
     stats: normaliseStats(r.stats),
     world,
-    decor: { owned: capOwned(decorParsed.owned), placed: decorParsed.placed, ...seenField(decorParsed.seen ?? [], owned), ...outfitsField(decorParsed.outfits, owned) },
+    decor: { owned: capOwned(decorParsed.owned), placed: decorParsed.placed, ...seenField(decorParsed.seen ?? [], owned), ...outfitsField(decorParsed.outfits, owned), ...cuttingsField(decorParsed.cuttings) },
     deliveries,
     encounters: parseEncounters(r.encounters, deliveries.hours),
   };
@@ -177,6 +178,13 @@ function seenField(ids: Iterable<string>, owned: ReadonlySet<string>): { seen?: 
 function outfitsField(outfits: DecorSave["outfits"], owned: ReadonlySet<string>): { outfits?: NonNullable<DecorSave["outfits"]> } {
   const kept = Object.entries(outfits?.equipped ?? {}).filter(([, id]) => owned.has(id)).sort((x, y) => byText(x[0], y[0]));
   return kept.length > 0 ? { outfits: { equipped: Object.fromEntries(kept) } } : {};
+}
+
+// The cuttings held (issue 236) are never in `owned`, so the union cannot bring a released one back: they travel whole with the apartment,
+// the winner's, like `placed`. Only known ephemeral ids, sorted, no repeats; left out when none.
+function cuttingsField(ids: readonly string[] | undefined): { cuttings?: string[] } {
+  const kept = sortedUnique((ids ?? []).filter((id) => ephemeralItems.has(id)));
+  return kept.length > 0 ? { cuttings: kept } : {};
 }
 
 export type SyncError = "notASave" | "newer" | "damaged";
@@ -206,7 +214,7 @@ export function normaliseDoc(raw: unknown, env: SyncEnv = {}): { ok: true; doc: 
 
 // The part of the progress group the winner keeps whole, as text, with and without the delivery queues
 // (the only part the merge repairs, so a tie is decided before the repair is looked at).
-const worldText = (p: SyncProgress) => canon({ world: p.world, placed: p.decor.placed, outfits: p.decor.outfits, hours: p.deliveries.hours, fired: p.deliveries.fired, encounters: p.encounters });
+const worldText = (p: SyncProgress) => canon({ world: p.world, placed: p.decor.placed, outfits: p.decor.outfits, cuttings: p.decor.cuttings, hours: p.deliveries.hours, fired: p.deliveries.fired, encounters: p.encounters });
 const queueText = (p: SyncProgress) => canon({ pending: p.deliveries.pending, waiting: p.deliveries.waiting });
 
 // Positive when `a` is the side that was played more recently: larger activeAt (clamped), then more game
@@ -249,7 +257,7 @@ export function mergeSaves(a: SyncDoc, b: SyncDoc, now: number): SyncDoc {
       unlocked: sortedUnique([...a.progress.unlocked, ...b.progress.unlocked]),
       stats: maxStats(a.progress.stats, b.progress.stats),
       world: w.world,
-      decor: { owned, placed: { ...w.decor.placed }, ...seenField([...(a.progress.decor.seen ?? []), ...(b.progress.decor.seen ?? [])], has), ...outfitsField(w.decor.outfits, has) },
+      decor: { owned, placed: { ...w.decor.placed }, ...seenField([...(a.progress.decor.seen ?? []), ...(b.progress.decor.seen ?? [])], has), ...outfitsField(w.decor.outfits, has), ...cuttingsField(w.decor.cuttings) },
       deliveries: {
         hours: w.deliveries.hours,
         pending: w.deliveries.pending.filter((p) => !has.has(p.id)),

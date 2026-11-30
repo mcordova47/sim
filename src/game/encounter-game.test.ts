@@ -436,7 +436,7 @@ describe("an ad for something you already have", () => {
 
     // There are fewer unowned items than the queue holds, so the queue is made smaller for this case.
     const full = setup();
-    const others = DECOR_DATA.items.filter((i) => !full.game.decor.owns(i.id) && i.id !== "art-robin");
+    const others = DECOR_DATA.items.filter((i) => !full.game.decor.owns(i.id) && !i.ephemeral && i.id !== "art-robin");
     const was = DELIVERIES.maxQueued;
     DELIVERIES.maxQueued = others.length;
     try {
@@ -984,7 +984,7 @@ describe("the entrance and the exit", () => {
       ).toEqual(["encounter-exit"]);
       const full = fresh();
       frames(full.game, ENTRANCE);
-      const others = DECOR_DATA.items.filter((i) => !full.game.decor.owns(i.id) && i.id !== candle().item);
+      const others = DECOR_DATA.items.filter((i) => !full.game.decor.owns(i.id) && !i.ephemeral && i.id !== candle().item);
       const was = DELIVERIES.maxQueued;
       DELIVERIES.maxQueued = others.length;
       try {

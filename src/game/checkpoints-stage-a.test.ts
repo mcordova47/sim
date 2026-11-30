@@ -150,7 +150,7 @@ describe("the milestone type", () => {
       const { d, decor } = make();
       d.milestones = [{ id: "m", stat: "days", atLeast: 1, item: "art-robin", delayHours: 0 }];
       // Items that can be queued: not the gift, and not owned already (the defaults are owned).
-      const others = DECOR_DATA.items.filter((i) => i.id !== "art-robin" && !decor.owns(i.id)).map((i) => i.id);
+      const others = DECOR_DATA.items.filter((i) => i.id !== "art-robin" && !i.ephemeral && !decor.owns(i.id)).map((i) => i.id);
       cap.maxQueued = others.length;
       for (const id of others) expect(d.deliver(id, 100)).toBe(true);
       expect(d.pendingItems.length + d.waitingItems.length).toBe(cap.maxQueued); // full

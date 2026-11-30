@@ -192,7 +192,9 @@ describe("old and hand-edited saves", () => {
 // duplicates), reloads, Escape, and items arriving.
 describe("fuzz: random swaps, saves, reloads and Escape on the real Game", () => {
   const swapIds = TASKS.filter((t) => t.decorSlot).map((t) => t.id);
-  const ownedOf = (d: Decor) => new Set(d.toJSON().owned);
+  // Everything you have now, a held cutting (issue 236) included.
+  const ownedOf = (d: Decor, ids: readonly string[] = DECOR_DATA.items.map((i) => i.id)) => new Set(ids.filter((id) => d.owns(id)));
+  const cuttingIds = new Set(DECOR_DATA.items.filter((i) => i.ephemeral).map((i) => i.id));
 
   for (const seed of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
     it(`seed ${seed}`, () => {
@@ -265,7 +267,12 @@ describe("fuzz: random swaps, saves, reloads and Escape on the real Game", () =>
           expect(item.kind === s.kinds[0] || s.kinds.includes(item.kind)).toBe(true);
         }
         // Swapping never loses or gains an item.
-        if (!ownedMayChange) expect(ownedOf(decor), `step ${step}`).toEqual(before);
+        // The one exception (issue 236): a swap may release a cutting that it replaces; it never gains one or loses anything else.
+        if (!ownedMayChange) {
+          const after = ownedOf(decor);
+          expect([...after].filter((id) => !cuttingIds.has(id)), `step ${step}`).toEqual([...before].filter((id) => !cuttingIds.has(id)));
+          for (const id of after) expect(before.has(id), `step ${step} ${id} appeared`).toBe(true);
+        }
         // The inventory is exactly owned, known and not shown.
         const inv = new Set(decor.inventory().map((i) => i.id));
         for (const id of allIds) expect(inv.has(id), `step ${step} ${id}`).toBe(decor.owns(id) && !decor.displayedAt(id));

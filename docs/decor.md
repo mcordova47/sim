@@ -284,7 +284,7 @@ My recommendation to build first: **gifts and finds**, because they need no new 
 An item's `how` field records the source, so a later goal could count them, but nothing reads it.
 
 ### Rules that keep it calm
-- Items cannot be lost, sold or broken. "Put away" just empties the slot or restores the default.
+- Items cannot be lost, sold or broken. "Put away" just empties the slot or restores the default. The one exception is a cutting (issue 236), which is a copy of a plant you still have: it goes away when something takes its place on the sill, it is free, never sold and never needed, and the parent is untouched.
 - Duplicates are not given. Nothing is given twice.
 - No list that shows what you do not own. No "5 of 12".
 - No notification that interrupts a task. An arrival is one dialog line at a calm moment (between tasks, not during a typing game).
@@ -658,6 +658,15 @@ Stage A of [window-sill-design.md](window-sill-design.md): two places for still 
 - **Golden frames** are unchanged: the recorded drawing calls name sprites, not pixels, and the places are empty on a fresh game. The room's pixels do change (the ledge).
 - **Tests:** `src/game/window-sill-235.test.ts` (slots, props and tasks, a fresh game with nothing and no new prompt, what fits and what does not, place and clear and move, reload and an old save, no frozen variable, the Examine gate). Changed: the window names (`apartment.test.ts`, `side-project-room.test.ts`), the slot list (`decor.test.ts`), and what dried arrangements, low plants and trinkets fit (`plant-pots.test.ts`, `decor-low-plants-188.test.ts`, `decor-plants-147.test.ts`, `decor-trinkets.test.ts`). The options page and the room composer (`scripts/room-compose.mjs`: `closed` and `sill` options) learned the windows.
 - **Try it (dev server).** `?own=trinket-goose-egg,plant-pampas,plant-bonsai`, walk to col 17, row 6 (the floor tile west of the lower window; row 4 for the upper), face east, Tab to Change sill. `?set=blinds:0` closes the blinds.
+
+Stage B of the same design (issue 236): the cuttings. Nothing gives one yet (the task is issue 237); `?own=` can hold one.
+- **Four fixed items,** `CUTTING_ITEMS` in `decor-data.ts`: `plant-snake-cutting`, `plant-pothos-cutting`, `plant-monstera-cutting`, `plant-spider-cutting`. `plantKind: "window"`, `ephemeral: true`, `how: "cutting"` (FROM: A CUTTING), 16x16, drawn with the parent's stage 2 art (`plant-2`, `pothos-2`, `monstera-2`, `spider-2`), so no new art. They fit the two sills and nothing else. A cutting does not grow and has no care.
+- **Held, not owned.** A cutting is in the in-memory `owned` set while you hold it, so every rule for an owned item works (the swap list, THINGS, the draw), but the save never writes it in `owned`: `DecorSave.cuttings` lists the ones held (left out when none, so an old save and a save with no cutting are the same text). `Decor.hold(id)` takes one (free of the owned cap; `own(id)` on an ephemeral id does the same, which is what `?own=` and the fuzz test use); `reset()` clears the list. `parseDecor` drops an ephemeral id found in a raw `owned` and keeps only known ephemeral ids of `cuttings`.
+- **Release.** In `place()`, a held cutting that no place shows once the change is done is released (removed from `owned` and the list): another thing took its place, or you chose NOTHING for its place. Moving it between the two sills, or swapping it with the other place's item, shows it still, so it stays. A cutting waiting in your things is not displaced by anything. Nothing is said when one goes.
+- **Never sold.** `itemPool`, the ladder test, `Deliveries.deliver`, the delivery queue filters and `markSeen` skip an `ephemeral` item.
+- **Sync.** `cuttings` is never in `owned`, so the union cannot bring a released one back; the winner's list (the side played more recently) travels with `placed` and the outfits, only known ephemeral ids, and is part of `worldText`; `sync/gen.ts` makes random cuttings for the merge tests. See [sync.md](sync.md).
+- **Tests:** `src/game/decor-cuttings-236.test.ts`. Changed: the owned-never-changes assertion in `decor-inventory.test.ts` (now counts a held cutting and allows a release), `window-sill-235.test.ts` (the four items of the window kind), and the lists of what can be queued (`checkpoints-stage-a`, `encounter-draw`, `encounter-game`) skip ephemeral items.
+- **Try it (dev server).** `?own=plant-pothos-cutting,plant-spider-cutting,trinket-goose-egg`, stand at col 17, row 6 (row 4 for the upper window), face east, Tab to Change sill; pick the cutting, then pick the egg and the cutting is gone from the sill and from THINGS; reload and it is still gone.
 
 ## What issue 247 built
 Two follow-ups to botany (Marc's answers to d6 and d8 of issue 220). No rule, point or growth speed changed.

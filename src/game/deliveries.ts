@@ -192,7 +192,7 @@ export class Deliveries {
   // NaN counts as 0). False, and nothing changes, for an
   // unknown item, one you already own, one already queued or waiting, or a full queue.
   deliver(itemId: string, delayHours: number, occasion?: string): boolean {
-    if (!this.decor.item(itemId) || this.decor.owns(itemId)) return false;
+    if (!this.decor.item(itemId) || this.decor.item(itemId)?.ephemeral || this.decor.owns(itemId)) return false;
     if (this.pending.some((p) => p.id === itemId) || this.waitingIds.includes(itemId)) return false;
     if (this.queueFull()) return false;
     const delay = Number.isNaN(delayHours) ? 0 : Math.min(Math.max(delayHours, 0), DELIVERIES.maxDelayHours);
@@ -363,7 +363,7 @@ export class Deliveries {
     this.waitingMeal = s.meal === true;
     this.fired = new Set(s.fired);
     // What you already own cannot arrive again, and an item this build does not know would be an empty package.
-    const usable = (id: string) => this.decor.item(id) !== undefined && !this.decor.owns(id);
+    const usable = (id: string) => this.decor.item(id) !== undefined && !this.decor.item(id)?.ephemeral && !this.decor.owns(id);
     this.pending = this.pending.filter((p) => p.kind === "meal" || usable(p.id));
     this.waitingIds = this.waitingIds.filter(usable);
     this.onChange?.();

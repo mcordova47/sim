@@ -97,8 +97,8 @@ describe("what a sill takes", () => {
     expect(d.choices("pot-vase").map((i) => i.id)).toContain("plant-vase-empty");
     expect(d.choices("pot-bowl").map((i) => i.id)).toContain("plant-bowl-empty");
   });
-  it("has no item of the new kind yet, and the window kind exists for the cuttings", () => {
-    expect(DECOR_DATA.items.filter((i) => i.plantKind === "window")).toEqual([]);
+  it("has only the four cuttings (issue 236) of the window kind, and the window kind fits the sills", () => {
+    expect(DECOR_DATA.items.filter((i) => i.plantKind === "window").map((i) => i.id)).toEqual(["plant-snake-cutting", "plant-pothos-cutting", "plant-monstera-cutting", "plant-spider-cutting"]);
     expect(slot("sill-window-lower").plantKinds).toContain("window");
   });
 });

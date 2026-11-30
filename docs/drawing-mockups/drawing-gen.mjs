@@ -307,41 +307,55 @@ const SUBJECT = {
     if (L >= 6) border(K.cream);
   },
 
-  // A long snake that has had a big meal: one big smooth bulge in the middle of its body, and inside the bulge, seen through the
-  // skin, a paler elephant in profile (rounded back, big ear, a trunk hanging at the left, four short legs, a stubby tail), all of it
-  // inside the bulge. Nothing in the picture says what; the shape does. At levels 1 and 2 the drawer cannot draw the elephant: just a lump.
+  // A snake that has had a big meal, drawn three ways as the drawer improves. Levels 1 and 2: a smooth dome with a tiny head and a
+  // thin tail, which looks like a hat. Levels 3 and 4: the same dome as a thin snake skin round a clearly drawn elephant in profile.
+  // Levels 5 and 6: the snake coiled in a short stack of rings round a small elephant whose head sticks out of the top.
+  // Nothing in the picture says what; the shapes do. Made for the 32 x 24 page only (the elephant cannot be read smaller).
   "snake-lump"({ R, L, D, shape, stroke, dot, dither, tint, border }) {
     const skin = R.pick([K.fern, K.teal, K.leaf]);
-    if (L >= 4) tint(0, 21, 31, 23, K.cream);
-    if (L >= 5) tint(0, 0, 31, 20, K.sky) && tint(0, 13, 31, 20, K.paper);
-    if (L >= 5) shape(ell(17, 21.6, 11, 1), K.putty, { line: false });
-    const t = D >= 3 ? 3.6 : 3.4;
-    // the snake: a head at the left, an even body, a tail that thins and curls up at the right
-    const tube = union(path([[6, 15.8], [10, 15.2], [24, 15.4]], t), path([[24, 15.4], [26.6, 15.8], [28.4, 14.8]], t * 0.62), path([[28.4, 14.8], [29.6, 13], [29.2, 11.6]], t * 0.34));
-    const bulge = ell(17.4, 14.8, 7.6, 5.8);
-    const body = shape(union(tube, bulge), skin, { wob: 1, holes: false });
-    shape(ell(5, 15.8, 2.8, 2.3), skin, { holes: false });
-    dot(5.6, 15, K.ink); if (D >= 2) dot(5.6, 14.4, K.paper);
-    stroke(seg(0.6, 16.2, 2.8, 16.2, 0.8), K.brick, 0.1); // a thin tongue, touching the head
-    if (D >= 3) { stroke(seg(0, 15.4, 0.8, 16.2, 0.8), K.brick, 0.1); stroke(seg(0, 17, 0.8, 16.2, 0.8), K.brick, 0.1); }
-    // the elephant, seen through the skin, entirely inside the bulge
-    if (D >= 3) {
-      const back = ell(18, 13.4, 4.2, 3.5), head = ell(13.8, 14, 1.9, 2.3);
-      const trunk = path([[13.4, 15.4], [12.6, 17.2], [13.2, 18.4]], 1.4);
-      const legs = union(box(15.6, 16, 16.6, 18.8), box(17.4, 16, 18.4, 18.8), box(19.2, 16, 20.2, 18.8), box(21, 16, 22, 18.8));
-      const tail = path([[22, 12], [22.8, 14]], 0.9);
-      const es = (f) => (x, y) => f((x - 17.6) / 0.86 + 17.6, (y - 15) / 0.86 + 15); // a little smaller, so a rim of snake shows all round
-      shape(es(union(back, head, trunk, legs, tail)), K.putty, { wob: 0, line: D >= 4, ring: K.taupe, holes: false });
-      if (D >= 4) {
-        stroke(es(minus(ell(15.2, 13.4, 1.2, 1.8), ell(15.2, 13.4, 0.5, 1))), K.taupe, 0);
-        dot(14, 13.6, K.ink);
+    const hat = R.pick([K.oak, K.walnut, K.denim]);
+    const trunkSkin = L <= 2 ? hat : skin;
+    if (L >= 4) tint(0, 20, 31, 23, K.cream);
+    if (L >= 5) tint(0, 0, 31, 19, K.sky) && tint(0, 13, 31, 19, K.paper);
+    if (L >= 5) shape(ell(16, 21.2, 11, 1), K.putty, { line: false });
+    const grey = K.mist, edge = K.slate;
+    if (L <= 4) {
+      const w = L <= 2 ? 1 : 0;
+      // the thin tail on the left and the small head on the right, either side of the dome
+      shape(union(path([[0.6, 19], [3.4, 19.1]], 1.1), path([[3.4, 19.1], [8, 19.2]], 1.7)), trunkSkin, { wob: w, holes: false });
+      shape(union(ell(29.4, 18.3, 2.2, 1.7), path([[26, 18.8], [28, 18.6]], 2.2)), trunkSkin, { wob: w, holes: false });
+      dot(30, 17.7, K.ink); if (D >= 3) stroke(seg(31, 18.4, 31.9, 18.4, 0.7), K.brick, 0);
+      // the dome: a smooth round back, a rounder front, and a flat base down to the ground
+      const dome = union(ell(17.2, 13, 8.8, 6.3), ell(11.2, 12.8, 4.4, 4.8), box(7, 15, 26, 19.6));
+      shape(dome, trunkSkin, { wob: w, holes: false });
+      if (D >= 3) {
+        // inside the skin: a pale space and the elephant, every part inside the dome
+        shape(union(ell(17.2, 13.2, 7.1, 4.7), ell(11.2, 12.9, 3.6, 3.7), box(8.6, 15, 24.8, 19)), K.paper, { wob: 0, line: false, holes: false });
+        const back = ell(17.6, 12.8, 6.2, 3.6), head = ell(11.4, 12.8, 3, 3.2);
+        const trunk = path([[10, 14.8], [8.9, 17.4], [9.2, 18.8], [10.4, 18.8]], 1.6);
+        const legs = [box(12.6, 15.4, 14.8, 18.8), box(15.4, 15.4, 17.6, 18.8), box(19.4, 15.4, 21.6, 18.8), box(22.2, 15.4, 24.4, 18.8)];
+        const tail = path([[23.4, 11.6], [24.2, 15]], 1);
+        for (const l of legs) shape(l, grey, { wob: 0, ring: edge, holes: false });
+        shape(union(back, head, trunk, tail), grey, { wob: 0, ring: edge, holes: false });
+        shape(ell(13.6, 13, 2.1, 3), K.putty, { wob: 0, ring: edge, holes: false }); // the big ear
+        dot(10.8, 11.8, K.ink);
       }
-      if (D >= 5) for (const x of [16.6, 18.4, 20.2]) stroke(es(seg(x, 17.2, x, 18.8, 0.4)), K.taupe, 0);
-      if (D >= 6) dither(body, (x, y) => x > 20 && y > 11.5 && y < 16 && ((x - 18) / 3.8) ** 2 + ((y - 13.6) / 3.1) ** 2 <= 1, K.taupe);
+      if (D >= 4) for (const x of [3, 5.2]) stroke(seg(x, 18.6, x, 19.6, 0.5), dark(trunkSkin), 0.1); // bands on the tail
+    } else {
+      // the coil: a calf behind, then three rings of snake, bottom to top, so the top ring holds it round the middle
+      shape(ell(16, 10.2, 3.7, 3.4), grey, { wob: 0.4, ring: edge, holes: false });
+      shape(ell(16, 6.6, 3.3, 3.1), grey, { wob: 0.4, ring: edge, holes: false });
+      shape(ell(13.4, 7, 1.7, 2.5), K.putty, { wob: 0.4, ring: edge, holes: false });
+      shape(path([[18.6, 7.8], [20, 9.6], [19.2, 11.2]], 1.5), grey, { wob: 0.4, ring: edge, holes: false });
+      dot(15.2, 5.8, K.ink);
+      stroke(path([[10, 19], [6.6, 19.6], [3.4, 18.8], [1.2, 17], [0.8, 15.2]], 1.3), skin, 0.2); // the tail trailing off
+      const rings = [[17.4, 8], [14.6, 7.4], [11.8, 6.6]];
+      const sets = rings.map(([y, rx]) => shape(ell(16, y, rx, 2.3), skin, { wob: 0.4, holes: false }));
+      shape(union(path([[10, 11.8], [8.4, 9.4], [8.8, 6.8]], 2.4), ell(9.4, 6.4, 2.6, 1.9)), skin, { wob: 0.4, holes: false }); // the neck and the head turned to the calf
+      dot(9, 5.8, K.ink); stroke(seg(11.8, 6.6, 12.8, 6.8, 0.6), K.brick, 0);
+      for (const m of sets) dither(m, (x) => x % 4 < 2, light(skin));
+      if (D >= 6) for (const m of sets) dither(m, (x) => x > 19, shade(skin));
     }
-    // bands along the snake on either side of the bulge
-    if (D >= 3) { for (const x of [26, 27.6]) stroke(seg(x, 13.4, x, 17, 0.6), dark(skin), 0.1); for (const x of [8.4, 9.6]) stroke(seg(x, 13.8, x, 17.2, 0.6), dark(skin), 0.1); }
-    if (D >= 5) dither(body, (x, y) => y > 14.2 && y < 17 && (x < 10.4 || x > 25.2), light(skin));
     if (L >= 6) border(K.cream);
   },
 };

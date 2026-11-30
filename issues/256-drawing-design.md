@@ -8,6 +8,71 @@ depends_on: []
 summary: "A drawing task and skill: each time you draw you see the result, drawings improve with skill, and you can put them on the fridge or in a frame."
 kind: design
 changelog: none
+decisions:
+  - id: d1
+    who: marc
+    q: "Look at the sample drawings in ~/Dev/repos/mcordova47/sim-worktrees/256-drawing-design/docs/drawing-mockups/ (start with 01-ladder-all-subjects-by-level-4x.png). Do they feel right: charmingly bad at level 1, visibly better by level 6?"
+    options:
+      - "Yes, go on"
+      - "Yes, but redo the face and the small plant"
+      - "No, try a different look"
+    recommendation: "Yes, but redo the face and the small plant"
+    status: open
+  - id: d2
+    who: marc
+    q: "What does the player do when drawing?"
+    options:
+      - "A calm draw-in: pick a subject, the page draws itself, a card shows it"
+      - "Timed like the journal: press E, wait, see it"
+      - "An arrow-key mini-game choosing strokes"
+    recommendation: "A calm draw-in: pick a subject, the page draws itself, a card shows it"
+    status: open
+  - id: d3
+    who: marc
+    q: "Where do you draw?"
+    options:
+      - "The dining table"
+      - "The desk"
+      - "The sofa"
+    recommendation: "The dining table"
+    status: open
+  - id: d4
+    who: marc
+    q: "Which drawings can be shown? Fridge from level 2 for any drawing, frame for a drawing made at level 4 or later?"
+    options:
+      - "Yes, as written"
+      - "Fridge and frame both from level 2"
+      - "Frame only, no fridge"
+    recommendation: "Yes, as written"
+    status: open
+  - id: d5
+    who: marc
+    q: "Where do frames come from?"
+    options:
+      - "A gift item, like the plants and trinkets"
+      - "A free unlock at drawing level 4"
+    recommendation: "A gift item, like the plants and trinkets"
+    status: open
+  - id: d6
+    who: marc
+    q: "Selling or giving drawings?"
+    options:
+      - "None for now"
+      - "Give one as a gift, later"
+      - "Sell for a few points"
+      - "An online shop"
+    recommendation: "None for now"
+    status: open
+  - id: d7
+    who: marc
+    q: "What should the skill be called?"
+    options:
+      - "DRAWING"
+      - "SKETCHING"
+      - "DOODLING"
+    recommendation: "DRAWING"
+    status: open
+needs: [{who: marc, kind: try, why: "Look at the sample drawings in ~/Dev/repos/mcordova47/sim-worktrees/256-drawing-design/docs/drawing-mockups/ (start with 02-cat-levels-1-to-6-8x.png, then 01-ladder-all-subjects-by-level-4x.png, 06-fridge-with-three-papers-8x.png, 07-framed-on-the-wall-4x.png, 08-a-sketchbook-of-eight-4x.png) and read ~/Dev/repos/mcordova47/sim-worktrees/256-drawing-design/docs/drawing-design.md; then answer d1 to d7 in the issues tool", since: 2026-11-30}]
 ---
 
 ## Goal

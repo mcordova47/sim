@@ -2,17 +2,11 @@
 id: "226"
 title: "Design: a window sill that holds anything, and more than one of a kind"
 short: "Sill holds anything"
-status: done
+status: review
 owner: marc + claude
 depends_on: []
 summary: "Let the window sill hold any item (live plants too) and let you have several of a kind, via cuttings."
 kind: design
-unverified:
-  - "Nothing was drawn or run in a browser: how a window ledge looks, and how the existing full-size plant sprites look standing on it, have not been seen."
-  - "The botany skill (issue 220) is not built, so the level 4 timing is a calculation from its decisions, not from code."
-  - "That the decor data check accepts two slots sharing one dry-hours variable (the optional sill water): the reviewer tested it (validateDecorData accepts it) but also found frozenVars freezes the shared variable while one place is empty or holds a still item (see the 2026-11-29 review); the stage D design is not proven."
-  - "Review (2026-11-29): nothing was seen in a browser, the botany skill's real level thresholds (issue 220 is unbuilt; level 4 is about 20 sessions only if levels count from 1), and no pixel check that a 16x16 item at the two sill places overlaps nothing."
-  - "Review round 2 (2026-11-29): nothing seen in a browser; the botany thresholds (220 unbuilt) are still a calculation; the per-place sill variables of stage D, the Examine gate and the slots lists on the empty vase and bowl are read from the code, not built or run."
 changelog: none
 decisions:
   - id: d1
@@ -23,8 +17,10 @@ decisions:
       - "counted ownership: the save says how many of each item you own"
       - "an id for every plant you place, each with its own state"
     recommendation: "copies: a cutting is its own item with its own id, so nothing about the save changes"
-    doc: "docs/window-sill-design.md"
-    status: open
+    status: answered
+    answer: "i'd be okay with either the counted version or having copies, but i think with copies they should be ephemeral — once you replace a cutting with something else, it disappears from the inventory (so we never have like 7 different \"pothos cutting\"s in the inventory)"
+    by: marc
+    on: 2026-11-29
   - id: d2
     who: marc
     q: "How many places does the window sill have?"
@@ -33,8 +29,10 @@ decisions:
       - "one: the lower window only"
       - "a long sill of five places down the wall"
     recommendation: "two: one on each east window, sharing one ledge drawing"
-    doc: "docs/window-sill-design.md"
-    status: open
+    status: answered
+    answer: "two: one on each east window, sharing one ledge drawing"
+    by: marc
+    on: 2026-11-29
   - id: d3
     who: marc
     q: "How many copies of one plant can you have at most?"
@@ -43,8 +41,10 @@ decisions:
       - "one copy of each plant"
       - "no limit"
     recommendation: "two copies of each plant"
-    doc: "docs/window-sill-design.md"
-    status: open
+    status: answered
+    answer: "answered above: two copies (original and cutting, e.g. \"pothos\" and \"pothos cutting\")"
+    by: marc
+    on: 2026-11-29
   - id: d4
     who: marc
     q: "Does a plant on the sill need care?"
@@ -53,8 +53,10 @@ decisions:
       - "none, ever"
       - "its own care for each place, like the plant pot"
     recommendation: "none at first; one shared watering for the whole sill can come later"
-    doc: "docs/window-sill-design.md"
-    status: open
+    status: answered
+    answer: "none at first; one shared watering for the whole sill can come later"
+    by: marc
+    on: 2026-11-29
   - id: d5
     who: marc
     q: "Which plants can you take a cutting from?"
@@ -63,8 +65,10 @@ decisions:
       - "the houseplants and also the succulent and the moss"
       - "only the pothos and the monstera"
     recommendation: "the four houseplants: snake plant, pothos, monstera, spider plant"
-    doc: "docs/window-sill-design.md"
-    status: open
+    status: answered
+    answer: "the four houseplants: snake plant, pothos, monstera, spider plant"
+    by: marc
+    on: 2026-11-29
   - id: d6
     who: marc
     q: "What do you need to take a cutting?"
@@ -72,8 +76,10 @@ decisions:
       - "the plant in the plant pot, once it is grown (its third look, stage 2, or later)"
       - "any houseplant you own, even in your things"
     recommendation: "the plant in the plant pot, once it is grown (its third look, stage 2, or later)"
-    doc: "docs/window-sill-design.md"
-    status: open
+    status: answered
+    answer: "the plant in the plant pot, once it is grown (its third look, stage 2, or later)"
+    by: marc
+    on: 2026-11-29
   - id: d7
     who: marc
     q: "Does a cutting take time before it is a plant?"
@@ -81,8 +87,10 @@ decisions:
       - "no: it arrives as a small potted plant at once"
       - "yes: a jar of water for two game days first, then potted"
     recommendation: "no: it arrives as a small potted plant at once"
-    doc: "docs/window-sill-design.md"
-    status: open
+    status: answered
+    answer: "no: it arrives as a small potted plant at once"
+    by: marc
+    on: 2026-11-29
   - id: d8
     who: marc
     q: "May a houseplant itself stand on the sill?"
@@ -90,8 +98,10 @@ decisions:
       - "no: only its copies; the plant itself stays in the plant pot where it grows"
       - "yes: shown at one fixed size, with no growth"
     recommendation: "no: only its copies; the plant itself stays in the plant pot where it grows"
-    doc: "docs/window-sill-design.md"
-    status: open
+    status: answered
+    answer: "no: only its copies; the plant itself stays in the plant pot where it grows"
+    by: marc
+    on: 2026-11-29
   - id: d9
     who: marc
     q: "What else may the sill hold besides plant copies?"
@@ -99,11 +109,11 @@ decisions:
       - "trinkets, still dried arrangements and still low plants"
       - "plant copies only"
     recommendation: "trinkets, still dried arrangements and still low plants"
-    doc: "docs/window-sill-design.md"
-    status: open
-needs: [{who: marc, kind: decide, why: "Answer d1 (how to hold two of one plant); it decides the size of the rest", since: 2026-11-29}]
+    status: answered
+    answer: "trinkets, still dried arrangements and still low plants"
+    by: marc
+    on: 2026-11-29
 ---
-
 ## Goal
 Marc (2026-11-29), while planning the botany skill (issue 220): the window sill could hold whatever (live plants included), so that if you want more than one plant of the same kind you are not locked out; a cutting (a botany unlock) could be how you transfer something to the window sill. This reopens decision d2 of issue 169 (the sill was 'still items only'); see docs/decor-expansion-design.md sections 3 and 9 and docs/plant-pots-design.md for the sill and the pots.
 
@@ -137,3 +147,4 @@ Marc (2026-11-29), while planning the botany skill (issue 220): the window sill 
   Not verified by me: nothing seen in a browser (how the ledge and the 16x16 copies look at the two places, any pixel overlap), the botany level 4 thresholds (issue 220 unbuilt), the sizes (estimates), and the per-place stage D design and Examine gate (read from the code, not built).
 - 2026-11-29 (claude): round 2 checklist done: d6 now says grown (stage 2 or later), stage D now consistently says one watering for the whole sill with one variable per place (or one variable plus a frozenVars change). Two review rounds used; a third review was not run, so these two wording fixes are unreviewed.
 - 2026-11-29 (review round 3, independent agent): verdict APPROVE. `git diff main...HEAD --stat`: only docs/window-sill-design.md and this file; no src, art or tools change. `npm run issues:check -- --validate`: 262 valid (warnings on other issues only). Own evidence: frozenVars (src/game/decor.ts 275) freezes variables of every non-live slot, empty included, so the note's correction (one variable per place, or a frozenVars change) is right; EXAMINES (src/game/tasks.ts 395) is built from slots with trinket or instrument kinds, matching the Examine claim; PLANT.droopAfterHours is 96 (src/game/config.ts 116); art/src has plant-2, pothos-2, monstera-2, spider-2 and the wilted sprites the note names. The two last fixes: d6 here and in the note (line 177, summary line 9, section 4) now all say grown, stage 2 or later, with no "full size" left; stage D (summary line 8, section 2 choice 2, table row, pasteable issue) now says one watering for the whole sill with one variable per place or one variable plus a frozenVars change. Constraints: quiet collecting holds (no scarcity, no required care, nothing consumed, the parent is untouched), old saves load unchanged (copies are plain new ids, the owned union stays monotonic), no code changes. Privacy: no reference-photos content, no address or personal details in either file. Criteria 1 to 5: pass (rounds 1 and 2 checklists verified fixed). Minor, not blocking: section 2 "What this does to the save" still says "Choice 2 adds one variable", where it is one per place in the first option; fix in passing when the note is revised after d1. Not verified: nothing seen in a browser (ledge look, 16x16 copies at the two places), botany level thresholds (issue 220 unbuilt), the sizes (estimates), stage D and the Examine gate are read from code, not built. The open decisions d1 to d9 remain for Marc (needs: decide d1 kept).
+- 2026-11-29 (claude): revised docs/window-sill-design.md for Marc's answers (front matter copied from main: all nine decisions answered). New model for d1 (ephemeral cutting): one fixed `plant-<kind>-cutting` item per kind, never in `owned`, with a saved `decor.cuttings` held list that comes from the newer side in a sync merge (precedent: the equipped outfits); held cuttings sit in the in-memory owned set so swap lists, THINGS, the draw and the deliveries/ads refusal work unchanged; replacing a cutting releases it. Compared with counted ownership, a pot-state flag and the first draft (permanent copy items). Stage B is now M (was S); the rooting jar issue was dropped (d7); the stage D wording is fixed to one variable per place. No new open decision. Unverified (not drawn or run): the ledge and the stage-2 plant sprites on the windows; the botany level 4 thresholds; the held-list model is read from the code, not built; stage D per-place variables not run.

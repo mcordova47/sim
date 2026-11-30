@@ -74,7 +74,10 @@ decisions:
       - "the pot changes colour (terracotta, teal, blush, then the original) and the soil is fresh (the dry clock restarts, no growth counted)"
       - "it counts as a watering toward the next plant stage"
     recommendation: "the pot changes colour (terracotta, teal, blush, then the original) and the soil is fresh (the dry clock restarts, no growth counted)"
-    status: open
+    status: answered
+    answer: "repotting opens a menu to pick the pot (the pot's look), instead of stepping through colours on a timer: follow-up issue"
+    by: marc
+    on: 2026-11-29
   - id: d7
     who: marc
     q: "At which botany levels do the harder plants unlock?"

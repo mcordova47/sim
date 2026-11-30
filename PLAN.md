@@ -322,6 +322,7 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 253 | [Skills start fresh](issues/253-new-skills-start-fresh.md) | marc + claude | done | 224, 220 |
 | 254 | [Skill level-up message](issues/254-skill-level-up-message.md) | marc + claude | done | 219, 253 |
 | 255 | [Ladder interleave](issues/255-ladder-interleave.md) | marc + claude | done | 183 |
+| 256 | [Drawing design](issues/256-drawing-design.md) | marc + claude | todo | |
 <!-- issues:table:end -->
 
 ## Order of work

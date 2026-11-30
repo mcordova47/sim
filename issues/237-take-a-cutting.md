@@ -21,3 +21,4 @@ Design: docs/window-sill-design.md (issue 226; all nine decisions are answered i
 
 ## Progress log
 - 2026-11-29 (planner): filed on main from the window sill design (issue 226).
+- 2026-11-29 (planner): from the review of issue 236: the swap-list preview for replacing a held cutting says 'POTHOS CUTTING GOES TO THE INVENTORY' (src/game/activities/swap-decor.ts, `GOES TO THE INVENTORY` near lines 108 and 110) but the cutting is actually released; fix the wording (for example 'POTHOS CUTTING GOES AWAY') before a player can take one: part of this issue.

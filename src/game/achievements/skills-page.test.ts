@@ -310,3 +310,21 @@ describe("the dev shortcut ?skills=", () => {
     expect(skillsFromSearch("")).toEqual({});
   });
 });
+
+describe("the SKILLS page for a save reset by issue 253", () => {
+  it("shows BOTANY 1/6 on the first load of a save made by the old rule (70 waterings, level 6), and the water count is kept", () => {
+    const storage = new FakeStorage();
+    storage.setItem(UI.storageKey, JSON.stringify({ version: 1, unlocked: [], world: null, stats: { taskCounts: { "water-plant": 70 }, skills: { botany: { level: 6, base: null } } } }));
+    const keys = new FakeTarget<KeyEventLike>();
+    const game = new Game(APARTMENT.rooms[APARTMENT.start], { rooms: APARTMENT.rooms, state: new ApartmentState(STATE_VARS) });
+    const feature = new AchievementsFeature(game, { storage, keys });
+    keys.fire("keydown", { code: "KeyL" });
+    keys.fire("keydown", { code: "KeyK" });
+    expect(pageOf(feature)).toBe("skills");
+    const texts = render(feature).map((t) => t.text);
+    expect(texts).toContain("BOTANY");
+    expect(texts).toContain("1/6");
+    expect(texts).toContain("A MUG OF WATER");
+    expect(feature.stats.taskCount("water-plant")).toBe(70);
+  });
+});

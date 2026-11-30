@@ -79,8 +79,8 @@ export class Stats {
   }
 
   // Brings the skills' levels up to the counts (they only go up).
-  private settle(): void {
-    this.data.skills = settleSkills(this.data.skills, this.data.taskCounts);
+  private settle(touch?: string): void {
+    this.data.skills = settleSkills(this.data.skills, this.data.taskCounts, undefined, touch);
   }
 
   reset(): void {
@@ -94,6 +94,7 @@ export class Stats {
 
   completed(task: { id: string }, award: { points: number; repeatFactor: number; chain: number }, score: number): void {
     const d = this.data;
+    this.settle(task.id); // before the count moves, so a skill's first session is counted
     d.taskCounts[task.id] = (d.taskCounts[task.id] ?? 0) + 1;
     this.settle();
     d.totalPoints += award.points;
@@ -125,6 +126,7 @@ export class Stats {
 
   // Dev only (issue 219, `?skills=`): sets one task's count; nothing else changes.
   setTaskCount(id: string, n: number): void {
+    this.settle(id); // a skill with no record starts from the count it had, so the dev count moves its level
     if (n > 0) this.data.taskCounts[id] = count(n);
     else delete this.data.taskCounts[id];
     this.settle();

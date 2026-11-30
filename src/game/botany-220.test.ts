@@ -47,7 +47,7 @@ describe("the skill", () => {
     expect(botany.levels.map((l) => l.more)).toEqual([0, 4, 6, 10, 15, 20]);
     expect(botany.accrues.ids).toEqual(["water-plant", "water-plant-droop"]);
     expect(skillCount(botany, { "water-plant": 3, "water-plant-droop": 2, "check-plant": 50, "mist-bowl": 9, "repot-plant": 9 })).toBe(5);
-    const at = (n: number) => levelNumber(settleSkill(botany, undefined, n), botany.levels);
+    const at = (n: number) => levelNumber(settleSkill(botany, { level: 1, base: 0, epoch: 1 }, n), botany.levels);
     expect([0, 3, 4, 9, 10, 19, 20, 34, 35, 54, 55, 500].map(at)).toEqual([1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6]);
   });
 

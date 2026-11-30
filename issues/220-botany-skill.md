@@ -107,6 +107,7 @@ decisions:
     answer: "neither"
     by: planner
     on: 2026-11-29
+needs: [{who: marc, kind: try, why: "Try botany: cd ~/Dev/repos/mcordova47/sim-worktrees/220-botany-skill && npm run dev, open /?own=plant-cactus,plant-moss,plant-bonsai,plant-pothos&skills=botany:55, stand at col 9 row 5 facing the shelf; Tab to Repot, then Change plants (down to BOWL, right to pick, E); Tab to Mist; &skills=botany:3 shows the locked reasons; &set=potLook:1 (or 2, 3) for pot colours; L then K for the skills page. Then answer d6 (repot) and d8 (misting) in the issues tool", since: 2026-11-29}]
 ---
 
 ## Goal

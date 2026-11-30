@@ -103,7 +103,10 @@ decisions:
       - "check-plant counts"
       - "a line after watering"
     recommendation: "neither"
-    status: open
+    status: answered
+    answer: "neither"
+    by: planner
+    on: 2026-11-29
 ---
 
 ## Goal

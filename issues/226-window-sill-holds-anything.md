@@ -53,7 +53,10 @@ decisions:
       - "none, ever"
       - "its own care for each place, like the plant pot"
     recommendation: "none at first; one shared watering for the whole sill can come later"
-    status: open
+    status: answered
+    answer: "none at first; one shared watering for the whole sill can come later"
+    by: marc
+    on: 2026-11-29
   - id: d5
     who: marc
     q: "Which plants can you take a cutting from?"

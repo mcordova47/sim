@@ -29,7 +29,10 @@ decisions:
       - "converter plus an existing editor only (c)"
       - "web tool only"
     recommendation: "converter first, then the web tool in stages (a)"
-    status: open
+    status: answered
+    answer: "converter first, then the web tool in stages (a)"
+    by: marc
+    on: 2026-11-29
   - id: d3
     who: marc
     q: "Where should the web tool's save server live?"

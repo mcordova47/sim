@@ -8,6 +8,15 @@ depends_on: []
 summary: "The timing logic and a playable fingerstyle activity with its cue lane, behind no task yet."
 kind: build
 changelog: none
+decisions:
+  - id: d1
+    who: marc
+    q: "The cues count bars from the loop's origin, so the lead-in plays chord A and the cues run E, F#m, D, A twice. Alternatively make the first cue bar A. Which?"
+    options:
+      - "keep it: needs no change to the loop and each pass ends on A"
+      - "make the first cue bar A"
+    recommendation: "keep it: needs no change to the loop and each pass ends on A"
+    status: open
 ---
 
 ## Goal

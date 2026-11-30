@@ -50,7 +50,7 @@ describe("the decor tables", () => {
   });
 
   it("have the first-cut slots for the main room, and the kitchen's pantry (issue 072)", () => {
-    expect(DECOR_SLOTS.map((s) => s.id)).toEqual(["art-table", "art-desk", "art-bed", "pot-vase", "pot-bowl", "plant-shelf", "lamp-sofa", "rug-floor", "rug-bed", "pantry", "trinket-desk", "worn", "furniture-record-stand", "furniture-nightstand", "furniture-desk", "furniture-sofa", "furniture-bookshelf", "tree-floor", "coffee-table", "coffee-stove"]);
+    expect(DECOR_SLOTS.map((s) => s.id)).toEqual(["art-table", "art-desk", "art-bed", "pot-vase", "pot-bowl", "plant-shelf", "lamp-sofa", "rug-floor", "rug-bed", "pantry", "trinket-desk", "worn", "furniture-record-stand", "furniture-nightstand", "furniture-desk", "furniture-sofa", "furniture-bookshelf", "tree-floor", "sill-window-upper", "sill-window-lower", "coffee-table", "coffee-stove"]);
     expect(DECOR_SLOTS.filter((s) => s.room !== "main").map((s) => s.id)).toEqual(["pantry", "coffee-stove"]);
     // Not drawn on the map (issue 152): only the worn outfit.
     expect(DECOR_SLOTS.filter((s) => s.offMap).map((s) => s.id)).toEqual(["worn"]);

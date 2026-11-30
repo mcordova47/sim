@@ -381,7 +381,8 @@ export const swapTaskId = (slotId: string) => `swap-${slotId}`;
 // A slot whose kind's prompt would be the same as another slot's at a neighbouring object says more (the rug under the bed).
 // The bookshelf's plant task covers the vase, the bowl and the plant pot (issue 182): one list, so it is plural.
 const SWAP_PROMPT_SLOT: Record<string, string> = { "rug-bed": "Change bed rug", "plant-shelf": "Change plants", "tree-floor": "Change tree", "furniture-record-stand": "Change record stand",
-  "furniture-nightstand": "Change nightstand", "furniture-desk": "Change desk", "furniture-sofa": "Change sofa", "furniture-bookshelf": "Change bookshelf" };
+  "furniture-nightstand": "Change nightstand", "furniture-desk": "Change desk", "furniture-sofa": "Change sofa", "furniture-bookshelf": "Change bookshelf",
+  "sill-window-upper": "Change sill", "sill-window-lower": "Change sill" };
 const SWAPS: Task[] = DECOR_SLOTS.filter((s) => s.object && !s.via).map((s) => {
   const prompt = SWAP_PROMPT_SLOT[s.id] ?? SWAP_PROMPT[s.kinds[0]] ?? "Change it";
   return { id: swapTaskId(s.id), name: prompt, prompt, duration: 0, points: 0, cooldown: 0, decorSlot: s.id, activity: { type: s.kinds[0] === "outfit" ? "outfit-slots" : DECOR_SLOTS.some((o) => o.via === s.id) ? "pot-slots" : "swap-decor" } };
@@ -394,7 +395,8 @@ const SWAPS: Task[] = DECOR_SLOTS.filter((s) => s.object && !s.via).map((s) => {
 export const examineTaskId = (slotId: string) => `examine-${slotId}`;
 const EXAMINES: Task[] = DECOR_SLOTS.filter((s) => s.object && !s.via && (s.kinds.includes("trinket") || s.kinds.includes("instrument"))).map((s) => ({
   id: examineTaskId(s.id), name: "Examine trinket", prompt: "Examine trinket", itemWord: "trinket", duration: 0, points: 0, cooldown: 0,
-  heldSlot: s.id, zoneX: s.area.x + s.area.w / 2, activity: { type: "examine" },
+  // Only a trinket or an instrument is looked at: a sill (issue 235) also holds plants, which have nothing to examine.
+  heldSlot: s.id, heldKinds: ["trinket", "instrument"], zoneX: s.area.x + s.area.w / 2, activity: { type: "examine" },
 }));
 
 // Opening a delivered package (issue 062 stage 3a): no points, no cooldown, a quiet end.

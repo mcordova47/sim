@@ -76,6 +76,10 @@ const MAIN_PROPS: PropDef[] = [
     size: { w: 16, h: 16 },
     color: "tangerine",
   },
+  // The window sills (issue 235): the lower half of each east window, drawn over the ledge in the window sprites. Empty (nothing drawn) until
+  // something is put there.
+  { name: "upper sill", slot: "sill-window-upper", on: "w", at: { x: 0, y: 16 }, size: { w: 16, h: 16 }, color: "mist" },
+  { name: "lower sill", slot: "sill-window-lower", on: "W", at: { x: 0, y: 16 }, size: { w: 16, h: 16 }, color: "mist" },
   // The mug waiting on the dining table (issue 065): there while nobody is
   // carrying coffee (`mug` 0), gone when a full mug is made (held-mug overlay) and
   // back after drinking it. Its own piece, so it could become a decor prop later.
@@ -112,6 +116,8 @@ const MAIN_PROPS: PropDef[] = [
   },
 ];
 
+// The two east windows share these two sprites and the one `blinds` state, but each is its own piece (issue 235), because each has a sill:
+// a decor place on the lower half (the ledge is drawn into the sprites), with its own Change sill and Examine. See `windowPiece`.
 const WINDOW_BLINDS: ObjectDef = {
   name: "window and blinds",
   sprite: "window-blinds",
@@ -123,6 +129,10 @@ const WINDOW_BLINDS: ObjectDef = {
     { sprite: "window-blinds-closed", label: "BLINDS CLOSED", color: "mist" },
   ],
 };
+
+const windowPiece = (name: string, sill: string): ObjectDef => ({ ...WINDOW_BLINDS, name, tasks: [...WINDOW_BLINDS.tasks!, `examine-${sill}`, `swap-${sill}`] });
+const UPPER_WINDOW = windowPiece("upper window", "sill-window-upper");
+const LOWER_WINDOW = windowPiece("lower window", "sill-window-lower");
 
 const MAIN: Record<string, ObjectDef> = {
   T: {
@@ -154,8 +164,8 @@ const MAIN: Record<string, ObjectDef> = {
   r: { name: "radiator", sprite: "radiator", color: "paper" },
   // Both east windows have blinds and follow the one `blinds` state (issue 065),
   // so either window's task changes both. The plain `window` sprite was deleted in issue 101.
-  w: WINDOW_BLINDS,
-  W: WINDOW_BLINDS,
+  w: UPPER_WINDOW,
+  W: LOWER_WINDOW,
   S: { name: "sofa", sprite: "sofa-td", color: "brick", slot: "furniture-sofa", tasks: ["doomscroll", "contemplate", "work-sofa", "nap", "admire-art", "swap-rug-floor", "swap-furniture-sofa"] },
   G: {
     name: "guitar",

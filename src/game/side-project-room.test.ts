@@ -26,7 +26,7 @@ describe("slug and ids", () => {
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids).toContain("queen-bed");
     expect(ids).toContain("standing-desk");
-    expect(ids.filter((i) => i.startsWith("window-and-blinds"))).toEqual(["window-and-blinds", "window-and-blinds-2"]);
+    expect(ids.filter((i) => i.endsWith("-window"))).toEqual(["upper-window", "lower-window"]);
     for (const id of ids) expect(id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
   });
 });
@@ -93,7 +93,7 @@ describe("a faithful copy (no overrides)", () => {
     const want = new Set(drawn);
     // The windows and the plant take their look from state (blinds, growth stage), which
     // the little room deliberately does not follow, so they are left out of the comparison.
-    const stateful = (o: { id?: string }) => o.id?.startsWith("window-and-blinds") || o.id === "snake-plant";
+    const stateful = (o: { id?: string }) => o.id?.endsWith("-window") || o.id === "snake-plant";
     const steady = compose().filter((o) => o.layer !== "figure" && !stateful(o));
     const missing = steady
       .map((o) => `${o.sprite}@${o.x},${o.y}`)

@@ -44,13 +44,15 @@ describe("the three pots (data)", () => {
 
   it("each takes its own kind of plant, strictly", () => {
     for (const id of LIVE) expect(DECOR_SLOTS.filter((s) => fits(s, item(id))).map((s) => s.id), id).toEqual(["plant-shelf"]);
-    for (const id of DRIED) expect(DECOR_SLOTS.filter((s) => fits(s, item(id))).map((s) => s.id), id).toEqual(["pot-vase"]);
+    // Issue 235: a dried arrangement also stands on a window sill; the empty vase does not.
+    for (const id of DRIED.filter((d) => d !== "plant-vase-empty")) expect(DECOR_SLOTS.filter((s) => fits(s, item(id))).map((s) => s.id), id).toEqual(["pot-vase", "sill-window-upper", "sill-window-lower"]);
+    expect(DECOR_SLOTS.filter((s) => fits(s, item("plant-vase-empty"))).map((s) => s.id)).toEqual(["pot-vase"]);
     expect(DECOR_SLOTS.filter((s) => fits(s, item("plant-bowl-empty"))).map((s) => s.id)).toEqual(["pot-bowl"]);
   });
 
   it("items that are not plants are not affected, and a plant with no plantKind fits no pot", () => {
     const pots = DECOR_SLOTS.filter((s) => s.plantKinds);
-    expect(pots.length).toBe(4); // the vase, the bowl, the plant pot and (issue 189) the floor tree
+    expect(pots.length).toBe(6); // the vase, the bowl, the plant pot, (issue 189) the floor tree and (issue 235) the two window sills
     const trinketSlot: DecorSlot = { ...slot("trinket-desk"), plantKinds: ["house"] };
     expect(fits(trinketSlot, { id: "trinket-x", name: "X", kind: "trinket", sprite: "x", w: 16, h: 16 })).toBe(true);
     const bare: DecorItem = { id: "plant-x", name: "X", kind: "plant", sprite: "x", w: 16, h: 16 };

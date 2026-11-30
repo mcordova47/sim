@@ -9,11 +9,11 @@ const T = 16;
 const src = readFileSync(join(root, "src", "game", "apartment.ts"), "utf8");
 export const MAP = src.match(/const MAIN_MAP = \[([\s\S]*?)\];/)[1].match(/"([^"]*)"/g).map((s) => s.slice(1, -1));
 const defs = src.match(/const MAIN: [^=]*= \{([\s\S]*?)\n\};/)[1];
-const shared = { WINDOW_BLINDS: "window-blinds" };
+const shared = { WINDOW_BLINDS: "window-blinds", UPPER_WINDOW: "window-blinds", LOWER_WINDOW: "window-blinds" };
 export const spriteOf = {};
 export const nameOf = {};
 export const hasTasks = {};
-for (const m of defs.matchAll(/^\s+(?:"(\w)"|(\w)): (WINDOW_BLINDS),/gm)) { spriteOf[m[1] ?? m[2]] = shared[m[3]]; nameOf[m[1] ?? m[2]] = "window"; }
+for (const m of defs.matchAll(/^\s+(?:"(\w)"|(\w)): (WINDOW_BLINDS|UPPER_WINDOW|LOWER_WINDOW),/gm)) { spriteOf[m[1] ?? m[2]] = shared[m[3]]; nameOf[m[1] ?? m[2]] = "window"; }
 for (const m of defs.matchAll(/^\s+(?:"(\w)"|(\w)): \{[^{}]*?sprite: "([\w-]+)"/gm)) spriteOf[m[1] ?? m[2]] = m[3];
 for (const m of defs.matchAll(/^\s+(?:"(\w)"|(\w)): \{[^\n]*?name: "([^"]+)"/gm)) nameOf[m[1] ?? m[2]] = m[3];
 for (const m of defs.matchAll(/^\s+(?:"(\w)"|(\w)): \{(?:[^{}]|\{[^{}]*\})*?tasks: \[/gm)) hasTasks[m[1] ?? m[2]] = true;
@@ -28,7 +28,7 @@ export const load = (name, path) => {
 };
 
 // `trinket`: { img } for the desk's right corner (slot trinket-desk, issue 167), drawn at (140, 17) over the desk. `playerAt`: { c, r, sprite? } puts the player on that tile instead of the start (and a sprite name such as player-idle-right). `props`: draw what sits on the furniture (the phone, the three pots, issue 192). `pose`: "type-desk", "sit-sofa" or "read-sofa" draws that pose over its piece instead of the player. `swap`: { spriteName: img } draws that image in place of a piece's sprite (a replacement furniture, issue 172). `rugs`: [{ img, x, y }] in pixels. `sleep`: draw the sleeping pose over the bed. `box`: a package waiting by the door.
-export function composeMainRoom({ rugs = [], sleep = false, box = false, player = true, trinket = null, swap = {}, playerAt = null, props = false, pose = null } = {}) {
+export function composeMainRoom({ rugs = [], sleep = false, box = false, player = true, trinket = null, swap = {}, playerAt = null, props = false, pose = null, closed = false, sill = null } = {}) {
   const W = COLS * T, H = ROWS * T;
   const rgba = Buffer.alloc(W * H * 4);
   const blit = (img, ox, oy) => {
@@ -62,7 +62,7 @@ export function composeMainRoom({ rugs = [], sleep = false, box = false, player 
   for (const b of Object.values(boxes)) {
     let name = spriteOf[b.ch];
     if (name === "bed-made") name = sleep ? "player-sleep-bed" : "bed-made";
-    if (name === "window-blinds") name = "window-blinds-open";
+    if (name === "window-blinds") name = closed ? "window-blinds-closed" : "window-blinds-open";
     const img = swap[name] ?? load(name);
     if (!img) continue;
     things.push({ img, x: b.c * T, y: b.r * T, bottom: (b.r2 + 1) * T });
@@ -77,6 +77,11 @@ export function composeMainRoom({ rugs = [], sleep = false, box = false, player 
   if (pose) {
     const d = POSES[pose], b = boxes[d.ch], img = load(`player-${pose}`);
     if (b && img) things.push({ img, x: b.c * T + d.at[0], y: b.r * T + d.at[1], bottom: (b.r2 + 1) * T + 1 });
+  }
+  // The window sill (issue 235): `sill` = { lower, upper } images (16x16) drawn on the two east windows' places, over the windows.
+  if (sill) {
+    if (sill.lower) things.push({ img: sill.lower, x: 288, y: 112, bottom: 8 * T + 0.5 });
+    if (sill.upper) things.push({ img: sill.upper, x: 288, y: 64, bottom: 5 * T + 0.5 });
   }
   if (trinket) things.push({ img: trinket.img, x: 140, y: 17, bottom: 48 });
   if (box) things.push({ img: load("delivery-box"), x: 10 * T, y: 8 * T, bottom: 9 * T });

@@ -151,7 +151,7 @@ describe("the misting (level 2)", () => {
 
 describe("the repotting (level 6)", () => {
   const hostFor = (game: Game) =>
-    ({ setState: (id: string, v: number) => game.state.applyEffects([{ var: id, set: v }]), getState: (id: string) => game.state.get(id) }) as unknown as ActivityHost;
+    ({ setState: (id: string, v: number) => game.state.applyEffects([{ var: id, set: v }]), getState: (id: string) => game.state.get(id), decor: game.decor }) as unknown as ActivityHost;
 
   it("is offered only at level 6 with a live plant, and only once the soil has dried a little (a repot always does something)", () => {
     expect(shelfTasks(gameAt(5))).toEqual([]);
@@ -181,10 +181,13 @@ describe("the repotting (level 6)", () => {
     expect(game.interaction.active?.item.id).toBe("repot-plant");
     expect(game.interaction.active?.activity).toBeInstanceOf(PotLookActivity);
     game.update(dt, dir("down"));
-    expect(game.state.get("potLook")).toBe(1);
+    expect(game.decor.potLookPreview).toBe(1);
+    expect(game.state.get("potLook")).toBe(0); // nothing is saved before E
     game.update(dt, dir("down"));
-    expect(game.state.get("potLook")).toBe(2);
+    expect(game.decor.potLookPreview).toBe(2);
+    expect(game.state.get("potLook")).toBe(0);
     game.update(dt, press);
+    expect(game.decor.potLookPreview).toBeNull();
     expect(game.interaction.active).toBeNull();
     expect(game.state.get("potLook")).toBe(2);
     expect(game.state.get("plantDry")).toBeLessThan(10);
@@ -200,8 +203,11 @@ describe("the repotting (level 6)", () => {
     expect(a.cursor).toBe(3);
     a.update(dt, dir("up"));
     a.update(dt, dir("up"));
-    expect(game.state.get("potLook")).toBe(1);
+    expect(game.decor.potLookPreview).toBe(1);
+    expect(game.state.get("potLook")).toBe(3); // the saved variable (what a save writes) is never the unconfirmed pick
+    expect(game.decor.toJSON()).toEqual(new Decor().toJSON());
     a.update(dt, { ...NO_INPUT, cancelPressed: true });
+    expect(game.decor.potLookPreview).toBeNull();
     expect(a.done).toBe(true);
     expect(a.result).toEqual({ completed: false, quiet: true });
     expect(game.state.get("potLook")).toBe(3);

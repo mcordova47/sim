@@ -8,7 +8,7 @@ import { BaseActivity, needHost, registerActivity, type ActivityHost } from "../
 // The repotting list (issue 247, Marc's answer to d6 of issue 220): E on "Repot plant" opens a short list of the pots the plant pot can be
 // in, the same shape as the clothes and plants lists (activities/outfit-slots.ts, pot-slots.ts): up and down pick, the room behind shows
 // the pick at once, E repots into it, Escape changes nothing. Repotting is the task that counts: the choice is saved and the soil starts
-// fresh (the task's effects) when you confirm, a different pot or the same one. Nothing is saved before E. No help text: the pots' names
+// fresh (the task's effects) when you confirm, a different pot or the same one. The pick is shown through `Decor.potLookPreview`, which is never saved, so nothing is saved before E. No help text: the pots' names
 // and the keys line.
 
 // The pots, in `potLook` order: the value is the state variable's value (0 is the pot it always had, drawn by the plant itself).
@@ -39,7 +39,7 @@ export class PotLookActivity extends BaseActivity {
 
   // Index into POT_LOOKS: the highlighted pot, also the `potLook` the room shows while the list is open.
   cursor: number;
-  // The pot the plant is in now, to put back on Escape.
+  // The pot the plant is in now (the list opens on it).
   private readonly was: number;
 
   constructor(private readonly host: ActivityHost) {
@@ -47,6 +47,12 @@ export class PotLookActivity extends BaseActivity {
     const now = Math.round(host.getState?.("potLook") ?? 0);
     this.was = Math.min(Math.max(now, 0), POT_LOOKS.length - 1);
     this.cursor = this.was;
+    this.show();
+  }
+
+  // The room shows the highlighted pot at once, without saving anything.
+  private show(): void {
+    if (this.host.decor) this.host.decor.potLookPreview = this.cursor;
   }
 
   update(_dt: number, controls: Controls): void {
@@ -56,11 +62,12 @@ export class PotLookActivity extends BaseActivity {
     const d = controls.dirPressed;
     if (d !== "up" && d !== "down") return;
     this.cursor = (this.cursor + (d === "up" ? -1 : 1) + POT_LOOKS.length) % POT_LOOKS.length;
-    this.host.setState("potLook", this.cursor);
+    this.show();
   }
 
   // E: repot into the pick. The task's effects (fresh soil) follow because this ends as completed.
   private choose(): void {
+    if (this.host.decor) this.host.decor.potLookPreview = null;
     this.host.setState("potLook", this.cursor);
     this.finish({ completed: true });
   }
@@ -68,7 +75,7 @@ export class PotLookActivity extends BaseActivity {
   // Escape (and anything that drops the task): the pot as it was, quietly.
   cancel(): void {
     if (this.done) return;
-    this.host.setState("potLook", this.was);
+    if (this.host.decor) this.host.decor.potLookPreview = null;
     this.finish({ completed: false, quiet: true });
   }
 

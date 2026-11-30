@@ -367,6 +367,10 @@ export class Decor {
     return this.previewed !== null;
   }
 
+  // The pot the repotting list (issue 247) is showing before you confirm, 0 to 3, or null. Not saved (never in `toJSON`) and cleared
+  // with every other preview, so an unconfirmed pick can never reach a save; the room draws it in place of the `potLook` variable.
+  potLookPreview: number | null = null;
+
   // What putting an item in a slot would do (issue 073). An item is shown in one
   // place: from the inventory it replaces what is there (which goes to the
   // inventory); one shown in another slot swaps with what this slot shows, and is
@@ -410,6 +414,7 @@ export class Decor {
 
   clearPreview(): void {
     this.previewed = null;
+    this.potLookPreview = null;
   }
 
   owns(itemId: string): boolean {

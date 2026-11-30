@@ -8,6 +8,15 @@ depends_on: ["220"]
 summary: "Repotting opens a menu to pick the pot; misting swaps a low plant for a fresher picture."
 kind: build
 changelog: "Repotting now lets you pick the pot, and misted low plants look fresher."
+decisions:
+  - id: d1
+    who: marc
+    q: "What replaces the repot cooldown? Built with the first option."
+    options:
+      - "repot is offered only once the soil has dried a little (reason SOIL IS FRESH), so a repot always does something"
+      - "repot is always offered, with no cooldown or state rule"
+    recommendation: "repot is offered only once the soil has dried a little (reason SOIL IS FRESH), so a repot always does something"
+    status: open
 ---
 
 ## Goal

@@ -76,10 +76,10 @@ const MAIN_PROPS: PropDef[] = [
     size: { w: 16, h: 16 },
     color: "tangerine",
   },
-  // The window sills (issue 235): the lower half of each east window, drawn over the ledge in the window sprites. Empty (nothing drawn) until
+  // The window sills (issue 235): the lower part of each east window (4 px above the half), drawn over the sill in the window sprites. Empty (nothing drawn) until
   // something is put there.
-  { name: "upper sill", slot: "sill-window-upper", on: "w", at: { x: 0, y: 16 }, size: { w: 16, h: 16 }, color: "mist" },
-  { name: "lower sill", slot: "sill-window-lower", on: "W", at: { x: 0, y: 16 }, size: { w: 16, h: 16 }, color: "mist" },
+  { name: "upper sill", slot: "sill-window-upper", on: "w", at: { x: 0, y: 12 }, size: { w: 16, h: 16 }, color: "mist" },
+  { name: "lower sill", slot: "sill-window-lower", on: "W", at: { x: 0, y: 12 }, size: { w: 16, h: 16 }, color: "mist" },
   // The mug waiting on the dining table (issue 065): there while nobody is
   // carrying coffee (`mug` 0), gone when a full mug is made (held-mug overlay) and
   // back after drinking it. Its own piece, so it could become a decor prop later.

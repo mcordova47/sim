@@ -80,8 +80,8 @@ export function composeMainRoom({ rugs = [], sleep = false, box = false, player 
   }
   // The window sill (issue 235): `sill` = { lower, upper } images (16x16) drawn on the two east windows' places, over the windows.
   if (sill) {
-    if (sill.lower) things.push({ img: sill.lower, x: 288, y: 112, bottom: 8 * T + 0.5 });
-    if (sill.upper) things.push({ img: sill.upper, x: 288, y: 64, bottom: 5 * T + 0.5 });
+    if (sill.lower) things.push({ img: sill.lower, x: 288, y: 108, bottom: 8 * T + 0.5 });
+    if (sill.upper) things.push({ img: sill.upper, x: 288, y: 60, bottom: 5 * T + 0.5 });
   }
   if (trinket) things.push({ img: trinket.img, x: 140, y: 17, bottom: 48 });
   if (box) things.push({ img: load("delivery-box"), x: 10 * T, y: 8 * T, bottom: 9 * T });

@@ -195,12 +195,12 @@ export const DECOR_SLOTS: DecorSlot[] = [
   // lamp table, the record stand and two walls. Starts EMPTY (no default), so a fresh game looks the same. A 16x16 prop on the record stand,
   // changed from the stand (Change tree, beside Choose a record); a small tree, its crown inside the tile.
   { id: "tree-floor", where: "IN THE NOOK", room: "main", name: "TREE IN THE NOOK", area: { x: 128, y: 112, w: 16, h: 16 }, kinds: ["plant"], plantKinds: ["tree"], object: "record stand" },
-  // The window sills (issue 235, stage A of docs/window-sill-design.md): one place on the lower half of each east window, both sharing the
+  // The window sills (issue 235, stage A of docs/window-sill-design.md): one place on the lower part of each east window (4 px above the half, so every item's feet, up to cell row 15, stand on the sill's top: round 4), both sharing the
   // ledge drawn into the two window sprites. Each starts EMPTY (no default), so a fresh game looks the same but for the ledge. A place takes any
   // still 16x16 thing: a trinket, a dried arrangement, a low plant (still, so far) and later a cutting (`window`). Not the four houseplants
   // (the plant pot is theirs) and not the empty vase and bowl (their `slots` keep them out). No care variables: nothing to water or forget.
-  { id: "sill-window-upper", where: "ON THE UPPER SILL", room: "main", name: "UPPER WINDOW SILL", area: { x: 288, y: 64, w: 16, h: 16 }, kinds: ["plant", "trinket"], plantKinds: ["dried", "low", "window"], object: "upper window" },
-  { id: "sill-window-lower", where: "ON THE LOWER SILL", room: "main", name: "LOWER WINDOW SILL", area: { x: 288, y: 112, w: 16, h: 16 }, kinds: ["plant", "trinket"], plantKinds: ["dried", "low", "window"], object: "lower window" },
+  { id: "sill-window-upper", where: "ON THE UPPER SILL", room: "main", name: "UPPER WINDOW SILL", area: { x: 288, y: 60, w: 16, h: 16 }, kinds: ["plant", "trinket"], plantKinds: ["dried", "low", "window"], object: "upper window" },
+  { id: "sill-window-lower", where: "ON THE LOWER SILL", room: "main", name: "LOWER WINDOW SILL", area: { x: 288, y: 108, w: 16, h: 16 }, kinds: ["plant", "trinket"], plantKinds: ["dried", "low", "window"], object: "lower window" },
   // The two coffee stations (issue 168): the pour-over cone on the dining table (today's look), and a burner on the stove that starts empty.
   // Each apparatus fits one of them (its item's `slots`). The make-coffee task is offered where an apparatus sits.
   { id: "coffee-table", where: "ON THE TABLE", room: "main", name: "COFFEE ON THE TABLE", area: { x: 62, y: 18, w: 16, h: 16 }, kinds: ["coffee"], default: "coffee-pourover", object: "dining table" },

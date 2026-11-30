@@ -34,9 +34,9 @@ const offered = (game: Game, id: string) => {
 };
 
 describe("the two sill places", () => {
-  it("are 16x16 places on the lower half of each east window, with no default", () => {
-    expect(slot("sill-window-upper")).toMatchObject({ area: { x: 288, y: 64, w: 16, h: 16 }, kinds: ["plant", "trinket"], plantKinds: ["dried", "low", "window"], object: "upper window" });
-    expect(slot("sill-window-lower")).toMatchObject({ area: { x: 288, y: 112, w: 16, h: 16 }, kinds: ["plant", "trinket"], plantKinds: ["dried", "low", "window"], object: "lower window" });
+  it("are 16x16 places on the lower part of each east window (4 px above the half so feet stand on the sill), with no default", () => {
+    expect(slot("sill-window-upper")).toMatchObject({ area: { x: 288, y: 60, w: 16, h: 16 }, kinds: ["plant", "trinket"], plantKinds: ["dried", "low", "window"], object: "upper window" });
+    expect(slot("sill-window-lower")).toMatchObject({ area: { x: 288, y: 108, w: 16, h: 16 }, kinds: ["plant", "trinket"], plantKinds: ["dried", "low", "window"], object: "lower window" });
     for (const id of SILLS) expect(slot(id).default).toBeUndefined();
   });
 
@@ -160,5 +160,27 @@ describe("using a sill", () => {
     const desk = new Decor();
     desk.own("trinket-goose-egg"); desk.place("trinket-desk", "trinket-goose-egg");
     expect(offered(nearWindow(desk, examineTaskId("trinket-desk")), examineTaskId("trinket-desk"))).toBe(true);
+  });
+});
+
+describe("feet on the sill (round 4)", () => {
+  // The sprites as drawn: the sill in the window sprites is an ink outline, a top surface and a one-row front lip (mist) above the bottom outline.
+  const files = import.meta.glob("/art/src/*.sprite", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+  const rows = (name: string) => files[`/art/src/${name}.sprite`].split("\n").filter((l) => l && !l.startsWith("#") && !l.startsWith("size"));
+  const lipRow = (win: string[]) => win.findIndex((r) => r.slice(1, 11) === "5555555555");
+
+  it("every item a sill takes has its lowest drawn row on the top surface, above the front lip, in every window look", () => {
+    for (const look of ["window-blinds-open", "window-blinds-closed", "window-blinds"]) {
+      const lip = lipRow(rows(look));
+      expect(lip, look).toBeGreaterThan(0);
+      for (const [id, windowY] of [["sill-window-upper", 48], ["sill-window-lower", 96]] as const) {
+        const offset = slot(id).area.y - windowY;
+        for (const i of DECOR_DATA.items.filter((i) => fits(slot(id), i))) {
+          const art = rows(i.sprite);
+          const foot = art.map((r) => /[^.]/.test(r)).lastIndexOf(true);
+          expect(offset + foot, `${i.id} on ${id} (${look})`).toBeLessThan(lip);
+        }
+      }
+    }
   });
 });

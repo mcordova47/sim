@@ -73,7 +73,10 @@ decisions:
       - "no, keep pointer events so it mostly works later"
       - "yes, make it a stage"
     recommendation: "no, keep pointer events so it mostly works later"
-    status: open
+    status: answered
+    answer: "no, keep pointer events so it mostly works later"
+    by: marc
+    on: 2026-11-29
   - id: d7
     who: marc
     q: "On save, should the tool re-render the PNG in public/sprites itself (never committing)?"

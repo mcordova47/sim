@@ -34,6 +34,9 @@ export const OUTFITS: readonly OutfitDef[] = [
   { id: "casual-cardigan", name: "CARDIGAN AND TEE", style: "casual", prefix: "player-casual-cardigan", main: "fern" },
   // Issue 159: the chosen outfits, generated from art/outfits.json (the robe has hem rows over the legs).
   { id: "casual-hoodie", name: "GREY HOODIE", style: "casual", prefix: "player-casual-hoodie", main: "putty" },
+  { id: "casual-hoodie-blue", name: "BLUE HOODIE", style: "casual", prefix: "player-casual-hoodie-blue", main: "sky" },
+  { id: "casual-hoodie-green", name: "GREEN HOODIE", style: "casual", prefix: "player-casual-hoodie-green", main: "fern" },
+  { id: "casual-hoodie-pink", name: "PINK HOODIE", style: "casual", prefix: "player-casual-hoodie-pink", main: "blush" },
   { id: "casual-denim-jacket", name: "DENIM JACKET AND TEE", style: "casual", prefix: "player-casual-denim-jacket", main: "denim" },
   { id: "out-jacket-scarf", name: "JACKET AND SCARF", style: "out", prefix: "player-out-jacket-scarf", main: "dusk" },
   { id: "out-button-up", name: "BUTTON-UP SHIRT", style: "out", prefix: "player-out-button-up", main: "sky" },

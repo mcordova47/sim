@@ -33,6 +33,36 @@
       "sleeves": "l"
     },
     {
+      "id": "casual-hoodie-blue",
+      "prefix": "player-casual-hoodie-blue",
+      "template": "player-casual",
+      "describe": "a light blue hoodie, jeans",
+      "torso": { "rule": "hoodie", "outer": "i", "shade": "h" },
+      "legs": {},
+      "overlays": {},
+      "sleeves": "i"
+    },
+    {
+      "id": "casual-hoodie-green",
+      "prefix": "player-casual-hoodie-green",
+      "template": "player-casual",
+      "describe": "a green hoodie, jeans",
+      "torso": { "rule": "hoodie", "outer": "e", "shade": "3" },
+      "legs": {},
+      "overlays": {},
+      "sleeves": "e"
+    },
+    {
+      "id": "casual-hoodie-pink",
+      "prefix": "player-casual-hoodie-pink",
+      "template": "player-casual",
+      "describe": "a pink hoodie, jeans",
+      "torso": { "rule": "hoodie", "outer": "k", "shade": "j" },
+      "legs": {},
+      "overlays": {},
+      "sleeves": "k"
+    },
+    {
       "id": "casual-denim-jacket",
       "prefix": "player-casual-denim-jacket",
       "template": "player-casual",

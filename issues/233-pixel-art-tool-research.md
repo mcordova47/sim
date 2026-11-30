@@ -5,7 +5,7 @@ short: "Pixel art tool research"
 status: todo
 owner: marc + claude
 depends_on: []
-summary: "Look into whether and how Marc could draw pixel art with the right palette, sizes and file format, in a tool of our own or an existing one."
+summary: "Look into drawing pixel art with the game's palette, sizes and file format, in a tool of our own or an existing one."
 kind: research
 changelog: none
 ---

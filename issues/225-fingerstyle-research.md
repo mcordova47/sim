@@ -49,7 +49,10 @@ decisions:
       - "automatic only, no setting"
       - "no, the plain notes task is the relaxed way to play"
     recommendation: "yes, in the first build: automatic from the audio device's reported latency plus a manual nudge on the pause screen"
-    status: open
+    status: answered
+    answer: "yes, in the first build: automatic from the audio device's reported latency plus a manual nudge on the pause screen"
+    by: planner
+    on: 2026-11-29
   - id: d5
     who: marc
     q: "Does the mode get harder inside itself, or does each session pick any pattern at random?"

@@ -26,10 +26,10 @@ export function problemsIn(dist) {
   if (!js) problems.push("no JavaScript bundle in dist/assets");
   // Each dev shortcut reads its query parameter by name; in a build the code is removed or the
   // function that reads it is unreachable, so the parameter reads must be gone.
-  for (const p of ["own", "deliver", "days", "encounter", "again", "skills", "skilladd"]) {
+  for (const p of ["own", "deliver", "days", "encounter", "again", "skills", "skilladd", "fingerstyle"]) {
     if (js.includes(`get("${p}")`)) problems.push(`the bundle still reads ?${p}=`);
   }
-  if (/DEV_CHECKPOINTS|ownFromSearch|deliverFromSearch|skipDaysFromSearch|encounterOnFirstKey|skillsFromSearch|skillAddFromSearch|A LEVEL ADDED LATER/.test(js)) problems.push("dev shortcut code is in the bundle");
+  if (/DEV_CHECKPOINTS|ownFromSearch|deliverFromSearch|skipDaysFromSearch|encounterOnFirstKey|skillsFromSearch|skillAddFromSearch|fingerstyleFromSearch|fingerstyle-dev|A LEVEL ADDED LATER/.test(js)) problems.push("dev shortcut code is in the bundle");
   // The dev music lab (issue 122) is a root page the dev server serves and a build never includes; its code
   // and its saved-state key must not be in the bundle, and no lab page may be in dist/.
   if (existsSync(join(dist, "music-lab.html"))) problems.push("dist/ contains music-lab.html (the dev music lab)");

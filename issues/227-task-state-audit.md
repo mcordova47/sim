@@ -2,12 +2,70 @@
 id: "227"
 title: "Research: which tasks are not connected to state, and which should be"
 short: "Task state audit"
-status: in-progress
+status: review
 owner: marc + claude
 depends_on: []
 summary: "Audit every task for whether it changes or reads game state, and propose which meaningless ones should become stateful."
 kind: research
+unverified:
+  - "Nothing was played in a browser; the garbage, desk pile and humidifier sprites are described, not drawn, so how they read on screen is unchecked."
+  - "The proposed numbers (battery threshold 80, 10 points per bin level, bin levels 0 to 2) are judgement, not tested."
+needs:
+  - who: marc
+    kind: decide
+    why: "Six open decisions about which tasks to make stateful, starting with how to build the garbage (d1)."
+    since: 2026-11-29
 changelog: none
+decisions:
+  - id: d1
+    who: marc
+    q: "Garbage: should Marc build the first version himself as learn module 5 (a 0 or 1 trash variable on learn/full-bin), or should it be a normal build issue for the full version (empty, some, full; cooking and takeout fill it)?"
+    options:
+      - "a normal build issue for the full version; update learn module 5 afterwards to point at the real result"
+      - "Marc builds the 0 or 1 version as learn module 5; a follow-up issue adds the third look and the takeout fill"
+    recommendation: "a normal build issue for the full version; update learn module 5 afterwards to point at the real result"
+    status: open
+  - id: d2
+    who: marc
+    q: "Should the bin also fill with the passing of time, or only with what you do (cooking, eating takeout)?"
+    options:
+      - "only what you do"
+      - "also a little with time (about one level a game week)"
+    recommendation: "only what you do"
+    status: open
+  - id: d3
+    who: marc
+    q: "Should a fuller bin pay more points for Take out trash (10 per level, like the dishes in the sink)?"
+    options:
+      - "yes, 10 per level"
+      - "no, a flat 50"
+    recommendation: "yes, 10 per level"
+    status: open
+  - id: d4
+    who: marc
+    q: "Should Charge your phone be offered by the battery (when it is at 80 or less) instead of a 60 second cooldown?"
+    options:
+      - "yes, at 80 or less"
+      - "no, keep the timer"
+    recommendation: "yes, at 80 or less"
+    status: open
+  - id: d5
+    who: marc
+    q: "Should the desk collect a small pile (from journaling and opening packages) that Clean desk clears?"
+    options:
+      - "yes, after the garbage is built"
+      - "no, leave Clean desk a gag"
+    recommendation: "yes, after the garbage is built"
+    status: open
+  - id: d6
+    who: marc
+    q: "Should the fridge humidifier get a water level that falls with game time and a Refill humidifier that needs it low?"
+    options:
+      - "not yet; it needs a small engine change first"
+      - "yes, build it after the desk"
+      - "no, leave it a gag"
+    recommendation: "not yet; it needs a small engine change first"
+    status: open
 ---
 
 ## Goal
@@ -20,3 +78,4 @@ Marc (2026-11-29): go through all the tasks and find which ones are not connecte
 ## Progress log
 - 2026-11-29 (planner): filed on main from Marc's request and started.
 - 2026-11-29 (claude): worktree ~/Dev/repos/mcordova47/sim-worktrees/227-task-state-audit. Plan: dump every task from the real data with a throwaway script (scratchpad), read the apartment map, decor tasks, delivery and takeout code, and the 206 and 216 changes, then write docs/task-state-audit.md (pattern, full table, proposals with the garbage as the worked example, staged build issues, what to leave alone). Open decisions go in this file with `issues ask`.
+- 2026-11-29 (claude): wrote docs/task-state-audit.md. 65 tasks (all placed in rooms; the table was generated from the real TASKS and APARTMENT with a throwaway script in the scratchpad, and a second check confirmed every id is in the doc once). Counts: 36 stateful (19 with variables, 17 through the decor store), 20 partly, 9 stateless (6 by design; `take-trash`, `tidy-desk`, `humidifier` should not be). `charge-phone` is flagged as a timer standing in for the battery. Garbage is the worked example (section 3.1); four staged build issues in section 4; what to leave alone in section 5. Six decisions asked in this file (d1 to d6), recommended default each. Found along the way: learn module 5 already invents a 0 or 1 `trash` variable, which is why d1 asks how to build the garbage; the shower and sleep tasks write the outfit slots through `OUTFIT_OCCASIONS`, so they are not stateless. No game code changed. Not checked: any browser play. `npm run issues -- ask` also rewrites the PLAN.md table; I reverted that, the merge updates it.

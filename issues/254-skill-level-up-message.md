@@ -2,7 +2,7 @@
 id: "254"
 title: "Show a quiet message when a skill levels up"
 short: "Skill level-up message"
-status: review
+status: done
 owner: marc + claude
 depends_on: ["219", "253"]
 summary: "A small toast says which skill reached which level, in the game's plain voice, when you earn it."
@@ -34,6 +34,7 @@ decisions:
     status: open
 unverified:
   - "Nothing was seen in a real browser or on a phone; the toasts were drawn with the repo's software canvas at 1x and 4x, wide and narrow, and the slide timing was checked in tests only."
+  - "Reviewer (2026-11-30): also not seen in a real browser or on a phone: the slide and fade timing, the toast over the live room, and reduced motion set in the real OS. Checked only with the repo's software canvas and tests."
 changelog: "A small message now appears when you reach a new level in a skill."
 ---
 
@@ -56,3 +57,12 @@ Marc (2026-11-30): show some kind of message when you level up a skill (guitar, 
   - Reduced motion: `ToastQueue.push(.., still)`: the level toast does not slide, it fades like the others; achievement toasts unchanged.
   - Files: src/game/achievements/{stats,toasts,feature}.ts, skill-toast.test.ts (12 tests), docs/text-review.md, docs/reduced-motion.md.
   - Checked: `npm test` (211 files pass), `npx tsc --noEmit`. Drew BOTANY 5/6 and GUITAR 4/6 with the software canvas at 1x and 4x, wide (320x192) and narrow (224x208): two boxes stacked at the right, title butter, line paper, the bonsai line wraps to two lines, all inside the box. Not opened in a browser.
+- 2026-11-30 (reviewer): independent review. Verdict: approve. Open decisions d1-d3 are Marc's, not defects.
+  - Standard checks: `npx tsc --noEmit` clean, `npx vitest run` 211 files / 4928 tests pass, `npm run build` ok, `npm run issues:check -- --validate` ok.
+  - Fires only on a finished task: pass. `Stats.completed` is the only source and reads the level after the first settle (which already did any catch-up, legacy first look or epoch reset), so only what the task earned is reported. My own tests: legacy guitar with no record and 20 done gives no toast; dev `?skills=` counts give no toast; a sync merge (held then applied, and merged after an earlier toast) gives no toast and the next task earns only its own; an old-shaped botany record merged in (epoch reset) gives no toast; lowering a dev count under an existing record gives none; unknown task gives none.
+  - Once only, multi-level jump: pass. A settle before the count moves means one task moves at most one level; the toast says the level reached. Two devices: each toasts only its own crossing, a merge never replays one (no marker needed because the report is a before/after of one completion on this device).
+  - Dev walk-through from the criteria: `?skills=guitar:3` then one guitar task toasts `GUITAR 2/6 / THE ARROWS PLAY CHORDS.`; `?skills=botany:3` then one watering raises botany to level 2, but the "Green Thumb" achievement toast and "Same Three Chords" take both slots first (max two), so `BOTANY 2/6 / THE LOW PLANTS CAN BE MISTED.` shows after about 4 s (checked by advancing the queue). Queueing as designed; not a defect, but worth knowing when looking at it by hand.
+  - Text width: pass. Every level of both skills at 320 and 224 wide: title one line, line at most two lines, all inside the 142 px inner width, box and a second stacked toast inside the view and not overlapping (software canvas, both views).
+  - Reduced motion: pass in tests (the box does not move, only the fade). Real OS setting not seen.
+  - Wording in the game's plain voice: pass. Capitals, no exclamation, no score or goal language; levels read as the existing lines from the skills page. docs/text-review.md and docs/reduced-motion.md updated; scope limited to the named files, no PLAN.md or other issue edits.
+  - Not verified (listed in `unverified:`): a real browser, a phone, real timing and the real OS reduced-motion setting.

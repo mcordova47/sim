@@ -31,6 +31,14 @@ decisions:
     answer: "yes"
     by: planner
     on: 2026-11-30
+  - id: d3
+    who: marc
+    q: "A dialog opening right after a menu keeps its 0.5 s input delay. Keep it, or skip it for menus (if that pause also feels stuck)?"
+    options:
+      - "keep"
+      - "skip it for menus"
+    recommendation: "keep"
+    status: open
 ---
 
 ## Goal

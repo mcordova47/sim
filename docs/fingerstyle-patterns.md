@@ -41,7 +41,7 @@ Pitch rises LEFT, DOWN, UP, RIGHT in every chord, and LEFT is the chord's own B-
 - **steady-1:** a cue on every hole, so the loop's own short-long groove, four a bar. Arrows cycle L D U R (lowest note to highest), so each bar is the same four.
 - **steady-2a:** a cue on every other hole, holes 1 and 3 of each bar (plucks 4 and 12): an even pulse of 8 plucks, 1.043 s, a half bar. Arrows cycle L D U R, so a cycle is two bars.
 - **steady-2b:** the same pulse on holes 2 and 4 (plucks 6 and 14), 2 plucks (0.261 s) later than 2a, the same even pulse.
-- **Every third hole is not offered:** holes 1, 4, 7... fall on plucks 4, 14, 28, 38...: gaps of 10 and 14 plucks, alternating, so it is not steady. The cues must land on the holes (the melody plays where the loop is silent), and a bar of 16 plucks has four of them, so nothing but every hole or every other hole gives an even grid. Every third pluck of the loop is not possible either: of plucks 3, 6, 9, 12 and 15, only 3 is a hole.
+- **Every third hole is not offered:** holes 1, 4, 7... fall on plucks 4, 14, 28, 38...: gaps of 10 and 14 plucks, alternating, so it is not steady. The cues must land on the holes (the melody plays where the loop is silent), and a bar of 16 plucks has four of them, so nothing but every hole or every other hole gives an even grid. Every third pluck of the loop is not possible either: of the plucks 3, 6, 9, 12 and 15 (counting from 0), only 3 is a hole.
 - The cues count across the whole session, so the pulse does not break at the end of the first pass. The rules a steady pattern relaxes: the least cues in a bar (they are not asked for), and the pass-by-pass counting; the share of one arrow and the quick-repeat rules still hold.
 
 ## sparse-1

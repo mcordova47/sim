@@ -40,7 +40,10 @@ decisions:
       - "a standalone node server, like the issue pages (no build config change)"
       - "a dev-only plugin in vite.config.ts"
     recommendation: "a standalone node server, like the issue pages (no build config change)"
-    status: open
+    status: answered
+    answer: "a standalone node server, like the issue pages (no build config change)"
+    by: marc
+    on: 2026-11-29
   - id: d4
     who: marc
     q: "Should the tool let you edit the description comment line and keep it on save?"

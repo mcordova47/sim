@@ -2,7 +2,7 @@
 id: "226"
 title: "Design: a window sill that holds anything, and more than one of a kind"
 short: "Sill holds anything"
-status: todo
+status: in-progress
 owner: marc + claude
 depends_on: []
 summary: "Let the window sill hold any item (live plants too) and let you have several of a kind, via cuttings."
@@ -19,3 +19,4 @@ Marc (2026-11-29), while planning the botany skill (issue 220): the window sill 
 
 ## Progress log
 - 2026-11-29 (planner): filed on main from Marc's idea while planning botany (issue 220); 169 d2 updated by hand to point here.
+- 2026-11-29 (claude): started on branch issue/226-window-sill-holds-anything. Plan: read the decor model (decor.ts, decor-data.ts, sync/merge.ts, plant care code), then write docs/window-sill-design.md with a recommendation for each open question; open decisions go in this file with the ask command; no game code changes.

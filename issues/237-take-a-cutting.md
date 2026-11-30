@@ -20,6 +20,14 @@ decisions:
     answer: "keep both"
     by: planner
     on: 2026-11-30
+  - id: d2
+    who: marc
+    q: "A held cutting can't be swapped directly for the vase arrangement on the sill (it would go to the vase, which doesn't take it); the list says so and you choose NOTHING first. Fine as it is?"
+    options:
+      - "fine as it is"
+      - "make the swap work (the cutting goes away)"
+    recommendation: "fine as it is"
+    status: open
 ---
 
 ## Goal

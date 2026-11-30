@@ -16,7 +16,10 @@ decisions:
       - "one skill with one set of levels; later mediums are tasks its levels unlock (like botany's mist and cutting)"
       - "separate skills per medium (DRAWING, PAINTING, SCULPTING)"
     recommendation: "one skill with one set of levels; later mediums are tasks its levels unlock (like botany's mist and cutting)"
-    status: open
+    status: answered
+    answer: "one skill with one set of levels; later mediums are tasks its levels unlock (like botany's mist and cutting)"
+    by: planner
+    on: 2026-11-30
 ---
 
 ## Goal

@@ -293,6 +293,7 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 224 | [Skill progress is saved](issues/224-skills-remember-progress.md) | marc + claude | done | 218, 219 |
 | 225 | [Fingerstyle research](issues/225-fingerstyle-research.md) | marc + claude | todo | |
 | 226 | [Sill holds anything](issues/226-window-sill-holds-anything.md) | marc + claude | todo | |
+| 227 | [Task state audit](issues/227-task-state-audit.md) | marc + claude | todo | |
 <!-- issues:table:end -->
 
 ## Order of work

@@ -24,7 +24,10 @@ decisions:
       - "yes: lower it in a follow-up if it is too loud"
       - "lower it now"
     recommendation: "yes: lower it in a follow-up if it is too loud"
-    status: open
+    status: answered
+    answer: "yes: lower it in a follow-up if it is too loud"
+    by: planner
+    on: 2026-11-30
 ---
 
 ## Goal

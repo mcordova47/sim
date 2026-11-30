@@ -17,7 +17,10 @@ decisions:
       - "counted ownership: the save says how many of each item you own"
       - "an id for every plant you place, each with its own state"
     recommendation: "copies: a cutting is its own item with its own id, so nothing about the save changes"
-    status: open
+    status: answered
+    answer: "i'd be okay with either the counted version or having copies, but i think with copies they should be ephemeral — once you replace a cutting with something else, it disappears from the inventory (so we never have like 7 different \"pothos cutting\"s in the inventory)"
+    by: marc
+    on: 2026-11-29
   - id: d2
     who: marc
     q: "How many places does the window sill have?"

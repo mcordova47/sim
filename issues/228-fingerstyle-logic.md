@@ -20,6 +20,7 @@ decisions:
     answer: "keep it: needs no change to the loop and each pass ends on A"
     by: planner
     on: 2026-11-29
+needs: [{who: marc, kind: try, why: "See the timing lane (muted, no sound): cd ~/Dev/repos/mcordova47/sim-worktrees/228-fingerstyle-logic && npm run dev, open http://localhost:5173/?fingerstyle=1; arrows or WASD press the cues after a ~2 s lead-in; add &pattern=full-1 for a pattern, &reduced=1 for the stepped lane, &touch=1 in a narrow portrait window for the phone layout; a run lasts ~19 s, shows N OF M CUES, restarts after 3 s; Escape stops it", since: 2026-11-29}]
 ---
 
 ## Goal

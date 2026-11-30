@@ -2,11 +2,15 @@
 id: "250"
 title: "Build the framed window (design H) for the two east windows"
 short: "Framed window H"
-status: todo
+status: review
 owner: marc + claude
 depends_on: ["235", "249"]
 summary: "Put design H (frame, two panes, blinds stack at the top, a sill that holds items) into the game for both east windows."
 kind: build
+unverified:
+  - "Not played in a real browser by hand: the game was screenshotted headless at 3x and 1x with items placed through a patched save; no walk-up and Change sill by keyboard was done for this issue."
+  - "Issue 236 cuttings are not on main, so the four plant-*-cutting items are not tested directly; the new test covers every item of plantKind window, so they are covered once 236 merges (its 'no item of the window kind yet' test in this file will then need its own update)."
+needs: [{who: marc, kind: try, why: "Look at the framed window in the game and on the options page (group East windows redrawn from above, now SHIPPED), then say whether it reads as a window or merge it", since: 2026-11-29}]
 changelog: "The two east windows are redrawn as framed windows seen from above, with a sill that holds small things."
 ---
 
@@ -21,3 +25,9 @@ Marc (2026-11-29) picked design H from the window redesign mockups (issue 249, o
 
 ## Progress log
 - 2026-11-29 (planner): filed on main from Marc's pick of H (issue 249 d1) and started.
+- 2026-11-29 (claude): started in worktree ~/Dev/repos/mcordova47/sim-worktrees/250-window-h. Plan: copy the H sprites over the three window sprites (base follows closed or open as the current base does), bring the 249 options group over as shipped with H marked IN THE GAME and the 235 group marked superseded, re-check the item cells with screenshots, update the pinned test and docs. Cuttings (issue 236): the `plant-*-cutting` items are not on main, so the item-fit test covers the current items and takes the cuttings by the `window` plantKind when they merge (see below). Note: 249 is still `todo` (its mockups are on an unmerged branch); its sprites are copied, its branch is not merged.
+- 2026-11-29 (claude): built H. Changed: art/src/window-blinds-open.sprite and -closed.sprite are H open and closed from the 249 branch (copied, not merged), base window-blinds.sprite is H closed (the old base was the blinds-down look; the game draws only open or closed), `npm run sprites` re-rendered the three PNGs. Options page: copied the 249 sprites into art/options/window-redesign/, brought over the 249 `scripts/options.mjs` changes (side-by-side strip, why lines, player row), added the 249 group to options.json marked shipped with H tagged IN THE GAME and a picked line, and folded the 235 group (looks D, A, B, C) as decided/superseded. Test: window-sill-235.test.ts has a new H block (outline, jamb, stack at the top, closed strip, every fitting item inside x 1 to 14, every plantKind window item fits both sills). Docs: decor.md 'What issue 250 built' and the 235 sill bullet, window-sill-design.md art paragraph.
+- Item cells: unchanged. Script over all 30 items a sill takes: none on the left outline (x 0), front lip or bottom outline; 28 of 30 overlap x 11 and 12 (jamb, glass edge), the dried arrangement to x 14, never the ink edge at x 15. Closed, a bowl rim is 1 px over the 3 px blinds strip. Looked at 8x (options page, east wall crop) and the game: reads as an item standing on the sill in front of the glass; no change made. Moving cells 1 px left would put the 14 px items on the outline.
+- What I saw. 8x (options crop beside the bed): open, the sill is a pale slab the window's whole length with a tan stack at the top and a blue glass strip below a bar; closed, the strip is tan along the whole length. It reads as a window seen from above, more than D; the blinds do not extend past the sill (the stack ends above the items). The dusk jamb and bar are faint at 8x. Game 3x: two white slabs with a tan and blue strip at the east edge, items sit on them. Game 1x: two small white boxes with a dab of tan, as in the 249 finding; it is not a regression against D (which was also a white box) but it is not a window at 1x either.
+- Checks: npm test (4759 passed, golden unchanged), npm run build, npm run sprites leaves only the intended files changed, check:dist, issues:check.
+- Open decision (recommended default): none needed; one thing Marc may want: at 1x the windows read as boxes; only a wider window piece (floor plan change) would fix it, recommended: leave.

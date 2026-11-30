@@ -18,6 +18,7 @@ decisions:
       - "C: a narrow slate stone slab, the coolest and shortest"
     recommendation: "A: an oak plank (cream top, tan front lip, the warm wood of the floor; in the build)"
     status: open
+needs: [{who: marc, kind: try, why: "Look at the ledge: cd ~/Dev/repos/mcordova47/sim-worktrees/235-window-sill && npm run tools -- options (group Window ledge, first on the page); game: npm run dev, open ?own=trinket-goose-egg,plant-pampas,plant-bonsai (add &set=blinds:0 to close the blinds), stand at col 17 row 6 (lower window) or col 17 row 4 (upper), face east, Tab to Change sill, E. Then answer d1 (ledge look) in the issues tool", since: 2026-11-29}]
 ---
 
 ## Goal

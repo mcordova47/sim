@@ -28,6 +28,7 @@ decisions:
     answer: "a pause ends the session (the audio clock can't be held and a session is about 19 s)"
     by: planner
     on: 2026-11-30
+needs: [{who: marc, kind: try, why: "Listen to the timing game: cd ~/Dev/repos/mcordova47/sim-worktrees/229-fingerstyle-sound && npm run dev, open http://localhost:5173/?fingerstyle=1&pattern=full-1, press any key once (audio starts), play the arrows as the lane shows; &mute=1 silent, &tick=off or &tick=on compares the tick, &guitarvoice=nylon the other string. Judge by ear: loop holes, hits in the pocket, a late hit, melody level (melodyGain), the thunk soft enough (thunkGain), the tick (d1), record ducking, Escape stops at once. Then answer d1 (tick default) in the issues tool", since: 2026-11-30}]
 ---
 
 ## Goal

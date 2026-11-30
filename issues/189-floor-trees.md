@@ -8,6 +8,7 @@ depends_on: ["172", "182"]
 summary: "A floor slot in the shut-in square next to the sofa, lamp and record stand, for small trees."
 kind: build
 unverified:
+  - "Second review (2026-11-29): the redraw was looked at in headless Chrome only (1x, about 4x, 8x), no phone viewport; Marc's own screen is unverified and whether the leaf clusters read as the plants is his call."
   - "Nothing was played by hand: every look was a headless Chrome screenshot of the dev server (340x260 at 1x, 1300x900 at about 4x and 8x via device scale 2, 390x800 phone), driven by script (keys for the walk, Tab, E and the list); how the trees feel on Marc's own screen and phone is unverified."
   - "Reviewer (2026-11-29): same limits as the worker. Only headless Chrome and scripted keys were used; how the trees feel on Marc's own screen and phone (a real touch device) is unverified, and the d1 ladder tiers are Marc's call."
   - "Redrawn near top-down (2026-11-29): looked at in headless Chrome only; Marc has not yet seen the redraw. The rubber plant and fig leaves read as leaf clusters rather than detailed leaves."
@@ -48,3 +49,19 @@ Stage E of `docs/plant-pots-design.md` (issue 179, section 7), with Marc's answe
   - Scope: the branch is behind main (the three-dot diff touches only issue 189's files; two-dot shows main's later issue files, not this branch's). Docs (decor.md, text-review.md) updated. No privacy problems.
   - Unverified: feel on Marc's own screen and phone.
 - 2026-11-29 (worker): Marc: the trees were drawn from the front, but the nook is on the south wall, so they must be near top-down. Redrew all three (`plant-tree-*.sprite`): a round pot top seen from above (terracotta, grey, white) with soil and an ink rim, and the crown seen from above spreading over it: palm = thin fronds from a hub, rubber plant = broad dark ink-edged leaves with a light midrib, fiddle-leaf fig = four big violin leaves with dark veins around a short trunk. Still 16x16, palette only, crown inside the tile, same draw order; ids unchanged. The item picture in the lists is the same sprite. Pinned sprite test relaxed from front-view rows to 'fills the tile'; docs updated. Looked at the room again at 1x, about 4x and 8x with sofa, lamp table, stand, player and bookshelf plants: the three read apart (fan, dark rosette, X of big bright leaves) and nothing crosses the lamp table. Needs a fresh review.
+- 2026-11-29 (reviewer, second review after the redraw): verdict **changes needed**; status stays `review` as asked.
+  - Checks run: `npm test` (201 files, 4686 passed), `npx tsc --noEmit`, `npm run build`, `npm run check:dist`, `npm run issues:check -- --validate` (263 valid), `npm run sprites` (git clean): all pass.
+  - Perspective (south-wall rule): pass. All three are round pot tops with a crown seen from above, no front face, in the same near top-down class as the record stand crate, sofa and lamp table beside them.
+  - Palette only, 16x16, crown inside the tile: pass (sprite test; at 8x nothing crosses the lamp table, the stand or the sofa). Draw order after lamp table, sofa and player: pass (props sort by the stand's bottom, tested; seen in game). Item picture in lists is the same sprite (`sprite: id`, tested): pass.
+  - Recognisable and distinct at 1x: **weak**. Looked at 1x (340x260), about 4x and about 8x with the sofa, lamp, stand and player around.
+    - Palm: best of the three. A fan of fronds over a terracotta rim reads as a potted plant from above, though a little like a wreath.
+    - Rubber plant: reads as a four-leaf clover or a green rosette. The grey pot top is almost entirely hidden by the leaves, so nothing says "pot" or "rubber plant".
+    - Fiddle-leaf fig: reads as a butterfly or a bow tie (two big leaf pairs on a vertical trunk). The white pot is hidden except one stray grey-white pixel at the bottom edge that looks like a mistake. Not clearly a fig.
+    - Rubber and fig are both big green leaf clusters of about the same size and colour, so at 1x they read apart by outline only (clover vs bow); only the palm is clearly different by colour (terracotta).
+  - Checklist for the author:
+    - [ ] Let more of the pot top show on the rubber plant and the fig (rim and soil), as the palm does, so each is clearly a plant in a pot from above.
+    - [ ] Fix or remove the stray pixel at the fig's bottom edge (column 8, row 15 region in the game).
+    - [ ] Give the rubber plant and fig a more different look (leaf shape, colour or size), so the rubber plant is not a clover and the fig is not a bow tie.
+    - [ ] Redo the look at 1x, 4x and 8x and say what each reads as.
+  - Scope: only art, one test, docs/decor.md and this file in the redraw commit. No privacy problems.
+  - Unverified: how the redraw looks on Marc's own screen and phone (headless Chrome only, no phone viewport or touch this time); whether Marc finds the leaf clusters recognisable is his call. The look verdict above is my reading of screenshots.

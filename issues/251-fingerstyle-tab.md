@@ -18,6 +18,7 @@ decisions:
       - "lower it by two octaves (24 semitones, into a normal guitar range)"
     recommendation: "keep it for now: try the tab, and settle the octave by ear in the sound issue (229)"
     status: open
+needs: [{who: marc, kind: try, why: "Read a pattern as tab: cd ~/Dev/repos/mcordova47/sim-worktrees/251-fingerstyle-tab && npm run tools -- fingerstyle-tab full-1 (or all); docs: ~/Dev/repos/mcordova47/sim-worktrees/251-fingerstyle-tab/docs/fingerstyle-patterns.md; then answer d1 (the melody sits very high on the neck)", since: 2026-11-30}]
 ---
 
 ## Goal

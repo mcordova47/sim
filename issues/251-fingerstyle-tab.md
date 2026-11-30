@@ -17,7 +17,10 @@ decisions:
       - "lower the melody by one octave (12 semitones) in a small follow-up issue"
       - "lower it by two octaves (24 semitones, into a normal guitar range)"
     recommendation: "keep it for now: try the tab, and settle the octave by ear in the sound issue (229)"
-    status: open
+    status: answered
+    answer: "lower it: the melody sounds unrealistically high next to the chord (every arrow lands on the high e string at frets 5 to 24, and nothing is played on the B string): bring the melody into a realistic range, on the B and high e strings at low frets near the chord shape"
+    by: marc
+    on: 2026-11-30
 needs: [{who: marc, kind: try, why: "Read a pattern as tab: cd ~/Dev/repos/mcordova47/sim-worktrees/251-fingerstyle-tab && npm run tools -- fingerstyle-tab full-1 (or all); docs: ~/Dev/repos/mcordova47/sim-worktrees/251-fingerstyle-tab/docs/fingerstyle-patterns.md; then answer d1 (the melody sits very high on the neck)", since: 2026-11-30}]
 ---
 

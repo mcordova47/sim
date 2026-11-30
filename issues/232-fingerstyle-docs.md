@@ -4,7 +4,7 @@ title: "Fingerstyle 5: docs and a tuning pass by ear"
 short: "Fingerstyle: docs and tuning"
 status: todo
 owner: marc + claude
-depends_on: ["230"]
+depends_on: ["230", "234"]
 summary: "Document the timing game and tune the window, tick and thunk by ear."
 kind: chore
 changelog: none

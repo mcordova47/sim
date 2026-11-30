@@ -28,6 +28,7 @@ decisions:
     answer: "yes: lower it in a follow-up if it is too loud"
     by: planner
     on: 2026-11-30
+needs: [{who: marc, kind: try, why: "Read and try the new melody: cd ~/Dev/repos/mcordova47/sim-worktrees/252-melody-range && npm run tools -- fingerstyle-tab steady-2a (also steady-2b, steady-1, full-1) for the tab; lane only (no sound in this branch): npm run dev, open ?fingerstyle=1&pattern=steady-2a (or steady-2b, steady-1); the sound for hearing it is issue 229 which needs this merged first. Then answer d1 (fret 7)", since: 2026-11-30}]
 ---
 
 ## Goal

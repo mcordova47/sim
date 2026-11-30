@@ -87,7 +87,10 @@ decisions:
       - "no: it arrives as a small potted plant at once"
       - "yes: a jar of water for two game days first, then potted"
     recommendation: "no: it arrives as a small potted plant at once"
-    status: open
+    status: answered
+    answer: "no: it arrives as a small potted plant at once"
+    by: marc
+    on: 2026-11-29
   - id: d8
     who: marc
     q: "May a houseplant itself stand on the sill?"

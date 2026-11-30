@@ -20,6 +20,14 @@ decisions:
     answer: "yes: update the counts and lists in a follow-up commit on alt-hoodies"
     by: planner
     on: 2026-11-30
+  - id: d2
+    who: marc
+    q: "Keep the spread test at runs of at most 3 (the data has 2) rather than testing at 2?"
+    options:
+      - "keep 3"
+      - "test at 2"
+    recommendation: "keep 3"
+    status: open
 ---
 
 ## Goal

@@ -27,7 +27,10 @@ decisions:
       - "SNAKE is an ordinary subject at ART level 3, and about one snake in six has the lump"
       - "a rare surprise subject at a higher level"
     recommendation: "SNAKE is an ordinary subject at ART level 3, and about one snake in six has the lump"
-    status: open
+    status: answered
+    answer: "SNAKE is an ordinary subject at ART level 3, and about one snake in six has the lump"
+    by: planner
+    on: 2026-11-30
 ---
 
 ## Goal

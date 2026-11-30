@@ -2,7 +2,7 @@
 id: "235"
 title: "Window sill: two places for still things on the east windows"
 short: "Window sill places"
-status: review
+status: done
 owner: marc + claude
 depends_on: []
 summary: "Two sill places, one per east window with a ledge, take trinkets, still dried arrangements, low plants and later cuttings."
@@ -12,6 +12,7 @@ unverified:
   - "How the oak ledge reads in a long play session and on a phone-size screen (looked at 1x and 8x on desktop only)."
   - "The Change sill list opened in a browser and a trinket put on the sill by hand; the swap and Examine are checked by tests and by the prompts in a headless browser, not by pressing E through the list."
   - "Whether the dried arrangements sitting a little into the ledge (they reach the bottom of their cell) look right to Marc."
+  - "Review 2026-11-29: not checked in a real browser either: pressing E through the Change sill list (only the Game-level prompt cycle and the plan/place rules were exercised), a long play session, a phone-size screen, and whether Marc likes the oak plank (open decision d1)."
 needs:
   - who: marc
     kind: try
@@ -51,3 +52,16 @@ Design: docs/window-sill-design.md (issue 226; all nine decisions are answered i
   - Docs: a 'What issue 235 built' section in docs/decor.md, including how to switch the look.
   - Checked: `npm test` (4709 passed), `npm run build`, `npm run sprites` (clean after committing the regenerated PNGs), `npm run check:dist`; the real game in headless Chrome with a seeded save: a fresh game with blinds open and closed, a trinket, dried arrangements, low plants, a lavender bundle and a vase on the sills at 8x; the prompt cycle at the lower window (a fresh game: blinds only; a spare owned: Change sill added; a trinket on the sill: Examine added; a plant on the sill: no Examine).
   - Not checked: see `unverified`. Files likely to conflict with issue 220: `decor-data.ts` (slots near the tree, the empty items' lines) and nothing else I know of.
+- 2026-11-29 (claude, review): independent review of branch issue/235-window-sill (one commit, 93bfa159 on main fef6f87b). Verdict: APPROVE.
+  - Checks I ran myself: `npm test` 4709 passed, 1 skipped (202 files); `npm run build` ok; `npm run sprites` leaves `git status` clean; `npm run check:dist` ok; `npm run issues:check -- --validate` ok (281 files; only the 120-character summary warnings, one of them this file at 122).
+  - Slots and props: `sill-window-upper` (288, 64) and `sill-window-lower` (288, 112), 16x16, no default, props on `w`/`W` at (0, 16); `PlantKind` has `window` and no item uses it yet. Pass.
+  - Window pieces: `upper window` and `lower window`, each with the two blinds tasks plus its own `examine-` and `swap-` ("Change sill"); no "window and blinds" left in code (only in older docs, as history). Task stands: upper from (17, 4); lower from (17, 6) and (17, 7); every zone lies on its own window's tiles. Pass.
+  - What fits (my script over all items): the 5 dried arrangements (including the vase arrangement), the 4 low plants and all 22 trinkets (including the goldfish bowl); all 16x16. Does not fit: the four houseplants, the empty pot, the empty vase and bowl (their `slots`), instruments, art, tree. The empty vase and bowl are not in a sill's choices and still are in their own pot's. Pass.
+  - Examine gate, at Game level through the Tab cycle, both windows: trinket (three kinds tried): Examine and Change sill offered; dried arrangement, low plant: Change sill only; empty sill: blinds only; the desk's Examine unchanged. Pass.
+  - Moves: sill to sill swaps; sill to empty works; a bowl or vase item to an empty sill is refused with the existing "CANNOT BE EMPTY" rule (the pot has a default), as the existing `plan` rule says, and is an ordinary swap once the sill holds something that fits the pot. Not a new behaviour. Reload round trip keeps the sill; an old save, a save naming an unowned or unfitting item on a sill, and a duplicate placement load without loss (the sill is just empty, placed stays free of it). A fresh game: `placed` is `{}`, no new prompt, the owned list unchanged. Pass (quiet collecting).
+  - Drawing order: props are pushed after their piece with the same bottom edge as the window, so a sill item draws over the ledge, and the player cannot overlap it (the window column is blocked, the player stands at col 17). Pass by reading `game.ts` (not seen with a player walking by).
+  - Art (rendered the three candidates open, closed and base at 1x and 8x, each with a trinket, the five dried arrangements and the four low plants on the oak ledge at 6x and 14x, and built the options page elsewhere and looked at the group "Window ledge (issue 235)"): the three candidates' rows 0 to 25 are byte-identical to the originals in git history for open, closed and base; each candidate's ledge rows (26 to 31) are the same in its open, closed and base files; `art/src` open, closed and base equal candidate A's files apart from the header comment. The base sprite keeps its own stripe glass, in step with the ledge. Palette only (`npm run sprites` validates), no text or brand. Edge-on, face-on to the wall, as art-style.md asks for east-wall fixtures. The oak plank reads clearly at 1x; trinkets stand in the middle of the top, low plants touch the back edge, dried arrangements stand in front and cover the lip and the bottom ink row (the eucalyptus, with its blue glass base, replaces the lip over its width). Fine to me, and already on the unverified list for Marc.
+  - Small notes, not blockers: the closed blinds lost their pull cord (rows 27 to 28 of the old sprite, now under the ledge); the mockup files' header comments say "rows 27 to 31" while the ledge is rows 26 to 31 (comment only); the design note's section 6/7 say golden frames re-record, the issue criterion says they should not, and they do not (the test names sprites) so nothing to re-record. Tests changed in other files are all widened to the new places, none weakened.
+  - Scope: only the files the issue names plus the mockup builders (`scripts/options.mjs`, `scripts/room-compose.mjs`, `art/options/`); no PLAN.md edit, no other issue edited; nothing from reference-photos; no personal data.
+  - Could not verify (listed in `unverified`): the feel over a long session and on a phone-size screen; pressing E through the Change sill list in a real browser; Marc's liking of the oak plank (d1 and the `try` need stay open for Marc; the build is releasable with A).
+  - Verdict: approve, status done. PLAN.md table needs updating by the planner.

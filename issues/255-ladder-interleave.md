@@ -16,7 +16,10 @@ decisions:
       - "yes: update the counts and lists in a follow-up commit on alt-hoodies"
       - "no: you will fix them with the hoodie work"
     recommendation: "yes: update the counts and lists in a follow-up commit on alt-hoodies"
-    status: open
+    status: answered
+    answer: "yes: update the counts and lists in a follow-up commit on alt-hoodies"
+    by: planner
+    on: 2026-11-30
 ---
 
 ## Goal

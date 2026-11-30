@@ -6,6 +6,47 @@
       "title": "Window ledge (issue 235)",
       "kind": "sill",
       "state": "open",
+      "blurb": "The two east windows share two sprites (blinds open, blinds closed), so one sill drawn into them gives both windows a place to stand small things. Round two, after Marc's example: the east wall is a side wall, so the sill follows the near top-down rule (art-style.md): a flat shelf that projects into the room from the window, seen from above, with an ink outline and a thin front lip along the bottom, 14 px wide and 18 rows tall (rows 14 to 31 of the 32-row sprite, x 0 to 13), and the window and its vertical blinds are exactly as before (the slats pushed to the side when open, drawn across when closed; the pull cord shows again). The 16x16 cell over the lower half (sprite rows 16 to 31) is unchanged, so the items stand on it as they would on the desk. Each card shows the window sprites at 8x (blinds open and closed), a fresh game, then the likely contents: a trinket low and a dried arrangement high, a low plant low and a trinket high, a vase and a low plant, and the whole room at 1x. The build uses A, the pale painted sill. It is not final: switching is copying that look's three files from art/options/window-sill-top/ over art/src/window-blinds-open.sprite, -closed.sprite and window-blinds.sprite and running npm run sprites. Say the letter you want. No text or brand in any of it.",
+      "now": {
+        "prefix": "window-sill/sill-now",
+        "label": "Now: the windows with no ledge (what a fresh game looked like before this issue)."
+      },
+      "crop": {
+        "x": 240,
+        "y": 32,
+        "w": 64,
+        "h": 112
+      },
+      "contents": {
+        "trinket": "trinket-alebrije",
+        "dried": "plant-pampas",
+        "vase": "plant-vase-dried",
+        "low": "plant-bonsai"
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "file": "window-sill-top/sill-a-pale",
+          "label": "A pale painted sill: a paper top with a mist front lip, the colours of the window frame, the radiator and the bed linen; the closest to your example. In the build (recommended).",
+          "build": true
+        },
+        {
+          "letter": "B",
+          "file": "window-sill-top/sill-b-oak",
+          "label": "An oak sill: a cream top with a few grain dots and a tan front lip, the warm wood of the floor."
+        },
+        {
+          "letter": "C",
+          "file": "window-sill-top/sill-c-slate",
+          "label": "A slate stone sill: a mist top with a dusk front lip; the coolest of the three."
+        }
+      ]
+    },
+    {
+      "id": "window-sill-edge-on",
+      "title": "Window ledge, edge-on (issue 235, first round)",
+      "kind": "sill",
+      "state": "decided",
       "blurb": "The two east windows share two sprites (blinds open, blinds closed), so one ledge drawn into them gives both windows a place to stand small things. The windows are on the east wall, so they are drawn edge-on like every other east-wall piece (art-style.md: wall fixtures on side walls stay face-on to the wall, only the glass strip at the right of the tile shows): the ledge is seen from the room, slightly above, as a band across the bottom of the glass, with its top surface about 3 px deep, a thin front lip and an ink outline. It is 6 rows (26 to 31 of the 32-row sprite), so the 16x16 cell above it (rows 16 to 31, where the item is drawn) carries it: a trinket's foot (row 12 of its cell) stands in the middle of the top surface, a low plant's pot (row 9) stands on its back edge, and a dried arrangement (it reaches row 15) stands at the front and covers part of the lip. Each card shows the window sprites at 8x (blinds open and closed), a fresh game (the places start empty) at 8x and the whole room at 1x, then the likely contents: a trinket low and a dried arrangement high, then a low plant low and a trinket high. The build uses A, the oak plank (it echoes the floor, and the cream of the blinds). It is not final: the three ledge files of each look (open, closed and the base sprite) sit in art/options/window-sill/, so switching is copying that look's three files over art/src/window-blinds-open.sprite, -closed.sprite and window-blinds.sprite and running npm run sprites. Say the letter you want. No text or brand in any of it.",
       "now": {
         "prefix": "window-sill/sill-now",
@@ -27,8 +68,7 @@
         {
           "letter": "A",
           "file": "window-sill/sill-a-oak",
-          "label": "An oak plank: a cream top with two grain dots, a tan front lip, ink outline; the warm wood of the floor. In the build (recommended).",
-          "build": true
+          "label": "An oak plank: a cream top with two grain dots, a tan front lip, ink outline; the warm wood of the floor."
         },
         {
           "letter": "B",
@@ -40,7 +80,8 @@
           "file": "window-sill/sill-c-slate",
           "label": "A narrow slate stone slab: a pale mist top, a dusk band and a slate front. The coolest of the three, and the shortest."
         }
-      ]
+      ],
+      "picked": "Dropped: Marc read the east windows as vertical blinds, and an edge-on plank made the whole window look on its side. Redrawn as a flat sill seen from above (the group above)."
     },
     {
       "id": "bag",

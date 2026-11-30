@@ -16,7 +16,10 @@ decisions:
       - "keep it: needs no change to the loop and each pass ends on A"
       - "make the first cue bar A"
     recommendation: "keep it: needs no change to the loop and each pass ends on A"
-    status: open
+    status: answered
+    answer: "keep it: needs no change to the loop and each pass ends on A"
+    by: planner
+    on: 2026-11-29
 ---
 
 ## Goal

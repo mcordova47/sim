@@ -19,6 +19,7 @@ decisions:
       - "keep A or D and skip the redesign"
     recommendation: "H: G with an explicit frame (dusk jamb, mist glass edge, a bar across the glass making two panes) and the stack at the top; the most window-like at 8x"
     status: open
+needs: [{who: marc, kind: try, why: "Look at the window designs: cd ~/Dev/repos/mcordova47/sim-worktrees/249-window-redesign && npm run tools -- options, group East windows redrawn from above (the three side-by-side strips at 8x for F, G and H beside NOW, A and your example); at 1x all six look alike (two white boxes with a dab of tan); then answer d1 in the issues tool", since: 2026-11-29}]
 ---
 
 ## Goal

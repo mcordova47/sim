@@ -8,6 +8,65 @@ depends_on: []
 summary: "Look into drawing pixel art with the game's palette, sizes and file format, in a tool of our own or an existing one."
 kind: research
 changelog: none
+decisions:
+  - id: d1
+    who: marc
+    q: "Do you already own or like a pixel editor, and what will you draw on (laptop with mouse, trackpad, tablet with pencil)?"
+    options:
+      - "laptop, no preferred editor"
+      - "I have an editor I like (say which)"
+      - "tablet with pencil"
+    recommendation: "laptop, no preferred editor"
+    status: open
+  - id: d2
+    who: marc
+    q: "Which route should we take?"
+    options:
+      - "converter first, then the web tool in stages (a)"
+      - "converter plus an existing editor only (c)"
+      - "web tool only"
+    recommendation: "converter first, then the web tool in stages (a)"
+    status: open
+  - id: d3
+    who: marc
+    q: "Where should the web tool's save server live?"
+    options:
+      - "a standalone node server, like the issue pages (no build config change)"
+      - "a dev-only plugin in vite.config.ts"
+    recommendation: "a standalone node server, like the issue pages (no build config change)"
+    status: open
+  - id: d4
+    who: marc
+    q: "Should the tool let you edit the description comment line and keep it on save?"
+    options:
+      - "yes"
+      - "no"
+    recommendation: "yes"
+    status: open
+  - id: d5
+    who: marc
+    q: "Generated outfit sprites (they carry a GENERATED header): open read-only in the tool?"
+    options:
+      - "read-only, showing that art/outfits.json is the place to change them"
+      - "editable"
+    recommendation: "read-only, showing that art/outfits.json is the place to change them"
+    status: open
+  - id: d6
+    who: marc
+    q: "Does drawing on a phone or tablet matter now?"
+    options:
+      - "no, keep pointer events so it mostly works later"
+      - "yes, make it a stage"
+    recommendation: "no, keep pointer events so it mostly works later"
+    status: open
+  - id: d7
+    who: marc
+    q: "On save, should the tool re-render the PNG in public/sprites itself (never committing)?"
+    options:
+      - "yes"
+      - "no, I run npm run sprites"
+    recommendation: "yes"
+    status: open
 ---
 
 ## Goal

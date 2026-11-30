@@ -16,7 +16,7 @@ const outfitData = import.meta.glob("/art/outfits.json", { query: "?raw", import
 const towel = DECOR_ITEMS.find((i) => i.id === TOWEL)!;
 
 describe("the bath towel item", () => {
-  it("is a starting robe-style outfit with a deadpan capitals note, last in the outfit list so saved numbers keep their meaning", () => {
+  it("is a starting robe-style outfit with a deadpan capitals note, at index 13 so saved numbers keep their meaning", () => {
     expect(towel).toBeDefined();
     expect(towel.name).toBe("BATH TOWEL");
     expect(towel.how).toBe("start");
@@ -24,7 +24,9 @@ describe("the bath towel item", () => {
     expect(towel.note!.length).toBeLessThanOrEqual(80);
     expect(towel.note).toBe(towel.note!.toUpperCase());
     expect(unsupportedChars(`${towel.name}${towel.note}${towel.from}`)).toEqual([]);
-    expect(OUTFITS.at(-1)).toMatchObject({ id: "towel", style: "robe", prefix: "player-towel" });
+    expect(OUTFITS[13]).toMatchObject({ id: "towel", style: "robe", prefix: "player-towel" });
+    // The three alternate hoodies come after it, so no saved outfit number moves.
+    expect(OUTFITS.slice(14).map((o) => o.id)).toEqual(["casual-hoodie-blue", "casual-hoodie-green", "casual-hoodie-pink"]);
     expect(OUTFITS.findIndex((o) => o.id === "pajamas-robe")).toBe(12);
     expect(outfitFromItem(TOWEL)).toBe(13);
     expect(slotOfItem(TOWEL)).toBe("robe");

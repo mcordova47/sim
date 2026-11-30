@@ -49,8 +49,8 @@ describe("outfit main colours (issue 200)", () => {
   it("every outfit is either in art/outfits.json or listed as hand-drawn, so none escapes the sprite check", () => {
     for (const o of OUTFITS) expect(byId.has(o.id) || HAND_DRAWN.includes(o.id), o.id).toBe(true);
   });
-  it("the design's 14 values", () => {
-    const want = { home: "denim", casual: "fern", out: "brick", pajamas: "teal", "casual-cardigan": "fern", "casual-hoodie": "putty", "casual-denim-jacket": "denim", "out-jacket-scarf": "dusk", "out-button-up": "sky", "out-blazer": "taupe", "out-peacoat": "slate", "pajamas-striped": "sky", "pajamas-robe": "paper", towel: "sky" };
+  it("the design's 17 values", () => {
+    const want = { home: "denim", casual: "fern", out: "brick", pajamas: "teal", "casual-cardigan": "fern", "casual-hoodie": "putty", "casual-denim-jacket": "denim", "out-jacket-scarf": "dusk", "out-button-up": "sky", "out-blazer": "taupe", "out-peacoat": "slate", "pajamas-striped": "sky", "pajamas-robe": "paper", towel: "sky", "casual-hoodie-blue": "sky", "casual-hoodie-green": "fern", "casual-hoodie-pink": "blush" };
     expect(Object.fromEntries(OUTFITS.map((o) => [o.id, o.main]))).toEqual(want);
   });
 });

@@ -75,7 +75,7 @@ describe("the OUTFITS cursor", () => {
       p.key("ArrowDown");
     }
     expect(p.slot).toBe(0);
-    expect(seen[0]).toEqual(["outfit-home", CASUAL, CARDIGAN, HOODIE, DENIM]);
+    expect(seen[0]).toEqual(["outfit-home", CASUAL, CARDIGAN, HOODIE, DENIM, "outfit-casual-hoodie-blue", "outfit-casual-hoodie-green", "outfit-casual-hoodie-pink"]);
     expect(seen[1]).toEqual([PJ, STRIPED]);
     expect(seen[2]).toEqual([ROBE, "outfit-towel"]);
     expect(seen[3].slice(0, 2)).toEqual([OUT, "outfit-out-jacket-scarf"]);

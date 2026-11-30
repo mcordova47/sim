@@ -42,7 +42,7 @@ describe("the pool is data", () => {
     ]);
     expect(byKind("plant")).toEqual(["plant-dried", "plant-pothos", "plant-pampas", "plant-monstera", "plant-lavender", "plant-spider", "plant-eucalyptus", "plant-moss", "plant-succulent", "plant-cactus", "plant-bonsai", "plant-tree-palm", "plant-tree-rubber", "plant-tree-fig"]);
     expect(byKind("lamp")).toEqual(["lamp-warm", "lamp-stool-lamp", "lamp-candle"]);
-    expect(byKind("outfit")).toHaveLength(12);
+    expect(byKind("outfit")).toHaveLength(15);
     expect(byKind("coffee")).toEqual(["coffee-french-press", "coffee-drip-machine", "coffee-pod-machine", "coffee-percolator", "coffee-moka-pot", "coffee-briki"]);
   });
 

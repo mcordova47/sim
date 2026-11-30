@@ -8,6 +8,16 @@ depends_on: []
 summary: "Two sill places (one per window, with a ledge) that take trinkets, dried arrangements, still low plants and later cuttin"
 kind: build
 changelog: "The two east windows get a ledge that holds small things."
+decisions:
+  - id: d1
+    who: marc
+    q: "Which ledge look for the two east windows? (Mockup: the options page group Window ledge, issue 235.)"
+    options:
+      - "A: an oak plank (cream top, tan front lip, the warm wood of the floor; in the build)"
+      - "B: a white painted ledge flush with the window frame and radiator"
+      - "C: a narrow slate stone slab, the coolest and shortest"
+    recommendation: "A: an oak plank (cream top, tan front lip, the warm wood of the floor; in the build)"
+    status: open
 ---
 
 ## Goal

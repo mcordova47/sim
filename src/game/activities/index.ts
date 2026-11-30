@@ -13,6 +13,7 @@ import "./examine";
 import "./outfit-slots";
 import "./pot-slots";
 import "./pot-look";
+import "./take-cutting";
 import "./collect-delivery";
 import "./flashcards";
 import "./record-player";

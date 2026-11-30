@@ -626,7 +626,7 @@ The plant skill (counts the two watering tasks; wired in `src/game/config.ts` `B
 - A MUG OF WATER: YOU WATER IT WHEN IT LOOKS SAD. - 
 - A SPRAY BOTTLE, NOW: THE LOW PLANTS CAN BE MISTED. - 
 - READS THE SOIL: THE POTHOS CAN BE PLACED. - 
-- CHECKS UNDER LEAVES: YOU LOOK UNDER THE LEAVES. - 
+- CHECKS UNDER LEAVES: A GROWN PLANT CAN SPARE A CUTTING. - (issue 237 changed the line; it said YOU LOOK UNDER THE LEAVES.)
 - A STEADY HAND: THE SMALL BONSAI CAN BE PLACED. - 
 - OWNS A GOOD TROWEL: A PLANT CAN BE REPOTTED. - 
 - Task: Mist plant (worded with the plant in the bowl: Mist moss, Mist succulent, Mist cactus, Mist bonsai); blocked reason STILL MISTY - 
@@ -646,3 +646,8 @@ The plant skill (counts the two watering tasks; wired in `src/game/config.ts` `B
 - Level 4: YOU LOOK UNDER THE LEAVES. NOTHING IS WRONG. - 
 - Level 5: YOU TURN THE POT A QUARTER. IT HAS OPINIONS ABOUT LIGHT. - 
 - Level 6: YOU KNOW ITS HABITS NOW. TODAY IT IS FINE. - 
+
+## Taking a cutting (issue 237)
+BOTANY level 4. A free task at the cube bookshelf, worded with the plant in the pot (Take a snake plant cutting, Take a pothos cutting, Take a monstera cutting, Take a spider plant cutting; the plain fallback is Take a plant cutting). Offered only when the plant is grown (stage 2 or later) and you do not hold its cutting. A short wait like watering, no line of its own: the cutting simply stands on the lower sill, then the upper, or goes into your things when both are full. Marc to mark: keep / soften / rewrite.
+- Task: Take a pothos cutting (and the others above); prompt the same - 
+- The Change sill list, when the highlighted row would replace a cutting (or the NOTHING row would empty its place): POTHOS CUTTING GOES AWAY (was POTHOS CUTTING GOES TO THE INVENTORY, which was untrue: a cutting is not kept). Other items still say GOES TO THE INVENTORY - 

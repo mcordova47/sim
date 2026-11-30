@@ -105,9 +105,11 @@ export class SwapDecorActivity extends BaseActivity {
     if ((item?.id ?? null) === (here?.id ?? null)) return "";
     const plan = this.decor.plan(this.slotId, item?.id ?? null);
     if (!plan.ok) return plan.reason;
-    if (item === null) return `${here!.name} GOES TO THE INVENTORY`;
+    // A cutting is not kept in your things once it leaves the sill (issue 236): it is gone, and you can take another from the plant.
+    const leaves = `${here?.name} ${here?.ephemeral ? "GOES AWAY" : "GOES TO THE INVENTORY"}`;
+    if (item === null) return leaves;
     if (!here) return this.decor.displayedAt(item.id) ? "MOVES IT HERE" : "";
-    return this.decor.displayedAt(item.id) ? `SWAPS WITH ${here.name}` : `${here.name} GOES TO THE INVENTORY`;
+    return this.decor.displayedAt(item.id) ? `SWAPS WITH ${here.name}` : leaves;
   }
 
   // The rows: NOTHING first when the slot can be empty, then what fits.

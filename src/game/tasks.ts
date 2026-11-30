@@ -65,6 +65,9 @@ const CONTENT: Task[] = [
     heldSlot: 'pot-bowl', fullSlot: true, skill: { id: 'botany', level: BOTANY_SKILL.unlocks.mist } },
   { id: 'repot-plant', name: 'Repot plant', prompt: 'Repot plant', duration: 0, points: 25, itemWord: 'plant',
     liveSlot: 'plant-shelf', skill: { id: 'botany', level: BOTANY_SKILL.unlocks.repot }, activity: { type: 'pot-look' } },
+  // A cutting of the plant in the pot (issue 237, level 4): arrives potted at once and goes on a free sill place. Free; nothing is used up.
+  { id: 'take-cutting', name: 'Take a plant cutting', prompt: 'Take a plant cutting', duration: 2, points: 8, itemWord: 'plant',
+    cutsSlot: 'plant-shelf', skill: { id: 'botany', level: BOTANY_SKILL.unlocks.cutting }, activity: { type: 'take-cutting' } },
   { id: 'sort-records', name: 'Alphabetize records', prompt: 'Alphabetize records', duration: 6, points: 60 },
 
   { id: 'sort-records-year', name: 'Arrange records by year', prompt: 'Records by year', duration: 6, points: 60 },

@@ -137,7 +137,7 @@ export function validateDecorData(data: DecorData): void {
 }
 
 // What a task needs to be worded after the item it is about (issues 149 and 168).
-export type TaskWording = { name: string; itemWord?: string; liveSlot?: string; heldSlot?: string };
+export type TaskWording = { name: string; itemWord?: string; liveSlot?: string; heldSlot?: string; cutsSlot?: string };
 
 const sortedSlots = (e: Equipped) => Object.entries(e).sort((a, b) => (a[0] < b[0] ? -1 : 1));
 
@@ -441,6 +441,25 @@ export class Decor {
     return true;
   }
 
+  // The cutting of the plant in this slot (issue 237): the ephemeral item whose `cuttingOf` is the item that stands there; undefined when the
+  // slot is empty or holds something with no cutting.
+  cuttingFor(slotId: string): DecorItem | undefined {
+    const parent = this.heldIn(slotId);
+    return parent ? this.data.items.find((i) => i.ephemeral && i.cuttingOf === parent.id) : undefined;
+  }
+
+  // Takes the cutting of the plant in `slotId` (issue 237): it is held at once, and goes on the first free sill place (lower, then upper), or
+  // stays in your things when both are full. Returns the item and where it went (null: your things), or null when there is no cutting to
+  // take (no plant, none known, or you already hold it). The plant is not touched.
+  takeCutting(slotId: string, places: string[]): { item: DecorItem; slot: string | null } | null {
+    const item = this.cuttingFor(slotId);
+    if (!item || !this.hold(item.id)) return null;
+    for (const place of places) {
+      if (this.slots.has(place) && !this.shownIn(place) && this.place(place, item.id)) return { item, slot: place };
+    }
+    return { item, slot: null };
+  }
+
   // Whether you hold this cutting now.
   holds(itemId: string): boolean {
     return this.held.has(itemId);
@@ -567,7 +586,7 @@ export class Decor {
   }
 
   private worded(text: string, task: TaskWording): string {
-    const slot = task.liveSlot ?? task.heldSlot;
+    const slot = task.liveSlot ?? task.heldSlot ?? task.cutsSlot;
     if (!task.itemWord || !slot) return text;
     const word = this.heldIn(slot)?.taskName;
     if (!word) return text;

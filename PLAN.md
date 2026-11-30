@@ -320,6 +320,7 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 251 | [Fingerstyle tab](issues/251-fingerstyle-tab.md) | marc + claude | done | 228 |
 | 252 | [Melody range](issues/252-fingerstyle-melody-range.md) | marc + claude | done | 228, 251 |
 | 253 | [Skills start fresh](issues/253-new-skills-start-fresh.md) | marc + claude | done | 224, 220 |
+| 254 | [Skill level-up message](issues/254-skill-level-up-message.md) | marc + claude | todo | 219, 253 |
 <!-- issues:table:end -->
 
 ## Order of work

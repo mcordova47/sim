@@ -51,7 +51,10 @@ decisions:
       - "yes"
       - "no"
     recommendation: "yes"
-    status: open
+    status: answered
+    answer: "yes"
+    by: marc
+    on: 2026-11-29
   - id: d5
     who: marc
     q: "Generated outfit sprites (they carry a GENERATED header): open read-only in the tool?"

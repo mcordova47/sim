@@ -316,28 +316,37 @@ const SUBJECT = {
     if (L >= 5) shape(ell(16, 21, 12, 1.1), K.putty, { line: false });
     // The whole animal is drawn 1.5 to the right of where the numbers put it, so the snake's head stays on the page.
     const mv = (f) => (x, y) => f(x - 1.5, y);
-    // the tube of the snake: head at the left, a tail curling up at the right; thin, so the lump is the thing you see
-    const tube = mv(path([[4, 16.8], [8, 17.4], [16, 17.2], [22, 17.4], [25, 17], [27.2, 15.8], [27.6, 12.8]], D >= 3 ? 2.9 : 2.6));
-    // the swallowed shape (an elephant seen from the side, facing left): a high round back, a lower head, a trunk, four legs, a short tail
-    const back = ell(16.2, 11.6, 6.6, 5.6);
-    const head = ell(9.8, 12.8, 3.1, 3.5);
-    const trunk = path([[8.2, 14.6], [6.8, 17], [7.6, 20]], 1.8);
-    const legs = union(box(11.8, 15, 13.8, 20), box(14.6, 15, 16.6, 20), box(17.6, 15, 19.6, 20), box(20.4, 15, 22.2, 20));
-    const tail = path([[22, 9.4], [23.6, 13.4]], 1.2);
-    const lump = mv(union(back, head, trunk, legs, tail));
+    // the swallowed shape is drawn at 0.8 of the size it is described at, so the snake is still most of the page
+    const SC = 0.8, CX = 15, BY = 18.6;
+    const sc = (f) => mv((x, y) => f((x - CX) / SC + CX, (y - BY) / SC + BY));
+    const pt = (x, y) => [(x - CX) * SC + CX + 1.5, (y - BY) * SC + BY];
+    // the snake: a thick tube from the head to a tail that thins and curls up; it runs on through the lump, so the lump is part of it
+    const t = D >= 3 ? 4 : 3.6;
+    const tube = mv(union(path([[4, 15.8], [9, 16.2], [16, 16], [22, 16.2], [25, 16]], t), path([[25, 16], [27.4, 15.6], [28.8, 14.2]], t * 0.62), path([[28.8, 14.2], [29.2, 11.8], [28.4, 10.6]], t * 0.34)));
+    // an elephant seen from the side, facing left: a high round back, a lower head, a trunk, four legs, a short tail
+    const back = ell(16.2, 11.2, 5.8, 4.8);
+    const head = ell(10.4, 12.8, 2.8, 3.2);
+    const trunk = path([[8.6, 14.8], [7.4, 17.4], [8, 20]], 1.9);
+    const legs = union(box(12.2, 15, 14, 20), box(14.8, 15, 16.6, 20), box(17.4, 15, 19.2, 20), box(20, 15, 21.8, 20));
+    const tail = path([[21.8, 9], [23, 13]], 1.3);
+    const lump = sc(union(back, head, trunk, legs, tail));
     const body = shape(union(tube, lump), skin, { wob: 1 });
     if (D >= 3) { // the faint line of what is inside: the ear, the trunk, the legs
-      stroke(mv(minus(ell(12.4, 11.4, 1.9, 2.8), ell(12.4, 11.4, 1.1, 2))), dark(skin), 0.2);
-      stroke(mv(path([[7.6, 15.6], [6.9, 17.6], [7.6, 19.4]], 0.7)), dark(skin), 0.2);
-      for (const x of [14.2, 17.2, 20]) stroke(mv(seg(x, 17.6, x, 19.8, 0.5)), dark(skin), 0.2);
+      stroke(sc(minus(ell(12.4, 11.2, 1.9, 2.8), ell(12.4, 11.2, 1.0, 1.9))), dark(skin), 0.2);
+      stroke(sc(path([[8, 15.6], [7.4, 17.8], [8, 19.4]], 0.8)), dark(skin), 0.2);
+      for (const x of [14.4, 17.2, 19.8]) stroke(sc(seg(x, 17.6, x, 19.9, 0.6)), dark(skin), 0.2);
     }
-    if (D >= 4) dot(10.9, 11.8, dark(skin)); // an eye, seen through the skin
+    if (D >= 4) dot(...pt(10.9, 11.8), dark(skin)); // an eye, seen through the skin
     // the snake's own head, to the left of the lump, with an eye and a tongue
-    shape(mv(ell(3.2, 16.6, 3, 2.5)), skin);
-    dot(4.2, 15.8, K.ink); if (D >= 2) dot(4.2, 15.1, K.paper);
-    if (D >= 3) { dot(0.6, 17.4, K.brick); dot(-0.4, 16.9, K.brick); dot(-0.4, 17.9, K.brick); }
-    if (D >= 5) { for (const x of [24.4, 26.4, 28.2]) stroke(mv(seg(x - 2, 16, x - 2, 18, 0.6)), dark(skin), 0.2); }
-    if (D >= 6) dither(body, (x, y) => (y > 16 && y < 20 && x > 5) || (x > 21 && y > 9 && y < 15), shade(skin));
+    shape(mv(ell(3.2, 15.8, 3.3, 2.6)), skin);
+    dot(4, 15, K.ink); if (D >= 2) dot(4, 14.3, K.paper);
+    stroke(mv(seg(-1.2, 16.2, 1.4, 16.2, 1)), K.brick, 0.1);
+    if (D >= 3) { stroke(mv(seg(-2.2, 15.2, -1, 16.2, 1)), K.brick, 0.1); stroke(mv(seg(-2.2, 17.2, -1, 16.2, 1)), K.brick, 0.1); }
+    // skin bands along the snake, on both sides of the lump
+    if (D >= 3) for (const x of [24, 26, 28]) stroke(mv(seg(x - 0.5, 14.2, x - 0.5, 18, 0.6)), dark(skin), 0.2);
+    if (D >= 3) stroke(mv(seg(7.5, 14.8, 7.5, 17.8, 0.6)), dark(skin), 0.2);
+    if (D >= 5) dither(body, (x, y) => y > 14.4 && y < 18 && (x < 8.4 || x > 23.4), light(skin));
+    if (D >= 6) dither(body, (x, y) => y > 17.4 || (x > 20 && y > 10 && y < 14), shade(skin));
     if (L >= 6) border(K.cream);
   },
 };

@@ -2,7 +2,7 @@
 id: "258"
 title: "Revise the drawing design: the ART skill with mediums, and an elephant in a snake"
 short: "ART skill revision"
-status: in-progress
+status: review
 owner: marc + claude
 depends_on: ["256"]
 summary: "Reframe the skill as ART (drawing first, painting and sculpting later) and add a quiet elephant-in-a-snake drawing."
@@ -58,3 +58,4 @@ Marc (2026-11-30) liked the drawing mock-ups (issue 256) and suggested two thing
 - [ ] Give the head a clear place at level 3 (it is hidden by the legs) and attach the tongue to the head at levels 3 and 5.
 - [ ] Make level 1 and 2 read as a snake with a lump (a long wavy body) and not a turtle or a snail.
 - [ ] Regenerate 09 and 01, view them again, and update the log and section 4.5 so what the note says matches what the picture shows (it currently says it reads from level 3).
+- 2026-11-30 (worker): round 2 after the first review (the picture read as an elephant with a snake head attached): in the generator the tube is now thick (4 px) and runs through the lump, the lump is drawn at 0.8, the head and tongue are drawn with the same warp as the body (so the tongue attaches), skin bands on both ends and a light checker on the ends only; regenerated 09 and 01 and looked again. Result: reads as a snake with a lump from level 2, as an elephant-shaped lump at 8x from level 4 (head, ear, eye, round back) and clearly at 5 and 6; weak at 4x in the ladder and ambiguous at level 3. Rewrote the note paragraph to say so. check() passes. Status review again.

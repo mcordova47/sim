@@ -1,0 +1,23 @@
+---
+id: "237"
+title: "Take a cutting from a grown houseplant (botany level 4)"
+short: "Take a cutting"
+status: todo
+owner: marc + claude
+depends_on: ["236", "220"]
+summary: "At the cube bookshelf a free task makes a cutting of the grown plant in the pot and puts it on the sill; the parent is u"
+kind: build
+changelog: "At botany level 4 you can take a cutting of a grown houseplant and put it on the window sill."
+---
+
+## Goal
+Stage C of the design. Replaces the cutting part of issue 220; 220 keeps misting, repotting and drying cut flowers.
+
+Design: docs/window-sill-design.md (issue 226; all nine decisions are answered in issues/226-window-sill-holds-anything.md; the main ones: copies must be ephemeral (d1), two sill places sharing one ledge (d2), at most the plant and its cutting (d3), no care at first (d4), the four houseplants are cuttable (d5), the plant must be grown (d6), a cutting arrives potted at once (d7), only cuttings stand on the sill, not the houseplants (d8), the sill also holds trinkets, still dried arrangements and still low plants (d9)).
+
+## Acceptance criteria
+- The task at the cube bookshelf, visible only with the botany level 4 and a grown parent (stage 2 or later), with a plain line; the cutting goes on a free sill place or into your things; the parent plant is untouched and you can take another any time no cutting of that kind is held; text into docs/text-review.md. Needs the skills table and BOTANY (issue 220) for the level.
+- Read docs/window-sill-design.md first (the sections named above and section 7's table). Tests as the note lists; look at everything you draw in the dev server at 1x and 8x and say what you saw; standard checks pass (`npm test`, `npm run build`, `npm run sprites` leaves git clean, `check:dist`, `npm run issues:check -- --validate`); a fresh reviewer re-checks each criterion with their own evidence; quiet collecting (nothing lost, nothing required, old saves load unchanged); unverified items listed.
+
+## Progress log
+- 2026-11-29 (planner): filed on main from the window sill design (issue 226).

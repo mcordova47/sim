@@ -81,3 +81,4 @@ Stage 3 of the skills plan (docs/skills-research.md, issue C; decision d2: the s
 
 ## Progress log
 - 2026-11-29 (planner): filed on main from the skills research (issue 217, docs/skills-research.md; all its decisions are answered in issues/217-skills-research.md: the plant skill is BOTANY, the page is its own page on K, a skill shows after its first completion, name plus one plain line, no numbers).
+- 2026-11-29 (planner): the cutting task is now issue 237 (built on 236, ephemeral cuttings, after this skill exists); this issue keeps misting, repotting, drying cut flowers (if 171 exists) and the harder plants (bonsai and pothos need a botany level). Do not build duplicates or the sill here.

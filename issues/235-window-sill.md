@@ -1,0 +1,23 @@
+---
+id: "235"
+title: "Window sill: two places for still things on the east windows"
+short: "Window sill places"
+status: todo
+owner: marc + claude
+depends_on: []
+summary: "Two sill places (one per window, with a ledge) that take trinkets, dried arrangements, still low plants and later cuttin"
+kind: build
+changelog: "The two east windows get a ledge that holds small things."
+---
+
+## Goal
+Stage A of the design. Replaces the sill half of issue 169 (169 keeps the wall shelf). Marc looks at a mockup of the ledge on a fresh game first (as issue 169 d1 did for the shelf): put the mockup on the options page or in docs and record a `try` need before building the final art.
+
+Design: docs/window-sill-design.md (issue 226; all nine decisions are answered in issues/226-window-sill-holds-anything.md; the main ones: copies must be ephemeral (d1), two sill places sharing one ledge (d2), at most the plant and its cutting (d3), no care at first (d4), the four houseplants are cuttable (d5), the plant must be grown (d6), a cutting arrives potted at once (d7), only cuttings stand on the sill, not the houseplants (d8), the sill also holds trinkets, still dried arrangements and still low plants (d9)).
+
+## Acceptance criteria
+- `sill-window-lower` and `sill-window-upper` slots (no default), their props on the two windows (abs (288, 112) and (288, 64), 16x16), the window pieces renamed and each with its own swap task, the Examine gate (trinkets only) and the exclusion of the always-owned empty vase and bowl, `plantKinds` takes the new kind `window`; the two window sprites edited (a ledge, open and closed) and the base sprite `window-blinds.sprite` kept in step; tests including the `apartment.test.ts` name check; golden frames re-recorded only if a fresh game's frames change (they should not: the places start empty); a 'What issue 235 built' section in docs/decor.md.
+- Read docs/window-sill-design.md first (the sections named above and section 7's table). Tests as the note lists; look at everything you draw in the dev server at 1x and 8x and say what you saw; standard checks pass (`npm test`, `npm run build`, `npm run sprites` leaves git clean, `check:dist`, `npm run issues:check -- --validate`); a fresh reviewer re-checks each criterion with their own evidence; quiet collecting (nothing lost, nothing required, old saves load unchanged); unverified items listed.
+
+## Progress log
+- 2026-11-29 (planner): filed on main from the window sill design (issue 226).

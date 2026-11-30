@@ -1,11 +1,11 @@
 ---
 id: "169"
-title: "A wall shelf and a window sill for small things"
-short: "Shelf and sill"
+title: "A wall shelf for small things"
+short: "Wall shelf"
 status: todo
 owner: marc + claude
 depends_on: ["185"]
-summary: "Three shelf slots on the wall above the bookshelf and a still-only window sill slot."
+summary: "Three shelf slots on the wall above the bookshelf; the window sill moved to issues 235 to 238."
 kind: build
 decisions:
   - id: d1
@@ -43,3 +43,4 @@ Build steps I and J of `docs/decor-expansion-design.md` (sections 3 and 9): a wa
 ## Progress log
 - 2026-11-24 (planner): filed on main with its open decisions (the issue file is born on main); Marc's request after merging the outfit work.
 - 2026-11-25 (planner): trinkets are merged (issue 167) and the Examine card is being built (issue 185); the shelf slots are trinket places, so each gets a Display trinket task and an Examine task like the desk's (design: docs/trinket-display-design.md stage D; Marc's d9 of issue 173: still not sure about the wall shelf, he wants to see how it looks: put the shelf's look on the options page first and ask). The window sill is stage F, optional (d7 of issue 173: later and optional, needs two new window sprites). Not started.
+- 2026-11-29 (planner): the window sill half of this issue moved to issues 235 (sill places), 236, 237 and 238 after Marc's changed direction (issue 226: the sill holds anything, with ephemeral cuttings). This issue keeps only the wall shelf: build the three shelf slots and ignore the sill parts of the goal and criteria above.

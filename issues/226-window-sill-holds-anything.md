@@ -41,7 +41,10 @@ decisions:
       - "one copy of each plant"
       - "no limit"
     recommendation: "two copies of each plant"
-    status: open
+    status: answered
+    answer: "answered above: two copies (original and cutting, e.g. \"pothos\" and \"pothos cutting\")"
+    by: marc
+    on: 2026-11-29
   - id: d4
     who: marc
     q: "Does a plant on the sill need care?"

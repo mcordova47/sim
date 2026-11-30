@@ -20,7 +20,7 @@ decisions:
     answer: "repot is offered only once the soil has dried a little (reason SOIL IS FRESH), so a repot always does something"
     by: planner
     on: 2026-11-29
-needs: [{who: marc, kind: try, why: "Try the pot picker and the fresher misted plants: cd ~/Dev/repos/mcordova47/sim-worktrees/247-botany-followups && npm run dev, open /?own=plant-cactus,plant-moss,plant-bonsai,plant-pothos,plant-succulent&skills=botany:55, walk to the tile just west of the cube bookshelf's plant pot facing east; Tab to Change plants (BOWL row, pick a low plant), Tab to Mist (fresher picture, 8 game hours), Tab to Repot (up and down preview the pots, E repots, Esc backs out); repot is only offered once the soil has dried a little", since: 2026-11-29}]
+needs: []
 ---
 
 ## Goal

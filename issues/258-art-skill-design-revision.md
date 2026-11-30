@@ -38,7 +38,10 @@ decisions:
       - "yes, one more round with a progression: low levels a hat-like lump, middle levels the elephant visible inside, high levels the snake coiling around its prey"
       - "drop it"
     recommendation: "yes, one more round with a progression: low levels a hat-like lump, middle levels the elephant visible inside, high levels the snake coiling around its prey"
-    status: open
+    status: answered
+    answer: "try once more with the progression (hat-like lump, the elephant inside, the snake coiling around its prey); if the next one does not look quite right, Marc is fine to drop the subject"
+    by: marc
+    on: 2026-11-30
 needs: [{who: marc, kind: try, why: "Look at the snake with the elephant in it: ~/Dev/repos/mcordova47/sim-worktrees/258-art-skill/docs/drawing-mockups/09-snake-lump-levels-1-to-6-8x.png (and the last row of 01-ladder-all-subjects-by-level-4x.png); read the revised ART sections of ~/Dev/repos/mcordova47/sim-worktrees/258-art-skill/docs/drawing-design.md (8.1 the medium model, 11 the later mediums). Say if the snake works as a subtle nod or needs another round", since: 2026-11-30}]
 ---
 

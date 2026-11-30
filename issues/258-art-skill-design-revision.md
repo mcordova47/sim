@@ -2,7 +2,7 @@
 id: "258"
 title: "Revise the drawing design: the ART skill with mediums, and an elephant in a snake"
 short: "ART skill revision"
-status: in-progress
+status: review
 owner: marc + claude
 depends_on: ["256"]
 summary: "Reframe the skill as ART (drawing first, painting and sculpting later) and add a quiet elephant-in-a-snake drawing."
@@ -67,3 +67,4 @@ Marc (2026-11-30) liked the drawing mock-ups (issue 256) and suggested two thing
 - [ ] Make the head a clear snake head (rounder, wider than the neck, eye visible, tongue attached) at levels 3 to 6, and at levels 1 and 2 a long wavy line with a bulge, not a loop that reads as a turtle shell; drop the white spots at level 2 that read as eyes.
 - [ ] Inside the lump, show the elephant as the original joke does: a lighter or differently shaded region the shape of an elephant (head, ear, trunk, legs, tail) seen through the skin, at levels 4 to 6 at least; check that it reads at 8x and say how it reads at 4x.
 - [ ] Regenerate 09 and 01, look at both again, and rewrite the paragraph in section 5 and the description in section 4.5 so they say only what the picture shows (if it is a subtle nod, say that it reads as a snake with a lump first and as an elephant on a second look at 8x).
+- 2026-11-30 (worker): round 3 (the planner authorised it after two reviews found the picture read as a dinosaur): redrew the snake from the idea: an even snake with a smooth bulge (no legs or ticks outside it), and from level 3 a paler grey elephant in profile seen through the skin inside the bulge (back, head with eye, ear ring, trunk, four legs, tail, all inside), levels 1 and 2 only the lump, no white spots (a `holes: false` option on shape() for this subject only; every other PNG is byte-identical). check() passes (6,480). Looked at 09 and 01: reads as a snake with a swallowed grey animal; the elephant is clear from the head, eye and round back at 5 and 6, weaker at 4x, and does not read at 16x12 (rendered and looked at in a throwaway outside the repo), so the note says the snake is for the 32x24 page. Rewrote sections 4.5 and 5 to say only what the picture shows. Status review.

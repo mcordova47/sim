@@ -108,13 +108,13 @@ export function draw(subject, seed, level, out = { w: W, h: H }) {
 
   // Paint a filled shape. Levels 1: outline in the pen only. Level 2: a pen outline, the fill slipping out of it. Level 3 on: fill, then an ink
   // (level 5 on: a darker shade of the fill) outline. `line: false` leaves the outline out (a shine, a shadow).
-  const shape = (test, fill, { line = true, wob = 1, ring } = {}) => {
+  const shape = (test, fill, { line = true, wob = 1, ring, holes = true } = {}) => {
     const m = mask(test, wob);
     const inside = new Set(cells(m).map(([x, y]) => y * OW + x));
     const edge = [...inside].filter((i) => { const x = i % OW, y = (i / OW) | 0; return [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => !inside.has((y + b) * OW + x + a) || x + a < 0 || x + a >= OW); });
     if (look.fill === "off") {
       const ox = R.pick([-1, 1]), oy = R.pick([0, 1]);
-      for (const i of inside) if (((i * 2654435761) >>> 0) % 11 !== 0) set((i % OW) + ox, ((i / OW) | 0) + oy, fill);
+      for (const i of inside) if (!holes || ((i * 2654435761) >>> 0) % 11 !== 0) set((i % OW) + ox, ((i / OW) | 0) + oy, fill);
     } else if (look.fill === "on") for (const i of inside) set(i % OW, (i / OW) | 0, fill);
     if (!line) return inside;
     // on a small render a tiny shape would be all outline, so it has none, and the rest are outlined in a shade of their own colour
@@ -307,46 +307,41 @@ const SUBJECT = {
     if (L >= 6) border(K.cream);
   },
 
-  // A long snake that has had a big meal: the lump in its body is the silhouette of something large (head and trunk at the
-  // left, an ear, four legs and a short tail suggested by the outline). Nothing in the picture says what; the shape does.
+  // A long snake that has had a big meal: one big smooth bulge in the middle of its body, and inside the bulge, seen through the
+  // skin, a paler elephant in profile (rounded back, big ear, a trunk hanging at the left, four short legs, a stubby tail), all of it
+  // inside the bulge. Nothing in the picture says what; the shape does. At levels 1 and 2 the drawer cannot draw the elephant: just a lump.
   "snake-lump"({ R, L, D, shape, stroke, dot, dither, tint, border }) {
-    const skin = R.pick([K.leaf, K.fern, K.teal, K.tan]);
-    if (L >= 4) tint(0, 20, 31, 23, K.cream);
-    if (L >= 5) tint(0, 0, 31, 19, K.sky) && tint(0, 13, 31, 19, K.paper);
-    if (L >= 5) shape(ell(16, 21, 12, 1.1), K.putty, { line: false });
-    // The whole animal is drawn 1.5 to the right of where the numbers put it, so the snake's head stays on the page.
-    const mv = (f) => (x, y) => f(x - 1.5, y);
-    // the swallowed shape is drawn at 0.8 of the size it is described at, so the snake is still most of the page
-    const SC = 0.8, CX = 15, BY = 18.6;
-    const sc = (f) => mv((x, y) => f((x - CX) / SC + CX, (y - BY) / SC + BY));
-    const pt = (x, y) => [(x - CX) * SC + CX + 1.5, (y - BY) * SC + BY];
-    // the snake: a thick tube from the head to a tail that thins and curls up; it runs on through the lump, so the lump is part of it
-    const t = D >= 3 ? 4 : 3.6;
-    const tube = mv(union(path([[4, 15.8], [9, 16.2], [16, 16], [22, 16.2], [25, 16]], t), path([[25, 16], [27.4, 15.6], [28.8, 14.2]], t * 0.62), path([[28.8, 14.2], [29.2, 11.8], [28.4, 10.6]], t * 0.34)));
-    // an elephant seen from the side, facing left: a high round back, a lower head, a trunk, four legs, a short tail
-    const back = ell(16.2, 11.2, 5.8, 4.8);
-    const head = ell(10.4, 12.8, 2.8, 3.2);
-    const trunk = path([[8.6, 14.8], [7.4, 17.4], [8, 20]], 1.9);
-    const legs = union(box(12.2, 15, 14, 20), box(14.8, 15, 16.6, 20), box(17.4, 15, 19.2, 20), box(20, 15, 21.8, 20));
-    const tail = path([[21.8, 9], [23, 13]], 1.3);
-    const lump = sc(union(back, head, trunk, legs, tail));
-    const body = shape(union(tube, lump), skin, { wob: 1 });
-    if (D >= 3) { // the faint line of what is inside: the ear, the trunk, the legs
-      stroke(sc(minus(ell(12.4, 11.2, 1.9, 2.8), ell(12.4, 11.2, 1.0, 1.9))), dark(skin), 0.2);
-      stroke(sc(path([[8, 15.6], [7.4, 17.8], [8, 19.4]], 0.8)), dark(skin), 0.2);
-      for (const x of [14.4, 17.2, 19.8]) stroke(sc(seg(x, 17.6, x, 19.9, 0.6)), dark(skin), 0.2);
+    const skin = R.pick([K.fern, K.teal, K.leaf]);
+    if (L >= 4) tint(0, 21, 31, 23, K.cream);
+    if (L >= 5) tint(0, 0, 31, 20, K.sky) && tint(0, 13, 31, 20, K.paper);
+    if (L >= 5) shape(ell(17, 21.6, 11, 1), K.putty, { line: false });
+    const t = D >= 3 ? 3.6 : 3.4;
+    // the snake: a head at the left, an even body, a tail that thins and curls up at the right
+    const tube = union(path([[6, 15.8], [10, 15.2], [24, 15.4]], t), path([[24, 15.4], [26.6, 15.8], [28.4, 14.8]], t * 0.62), path([[28.4, 14.8], [29.6, 13], [29.2, 11.6]], t * 0.34));
+    const bulge = ell(17.4, 14.8, 7.6, 5.8);
+    const body = shape(union(tube, bulge), skin, { wob: 1, holes: false });
+    shape(ell(5, 15.8, 2.8, 2.3), skin, { holes: false });
+    dot(5.6, 15, K.ink); if (D >= 2) dot(5.6, 14.4, K.paper);
+    stroke(seg(0.6, 16.2, 2.8, 16.2, 0.8), K.brick, 0.1); // a thin tongue, touching the head
+    if (D >= 3) { stroke(seg(0, 15.4, 0.8, 16.2, 0.8), K.brick, 0.1); stroke(seg(0, 17, 0.8, 16.2, 0.8), K.brick, 0.1); }
+    // the elephant, seen through the skin, entirely inside the bulge
+    if (D >= 3) {
+      const back = ell(18, 13.4, 4.2, 3.5), head = ell(13.8, 14, 1.9, 2.3);
+      const trunk = path([[13.4, 15.4], [12.6, 17.2], [13.2, 18.4]], 1.4);
+      const legs = union(box(15.6, 16, 16.6, 18.8), box(17.4, 16, 18.4, 18.8), box(19.2, 16, 20.2, 18.8), box(21, 16, 22, 18.8));
+      const tail = path([[22, 12], [22.8, 14]], 0.9);
+      const es = (f) => (x, y) => f((x - 17.6) / 0.86 + 17.6, (y - 15) / 0.86 + 15); // a little smaller, so a rim of snake shows all round
+      shape(es(union(back, head, trunk, legs, tail)), K.putty, { wob: 0, line: D >= 4, ring: K.taupe, holes: false });
+      if (D >= 4) {
+        stroke(es(minus(ell(15.2, 13.4, 1.2, 1.8), ell(15.2, 13.4, 0.5, 1))), K.taupe, 0);
+        dot(14, 13.6, K.ink);
+      }
+      if (D >= 5) for (const x of [16.6, 18.4, 20.2]) stroke(es(seg(x, 17.2, x, 18.8, 0.4)), K.taupe, 0);
+      if (D >= 6) dither(body, (x, y) => x > 20 && y > 11.5 && y < 16 && ((x - 18) / 3.8) ** 2 + ((y - 13.6) / 3.1) ** 2 <= 1, K.taupe);
     }
-    if (D >= 4) dot(...pt(10.9, 11.8), dark(skin)); // an eye, seen through the skin
-    // the snake's own head, to the left of the lump, with an eye and a tongue
-    shape(mv(ell(3.2, 15.8, 3.3, 2.6)), skin);
-    dot(4, 15, K.ink); if (D >= 2) dot(4, 14.3, K.paper);
-    stroke(mv(seg(-1.2, 16.2, 1.4, 16.2, 1)), K.brick, 0.1);
-    if (D >= 3) { stroke(mv(seg(-2.2, 15.2, -1, 16.2, 1)), K.brick, 0.1); stroke(mv(seg(-2.2, 17.2, -1, 16.2, 1)), K.brick, 0.1); }
-    // skin bands along the snake, on both sides of the lump
-    if (D >= 3) for (const x of [24, 26, 28]) stroke(mv(seg(x - 0.5, 14.2, x - 0.5, 18, 0.6)), dark(skin), 0.2);
-    if (D >= 3) stroke(mv(seg(7.5, 14.8, 7.5, 17.8, 0.6)), dark(skin), 0.2);
-    if (D >= 5) dither(body, (x, y) => y > 14.4 && y < 18 && (x < 8.4 || x > 23.4), light(skin));
-    if (D >= 6) dither(body, (x, y) => y > 17.4 || (x > 20 && y > 10 && y < 14), shade(skin));
+    // bands along the snake on either side of the bulge
+    if (D >= 3) { for (const x of [26, 27.6]) stroke(seg(x, 13.4, x, 17, 0.6), dark(skin), 0.1); for (const x of [8.4, 9.6]) stroke(seg(x, 13.8, x, 17.2, 0.6), dark(skin), 0.1); }
+    if (D >= 5) dither(body, (x, y) => y > 14.2 && y < 17 && (x < 10.4 || x > 25.2), light(skin));
     if (L >= 6) border(K.cream);
   },
 };

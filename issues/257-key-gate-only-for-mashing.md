@@ -8,6 +8,15 @@ depends_on: ["212"]
 summary: "After a menu or list closes the player feels stuck for a second; only mashing tasks need the extra quiet window."
 kind: fix
 changelog: "Walking away right after choosing something in a menu no longer feels stuck."
+decisions:
+  - id: d1
+    who: marc
+    q: "Do flashcards count as a key-mashing activity (they keep the quiet window)?"
+    options:
+      - "yes, keep"
+      - "no, treat as a menu"
+    recommendation: "yes, keep"
+    status: open
 ---
 
 ## Goal

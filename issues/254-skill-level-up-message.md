@@ -8,6 +8,15 @@ depends_on: ["219", "253"]
 summary: "A small toast says which skill reached which level, in the game's plain voice, when you earn it."
 kind: build
 changelog: "A small message now appears when you reach a new level in a skill."
+decisions:
+  - id: d1
+    who: marc
+    q: "Should the level-up toast show the level's name (the guitar's names are up to 161 px against a 142 px line)?"
+    options:
+      - "no: show the plain line; the names stay on the skills page"
+      - "yes, if it fits (shorten or wrap)"
+    recommendation: "no: show the plain line; the names stay on the skills page"
+    status: open
 ---
 
 ## Goal

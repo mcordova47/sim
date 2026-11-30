@@ -8,6 +8,15 @@ depends_on: ["228"]
 summary: "The fingerstyle activity starts the loop at its own origin, plays hits on the slots, and a wrong arrow thunks softly."
 kind: build
 changelog: none
+decisions:
+  - id: d1
+    who: marc
+    q: "Is the quiet marker tick on by default in the timing game?"
+    options:
+      - "on, at gain 0.08"
+      - "off (&tick=on compares it)"
+    recommendation: "on, at gain 0.08"
+    status: open
 ---
 
 ## Goal

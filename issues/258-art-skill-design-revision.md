@@ -31,6 +31,7 @@ decisions:
     answer: "SNAKE is an ordinary subject at ART level 3, and about one snake in six has the lump"
     by: planner
     on: 2026-11-30
+needs: [{who: marc, kind: try, why: "Look at the snake with the elephant in it: ~/Dev/repos/mcordova47/sim-worktrees/258-art-skill/docs/drawing-mockups/09-snake-lump-levels-1-to-6-8x.png (and the last row of 01-ladder-all-subjects-by-level-4x.png); read the revised ART sections of ~/Dev/repos/mcordova47/sim-worktrees/258-art-skill/docs/drawing-design.md (8.1 the medium model, 11 the later mediums). Say if the snake works as a subtle nod or needs another round", since: 2026-11-30}]
 ---
 
 ## Goal

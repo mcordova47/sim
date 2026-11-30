@@ -17,7 +17,10 @@ decisions:
       - "I have an editor I like (say which)"
       - "tablet with pencil"
     recommendation: "laptop, no preferred editor"
-    status: open
+    status: answered
+    answer: "laptop, no preferred editor, fairly familiar with affinity for other image editing, but this would be much simpler, obviously"
+    by: marc
+    on: 2026-11-29
   - id: d2
     who: marc
     q: "Which route should we take?"

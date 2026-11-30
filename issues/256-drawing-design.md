@@ -2,12 +2,93 @@
 id: "256"
 title: "Design: drawing as a task and a skill, with drawings you can keep"
 short: "Drawing design"
-status: todo
+status: review
 owner: marc + claude
 depends_on: []
 summary: "A drawing task and skill: each time you draw you see the result, drawings improve with skill, and you can put them on the fridge or in a frame."
 kind: design
 changelog: none
+unverified:
+  - "Nothing was run in the game or a browser: the generator is a Node script and the pictures were viewed as PNGs, so the draw-in's feel, the 4x card in the 148 px field, the phone layout and reduced motion are untested."
+  - "The level names and lines were not measured against the skills page row or the level-up toast width in the game's font."
+  - "Whether Math.sin gives the same pixels in every browser was not tested (only one JavaScript engine here); the note plans integer noise and a golden test."
+  - "The 16x12 and 8x6 renders were seen in mock-ups only, not placed in the real kitchen or wall; the fridge door strip height comes from art/src/fridge.sprite and the map."
+needs:
+  - who: marc
+    kind: decide
+    why: "Look at the sample drawings in docs/drawing-mockups/ and answer d1 to d7 one at a time, starting with whether they feel right."
+    since: 2026-11-30
+decisions:
+  - id: d1
+    who: marc
+    q: "Look at the sample drawings in ~/Dev/repos/mcordova47/sim-worktrees/256-drawing-design/docs/drawing-mockups/ (start with 01-ladder-all-subjects-by-level-4x.png). Do they feel right: charmingly bad at level 1, visibly better by level 6?"
+    options:
+      - "Yes, go on"
+      - "Yes, but redo the face and the small plant"
+      - "No, try a different look"
+    recommendation: "Yes, but redo the face and the small plant"
+    doc: "docs/drawing-design.md"
+    status: open
+  - id: d2
+    who: marc
+    q: "What does the player do when drawing?"
+    options:
+      - "A calm draw-in: pick a subject, the page draws itself, a card shows it"
+      - "Timed like the journal: press E, wait, see it"
+      - "An arrow-key mini-game choosing strokes"
+    recommendation: "A calm draw-in: pick a subject, the page draws itself, a card shows it"
+    doc: "docs/drawing-design.md"
+    status: open
+  - id: d3
+    who: marc
+    q: "Where do you draw?"
+    options:
+      - "The dining table"
+      - "The desk"
+      - "The sofa"
+    recommendation: "The dining table"
+    doc: "docs/drawing-design.md"
+    status: open
+  - id: d4
+    who: marc
+    q: "Which drawings can be shown? Fridge from level 2 for any drawing, frame for a drawing made at level 4 or later?"
+    options:
+      - "Yes, as written"
+      - "Fridge and frame both from level 2"
+      - "Frame only, no fridge"
+    recommendation: "Yes, as written"
+    doc: "docs/drawing-design.md"
+    status: open
+  - id: d5
+    who: marc
+    q: "Where do frames come from?"
+    options:
+      - "A gift item, like the plants and trinkets"
+      - "A free unlock at drawing level 4"
+    recommendation: "A gift item, like the plants and trinkets"
+    doc: "docs/drawing-design.md"
+    status: open
+  - id: d6
+    who: marc
+    q: "Selling or giving drawings?"
+    options:
+      - "None for now"
+      - "Give one as a gift, later"
+      - "Sell for a few points"
+      - "An online shop"
+    recommendation: "None for now"
+    doc: "docs/drawing-design.md"
+    status: open
+  - id: d7
+    who: marc
+    q: "What should the skill be called?"
+    options:
+      - "DRAWING"
+      - "SKETCHING"
+      - "DOODLING"
+    recommendation: "DRAWING"
+    doc: "docs/drawing-design.md"
+    status: open
 ---
 
 ## Goal
@@ -19,3 +100,5 @@ Marc's idea (2026-11-30): drawing as a thing to do and a skill. After each time 
 
 ## Progress log
 - 2026-11-30 (planner): filed on main from Marc's idea and started.
+- 2026-11-30 (worker): started in worktree ~/Dev/repos/mcordova47/sim-worktrees/256-drawing-design. Plan: read the code the note builds on, write a seeded palette-only drawing generator in docs/drawing-mockups/ and look at its output until the drawings are charming and visibly improve by level, then write docs/drawing-design.md with a staged build plan. No game code changes.
+- 2026-11-30 (worker): wrote docs/drawing-design.md (13 sections: what exists with file references, the activity, the generated drawings, the fridge, frames, selling and giving, the DRAWING skill, a staged build plan with ready-to-paste issues, decisions, what is unverified) and docs/drawing-mockups/ (drawing-gen.mjs, a seeded palette-only generator with a check that 5,760 pages are repeatable and palette-only, plus 10 PNGs). No game code changed. Seven decisions asked (d1 to d7). Viewed every PNG: levels 3 to 6 are charming and 1 and 2 are charmingly scribbly; each level adds something nameable. Flaws left in the note: the face looks hooded, the 16x12 plant and face are weak, level 1 sun and plant barely read. Found in the code that matter: the fridge has no decor slot or props and its door strip is only 7 px tall; the photo reel was removed in 180; wall shelf 169 is still todo; points are never spent. Status review; an independent review comes next.

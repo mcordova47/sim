@@ -109,7 +109,10 @@ decisions:
       - "trinkets, still dried arrangements and still low plants"
       - "plant copies only"
     recommendation: "trinkets, still dried arrangements and still low plants"
-    status: open
+    status: answered
+    answer: "trinkets, still dried arrangements and still low plants"
+    by: marc
+    on: 2026-11-29
 ---
 
 ## Goal

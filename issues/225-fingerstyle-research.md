@@ -37,7 +37,10 @@ decisions:
       - "a soft muted-string thunk on a wrong key; a right key a little early or late just plays where it fell"
       - "the note always plays, wherever it fell"
     recommendation: "a soft muted-string thunk on a wrong key; a right key a little early or late just plays where it fell"
-    status: open
+    status: answered
+    answer: "a soft muted-string thunk on a wrong key; a right key a little early or late just plays where it fell"
+    by: planner
+    on: 2026-11-29
   - id: d4
     who: marc
     q: "Add a timing nudge for slow speakers, Bluetooth or a laggy phone? My simulation says 80 ms of lag takes a steady player from 98% to 74% hits."

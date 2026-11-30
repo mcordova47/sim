@@ -3,6 +3,8 @@ import { textWidth } from "../../render/font";
 import { ribbonBottom } from "../../render/hud";
 import { HUD_BOX, STATUS_BOX, type Box } from "../../render/layout";
 import { wrapText } from "../dialog";
+import { skillById } from "../skills";
+import type { SkillLevelUp } from "./stats";
 
 export interface ToastView {
   title: string;
@@ -15,6 +17,7 @@ export interface ToastView {
 interface Toast {
   title: string;
   lines: string[];
+  still: boolean;
   slot: number;
   age: number;
 }
@@ -33,12 +36,13 @@ export function toastHeight(lineCount: number): number {
 // keeps its slot while it shows, so two never overlap; extra ones wait. All
 // the timing is here, driven by `update(dt)`, so it can be tested without a canvas.
 export class ToastQueue {
-  private waiting: { title: string; lines: string[] }[] = [];
+  private waiting: { title: string; lines: string[]; still: boolean }[] = [];
   private showing: Toast[] = [];
 
-  push(title: string, description: string): void {
+  // `still` (reduced motion, issue 254): the toast does not slide, it only fades in and out.
+  push(title: string, description: string, still = false): void {
     const inner = UI.toastWidth - 2 * UI.toastPadding;
-    this.waiting.push({ title, lines: wrapText(description, inner, textWidth) });
+    this.waiting.push({ title, lines: wrapText(description, inner, textWidth), still });
   }
 
   get idle(): boolean {
@@ -80,9 +84,18 @@ export class ToastQueue {
       return {
         title: t.title,
         lines: t.lines,
-        box: { ...rest, x: Math.round(rest.x - (1 - eased) * UI.slideDistance) },
+        box: { ...rest, x: t.still ? rest.x : Math.round(rest.x - (1 - eased) * UI.slideDistance) },
         alpha: eased,
       };
     });
   }
+}
+
+// The words of a skill's level-up toast (issue 254): the skill and the level reached as on the skills page, then the
+// level's own plain line. The level's name stays on the skills page (the guitar's are too long for a toast line).
+export function levelUpToast(up: SkillLevelUp): { title: string; line: string } | null {
+  const skill = skillById(up.skill);
+  const level = skill?.levels[up.to - 1];
+  if (!skill || !level || up.to <= 1) return null;
+  return { title: `${skill.name} ${up.to}/${skill.levels.length}`, line: level.line };
 }

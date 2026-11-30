@@ -26,7 +26,8 @@ import { drawOutfits, outfitsButtons, outfitsLayout, outfitsRows, type OutfitsVi
 import { drawList, drawSync, drawToasts, drawTransfer, listRows, pageButton, pauseButtons, syncButtons, touchPageSize, transferButtons, type ListView, type SyncView, type TransferView } from "./draw";
 import { ProgressStore, parseWorld, type KeyValueStorage, type WorldSave } from "./progress";
 import { Stats } from "./stats";
-import { ToastQueue } from "./toasts";
+import { ToastQueue, levelUpToast } from "./toasts";
+import type { SkillLevelUp } from "./stats";
 import { Unlocks, type UnlockContext } from "./unlock";
 
 // The parts of a window or document the feature listens to, so tests can pass
@@ -193,7 +194,11 @@ export class AchievementsFeature implements Layer {
     );
     game.events.on("taskComplete", ({ item, award }) => {
       this.acts();
-      this.after(() => this.stats.completed(item, award, game.interaction.scoreboard.score));
+      let ups: SkillLevelUp[] = [];
+      this.after(() => {
+        ups = this.stats.completed(item, award, game.interaction.scoreboard.score);
+      });
+      this.toastLevelUps(ups);
       this.save();
     });
 
@@ -383,6 +388,15 @@ export class AchievementsFeature implements Layer {
   private after(change: () => void): void {
     change();
     this.check();
+  }
+
+  // A quiet toast for each skill a finished task moved up (issue 254). Only this path calls it: a load, a merge, the
+  // epoch reset and the dev `?skills=` count never report a level-up, since `stats.completed` is the only thing that does.
+  private toastLevelUps(ups: SkillLevelUp[]): void {
+    for (const up of ups) {
+      const text = levelUpToast(up);
+      if (text) this.toasts.push(text.title, text.line, this.game.reducedMotionAsked);
+    }
   }
 
   private check(): void {

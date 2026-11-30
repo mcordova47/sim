@@ -620,6 +620,19 @@ The SKILLS pause page (K). A row shows the skill's name and the level's own name
 - JAZZ CHORDS, UNPROVOKED: THE CHORDS ARE JAZZ CHORDS. - 
 - FINGERS, SOMEHOW: A LOOP PLAYS UNDER THE ARROWS. - 
 
+## Skill level-up toast (issue 254)
+A quiet toast, the same box as the achievement toasts, when a finished task takes a skill to a new level (level 2 up; level 1 never toasts). The first line is the skill's name and the level reached out of the ceiling (the skills page's number); the rest is that level's own plain line, listed above under the skill. The level's name is left for the skills page (the guitar's names are too wide for a toast line). Nothing for a load, a sync, the reset or the dev counts. Wired in `src/game/achievements/toasts.ts` (`levelUpToast`). Marc to mark: keep / soften / rewrite.
+- GUITAR 2/6 / THE ARROWS PLAY CHORDS. - 
+- GUITAR 3/6 / THE CHORDS HAVE SEVENTHS IN THEM. - 
+- GUITAR 4/6 / THE CHORDS RING OPEN. - 
+- GUITAR 5/6 / THE CHORDS ARE JAZZ CHORDS. - 
+- GUITAR 6/6 / A LOOP PLAYS UNDER THE ARROWS. - 
+- BOTANY 2/6 / THE LOW PLANTS CAN BE MISTED. - 
+- BOTANY 3/6 / THE POTHOS CAN BE PLACED. - 
+- BOTANY 4/6 / A GROWN PLANT CAN SPARE A CUTTING. - 
+- BOTANY 5/6 / THE SMALL BONSAI CAN BE PLACED. - 
+- BOTANY 6/6 / A PLANT CAN BE REPOTTED. - 
+
 ## BOTANY (issue 220)
 The plant skill (counts the two watering tasks; wired in `src/game/config.ts` `BOTANY_SKILL`, shown on the SKILLS page). Level names and plain lines, then what the new tasks say, and the two lines Check plant now says: the first by the real stage the plant is at, the second by your level. Marc to mark: keep / soften / rewrite.
 - BOTANY (the skill's name) - 

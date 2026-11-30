@@ -28,7 +28,10 @@ decisions:
       - "12"
       - "40"
     recommendation: "25"
-    status: open
+    status: answered
+    answer: "25"
+    by: marc
+    on: 2026-11-29
   - id: d3
     who: marc
     q: "What does a miss do? (A wrong key, or no key, at a cue. Never a penalty or a lost point either way.)"

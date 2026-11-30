@@ -17,6 +17,7 @@ decisions:
       - "switch to D (12x18, more window shows)"
     recommendation: "keep A (your pick; D stays on the options page and is one file copy away)"
     status: open
+needs: [{who: marc, kind: try, why: "Look at look A in the game and on the options page: cd ~/Dev/repos/mcordova47/sim-worktrees/248-sill-look-a && npm run tools -- options (open the Window ledge line under Gone through; card A is IN THE GAME) and npm run dev, walk to col 17 beside the two windows (lower from rows 6 and 7, upper from row 4), Tab to Change sill; then answer d1 (keep A or D) in the issues tool", since: 2026-11-29}]
 ---
 
 ## Goal

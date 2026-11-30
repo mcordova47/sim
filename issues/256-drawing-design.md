@@ -70,7 +70,10 @@ decisions:
       - "A gift item, like the plants and trinkets"
       - "A free unlock at drawing level 4"
     recommendation: "A gift item, like the plants and trinkets"
-    status: open
+    status: answered
+    answer: "A free unlock at drawing level 4"
+    by: marc
+    on: 2026-11-30
   - id: d6
     who: marc
     q: "Selling or giving drawings?"

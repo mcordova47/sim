@@ -511,7 +511,7 @@ function decisionBlock(d, ctx, { showThread = false } = {}) {
   const { model } = ctx;
   const t = model.threadOf.get(d.issue);
   const i = model.byId.get(d.issue);
-  const opts = Array.isArray(d.options) && d.options.length
+  const opts = d.answer && Array.isArray(d.options) && d.options.length
     ? `<details class="leaf"><summary>The options</summary><div class="inner"><ul class="plain opts">${d.options.map((o, k) => `<li><span class="muted">(${String.fromCharCode(97 + k)})</span> ${esc(o)}</li>`).join('')}</ul></div></details>`
     : '';
   return `<article class="dec${d.status === 'dropped' ? ' faint' : ''}" id="${esc(`${d.issue}-${d.id}`)}" data-who="${esc(d.by || d.who)}" data-thread="${esc(d.thread)}">

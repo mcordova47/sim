@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { FINGERSTYLE, GUITAR_SKILL } from "../game/config";
-import { fingerstyleCues } from "../game/fingerstyle";
+import { allPatterns, fingerstyleCues } from "../game/fingerstyle";
 import { melodyNote } from "../game/groove-timing";
 import { grooveBar } from "../game/sound/guitar-skill";
-import { fingerFor, legendRows, MAX_FRET, noteName, patternsDoc, patternTab, shapeOf, tabProblems, TUNING } from "./fingerstyle-tab";
+import { fingerFor, legendRows, MAX_FRET, noteName, patternsDoc, tabsFor, patternTab, shapeOf, tabProblems, TUNING } from "./fingerstyle-tab";
 
 describe("fingerstyle tab", () => {
   it("maps every voicing to the open-position chords the comments name", () => {
@@ -83,14 +83,33 @@ describe("fingerstyle tab", () => {
       pluck 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4  1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4
       slot            S2          S3                   S2          S3
       arrow           ←           ↑                    →           ↓
-      note            E5          B5                   A5          E6
-      e    |----------12----------19--------|----------17----------24--------|
-      B    |--------------------------------|--------------------------------|
+      note            B3          G#4                  A4          E4
+      e    |----------------------4---------|----------5-----------0---------|
+      B    |----------0---------------------|--------------------------------|
       G    |--1-----------1---1-----------1-|--2-----------2---2-----------2-|
       D    |--------------------------------|--------------------------------|
       A    |----2-------2-------2-------2---|----4-------4-------4-------4---|
       E    |0-------0-------0-------0-------|2-------2-------2-------2-------|"
     `);
+  });
+
+  it("prints a tab for every id of allPatterns (the steady ones too) and for all, and an unknown id lists them", () => {
+    for (const p of allPatterns()) {
+      const out = tabsFor(p.id);
+      expect(out.ok, p.id).toBe(true);
+      if (out.ok) expect(out.text).toContain(`Pattern ${p.id} `);
+    }
+    expect(allPatterns().map((p) => p.id)).toEqual(expect.arrayContaining(["steady-1", "steady-2a", "steady-2b"]));
+    const all = tabsFor("all");
+    expect(all.ok && all.text.match(/^Pattern /gm)?.length).toBe(allPatterns().length);
+    const bad = tabsFor("nope");
+    expect(bad.ok).toBe(false);
+    if (!bad.ok) for (const id of ["full-4", "steady-1", "steady-2a", "steady-2b"]) expect(bad.error).toContain(id);
+  });
+
+  it("has a tab in the doc for every pattern, the steady ones too", () => {
+    const doc = patternsDoc();
+    for (const p of allPatterns()) expect(doc).toContain(`## ${p.id}\n\n\`\`\`\nPattern ${p.id} `);
   });
 
   it("keeps docs/fingerstyle-patterns.md the script's output", async () => {

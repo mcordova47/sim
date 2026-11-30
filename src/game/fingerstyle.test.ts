@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { FINGERSTYLE, GUITAR_SKILL, DESKTOP_VIEW, NARROW_VIEW } from "./config";
 import type { Direction } from "./direction";
 import {
+  allPatterns,
   cueNear,
   emptySlots,
   fingerstyleCues,
@@ -12,6 +13,7 @@ import {
   patternProblems,
   progressionBars,
   sessionLength,
+  steadyPatterns,
   type CueOutcome,
   type Pattern,
 } from "./fingerstyle";
@@ -21,6 +23,47 @@ const W = FINGERSTYLE.window;
 const pattern = (...bars: string[]): Pattern => ({ id: "t", bars });
 const full: Pattern = { id: "t", bars: ["LRUD", "DULR", "RLDU", "UDRL"] };
 const DIRS: Direction[] = ["left", "right", "up", "down"];
+
+describe("the steady test patterns (issue 252)", () => {
+  const steady = () => steadyPatterns();
+  it("are steady-1, steady-2a and steady-2b, apart from the random pool", () => {
+    expect(steady().map((p) => p.id)).toEqual(["steady-1", "steady-2a", "steady-2b"]);
+    for (const p of steady()) expect(FINGERSTYLE.patterns.map((q) => q.id)).not.toContain(p.id);
+    expect(allPatterns()).toHaveLength(FINGERSTYLE.patterns.length + 3);
+  });
+  it("pass the steady rules", () => {
+    for (const p of steady()) expect(patternProblems(p), p.id).toEqual([]);
+  });
+  it("land on the loop's holes, in order, cycling the four arrows the same way every cycle", () => {
+    for (const p of steady()) {
+      const cues = fingerstyleCues(p);
+      const letters = FINGERSTYLE.steadyOrder;
+      cues.forEach((c, i) => expect(c.dir, `${p.id} ${i}`).toBe(({ L: "left", R: "right", U: "up", D: "down" } as const)[letters[i % 4] as "L"]));
+      for (const c of cues) expect(emptySlots()).toContain(c.pluck % grooveSlots());
+    }
+  });
+  it("steady-1 is every hole (4 a bar, 32 in all, short-long)", () => {
+    const cues = fingerstyleCues(steady()[0]);
+    expect(cues).toHaveLength(32);
+    expect(cues[1].time - cues[0].time).toBeCloseTo(2 * slotLength(), 1);
+    expect(cues[2].time - cues[1].time).toBeCloseTo(6 * slotLength(), 1);
+  });
+  it("steady-2a and steady-2b are an even pulse of half a bar, 16 cues, 2 plucks apart from each other", () => {
+    const a = fingerstyleCues(steady()[1]);
+    const b = fingerstyleCues(steady()[2]);
+    expect(a).toHaveLength(16);
+    expect(b).toHaveLength(16);
+    for (const cues of [a, b]) for (let i = 1; i < cues.length; i++) expect(cues[i].time - cues[i - 1].time).toBeCloseTo(8 * slotLength(), 6);
+    expect(emptySlots().filter((_, i) => i % 2 === 0)).toEqual([a[0].pluck % 16, a[1].pluck % 16]);
+    expect(b[0].time - a[0].time).toBeCloseTo(2 * slotLength(), 1);
+    // the pulse runs on across the pass boundary
+    expect(a[8].time - a[7].time).toBeCloseTo(8 * slotLength(), 6);
+  });
+  it("rejects a bad every or offset, and a pattern that is too empty", () => {
+    expect(patternProblems({ id: "x", bars: [], every: 0, offset: 0 })[0]).toMatch(/every/);
+    expect(patternProblems({ id: "x", bars: [], every: 2, offset: 2 })[0]).toMatch(/offset/);
+  });
+});
 
 describe("the patterns as data", () => {
   it("has about twelve, with unique ids, in three densities", () => {
@@ -118,7 +161,7 @@ describe("fingerstyleCues", () => {
     }
   });
 
-  it("every note is above the bass, in A major and a chord tone or its sixth or seventh", () => {
+  it("every note is in A major and a chord tone or its sixth or seventh, above the bass", () => {
     const aMajor = new Set([0, 2, 4, 5, 7, 9, 11]); // pitch classes from A
     const tones: Record<string, number[]> = { A: [0, 4, 7, 9], D: [5, 9, 0, 2], E: [7, 11, 2, 4], "F#m": [9, 0, 4, 7] };
     for (const p of FINGERSTYLE.patterns) {
@@ -126,9 +169,30 @@ describe("fingerstyleCues", () => {
         const pc = ((c.note % 12) + 12) % 12;
         expect(aMajor.has(pc), `${p.id} ${c.chord} ${c.dir}`).toBe(true);
         expect(tones[c.chord].includes(pc), `${c.chord} ${c.note}`).toBe(true);
-        expect(c.note).toBeGreaterThanOrEqual(0);
+        expect(c.note).toBeGreaterThanOrEqual(-10); // B3, the B string open: the lowest melody note
       }
     }
+  });
+
+  it("plays the mapping of issue 252: B and high e strings, low frets, the same pitch order in every chord", () => {
+    // [left, right, up, down] as string and fret in standard tuning (B3 = -10 open B, E4 = -5 open e).
+    const open: Record<number, number> = { 2: -10, 1: -5 };
+    const spec: Record<string, [number, number][]> = {
+      A: [[2, 2], [1, 5], [1, 2], [1, 0]],
+      E: [[2, 0], [1, 7], [1, 4], [1, 0]],
+      "F#m": [[2, 2], [1, 5], [1, 2], [1, 0]],
+      D: [[2, 3], [1, 7], [1, 5], [1, 2]],
+    };
+    const order: Direction[] = ["left", "right", "up", "down"];
+    for (const [chord, frets] of Object.entries(spec)) {
+      const notes = order.map((d) => melodyNote(chord, d));
+      frets.forEach(([string, fret], i) => expect(notes[i], `${chord} ${order[i]}`).toBe(open[string] + fret));
+      for (const [, fret] of frets) expect(fret).toBeLessThanOrEqual(12);
+      expect(new Set(notes).size).toBe(4);
+      const [left, right, up, down] = notes;
+      expect(left < down && down < up && up < right, chord).toBe(true);
+    }
+    expect(GUITAR_SKILL.groove.progression.every((c) => c in spec)).toBe(true);
   });
 
   it("never gives two cues closer than 0.3 s the same arrow", () => {

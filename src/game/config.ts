@@ -556,6 +556,22 @@ export const FINGERSTYLE = {
     { id: "full-3", bars: ["LRLD", "UDUR", "RLRU", "DUDL"] },
     { id: "full-4", bars: ["UDLR", "LRUD", "DURL", "RLDU"] },
   ] as { id: string; bars: string[] }[],
+  // Steady test patterns (issue 252), for judging the timing and the sound without the irregular patterns in the
+  // way. Dev only: not in the random pool, reached by id (`&pattern=steady-2a` in the `?fingerstyle=1` shortcut,
+  // or `pattern: "steady-2a"` in a task). A cue on every `every`th empty slot, the first at slot `offset`
+  // (0 up), counted across the whole session (the slots are numbered 0 up from the first cue's bar, four a bar,
+  // 32 in all), so the spacing does not break at the end of a pass. The arrows cycle through `steadyOrder`
+  // (lowest note to highest), one per cue. The loop's slots (holes) are plucks 4, 6, 12 and 14 of 16: gaps of
+  // 2 and 6 plucks (0.261 s and 0.783 s), so "every slot" (steady-1) is the loop's own short-long groove, and
+  // "every other slot" is the only even pulse: 8 plucks (about 1.043 s), a half bar. 2a is on holes 1 and 3 of a
+  // bar (plucks 4 and 12), 2b on holes 2 and 4 (plucks 6 and 14). Every third slot would be uneven (10 and 14
+  // plucks, alternating), so there is no steady-3.
+  steady: [
+    { id: "steady-1", every: 1, offset: 0 },
+    { id: "steady-2a", every: 2, offset: 0 },
+    { id: "steady-2b", every: 2, offset: 1 },
+  ] as { id: string; every: number; offset: number }[],
+  steadyOrder: "LDUR",
 };
 
 // Dialog boxes and menus.
@@ -1142,8 +1158,15 @@ export const GUITAR_SKILL = {
     snap: { enabled: true, window: 0.12 },
     gain: 0.55, // all of it, next to the melody
     leadIn: 0.05, // seconds from the first press to the first slot
-    melodyOctave: 24, // semitones above the chord's root
-    melody: { A: [0, 4, 7, 9], D: [0, 4, 7, 9], E: [0, 4, 7, 9], "F#m": [0, 3, 7, 10] } as Record<string, number[]>,
+    // What each arrow plays over each chord (issue 252), in semitones from A4, in the order left, right, up, down.
+    // Written as notes a thumb-and-fingers pattern plays on the top two strings (B and high e) at open or low frets
+    // (standard tuning; B string = -10, e string = -5 open). Pitch rises LEFT, DOWN, UP, RIGHT in every chord, and
+    // LEFT is the chord's own B-string note (the one under the hand in the voicing), so the keys keep their feel:
+    //   A    (x02220)  LEFT C#4 B2, DOWN E4 e0, UP F#4 e2, RIGHT A4 e5   (third, fifth, sixth, root)
+    //   E    (022100)  LEFT B3 B0,  DOWN E4 e0, UP G#4 e4, RIGHT B4 e7   (fifth, root, third, fifth)
+    //   F#m  (244222)  LEFT C#4 B2, DOWN E4 e0, UP F#4 e2, RIGHT A4 e5   (fifth, seventh, root, third)
+    //   D    (x00232)  LEFT D4 B3,  DOWN F#4 e2, UP A4 e5, RIGHT B4 e7   (root, third, fifth, sixth)
+    melody: { A: [-8, 0, -3, -5], E: [-10, 2, -1, -5], "F#m": [-8, 0, -3, -5], D: [-7, 2, 0, -3] } as Record<string, number[]>,
     // The record is turned down to this fraction while the groove plays, over `duckFade` seconds.
     duck: 1 / 3,
     duckFade: 0.5,

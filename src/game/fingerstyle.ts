@@ -17,6 +17,11 @@ export interface Pattern {
   id: string;
   // One string of four characters (L R U D, or "." for none) per bar of the progression.
   bars: readonly string[];
+  // A steady pattern (issue 252): a cue on every nth empty slot across the whole session, the first at slot
+  // `offset`, the arrows cycling through `FINGERSTYLE.steadyOrder`. `bars` then only shows the first pass; the
+  // cues come from `every` and `offset`.
+  every?: number;
+  offset?: number;
 }
 
 export interface Cue {
@@ -41,6 +46,27 @@ export function emptySlots(): number[] {
 
 export const progressionBars = (): number => GUITAR_SKILL.groove.progression.length;
 
+// The arrow of the steady pattern that falls on empty slot number `hole` of the session (0 up from the first
+// cue's bar, four a bar), or undefined if it has no cue there.
+function steadyLetter(every: number, offset: number, hole: number): string | undefined {
+  if (hole < offset || (hole - offset) % every !== 0) return undefined;
+  const order = FINGERSTYLE.steadyOrder;
+  return order[((hole - offset) / every) % order.length];
+}
+
+// The steady patterns of `FINGERSTYLE.steady` as patterns. They are not in `FINGERSTYLE.patterns`, which is the
+// random pool; `allPatterns` is both.
+export function steadyPatterns(): Pattern[] {
+  const per = emptySlots().length;
+  return FINGERSTYLE.steady.map(({ id, every, offset }) => ({
+    id,
+    every,
+    offset,
+    bars: Array.from({ length: progressionBars() }, (_, b) => Array.from({ length: per }, (_, k) => steadyLetter(every, offset, b * per + k) ?? ".").join("")),
+  }));
+}
+export const allPatterns = (): Pattern[] => [...FINGERSTYLE.patterns, ...steadyPatterns()];
+
 // Seconds from the origin to the end of the session: the lead-in and every pass.
 export function sessionLength(): number {
   return (FINGERSTYLE.leadInBars + FINGERSTYLE.passes * progressionBars()) * barLength();
@@ -57,7 +83,8 @@ export function fingerstyleCues(pattern: Pattern, origin = 0): Cue[] {
       const bar = FINGERSTYLE.leadInBars + pass * bars + b;
       const row = pattern.bars[b] ?? "";
       for (let slot = 0; slot < empty.length; slot++) {
-        const dir = LETTER[row[slot] ?? "."];
+        const letter = pattern.every ? steadyLetter(pattern.every, pattern.offset ?? 0, (pass * bars + b) * empty.length + slot) : row[slot];
+        const dir = LETTER[letter ?? "."];
         if (!dir) continue;
         const pluck = bar * perBar + empty[slot];
         const chord = grooveChord(bar);
@@ -68,12 +95,39 @@ export function fingerstyleCues(pattern: Pattern, origin = 0): Cue[] {
   return cues;
 }
 
+// The rules for a steady pattern. It relaxes two of the others, on purpose: the minimum of cues in a bar (every
+// third or fourth slot leaves some bars with one or none, and that is the point), and the one-pass counting (the
+// cues do not come round on each pass, they run on across the whole session). The share and the repeat rules stay.
+function steadyProblems(pattern: Pattern): string[] {
+  const name = `pattern "${pattern.id}"`;
+  const every = pattern.every!;
+  const offset = pattern.offset ?? 0;
+  if (!Number.isInteger(offset) || offset < 0 || offset >= every) return [`${name} needs a whole "offset" from 0 to every - 1 (it is ${offset})`];
+  if (!Number.isInteger(every) || every < 1 || every > emptySlots().length * progressionBars()) return [`${name} needs a whole "every" from 1 to a pass's ${emptySlots().length * progressionBars()} slots (it is ${every})`];
+  const cues = fingerstyleCues(pattern);
+  const problems: string[] = [];
+  if (cues.length < 2) problems.push(`${name} has ${cues.length} cue(s); at least 2 are needed`);
+  const counts: Record<string, number> = {};
+  for (const c of cues) counts[c.dir] = (counts[c.dir] ?? 0) + 1;
+  for (const [dir, n] of Object.entries(counts)) {
+    if (n / cues.length > FINGERSTYLE.maxArrowShare + 1e-9) problems.push(`${name} has ${dir} in ${n} of ${cues.length} cues (more than ${FINGERSTYLE.maxArrowShare * 100} percent)`);
+  }
+  for (let i = 1; i < cues.length; i++) {
+    if (cues[i].time - cues[i - 1].time < FINGERSTYLE.repeatGap && cues[i].dir === cues[i - 1].dir) {
+      problems.push(`${name} repeats ${cues[i].dir} across a gap shorter than ${FINGERSTYLE.repeatGap} s (bar ${cues[i].bar})`);
+      break;
+    }
+  }
+  return problems;
+}
+
 // What is wrong with a pattern, as plain sentences (none: it is fine). Used by the data test and by the
 // validator, which names the task.
 export function patternProblems(pattern: Pattern): string[] {
   const problems: string[] = [];
   const name = `pattern "${pattern.id}"`;
   const slots = emptySlots().length;
+  if (pattern.every !== undefined) return steadyProblems(pattern);
   if (pattern.bars.length !== progressionBars()) {
     return [`${name} needs ${progressionBars()} bars, one per chord of the progression (it has ${pattern.bars.length})`];
   }

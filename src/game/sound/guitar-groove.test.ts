@@ -15,6 +15,8 @@ import { Synth } from "./synth";
 
 const inKey = (semis: number) => [0, 2, 4, 5, 7, 9, 11].includes(((semis % 12) + 12) % 12);
 const pc = (semis: number) => ((semis % 12) + 12) % 12;
+// The pitch classes (from A) of a chord's notes and its sixth or seventh: what an arrow may play over it.
+const chordTones = (name: string): number[] => ({ A: [0, 4, 7, 9], D: [5, 9, 0, 2], E: [7, 11, 2, 4], "F#m": [9, 0, 4, 7] })[name]!;
 const dirs: Dir[] = ["left", "right", "up", "down"];
 const G = GUITAR_SKILL.groove;
 const dt = 1 / 60;
@@ -110,17 +112,16 @@ describe("the groove's data and pure parts", () => {
     expect(slotLength()).toBeCloseTo(60 / G.pluckBpm, 9);
     expect(grooveSlots()).toBe(16);
   });
-  it("plays an arrow as a chord tone (or the sixth or seventh) of the chord now, always in key", () => {
+  it("plays an arrow as a chord tone (or the sixth or seventh) of the chord now, always in key, on the B or high e string", () => {
     for (const name of G.progression) {
-      const chord = GUITAR_SKILL.chords[name];
       const notes = dirs.map((d) => melodyNote(name, d));
       for (const n of notes) {
         expect(inKey(n)).toBe(true);
-        expect(n).toBeGreaterThanOrEqual(chord.root + 24);
+        expect(n).toBeGreaterThanOrEqual(-10); // B3, the open B string: the melody is on the top two strings (issue 252)
+        expect(n).toBeLessThanOrEqual(2);
+        expect([...chordTones(name)].includes(pc(n))).toBe(true);
       }
       expect(new Set(notes).size).toBe(4);
-      expect(pc(notes[0])).toBe(pc(chord.root));
-      expect(pc(notes[2] - notes[0])).toBe(7);
     }
     expect(melodyNote("A", "left")).not.toBe(melodyNote("D", "left"));
   });

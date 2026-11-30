@@ -5,6 +5,7 @@ import { BaseActivity, needHost, registerActivity } from "../activity";
 import { FINGERSTYLE } from "../config";
 import { reducedMotionAsked } from "../reduced-motion";
 import {
+  allPatterns,
   closeWindows,
   fingerstyleCues,
   judgePress,
@@ -166,16 +167,17 @@ export class FingerstyleActivity extends BaseActivity {
 // The pattern a task asks for (`pattern: "full-2"`) or, when it names none, one picked with the host's
 // random numbers (so tests are deterministic): the game's own set, any one each session.
 function patternFor(spec: Record<string, unknown>, item: { id: string }, random: () => number): Pattern {
-  const all = FINGERSTYLE.patterns;
-  if (spec.pattern === undefined) return all[Math.floor(random() * all.length)];
-  const found = all.find((p) => p.id === spec.pattern);
+  // The random pool is the game's own set; the steady test patterns are reached by id only (issue 252).
+  const pool = FINGERSTYLE.patterns;
+  if (spec.pattern === undefined) return pool[Math.floor(random() * pool.length)];
+  const found = allPatterns().find((p) => p.id === spec.pattern);
   if (!found) throw new Error(`Task "${item.id}": fingerstyle has no pattern "${String(spec.pattern)}"`);
   return found;
 }
 
 function validate(spec: Record<string, unknown>, item: { id: string }): void {
   // Every pattern is checked, not only the one asked for, since any may be drawn.
-  for (const p of FINGERSTYLE.patterns) {
+  for (const p of allPatterns()) {
     const problems = patternProblems(p);
     if (problems.length) throw new Error(`Task "${item.id}": fingerstyle ${problems[0]}`);
   }

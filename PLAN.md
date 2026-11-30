@@ -294,6 +294,7 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 225 | [Fingerstyle research](issues/225-fingerstyle-research.md) | marc + claude | todo | |
 | 226 | [Sill holds anything](issues/226-window-sill-holds-anything.md) | marc + claude | todo | |
 | 227 | [Task state audit](issues/227-task-state-audit.md) | marc + claude | todo | |
+| 233 | [Pixel art tool research](issues/233-pixel-art-tool-research.md) | marc + claude | todo | |
 <!-- issues:table:end -->
 
 ## Order of work

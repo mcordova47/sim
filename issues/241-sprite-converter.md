@@ -17,7 +17,10 @@ decisions:
       - "a scaled-up copy so it opens big (needs scaling back)"
       - "a folder you name"
     recommendation: "art/edit/<name>.png at real size (as built); zoom in your editor"
-    status: open
+    status: answered
+    answer: "art/edit/<name>.png at real size (as built); zoom in your editor"
+    by: planner
+    on: 2026-11-29
 ---
 
 ## Goal

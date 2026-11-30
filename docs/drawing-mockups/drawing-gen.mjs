@@ -9,7 +9,7 @@ import { encodeIndexedPng } from "../../scripts/sprite-tool.mjs";
 
 export const W = 32;
 export const H = 24;
-export const SUBJECTS = ["cat", "plant", "mug", "house", "sun", "face", "fish", "lamp"];
+export const SUBJECTS = ["cat", "plant", "mug", "house", "sun", "face", "fish", "lamp", "snake-lump"];
 export const LEVELS = 6;
 
 // A small seeded random generator (mulberry32). The same seed always gives the same run of numbers.
@@ -306,6 +306,40 @@ const SUBJECT = {
     if (D >= 5) stroke(path([[17.8, 12.4], [18.2, 16], [18.2, 17.6]], 1), K.dusk, 0.2);
     if (L >= 6) border(K.cream);
   },
+
+  // A long snake that has had a big meal: the lump in its body is the silhouette of something large (head and trunk at the
+  // left, an ear, four legs and a short tail suggested by the outline). Nothing in the picture says what; the shape does.
+  "snake-lump"({ R, L, D, shape, stroke, dot, dither, tint, border }) {
+    const skin = R.pick([K.leaf, K.fern, K.teal, K.tan]);
+    if (L >= 4) tint(0, 20, 31, 23, K.cream);
+    if (L >= 5) tint(0, 0, 31, 19, K.sky) && tint(0, 13, 31, 19, K.paper);
+    if (L >= 5) shape(ell(16, 21, 12, 1.1), K.putty, { line: false });
+    // The whole animal is drawn 1.5 to the right of where the numbers put it, so the snake's head stays on the page.
+    const mv = (f) => (x, y) => f(x - 1.5, y);
+    // the tube of the snake: head at the left, a tail curling up at the right; thin, so the lump is the thing you see
+    const tube = mv(path([[4, 16.8], [8, 17.4], [16, 17.2], [22, 17.4], [25, 17], [27.2, 15.8], [27.6, 12.8]], D >= 3 ? 2.9 : 2.6));
+    // the swallowed shape (an elephant seen from the side, facing left): a high round back, a lower head, a trunk, four legs, a short tail
+    const back = ell(16.2, 11.6, 6.6, 5.6);
+    const head = ell(9.8, 12.8, 3.1, 3.5);
+    const trunk = path([[8.2, 14.6], [6.8, 17], [7.6, 20]], 1.8);
+    const legs = union(box(11.8, 15, 13.8, 20), box(14.6, 15, 16.6, 20), box(17.6, 15, 19.6, 20), box(20.4, 15, 22.2, 20));
+    const tail = path([[22, 9.4], [23.6, 13.4]], 1.2);
+    const lump = mv(union(back, head, trunk, legs, tail));
+    const body = shape(union(tube, lump), skin, { wob: 1 });
+    if (D >= 3) { // the faint line of what is inside: the ear, the trunk, the legs
+      stroke(mv(minus(ell(12.4, 11.4, 1.9, 2.8), ell(12.4, 11.4, 1.1, 2))), dark(skin), 0.2);
+      stroke(mv(path([[7.6, 15.6], [6.9, 17.6], [7.6, 19.4]], 0.7)), dark(skin), 0.2);
+      for (const x of [14.2, 17.2, 20]) stroke(mv(seg(x, 17.6, x, 19.8, 0.5)), dark(skin), 0.2);
+    }
+    if (D >= 4) dot(10.9, 11.8, dark(skin)); // an eye, seen through the skin
+    // the snake's own head, to the left of the lump, with an eye and a tongue
+    shape(mv(ell(3.2, 16.6, 3, 2.5)), skin);
+    dot(4.2, 15.8, K.ink); if (D >= 2) dot(4.2, 15.1, K.paper);
+    if (D >= 3) { dot(0.6, 17.4, K.brick); dot(-0.4, 16.9, K.brick); dot(-0.4, 17.9, K.brick); }
+    if (D >= 5) { for (const x of [24.4, 26.4, 28.2]) stroke(mv(seg(x - 2, 16, x - 2, 18, 0.6)), dark(skin), 0.2); }
+    if (D >= 6) dither(body, (x, y) => (y > 16 && y < 20 && x > 5) || (x > 21 && y > 9 && y < 15), shade(skin));
+    if (L >= 6) border(K.cream);
+  },
 };
 
 // --- Rendering ----------------------------------------------------------------------------------------------------------------
@@ -341,10 +375,10 @@ function ladder() {
   SUBJECTS.forEach((s, r) => { for (let l = 1; l <= LEVELS; l++) paste(sheet, draw(s, 11 + r, l), gap + (l - 1) * cw, gap + r * ch); });
   savePng("01-ladder-all-subjects-by-level-4x.png", sheet, 4);
   // six subjects, two levels per image, bigger, so each drawing can be judged on its own
-  [["cat", 21], ["house", 22], ["plant", 23]].forEach(([s, seed], i) => {
+  [["cat", 21], ["house", 22], ["plant", 23], ["snake-lump", 24]].forEach(([s, seed], i) => {
     const sh = blank(cw * 3 + gap, ch * 2 + gap);
     for (let l = 1; l <= LEVELS; l++) paste(sh, draw(s, seed, l), gap + ((l - 1) % 3) * cw, gap + Math.floor((l - 1) / 3) * ch);
-    savePng(`0${2 + i}-${s}-levels-1-to-6-8x.png`, sh, 8);
+    savePng(`${i < 3 ? "0" + (2 + i) : "09"}-${s}-levels-1-to-6-8x.png`, sh, 8);
   });
 }
 

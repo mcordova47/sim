@@ -27,7 +27,10 @@ decisions:
       - "fine as it is"
       - "make the swap work (the cutting goes away)"
     recommendation: "fine as it is"
-    status: open
+    status: answered
+    answer: "fine as it is"
+    by: planner
+    on: 2026-11-30
 ---
 
 ## Goal

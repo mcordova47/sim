@@ -2,12 +2,16 @@
 id: "226"
 title: "Design: a window sill that holds anything, and more than one of a kind"
 short: "Sill holds anything"
-status: review
+status: done
 owner: marc + claude
 depends_on: []
 summary: "Let the window sill hold any item (live plants too) and let you have several of a kind, via cuttings."
 kind: design
 changelog: none
+unverified:
+  - "Nothing was built or run for the held-list model (cuttings in the owned set, release rule, per-place stage D variables); all read from the code."
+  - "Nothing seen in a browser: the ledge and the 16x16 stage 2 plant sprites on the two windows, any pixel overlap."
+  - "The botany level 4 thresholds (issue 220 is unbuilt) and the stage sizes are estimates."
 decisions:
   - id: d1
     who: marc
@@ -160,3 +164,4 @@ Marc (2026-11-29), while planning the botany skill (issue 220): the window sill 
   Minor, no change needed: THINGS lists in the in-memory set's insertion order, so a held cutting moves to the end after a reload; the note's "checked on main at a7d40e96" is still accurate for the files it names.
   Not verified by me: nothing was built or run for the held-list model (read from code only), the ledge and the 16x16 stage 2 plant sprites on the windows were not seen, the botany level 4 thresholds (220 unbuilt), the sizes (estimates), the pixel overlap at the two places, the per-place stage D variables, and whether a dried-plants test like the low-plants one exists (only the low-plants test was read).
 - 2026-11-29 (claude): round 4 checklist done in the note: `cuttings` in `worldText` and the generator, `Decor.own`/`parseDecor`/`reset` behaviour for ephemeral ids, the refusal claim limited to held cuttings, the existing tests that change, the "comes back" wording, and the `canChange` note.
+- 2026-11-29 (review round 5, independent agent): verdict APPROVE. `git diff main...HEAD --stat`: only docs/window-sill-design.md and this file. `npm run issues:check -- --validate`: 262 valid, warnings on other issues only. The five round 4 items verified against the code: (1) `worldText` (src/game/sync/merge.ts 209) lists world, placed, outfits, hours, fired and encounters and falls back to it in `newer()`; `sync/gen.ts` builds `decor: { owned, placed, seen }` with no held list, so the note's instruction to add `cuttings` to both is right and needed. (2) `Decor.own` (decor.ts 402) only checks known, not owned and maxOwned, so routing an ephemeral id to `hold` is a real change; `Deliveries.deliver` (195), the `usable` filters (289, 320, 366) and `normaliseProgress` (`usable` at merge.ts 140) check only `owns`/owned, so they would accept a cutting that is not held, and the note now says so and names the pool/ladder skip and the `usable` filters; `parseDecor` and `reset()` behaviour is stated. (3) `decor-low-plants-188.test.ts` 39 to 45 does assert low plants fit only `pot-bowl`; the fuzz test in `decor-inventory.test.ts` (221 to 280) calls `own(pick(allIds))`, writes random ids into a raw `owned`, and asserts owned unchanged unless `ownedMayChange`, so the allowance the note names is the right fix; the `apartment.test.ts` 197 name check is named. (4) Sync row and bullet now say a released cutting can return only when the other device was played more recently and still holds it. (5) The `canChange` note for a window that holds anything is in section 2. The new text is consistent with the rest: stage sizes (A M, B M, C S to M, D M) agree between summary, table and pasteable issues, section cross-references (4, 6, 7, 9) are right, d1 to d9 in section 8 match the issue, no leftover shared-variable or permanent-copy claims outside the labelled rejected option. Nits, not blocking (fix in passing when built): the note says a dried-plants twin of the low-plants test "may exist; look for it"; it does, `plant-pots.test.ts` line 47 (dried items fit only `pot-vase`) breaks in stage A, and `decor.test.ts` line 53 asserts the exact slot id list, which stage A changes; the Shop row still reads "ads and deliveries refuse it (`owns`)" without the held-only qualifier the bullet below gives; the stage B table cell for `merge.ts` does not mention `worldText` or `gen.ts` (the Sync bullet does). Not verified: see `unverified`.

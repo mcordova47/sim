@@ -33,6 +33,16 @@ decisions:
     note: "the looks were redrawn in round 3 (a fourth look D added); asked again as d3"
     by: marc
     on: 2026-11-29
+  - id: d3
+    who: marc
+    q: "Which look for the flat sill on the two east windows? (Options page group Window ledge, issue 235; each look has a caption saying how it differs from your example.)"
+    options:
+      - "A: his proportions, 12x24 pale sill with outline and mist lip"
+      - "B: oak, reddish top with grain and a dark lip (reads a bit like a crate; dark trinkets lose contrast)"
+      - "C: slate, cool stone top (the heaviest object on the wall)"
+      - "D: shorter pale sill, 12x18, so wall, blinds and glass show above it and the window stays a window (in the build)"
+    recommendation: "D: shorter pale sill, 12x18, so wall, blinds and glass show above it and the window stays a window (in the build)"
+    status: open
 needs: [{who: marc, kind: try, why: "Look at the ledge: cd ~/Dev/repos/mcordova47/sim-worktrees/235-window-sill && npm run tools -- options (group Window ledge, first on the page); game: npm run dev, open ?own=trinket-goose-egg,plant-pampas,plant-bonsai (add &set=blinds:0 to close the blinds), stand at col 17 row 6 (lower window) or col 17 row 4 (upper), face east, Tab to Change sill, E. Then answer d1 (ledge look) in the issues tool", since: 2026-11-29}, {who: marc, kind: try, why: "Look at the flat sill: cd ~/Dev/repos/mcordova47/sim-worktrees/235-window-sill && npm run tools -- options (group Window ledge, first); game: npm run dev, open ?own=trinket-goose-egg,plant-pampas,plant-bonsai (&set=blinds:0 closes the blinds), stand at col 17 row 6 (lower) or col 17 row 4 (upper) facing east, Tab to Change sill, E. Then answer d2 (look). Note: your example art art/window-sill-example.png (1.2 MB) is committed on the branch (c2ccac20) and would merge into main: say if you want it dropped", since: 2026-11-29}]
 ---
 

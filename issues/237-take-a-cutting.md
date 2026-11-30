@@ -8,6 +8,15 @@ depends_on: ["236", "220"]
 summary: "At the cube bookshelf a free task makes a cutting of the grown plant in the pot and puts it on the sill; the parent is u"
 kind: build
 changelog: "At botany level 4 you can take a cutting of a grown houseplant and put it on the window sill."
+decisions:
+  - id: d1
+    who: marc
+    q: "The BOTANY level 4 line now reads 'A GROWN PLANT CAN SPARE A CUTTING.' (the level name CHECKS UNDER LEAVES is unchanged) and the task pays 8 points. Keep both?"
+    options:
+      - "keep both"
+      - "change the line or the points (say which)"
+    recommendation: "keep both"
+    status: open
 ---
 
 ## Goal

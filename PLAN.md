@@ -293,20 +293,20 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 224 | [Skill progress is saved](issues/224-skills-remember-progress.md) | marc + claude | done | 218, 219 |
 | 225 | [Fingerstyle research](issues/225-fingerstyle-research.md) | marc + claude | done | |
 | 226 | [Sill holds anything](issues/226-window-sill-holds-anything.md) | marc + claude | done | |
-| 227 | [Task state audit](issues/227-task-state-audit.md) | marc + claude | todo | |
+| 227 | [Task state audit](issues/227-task-state-audit.md) | marc + claude | done | |
 | 228 | [Fingerstyle: cues and judge](issues/228-fingerstyle-logic.md) | marc + claude | todo | |
 | 229 | [Fingerstyle: sound](issues/229-fingerstyle-sound.md) | marc + claude | todo | 228 |
 | 230 | [Fingerstyle: second task at level 6](issues/230-fingerstyle-switch.md) | marc + claude | todo | 228, 229 |
 | 231 | [Fingerstyle: phone and nudge](issues/231-fingerstyle-phone.md) | marc + claude | todo | 228, 229 |
 | 232 | [Fingerstyle: docs and tuning](issues/232-fingerstyle-docs.md) | marc + claude | todo | 230, 234 |
-| 233 | [Pixel art tool research](issues/233-pixel-art-tool-research.md) | marc + claude | todo | |
+| 233 | [Pixel art tool research](issues/233-pixel-art-tool-research.md) | marc + claude | done | |
 | 234 | [Notes task without the groove](issues/234-fingerstyle-notes-chords.md) | marc + claude | todo | 230 |
 | 235 | [Window sill places](issues/235-window-sill.md) | marc + claude | todo | |
 | 236 | [Ephemeral cuttings](issues/236-ephemeral-cuttings.md) | marc + claude | todo | 235 |
 | 237 | [Take a cutting](issues/237-take-a-cutting.md) | marc + claude | todo | 236, 220 |
 | 238 | [Sill water](issues/238-sill-water.md) | marc + claude | todo | 236 |
 | 239 | [Care clock](issues/239-per-slot-care-clock.md) | marc + claude | todo | |
-| 240 | [Static options](issues/240-static-issues-page-options.md) | marc + claude | todo | |
+| 240 | [Static options](issues/240-static-issues-page-options.md) | marc + claude | done | |
 <!-- issues:table:end -->
 
 ## Order of work

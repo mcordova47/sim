@@ -11,10 +11,6 @@ unverified:
   - "Nothing was played in a browser; the garbage, desk pile and humidifier sprites are described, not drawn, so how they read on screen is unchecked."
   - "The proposed numbers (battery threshold 80, 10 points per bin level, bin levels 0 to 2) are judgement, not tested."
   - "Reviewer: not played in a browser either; sprites are described, not drawn; the tuning numbers (80, 10 per level, 0 to 2) are judgement and were not tested."
-  - who: marc
-    kind: decide
-    why: "Six open decisions about which tasks to make stateful, starting with how to build the garbage (d1)."
-    since: 2026-11-29
 changelog: none
 decisions:
   - id: d1

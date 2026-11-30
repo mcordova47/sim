@@ -2,7 +2,7 @@
 id: "227"
 title: "Research: which tasks are not connected to state, and which should be"
 short: "Task state audit"
-status: todo
+status: in-progress
 owner: marc + claude
 depends_on: []
 summary: "Audit every task for whether it changes or reads game state, and propose which meaningless ones should become stateful."
@@ -19,3 +19,4 @@ Marc (2026-11-29): go through all the tasks and find which ones are not connecte
 
 ## Progress log
 - 2026-11-29 (planner): filed on main from Marc's request and started.
+- 2026-11-29 (claude): worktree ~/Dev/repos/mcordova47/sim-worktrees/227-task-state-audit. Plan: dump every task from the real data with a throwaway script (scratchpad), read the apartment map, decor tasks, delivery and takeout code, and the 206 and 216 changes, then write docs/task-state-audit.md (pattern, full table, proposals with the garbage as the worked example, staged build issues, what to leave alone). Open decisions go in this file with `issues ask`.

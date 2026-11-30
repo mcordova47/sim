@@ -47,7 +47,10 @@ decisions:
       - "The desk"
       - "The sofa"
     recommendation: "The dining table"
-    status: open
+    status: answered
+    answer: "The desk"
+    by: marc
+    on: 2026-11-30
   - id: d4
     who: marc
     q: "Which drawings can be shown? Fridge from level 2 for any drawing, frame for a drawing made at level 4 or later?"

@@ -17,7 +17,7 @@ unverified:
 needs:
   - who: marc
     kind: try
-    why: "Look at the three flat-sill looks on the options page (npm run tools -- options, group Window ledge) and in the game, and pick one; the build uses A, the pale painted sill."
+    why: "Look at the three flat-sill looks on the options page (npm run tools -- options, group Window ledge) and in the game, and pick one; the build uses D, the short pale sill."
     since: 2026-11-29
 decisions:
   - id: d1
@@ -34,11 +34,12 @@ decisions:
     who: marc
     q: "Which look for the flat sill on the two east windows? (Mockup: the options page group Window ledge, issue 235, round two.)"
     options:
-      - "A, a pale painted sill: paper top, mist front lip, the colours of the window frame and the radiator (in the build)"
-      - "B, an oak sill: cream top with grain dots, tan lip, the floor's wood"
-      - "C, a slate stone sill: mist top, dusk lip, the coolest"
+      - "A, a pale painted sill at the proportions of your example (12 x 24)"
+      - "B, an oak sill: reddish top, grain marks, dark front lip"
+      - "C, a slate stone sill"
+      - "D, a shorter pale painted sill (12 x 18), more of the window shows (in the build)"
       - "something else"
-    recommendation: "A, a pale painted sill: paper top, mist front lip, the colours of the window frame and the radiator (in the build)"
+    recommendation: "D, a shorter pale painted sill (12 x 18), more of the window shows (in the build)"
     status: open
 ---
 
@@ -87,4 +88,7 @@ Design: docs/window-sill-design.md (issue 226; all nine decisions are answered i
   - Acceptance criteria: round-one results stand (slots, props, window pieces, tasks, Examine gate, plantKinds, tests, quiet collecting) and the tests pass unchanged after the redraw; the sprites and base sprite are in step (script above); a 'What issue 235 built' section in docs/decor.md was updated for the flat sill; golden frames unchanged and passing.
   - Could not verify (listed in `unverified`): feel on a phone-size screen; pressing E through the Change sill list in a real browser; Marc's pick (open decision d2 and the try need).
   - Verdict: approve, status done (the planner updates the PLAN.md table), once the redraw files are committed on the branch.
-
+- 2026-11-29 (claude, round 3, Marc: the sill reads as a crate and covers the window; "did anyone look at the zoomed in view"). Round two's reviewer and I looked at code and 8x clips of items but accepted a 14 x 18 sill that left only 2 px of glass, and the oak candidate (tan top with dots) was floor-coloured. Both were wrong. **Measured Marc's example** (art/window-sill-example.png, 2108 x 1734, 15.1 display px per game px; quantised to the palette and sampled at game-pixel centres): window tile = 16 x 32; sill = x 0 to 11 (12 wide) and sprite rows 1 to 26 (26 tall), an outline 1 px (pure black in his file), top row and body paper (6), a one-row mist (5) lip at row 25, bottom outline row 26; the right outline x 11 is the window frame's own ink, so the glass strip x 12 to 15 stays whole (frame paper x 12, blinds slats `a` x 12 to 14 rows 2 to 11, sky below, ink x 15); the item stands in rows 18 to 23, x 2 to 9; the sill leaves x 12 to 15 (4 of 16 px) and no wall above row 1.
+  - Round three: all candidates redrawn to that anatomy: x 0 to 11, the glass strip and blinds untouched (the closed blinds' pull cord shows). Differences from his example, one reason each: **A** is his proportions but 6 rows lower (rows 7 to 30) because the item cell is fixed at the lower half of the window, so items stand on it; outline is palette ink, not black. **B oak**: reddish `8` top, vertical grain marks, lit `9` top edge, dark `7` lip: wood that is clearly not floor (the floor is `9` with light dashes), at the cost of contrast for dark trinkets. **C slate**: a dusk top and slate lip, stone, apart from the white frame and radiator. **D** (new, recommended, in the build): 18 rows (rows 13 to 30), not 26, so wall, blinds and glass show above the sill and the window stays a window; the item cell is still entirely on it (checked: trinket foot row 28, low plant rows 17 to 25, dried arrangement rows 16 to 31).
+  - What I looked at: (1) the options page rendered in headless Chrome, element screenshots of the 8x crops (both windows, blinds open, with a trinket and a dried arrangement, a low plant and a trinket): A, B, C and D each read as a shelf beside a window; A and D next to Marc's cropped example look like it (pale slab, black-to-ink outline, mist lip, glass strip and blinds beside it); B reads as a walnut shelf, no longer as floor, but the dots read as slats of wood and the sill is dark; C as stone. (2) The real game with a seeded save at 3x (the full canvas, both windows, blinds open and closed): D's windows read as windows with a pale shelf, the thin glass and blinds strip visible beside and above it; a lavender bundle, the white vase, pampas, a goose egg, an alebrije, a bonsai and a succulent all stand on it. (3) 1x is the 304 x 160 room image on the options page and the game at 3x with its HUD: at 1x it reads as a small white shelf on the east wall; low contrast for white things (the vase, pale pampas) held by their ink outlines. Not done: pressing E through the Change sill list.
+  - Decisions: d2 now has four looks (A, B, C, D) and recommends D. The `try` need stays.

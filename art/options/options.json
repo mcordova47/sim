@@ -6,7 +6,7 @@
       "title": "Window ledge (issue 235)",
       "kind": "sill",
       "state": "open",
-      "blurb": "The two east windows share two sprites (blinds open, blinds closed), so one sill drawn into them gives both windows a place to stand small things. Round two, after Marc's example: the east wall is a side wall, so the sill follows the near top-down rule (art-style.md): a flat shelf that projects into the room from the window, seen from above, with an ink outline and a thin front lip along the bottom, 14 px wide and 18 rows tall (rows 14 to 31 of the 32-row sprite, x 0 to 13), and the window and its vertical blinds are exactly as before (the slats pushed to the side when open, drawn across when closed; the pull cord shows again). The 16x16 cell over the lower half (sprite rows 16 to 31) is unchanged, so the items stand on it as they would on the desk. Each card shows the window sprites at 8x (blinds open and closed), a fresh game, then the likely contents: a trinket low and a dried arrangement high, a low plant low and a trinket high, a vase and a low plant, and the whole room at 1x. The build uses A, the pale painted sill. It is not final: switching is copying that look's three files from art/options/window-sill-top/ over art/src/window-blinds-open.sprite, -closed.sprite and window-blinds.sprite and running npm run sprites. Say the letter you want. No text or brand in any of it.",
+      "blurb": "The two east windows share two sprites (blinds open, blinds closed), so one sill drawn into them gives both windows a place to stand small things. Round two, after Marc's example: the east wall is a side wall, so the sill follows the near top-down rule (art-style.md): a flat shelf that projects into the room from the window, seen from above, with an ink outline and a thin front lip along the bottom, 12 px wide and 24 rows tall (rows 7 to 30 of the 32-row sprite, x 0 to 11, the proportions of the example Marc drew), and the glass strip beside it (x 12 to 15) with the vertical blinds above and beside the sill is exactly as before (the slats pushed to the side when open, drawn across when closed; the pull cord shows again). The 16x16 cell over the lower half (sprite rows 16 to 31) is unchanged, so the items stand on it as they would on the desk. Each card shows the window sprites at 8x (blinds open and closed), a fresh game, then the likely contents: a trinket low and a dried arrangement high, a low plant low and a trinket high, a vase and a low plant, and the whole room at 1x. The build uses D, the short pale sill (it keeps more of the window visible and still holds every item); A is the proportions of your example. It is not final: switching is copying that look's three files from art/options/window-sill-top/ over art/src/window-blinds-open.sprite, -closed.sprite and window-blinds.sprite and running npm run sprites. Say the letter you want. No text or brand in any of it.",
       "now": {
         "prefix": "window-sill/sill-now",
         "label": "Now: the windows with no ledge (what a fresh game looked like before this issue)."
@@ -27,18 +27,27 @@
         {
           "letter": "A",
           "file": "window-sill-top/sill-a-pale",
-          "label": "A pale painted sill: a paper top with a mist front lip, the colours of the window frame, the radiator and the bed linen; the closest to your example. In the build (recommended).",
-          "build": true
+          "label": "A pale painted sill at the proportions of your example: 12 px wide and 24 rows tall, a paper top, a mist front lip, an ink outline.",
+          "differs": "Differs from Marc's example: it sits 6 rows lower (rows 7 to 30, not 1 to 26) so the item cell, which is fixed at the lower half of the window, stands on it; the outline is the palette ink, not black; otherwise the same width, height, colours and front lip."
         },
         {
           "letter": "B",
           "file": "window-sill-top/sill-b-oak",
-          "label": "An oak sill: a cream top with a few grain dots and a tan front lip, the warm wood of the floor."
+          "label": "An oak sill: a darker reddish oak top with short vertical grain marks, a lit top edge and a dark front lip, so it reads as wood but not as more floor.",
+          "differs": "Differs from Marc's example: a reddish oak top (8) with short vertical grain marks, a lit top edge and a dark front lip, instead of a pale slab, because oak is what a wooden sill would be; darker than the floor on purpose so it does not read as more floor. The dark top gives dark trinkets less contrast."
         },
         {
           "letter": "C",
           "file": "window-sill-top/sill-c-slate",
-          "label": "A slate stone sill: a mist top with a dusk front lip; the coolest of the three."
+          "label": "A slate stone sill: a dusk top with a lit mist top edge and a slate front lip; the coolest of the three.",
+          "differs": "Differs from Marc's example: a cool dusk top with a lit mist edge and a slate lip instead of paper white, so the sill reads as stone and stays apart from the white window frame, radiator and bed; same size as A."
+        },
+        {
+          "letter": "D",
+          "file": "window-sill-top/sill-d-pale-short",
+          "label": "A pale painted sill, shorter: 12 px wide and 18 rows tall, the same paper top, mist lip and ink outline as A. In the build (recommended).",
+          "build": true,
+          "differs": "Differs from Marc's example: 18 rows tall, not 26, sitting on the lower half only (rows 13 to 30), so a wall and the blinds show above it and the window keeps its shape; the item cell is still fully on the sill (a dried arrangement fills it); otherwise the same colours, outline and lip as the example."
         }
       ]
     },

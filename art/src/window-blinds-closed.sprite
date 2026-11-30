@@ -1,4 +1,4 @@
-# Window with the blinds down (issue 036): tan slats edge to edge, a pull cord at the bottom. Issue 235: a flat sill seen from above across the lower half (rows 14 to 31, x 0 to 13: ink outline, a pale top and a front lip), shared by both east windows, the glass and blinds as they were; a place for small things. Other looks: art/options/window-sill-top/.
+# Window with the blinds down (issue 036): tan slats edge to edge, a pull cord at the bottom. Issue 235: a flat sill seen from above on the lower part (x 0 to 11, rows 13 to 30: ink outline, a pale top, a front lip), shared by both east windows; the glass strip (x 12 to 15) and the blinds are as they were. A place for small things. Other looks: art/options/window-sill-top/.
 size: 16x32
 ..........111111
 ..........416661
@@ -13,22 +13,22 @@ size: 16x32
 ..........41aaa1
 ..........419991
 ..........41aaa1
-..........419991
-11111111111111a1
-1566666666666191
-15666666666661a1
-1566666666666191
-15666666666661a1
-1566666666666191
-15666666666661a1
-1566666666666191
-15666666666661a1
-1566666666666191
-15666666666661a1
-1566666666666191
-15666666666661a1
-1566666666666161
-15666666666661a1
-1566666666666181
-1555555555555161
-1111111111111111
+1111111111119991
+166666666661aaa1
+1666666666619991
+166666666661aaa1
+1666666666619991
+166666666661aaa1
+1666666666619991
+166666666661aaa1
+1666666666619991
+166666666661aaa1
+1666666666619991
+166666666661aaa1
+1666666666619991
+166666666661aaa1
+1666666666619961
+166666666661aaa1
+1555555555518881
+1111111111116661
+..........111111

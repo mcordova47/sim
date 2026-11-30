@@ -1,4 +1,4 @@
-# Window with the blinds raised (issue 036): slats bunched at the top, glass and sky below. Issue 235: a flat sill seen from above across the lower half (rows 14 to 31, x 0 to 13: ink outline, a pale top and a front lip), shared by both east windows, the glass and blinds as they were; a place for small things. Other looks: art/options/window-sill-top/.
+# Window with the blinds raised (issue 036): slats bunched at the top, glass and sky below. Issue 235: a flat sill seen from above on the lower part (x 0 to 11, rows 13 to 30: ink outline, a pale top, a front lip), shared by both east windows; the glass strip (x 12 to 15) and the blinds are as they were. A place for small things. Other looks: art/options/window-sill-top/.
 size: 16x32
 ..........111111
 ..........416661
@@ -13,22 +13,22 @@ size: 16x32
 ..........416i51
 ..........416ia1
 ..........416ia1
-..........4166i1
-11111111111111i1
-15666666666661i1
-15666666666661i1
-15666666666661i1
-15666666666661i1
-15666666666661i1
-15666666666661i1
-15666666666661i1
-15666666666661i1
-15666666666661i1
-15666666666661i1
-15666666666661i1
-15666666666661i1
-15666666666661i1
-15666666666661i1
-15666666666661i1
-1555555555555161
-1111111111111111
+11111111111166i1
+16666666666166i1
+1666666666616ii1
+1666666666616ii1
+1666666666616ii1
+1666666666616ii1
+1666666666616ii1
+1666666666616ii1
+1666666666616ii1
+16666666666166i1
+16666666666166i1
+16666666666166i1
+1666666666616ii1
+1666666666616ii1
+1666666666616ii1
+1666666666616ii1
+1555555555516ii1
+1111111111116661
+..........111111

@@ -306,6 +306,7 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 237 | [Take a cutting](issues/237-take-a-cutting.md) | marc + claude | todo | 236, 220 |
 | 238 | [Sill water](issues/238-sill-water.md) | marc + claude | todo | 236 |
 | 239 | [Care clock](issues/239-per-slot-care-clock.md) | marc + claude | todo | |
+| 240 | [Static options](issues/240-static-issues-page-options.md) | marc + claude | todo | |
 <!-- issues:table:end -->
 
 ## Order of work

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
   analyze, loadFiles, buildModel, issuesJson, firstSentence, parseSections, headingRole,
-  orderSections, logEntries, NEEDS_KIND,
+  orderSections, logEntries, NEEDS_KIND, collectDecisions,
 } from './issues.mjs';
 import { buildSite, markdown, inline, recentlyShipped, esc } from './issues-site.mjs';
 
@@ -209,6 +209,30 @@ describe('the pages from fixtures', () => {
   it('is deterministic', () => {
     expect(buildSite(run(...files).issues, git)).toEqual(site);
   });
+});
+
+describe('the options list on a decision', () => {
+  const DECS = '[{id: d1, q: "Open one?", options: ["Alpha", "Beta"], status: open}, '
+    + '{id: d2, q: "Done one?", options: ["Gamma", "Delta"], status: answered, answer: "Gamma", by: marc, on: 2026-11-01}]';
+  const issues = run(file('001', { decisions: DECS })).issues;
+  const decisions = collectDecisions(issues, () => null).decisions;
+  const serve = { token: 'a'.repeat(48), hashes: new Map([['001', 'h']]) };
+  const article = (page, id) => page.match(new RegExp(`<article[^>]*id="001-${id}"[\\s\\S]*?</article>`))[0];
+  const hasList = (a) => a.includes('<summary>The options</summary>');
+  for (const name of ['issue-001.html', 'decisions.html']) {
+    it(`static ${name}: open and answered decisions both list their options`, () => {
+      const page = buildSite(issues, git, { decisions })[name];
+      expect(hasList(article(page, 'd1'))).toBe(true);
+      expect(article(page, 'd1')).toContain('Alpha');
+      expect(hasList(article(page, 'd2'))).toBe(true);
+    });
+    it(`served ${name}: open hides the list (the form carries it), answered keeps it`, () => {
+      const page = buildSite(issues, git, { decisions, serve })[name];
+      expect(hasList(article(page, 'd1'))).toBe(false);
+      expect(article(page, 'd1')).toContain('type="radio"');
+      expect(hasList(article(page, 'd2'))).toBe(true);
+    });
+  }
 });
 
 describe('the real repo', () => {

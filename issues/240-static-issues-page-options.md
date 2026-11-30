@@ -2,12 +2,14 @@
 id: "240"
 title: "Static issues pages keep the options for open decisions"
 short: "Static options"
-status: todo
+status: review
 owner: marc + claude
 depends_on: []
 summary: "In the static issues build an open decision shows its options again; the served page keeps hiding the duplicate list."
 kind: fix
 changelog: none
+unverified:
+  - "Not looked at in a real browser; checked by reading the generated HTML."
 ---
 
 ## Goal
@@ -19,3 +21,5 @@ Marc's commit 402e8b29 ('issues page: remove options list for open decisions') h
 
 ## Progress log
 - 2026-11-29 (planner): filed on main from Marc's go-ahead and started.
+- 2026-11-29 (claude): started in worktree sim-worktrees/240-static-options.
+- 2026-11-29 (claude): in `decisionBlock` the options list now shows when `d.answer || !ctx.serve`. Test added in scripts/issues-site.test.mjs ("the options list on a decision": open/answered x static/served, on issue-001.html and decisions.html; the two static-open cases fail without the fix). Real repo, built both ways: the one open decision (sprite tool re-render question) shows 'The options' in the static build with no radios, and in the served build shows no 'The options' but 2 radios. `npm test` (4675 passed), `npm run issues:check -- --validate`, `npm run build` pass. Files: scripts/issues-site.mjs, scripts/issues-site.test.mjs. Side note: an open decision that comes from a doc (source not 'issue') gets no answer form in the served build, and now also no options there, as before this change (it was already hidden); none exists today. Not checked: the pages in a real browser.

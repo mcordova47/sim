@@ -97,7 +97,10 @@ decisions:
       - "drops until the next sleep"
       - "a second fresher picture per low plant (four more sprites)"
     recommendation: "small drops over the plant for 8 game hours"
-    status: open
+    status: answered
+    answer: "a second fresher picture per low plant (four more sprites)"
+    by: marc
+    on: 2026-11-29
   - id: d9
     who: marc
     q: "Does check-plant count toward BOTANY, and is a line said after watering?"

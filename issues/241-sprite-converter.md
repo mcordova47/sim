@@ -21,7 +21,7 @@ decisions:
     answer: "art/edit/<name>.png at real size (as built); zoom in your editor"
     by: planner
     on: 2026-11-29
-needs: []
+needs: [{who: marc, kind: try, why: "Try drawing a sprite in Affinity: cd ~/Dev/repos/mcordova47/sim-worktrees/241-sprite-converter && npm run tools -- sprite palette && npm run tools -- sprite to-png bin && open ~/Dev/repos/mcordova47/sim-worktrees/241-sprite-converter/art/edit/bin.png (sprite names are the file names in art/src without .sprite: ls art/src); draw with a hard 1px pencil (no anti-aliasing, 100% opacity); import art/palette.gpl via the Swatches panel (the PNG also carries the 22 colours); then npm run tools -- sprite from-png art/edit/bin.png && npm run sprites", since: 2026-11-29}]
 ---
 
 ## Goal

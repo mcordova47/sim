@@ -17,6 +17,7 @@ decisions:
       - "rewrite some (say which)"
     recommendation: "keep: SNAKE CUTTING 'A SMALL ONE OF THE SNAKE PLANT. IT STANDS UP BY ITSELF.'; POTHOS CUTTING 'A BIT OF POTHOS IN A TINY POT. IT HAS NOT NOTICED THE MOVE.'; MONSTERA CUTTING 'A YOUNG MONSTERA. THE HOLES ARE STILL ON ORDER.'; SPIDER CUTTING 'THE SMALLER ONE THAT NOBODY ASKED FOR. NOW IT HAS A POT.'"
     status: open
+needs: [{who: marc, kind: try, why: "Try a cutting on the sill (nothing gives one yet; ?own= holds one): cd ~/Dev/repos/mcordova47/sim-worktrees/236-ephemeral-cuttings && npm run dev, open http://localhost:5173/?set=blinds:1&own=plant-pothos-cutting,trinket-goose-egg, stand at col 17 row 6 (or row 4 for the upper window) facing east, Tab to Change sill, E, pick POTHOS CUTTING, E; reload without ?own= (still there); replace it with the goose egg (it vanishes from the sill and THINGS). Then answer d1 (names and notes)", since: 2026-11-29}]
 ---
 
 ## Goal

@@ -43,7 +43,7 @@ decisions:
       - "D: shorter pale sill, 12x18, so wall, blinds and glass show above it and the window stays a window (in the build)"
     recommendation: "D: shorter pale sill, 12x18, so wall, blinds and glass show above it and the window stays a window (in the build)"
     status: answered
-    answer: "D: shorter pale sill, 12x18, so wall, blinds and glass show above it and the window stays a window (in the build)"
+    answer: "A: his proportions, 12x24 pale sill with outline and mist lip (Marc, 2026-11-29: first read as D by the planner; he meant A)"
     by: marc
     on: 2026-11-29
 unverified:

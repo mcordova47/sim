@@ -314,6 +314,7 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 245 | [Charge phone follows battery](issues/245-charge-phone-battery.md) | marc + claude | todo | |
 | 246 | [Clean desk pile](issues/246-clean-desk-pile.md) | marc + claude | todo | |
 | 247 | [Botany follow-ups](issues/247-botany-followups.md) | marc + claude | todo | 220 |
+| 248 | [Sill look A](issues/248-window-sill-look-a.md) | marc + claude | todo | 235 |
 <!-- issues:table:end -->
 
 ## Order of work

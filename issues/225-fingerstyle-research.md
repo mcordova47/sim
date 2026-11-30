@@ -60,7 +60,10 @@ decisions:
       - "no tiers: each session picks any pattern at random; the new guitar level is the only progress"
       - "three tiers by fingerstyle sessions done, saved as a second skill"
     recommendation: "no tiers: each session picks any pattern at random; the new guitar level is the only progress"
-    status: open
+    status: answered
+    answer: "no tiers: each session picks any pattern at random; the new guitar level is the only progress"
+    by: planner
+    on: 2026-11-29
 ---
 
 ## Goal

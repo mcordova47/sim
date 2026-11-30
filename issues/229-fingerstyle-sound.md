@@ -24,7 +24,10 @@ decisions:
       - "a pause ends the session (the audio clock can't be held and a session is about 19 s)"
       - "hold it and resume the loop on the beat"
     recommendation: "a pause ends the session (the audio clock can't be held and a session is about 19 s)"
-    status: open
+    status: answered
+    answer: "a pause ends the session (the audio clock can't be held and a session is about 19 s)"
+    by: planner
+    on: 2026-11-30
 ---
 
 ## Goal

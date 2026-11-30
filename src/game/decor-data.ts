@@ -1,6 +1,7 @@
 import type { COLOR } from "../render/colors";
 import type { Rect } from "./world";
 import type { Swimmer } from "./goldfish";
+import { BOTANY_SKILL } from "./config";
 
 // What can be changed in the apartment and what you can put there (issue 062,
 // docs/decor.md). Like state-vars.ts this is data: adding an item is a line
@@ -97,6 +98,9 @@ export interface DecorItem {
   // It does not count as a spare (`Decor.canChange`), so a fresh game has no new prompt. The starting bath towel (issue 184, an outfit)
   // uses it for the same reason: an owned starting thing is not a reason to offer a change at the bookshelf.
   empty?: boolean;
+  // A skill level the item waits for before it can be placed (issue 220: the pothos and the small bonsai, BOTANY). You own it from the
+  // start; it stays where it is if already placed; `reason` is what the list says, plain, capitals.
+  needs?: { skill: string; level: number; reason: string };
   // Pixels. Must equal the slot's area size to fit.
   w: number;
   h: number;
@@ -247,7 +251,7 @@ export const GIFT_ITEMS: DecorItem[] = [
   { id: "art-sunflowers", name: "SUNFLOWERS", kind: "art", sprite: "art-sunflowers", w: 32, h: 16, color: "paper", how: "gift", from: "A PACKAGE", note: "SUNFLOWERS IN A VASE. JUST LOOK AT THOSE BRUSH STROKES.", slots: WALL },
   // Plants for the shelf (issue 147). The live ones grow and droop like the snake plant; the dried ones are still items.
   // In the order the checkpoints give them, alternating live and dried.
-  { id: "plant-pothos", name: "POTHOS", kind: "plant", plantKind: "house", sprite: "pothos-1", family: "pothos", taskName: "pothos", w: 16, h: 16, color: "leaf", how: "gift", from: "A PACKAGE", note: "ITS LEAVES HAVE STARTED FOR THE FLOOR. YOU ADMIRE THE AMBITION." },
+  { id: "plant-pothos", name: "POTHOS", kind: "plant", plantKind: "house", sprite: "pothos-1", family: "pothos", taskName: "pothos", w: 16, h: 16, color: "leaf", needs: { skill: "botany", level: BOTANY_SKILL.unlocks.pothos, reason: `TOO FUSSY UNTIL BOTANY ${BOTANY_SKILL.unlocks.pothos}` }, how: "gift", from: "A PACKAGE", note: "ITS LEAVES HAVE STARTED FOR THE FLOOR. YOU ADMIRE THE AMBITION." },
   { id: "plant-pampas", name: "PAMPAS PLUMES", kind: "plant", plantKind: "dried", sprite: "plant-pampas", w: 16, h: 16, color: "paper", how: "gift", from: "A PACKAGE", note: "THEY SHED A LITTLE. THAT IS THE WHOLE COMMITMENT." },
   { id: "plant-monstera", name: "MONSTERA", kind: "plant", plantKind: "house", sprite: "monstera-1", family: "monstera", taskName: "monstera", w: 16, h: 16, color: "leaf", how: "gift", from: "A PACKAGE", note: "THE HOLES ARE ON PURPOSE. YOU CHECKED." },
   { id: "plant-lavender", name: "LAVENDER BUNDLE", kind: "plant", plantKind: "dried", sprite: "plant-lavender", w: 16, h: 16, color: "dusk", how: "gift", from: "A PACKAGE", note: "SMELLS LIKE A DRAWER THAT HAS NEVER HAD A BAD DAY." },
@@ -415,10 +419,10 @@ export const GOLDFISH_ITEMS: DecorItem[] = [
 // them. Like the alebrijes they have no gift day: they come through the random-encounter pool (the plant shop, `line-plants`) in the ladder's order.
 // Still for now: they use none of the plant care variables; a later stage (issue 190) may make them live, very slow and never punished.
 export const LOW_PLANT_ITEMS: DecorItem[] = [
-  { id: "plant-moss", name: "MOSS POT", kind: "plant", plantKind: "low", sprite: "plant-moss", w: 16, h: 16, color: "leaf", how: "gift", from: "A PACKAGE", note: "A GREEN HILL WITH ONE MUSHROOM. IT ASKS FOR NOTHING AND GETS IT." },
-  { id: "plant-succulent", name: "SUCCULENT", kind: "plant", plantKind: "low", sprite: "plant-succulent", w: 16, h: 16, color: "leaf", how: "gift", from: "A PACKAGE", note: "IT SAVES WATER FOR A RAINY DAY. THE DAY IS NOT SCHEDULED." },
-  { id: "plant-cactus", name: "CACTUS", kind: "plant", plantKind: "low", sprite: "plant-cactus", w: 16, h: 16, color: "leaf", how: "gift", from: "A PACKAGE", note: "ONE FLOWER AND A HARD LIMIT ON HUGS. YOU RESPECT BOTH." },
-  { id: "plant-bonsai", name: "SMALL BONSAI", kind: "plant", plantKind: "low", sprite: "plant-bonsai", w: 16, h: 16, color: "leaf", how: "gift", from: "A PACKAGE", note: "A TREE THAT AGREED TO FIT. IT STILL THINKS ABOUT THE FOREST." },
+  { id: "plant-moss", name: "MOSS POT", kind: "plant", plantKind: "low", sprite: "plant-moss", w: 16, h: 16, color: "leaf", taskName: "moss", how: "gift", from: "A PACKAGE", note: "A GREEN HILL WITH ONE MUSHROOM. IT ASKS FOR NOTHING AND GETS IT." },
+  { id: "plant-succulent", name: "SUCCULENT", kind: "plant", plantKind: "low", sprite: "plant-succulent", w: 16, h: 16, color: "leaf", taskName: "succulent", how: "gift", from: "A PACKAGE", note: "IT SAVES WATER FOR A RAINY DAY. THE DAY IS NOT SCHEDULED." },
+  { id: "plant-cactus", name: "CACTUS", kind: "plant", plantKind: "low", sprite: "plant-cactus", w: 16, h: 16, color: "leaf", taskName: "cactus", how: "gift", from: "A PACKAGE", note: "ONE FLOWER AND A HARD LIMIT ON HUGS. YOU RESPECT BOTH." },
+  { id: "plant-bonsai", name: "SMALL BONSAI", kind: "plant", plantKind: "low", sprite: "plant-bonsai", w: 16, h: 16, color: "leaf", needs: { skill: "botany", level: BOTANY_SKILL.unlocks.bonsai, reason: `TOO FUSSY UNTIL BOTANY ${BOTANY_SKILL.unlocks.bonsai}` }, taskName: "bonsai", how: "gift", from: "A PACKAGE", note: "A TREE THAT AGREED TO FIT. IT STILL THINKS ABOUT THE FOREST." },
 ];
 
 // Three small trees for the floor nook (issue 189): still items of `plantKind: "tree"`, so only `tree-floor` takes them; no care variable,

@@ -237,3 +237,6 @@ Not checked or only approximated:
 - The first reference to "pot 1, 2, 3" in d1 is read as north to south here. If Marc means another order, the slot ids and the default stay but the swap list order changes.
 
 How to re-draw the pictures: `cd ~/Dev/repos/mcordova47/sim-worktrees/179-plant-pots && node docs/plant-pots-mockups/make.mjs`.
+
+## Note from issue 220 (BOTANY)
+The bowl's low plants are still items, and BOTANY adds a misted look to them (`bowlMist`, a state variable that counts hours down, drops drawn over the bowl while it is above 0; see decor.md, "What issue 220 built"). It is a look and an optional task, not the stage-F live plant: no wilting, no growth, nothing due. If stage F is built later, a mist could share the plant pot's row (one care task list per pot) and `bowlMist` would become the bowl's dry clock; until then the two do not meet.

@@ -291,7 +291,7 @@ describe("the taller stages", () => {
     }
     for (const p of main.props ?? []) {
       // The vase and the bowl sit on the same shelf, under the plant (issue 182): a pothos vine across the bowl is accepted.
-      if (p.slot === "plant-shelf" || p.slot === "pot-vase" || p.slot === "pot-bowl") continue;
+      if (p.slot === "plant-shelf" || p.slot === "pot-vase" || p.slot === "pot-bowl" || p.slot === "prop-bowl-mist" || p.slot === "prop-pot-look") continue;
       const grown = { x: shelf.area.x, y: shelf.area.y - 16, w: 16, h: 48 };
       expect(p.area.x < grown.x + grown.w && p.area.x + p.area.w > grown.x && p.area.y < grown.y + grown.h && p.area.y + p.area.h > grown.y, `prop ${p.slot}`).toBe(false);
     }
@@ -315,7 +315,7 @@ describe("the plant tasks follow the plant on the shelf", () => {
   const nameOf = (id: string, task: string) => holding(id).taskName(tasks.find((t) => t.id === task)!);
 
   it("the three plant tasks say which plant, and the snake plant's wording is exactly as it was", () => {
-    expect(tasks.map((t) => t.id).sort()).toEqual(["check-plant", "water-plant", "water-plant-droop"]);
+    expect(tasks.map((t) => t.id).sort()).toEqual(["check-plant", "repot-plant", "water-plant", "water-plant-droop"]);
     expect(new Decor().taskName(tasks.find((t) => t.id === "water-plant")!)).toBe("Water snake plant");
     expect(new Decor().taskName(tasks.find((t) => t.id === "water-plant-droop")!)).toBe("Water drooping snake plant");
     expect(new Decor().taskName(tasks.find((t) => t.id === "check-plant")!)).toBe("Check snake plant");

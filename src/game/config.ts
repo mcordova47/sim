@@ -1127,8 +1127,35 @@ export interface Skill {
   // A skill added after issue 224 has none.
   legacyFrom?: readonly number[];
 }
+// BOTANY (issue 220): the plant skill. It counts the two watering tasks and unlocks small things, never points or growth: a spray bottle
+// for the low plants at level 2, repotting at level 6, and the two fussier plants (the pothos, the small bonsai) becoming placeable.
+// `check-plant` does not count: it is a free look with a cooldown, so counting it would let one idle press stand in for care.
+// Levels are increments (0, 4, 6, 10, 15, 20 more waterings, so levels at 4, 10, 20, 35 and 55 in all). The cutting (level 4 in the plan)
+// is issue 237 and is not here.
+export const BOTANY_SKILL = {
+  taskIds: ["water-plant", "water-plant-droop"],
+  // Where the unlocks sit (the level number, 1-based). One line of reason each:
+  unlocks: {
+    mist: 2, // the first thing a spray bottle is good for: you have watered four times, so you know the plants
+    pothos: 3, // easy to keep once the soil's rhythm is known (ten waterings)
+    bonsai: 5, // the fussiest plant, so it comes late (thirty-five waterings)
+    repot: 6, // the last and biggest chore, at the top
+  },
+  // Game hours the low plant stays misted (it dries back to its plain look, nothing is lost and nothing is due).
+  mistHours: 8,
+  levels: [
+    { id: "mug", more: 0, name: "A MUG OF WATER", line: "YOU WATER IT WHEN IT LOOKS SAD." },
+    { id: "spray", more: 4, name: "A SPRAY BOTTLE, NOW", line: "THE LOW PLANTS CAN BE MISTED." },
+    { id: "soil", more: 6, name: "READS THE SOIL", line: "THE POTHOS CAN BE PLACED." },
+    { id: "leaves", more: 10, name: "CHECKS UNDER LEAVES", line: "YOU LOOK UNDER THE LEAVES." },
+    { id: "bonsai", more: 15, name: "A STEADY HAND", line: "THE SMALL BONSAI CAN BE PLACED." },
+    { id: "trowel", more: 20, name: "OWNS A GOOD TROWEL", line: "A PLANT CAN BE REPOTTED." },
+  ] as SkillLevel[],
+} as const;
+
 export const SKILLS: readonly Skill[] = [
   { id: "guitar", name: "GUITAR", accrues: { kind: "tasks", ids: GUITAR_SKILL.taskIds }, levels: GUITAR_SKILL.levels, legacyFrom: [0, 4, 10, 20, 35, 55] },
+  { id: "botany", name: "BOTANY", accrues: { kind: "tasks", ids: BOTANY_SKILL.taskIds }, levels: BOTANY_SKILL.levels },
 ];
 
 export const SOUND = {

@@ -70,7 +70,7 @@ export class PotSlotsActivity extends BaseActivity {
     // left means the task is no longer offered, so the list just ends quietly.
     if (!this.decor.canChange(this.slotId)) return this.cancel();
     if (controls.cancelPressed) return this.cancel();
-    if (controls.interactPressed) return this.choose();
+    if (controls.interactPressed) return this.lockedReason === undefined ? this.choose() : undefined;
     const d = controls.dirPressed;
     if (d === "up" || d === "down") this.cursor = (this.cursor + (d === "up" ? -1 : 1) + this.pots.length) % this.pots.length;
     else if (d === "left" || d === "right") this.cycle(d === "left" ? -1 : 1);
@@ -78,7 +78,17 @@ export class PotSlotsActivity extends BaseActivity {
 
   // The plants the highlighted pot could hold now, in table order.
   private choices(slot: string): DecorItem[] {
-    return this.decor.choices(slot).filter((i) => this.decor.plan(slot, i.id).ok);
+    // A plant that waits for a BOTANY level stays in the list (issue 220): the footer says why it cannot be placed yet.
+    return this.decor.choices(slot).filter((i) => {
+      const plan = this.decor.plan(slot, i.id);
+      return plan.ok || plan.locked === true;
+    });
+  }
+
+  // Why the highlighted pot's pick cannot be placed yet (a BOTANY level it waits for), or undefined.
+  get lockedReason(): string | undefined {
+    const plan = this.decor.plan(this.slot, this.picks[this.slot]);
+    return !plan.ok && plan.locked ? plan.reason : undefined;
   }
 
   // Picks the next (or previous) plant for the highlighted pot; wraps.
@@ -99,6 +109,8 @@ export class PotSlotsActivity extends BaseActivity {
       if (pick === this.decor.heldIn(slot)?.id) continue;
       const wasLive = this.decor.isLive(slot);
       if (!this.decor.place(slot, pick)) continue;
+      // A new plant in the bowl starts dry: the misted look belonged to the one before (issue 220).
+      if (slot === "pot-bowl") this.host.setState("bowlMist", 0);
       const def = this.decor.slot(slot);
       if (def && wasLive && this.decor.isLive(slot)) for (const id of [def.stageVar, def.growthVar, def.dryVar]) if (id) this.host.setState(id, 0);
     }
@@ -153,7 +165,8 @@ export class PotSlotsActivity extends BaseActivity {
       const nx = narrow ? left + 12 : column;
       drawText(ctx, fitLabel(text, right - nx), nx, narrow ? top + ROW : top, opts);
     });
-    drawText(ctx, footer(), left, y + h - PAD - GLYPH_H, opts);
+    // The reason a waiting plant cannot be placed, in place of the keys while it is the pick.
+    drawText(ctx, fitLabel(this.lockedReason ?? footer(), right - left), left, y + h - PAD - GLYPH_H, opts);
   }
 }
 

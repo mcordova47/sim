@@ -163,6 +163,8 @@ export class ApartmentState {
     if (this.has("plantDry")) {
       this.write("plantDry", Math.min(PLANT.maxDryHours, this.get("plantDry") + hours), changes);
     }
+    // The misted look on the low plant wears off with time (issue 220); a nap takes the same hours off and a night's sleep dries it.
+    if (this.has("bowlMist")) this.write("bowlMist", this.get("bowlMist") - hours, changes);
     // The phone runs down slowly (issue 094).
     if (this.has("battery")) this.write("battery", this.get("battery") - hours * BATTERY.fallPerHour, changes);
     this.announce(changes, true);

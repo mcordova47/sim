@@ -43,7 +43,7 @@ export interface DecorLook {
 // What putting an item in a slot changes: each slot and the item it will show,
 // or why it is refused (a plain line in the font's capitals).
 // `item` is null when the change empties the slot (only a slot without a default).
-export type DecorPlan = { ok: true; changes: { slot: string; item: string | null }[] } | { ok: false; reason: string };
+export type DecorPlan = { ok: true; changes: { slot: string; item: string | null }[] } | { ok: false; reason: string; locked?: true };
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === "object" && v !== null && !Array.isArray(v);
@@ -152,6 +152,22 @@ export class Decor {
   // What the room shows while you look at the swap list (never saved): the slot
   // and the item moved into it, and (for a swap) the other slot and its new item.
   private previewed: Map<string, string | null> | null = null;
+
+  // The level a skill is at (issue 220), 1-based; the game sets it from the saved skill records. Not set (a bare Decor, a test): nothing waits
+  // for a level.
+  skillLevel?: (skillId: string) => number;
+
+  // Whether a skill is at least at a level. With no records to ask, it is (nothing is locked).
+  skillAtLeast(skillId: string, level: number): boolean {
+    return this.skillLevel === undefined || this.skillLevel(skillId) >= level;
+  }
+
+  // Why an item cannot be placed yet, or undefined: it waits for a skill level (`DecorItem.needs`, issue 220). Only a new placing is
+  // refused; what is already in a slot stays, and you own it the whole time.
+  lockedReason(itemId: string): string | undefined {
+    const needs = this.items.get(itemId)?.needs;
+    return needs && !this.skillAtLeast(needs.skill, needs.level) ? needs.reason : undefined;
+  }
 
   constructor(private readonly data: DecorData = DECOR_DATA) {
     validateDecorData(data);
@@ -369,6 +385,8 @@ export class Decor {
     if (!item || !this.owned.has(itemId)) return { ok: false, reason: "YOU DO NOT HAVE THAT" };
     if (!fits(slot, item)) return { ok: false, reason: `${item.name} DOES NOT FIT ${slot.where ?? slot.name}` };
     if (now === itemId) return { ok: true, changes: [] };
+    const locked = this.lockedReason(itemId);
+    if (locked !== undefined) return { ok: false, reason: locked, locked: true };
     const from = this.displayedAt(itemId);
     if (!from) return { ok: true, changes: [{ slot: slotId, item: itemId }] };
     if (now === undefined) {

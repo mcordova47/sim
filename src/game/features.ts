@@ -1,7 +1,7 @@
 import { attachAchievements } from "./achievements/feature";
 import type { Game } from "./game";
 import { attachParticles } from "./particles/feature";
-import { skillById, skillLevel } from "./skills";
+import { levelNumber, skillById, skillLevel } from "./skills";
 import type { Level } from "./sound/guitar-skill";
 import { attachSound } from "./sound/feature";
 import { attachTimeOfDay } from "./time-of-day/feature";
@@ -17,6 +17,11 @@ export function attachFeatures(game: Game): { unlockAudio(): void; offerPairing(
   const achievements = attachAchievements(game);
   const guitar = skillById("guitar")!;
   level = () => skillLevel(achievements.stats.toJSON().skills[guitar.id], guitar.levels) as Level;
+  // BOTANY (issue 220): the decor and the tasks ask for the level; without this (a bare game) nothing waits for it.
+  game.decor.skillLevel = (id) => {
+    const skill = skillById(id);
+    return skill ? levelNumber(achievements.stats.skillRecord(id), skill.levels) : 1;
+  };
   attachTimeOfDay(game);
   // After the time of day, so particles are drawn over its tint and stay bright at night.
   // The notes from the record player stop while the record is ducked for the night's sleep.

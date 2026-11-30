@@ -101,7 +101,8 @@ describe("the four low plants", () => {
     a.update(dt, press);
     expect(d.heldIn("pot-bowl")!.id).toBe("plant-cactus");
     expect(d.heldIn("plant-shelf")!.id).toBe("plant-snake");
-    expect(setState).not.toHaveBeenCalled();
+    // Only the misted look of the bowl is reset (issue 220); the plant pot's care variables are untouched.
+    expect(setState.mock.calls.every(([id]) => id === "bowlMist")).toBe(true);
     expect(d.place("plant-shelf", "plant-moss")).toBe(false);
     expect(d.place("pot-vase", "plant-bonsai")).toBe(false);
     expect(d.place("pot-bowl", "plant-moss")).toBe(true);

@@ -2,12 +2,29 @@
 id: "251"
 title: "A tab view of the fingerstyle patterns"
 short: "Fingerstyle tab"
-status: todo
+status: review
 owner: marc + claude
 depends_on: ["228"]
 summary: "A script that prints a fingerstyle pattern (the loop's plucks and the melody notes) as a guitar tab Marc can read."
 kind: chore
 changelog: none
+unverified:
+  - "Nobody has played the tab on a guitar: whether the loop reads and feels like a real fingerpicking pattern, and whether Marc finds it easier than the lane, is Marc's to judge."
+  - "The melody frets (5 to 24 on the high e string) are the pitches the game sounds; nobody has heard them against the loop to confirm they are meant to be that high."
+decisions:
+  - id: d1
+    who: marc
+    q: "The game puts every melody note 24 semitones above its chord's root (melodyOctave), so on a guitar each arrow is on the high e string at frets 5 to 24, high up the neck and awkward to play over an open chord. The tab shows the real pitch. Keep that, or lower the melody an octave (a change to the game's sound data, its own issue)?"
+    options:
+      - "keep it: the tab shows what the game sounds; no game change"
+      - "file an issue to lower melodyOctave by 12, so the melody sits at frets 0 to 12 and the tab reads like a real melody"
+    recommendation: "keep it for now: try the tab first, and decide on the octave by ear in the sound issue (229)"
+    status: open
+needs:
+  - who: marc
+    kind: decide
+    why: "The melody is very high on the neck (d1): keep it or lower it an octave."
+    since: 2026-11-30
 ---
 
 ## Goal
@@ -20,3 +37,5 @@ Marc (2026-11-30), trying the timing game (issues 228 and 229): he has trouble m
 
 ## Progress log
 - 2026-11-30 (planner): filed on main from Marc's request and started.
+- 2026-11-30 (claude): started in worktree ~/Dev/repos/mcordova47/sim-worktrees/251-fingerstyle-tab. Plan: a pure tab renderer in src/lab/fingerstyle-tab.ts (lab, not game: it imports the sound folder's `grooveBar`), a CLI in scripts/fingerstyle-tab.ts run through vite-node from the tools dispatcher, the generated docs/fingerstyle-patterns.md with a staleness test, then an independent review. Finding before building: the voicings are plain standard tuning, no capo (E 022100, A x02220, F#m 244222, D xx0232, checked against the numbers); the melody is `root + 24 + interval`, so every arrow sits on the high e string at frets 5 to 24, above the 0 to 12 the criterion expected. Recorded as decision d1.
+- 2026-11-30 (claude): built. Files: src/lab/fingerstyle-tab.ts (pure renderer: tuning, `fingerFor`, `patternTab`, `legendText`, `patternsDoc`; in src/lab because it reads the sound folder's `grooveBar` and the game must not), scripts/fingerstyle-tab.ts (the CLI, through vite-node), scripts/tools.mjs (the `fingerstyle-tab` tool), docs/fingerstyle-patterns.md (generated), src/lab/fingerstyle-tab.test.ts. Mapping: standard tuning, no capo; the loop's strings and frets come from the voicings (E 022100, A x02220, F#m 244222, D xx0232); the melody uses the lowest fret on any string, which is always the high e string at frets 5 to 24 (the criterion guessed 0 to 12; the test allows 0 to 24). Tests: 8 (shape of each voicing, note names, lowest-fret rule, every cue of every pattern lands on a valid fret that sounds `melodyNote`, every pattern prints with all its arrows, an inline snapshot, the doc matches the script). Checks: npx tsc --noEmit, npm test (209 files), npm run build, npm run check:dist, issues:check --validate, npm run sprites left git clean. Honest read of a tab: the loop reads like a real Travis-style pattern (alternating bass, a G-string pluck); the melody does not read like a normal guitar melody because it sits on the top string up to fret 24: d1.

@@ -87,7 +87,7 @@ How verified: fetched each project page or docs page on 2026-11-29 and quoted on
 | [Piskel](https://github.com/piskelapp/piskel) | Browser sprite editor (the piskelapp.com editor); offline builds exist per its README | Apache-2.0 | Palette features and export formats are not documented on the README; I did not confirm them. |
 | [LibreSprite](https://github.com/LibreSprite/LibreSprite) | Fork of the last GPLv2 Aseprite; Linux, macOS, Windows, Android | GPL-2.0 | README says "Ready to use palettes, or make your own"; it links a SCRIPTING.md. I could not confirm the palette file formats. |
 | [Aseprite](https://github.com/aseprite/aseprite) | The widely used pixel editor with Lua scripting and a command-line export; Indexed colour mode with palettes up to 256 colours (README) | Source and binaries under Aseprite's own EULA, not open source since August 2016; the FAQ ([aseprite.org/faq](https://www.aseprite.org/faq/)) says you may compile it for personal use, may not redistribute compiled builds, and the 1.x binary starts at a US$19.99 pledge | A community reply confirms `.gpl` loads via the palette menu ([forum thread](https://community.aseprite.org/t/installing-new-palettes/14310)); third-party pages also mention `.pal`, `.hex`, `.act`, which I did not confirm against official docs. |
-| [Lospec Pixel Editor](https://lospec.com/pixel-editor) | Free browser pixel editor, desktop browsers only; palettes from the Lospec palette list | Not stated on the page | The page says it is "no longer being developed", has no mobile support, and does not say how palettes are enforced. Not recommended as a base. |
+| [Lospec Pixel Editor](https://lospec.com/pixel-editor) | Free browser pixel editor, desktop browsers only; palettes from the Lospec palette list | Its page says the code is on GitHub under GPL-3 (per the reviewer) | The page says it is "no longer being developed", has no mobile support, and does not say how palettes are enforced. Not recommended as a base. |
 
 Also relevant, not a tool but a format: the GIMP palette `.gpl` is a plain text format (the GIMP developer docs describe it) that all of the above can load, so one generated `art/palette.gpl` file would feed any of them. Not verified: whether any of them can refuse off-palette pixels; the usual way (Indexed mode, in Aseprite's README) is not documented for the others here.
 
@@ -129,7 +129,7 @@ Run over all 512 files in `art/src` on 2026-11-29:
 - 512 of 512 are exactly "size line, rows" once comments are dropped (no trailing spaces, no stray lines), so a serialiser that writes the canonical form produces no diff other than the comments.
 - 509 of 512 have a comment header that a PNG route would lose; this is the one fidelity cost, solved by writing into the existing file and keeping its `#` lines.
 - Negative test: starting from `bin.png`, one colour channel off by one and one pixel at alpha 128 are both reported with position (`bin (6,5) #3a3e5c`, `bin (7,7) alpha 128`). So a palette-lock check after the fact is reliable; it is also what you need for an editor that does not enforce the palette.
-- Every palette key is used somewhere (all 22, from blush with 2,041 pixels to night with 135,469), so none can be dropped from a swatch list.
+- Every palette key is used somewhere (all 22, from blush with 2,041 pixels to paper with 135,623), so none can be dropped from a swatch list.
 
 Not tested: a real editor loading the `.gpl` and drawing; no editor was installed or run.
 
@@ -185,6 +185,6 @@ Sizes: S is under half a day of agent work, M is about a day, L is several days.
 
 ## 6. What this note did not verify
 - No editor was installed or run; palette lock-in, touch support and the web builds are from project pages only. Palette file format lists for Aseprite beyond `.gpl`, for LibreSprite and for Piskel were not confirmed.
-- Whether Lospec's editor is still hosted or what its licence is.
+- Whether Lospec's editor is still hosted.
 - Nothing about the feel of a canvas tool in a browser; no tool code was written for the repo.
 - The text-in-sprites rule has no automatic check and I did not invent one; a glyph-matching heuristic against `scripts/pixel-font.mjs` is possible but would give false alarms on small pictures.

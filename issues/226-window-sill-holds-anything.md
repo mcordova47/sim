@@ -114,6 +114,7 @@ decisions:
     by: marc
     on: 2026-11-29
 ---
+
 ## Goal
 Marc (2026-11-29), while planning the botany skill (issue 220): the window sill could hold whatever (live plants included), so that if you want more than one plant of the same kind you are not locked out; a cutting (a botany unlock) could be how you transfer something to the window sill. This reopens decision d2 of issue 169 (the sill was 'still items only'); see docs/decor-expansion-design.md sections 3 and 9 and docs/plant-pots-design.md for the sill and the pots.
 

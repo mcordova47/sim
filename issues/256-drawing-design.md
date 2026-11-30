@@ -23,7 +23,10 @@ decisions:
       - "Yes, but redo the face and the small plant"
       - "No, try a different look"
     recommendation: "Yes, but redo the face and the small plant"
-    status: open
+    status: answered
+    answer: "Yes, go on"
+    by: marc
+    on: 2026-11-30
   - id: d2
     who: marc
     q: "What does the player do when drawing?"

@@ -34,8 +34,9 @@ describe("the four low plants", () => {
     expect(validateDecorData(DECOR_DATA)).toBeUndefined();
   });
 
-  it("fit the bowl and nothing else (and the bowl takes nothing but low plants)", () => {
-    for (const id of IDS) expect(DECOR_SLOTS.filter((s) => fits(s, item(id))).map((s) => s.id), id).toEqual(["pot-bowl"]);
+  it("fit the bowl and the two window sills, and nothing else (and the bowl takes nothing but low plants)", () => {
+    // Issue 235: a still low plant also stands on a window sill; the empty bowl does not (its `slots` keep it in the bowl).
+    for (const id of IDS) expect(DECOR_SLOTS.filter((s) => fits(s, item(id))).map((s) => s.id), id).toEqual(["pot-bowl", "sill-window-upper", "sill-window-lower"]);
     const lows = DECOR_DATA.items.filter((i) => i.plantKind === "low").map((i) => i.id).sort();
     expect(lows).toEqual([...IDS, "plant-bowl-empty"].sort());
     expect(DECOR_DATA.items.filter((i) => DECOR_SLOTS.some((s) => s.id === "pot-bowl" && fits(s, i))).map((i) => i.id).sort()).toEqual(lows);

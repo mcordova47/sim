@@ -194,7 +194,8 @@ describe("furniture", () => {
     expect(sprite("painting over the nightstand")).toBe("painting-wide");
     // Issue 065: both east windows have blinds now; the plain `window` sprite was deleted in issue 101.
     expect(sprite("window")).toBeUndefined();
-    expect(rooms.main.pieces.filter((p) => p.name === "window and blinds").map((p) => p.sprite)).toEqual(["window-blinds", "window-blinds"]);
+    // Issue 235: each window is its own piece (each has a sill), both with the one blinds look.
+    expect(rooms.main.pieces.filter((p) => p.name === "upper window" || p.name === "lower window").map((p) => `${p.name}:${p.sprite}`)).toEqual(["upper window:window-blinds", "lower window:window-blinds"]);
   });
 
   it("places the mic stand, the 1x1 guitar and the 1x3 radiator (issues 044, 056)", () => {

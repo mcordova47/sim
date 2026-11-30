@@ -1,0 +1,34 @@
+# Window with a ledge (a-oak, issue 235 mockup). Top-down window-blinds (issue 028), the base sprite the room map names; the live look is -open or -closed. Issue 235: an oak ledge across the bottom (rows 27 to 31), shared by both east windows; a place for small things (docs/window-sill-design.md). Other ledge looks: art/options/window-sill/.
+size: 16x32
+..........111111
+..........416661
+..........415551
+..........414441
+..........415551
+..........414441
+..........415551
+..........414441
+..........415551
+..........414441
+..........415551
+..........414441
+..........415551
+..........414441
+..........415551
+..........414441
+..........415551
+..........414441
+..........415551
+..........414441
+..........415551
+..........414441
+..........415551
+..........414441
+..........415551
+..........414441
+.111111111111111
+.1aaaaaaaaaaaaa1
+.1aaa9aaaaaa9aa1
+.1aaaaaaaaaaaaa1
+.199999999999991
+.111111111111111

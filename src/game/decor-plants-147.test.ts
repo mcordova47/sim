@@ -63,7 +63,7 @@ describe("the new plant items (data)", () => {
       const item = DECOR_DATA.items.find((i) => i.id === id)!;
       expect(item.kind).toBe("plant");
       expect(item.plantKind).toBe(LIVE.some((l) => l.id === id) ? "house" : "dried");
-      expect(DECOR_SLOTS.filter((s) => fits(s, item)).map((s) => s.id)).toEqual([LIVE.some((l) => l.id === id) ? "plant-shelf" : "pot-vase"]);
+      expect(DECOR_SLOTS.filter((s) => fits(s, item)).map((s) => s.id)).toEqual(LIVE.some((l) => l.id === id) ? ["plant-shelf"] : ["pot-vase", "sill-window-upper", "sill-window-lower"]); // issue 235: a dried arrangement also stands on a sill
     }
   });
 
@@ -189,8 +189,8 @@ describe("the THINGS inventory", () => {
       expect(entry.item.note).toBeTruthy();
       expect(entry.from).toBe("FROM: A PACKAGE");
       expect(entry.where).toBe("IN THE INVENTORY");
-      expect(entry.changeAt).toBe("CHANGE IT AT THE CUBE BOOKSHELF");
       const live = LIVE.some((l) => l.id === id);
+      expect(entry.changeAt).toBe(live ? "CHANGE IT AT THE CUBE BOOKSHELF" : "CHANGE IT AT THE CUBE BOOKSHELF OR THE UPPER WINDOW OR THE LOWER WINDOW");
       d.place(live ? "plant-shelf" : "pot-vase", id);
       expect(d.entries().find((e) => e.item.id === id)!.where).toBe(live ? "ON THE SHELF" : "IN THE VASE");
     }

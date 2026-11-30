@@ -84,7 +84,7 @@ describe("the ten items", () => {
       expect(item).toMatchObject({ how: "gift", from: "A PACKAGE", w: 16, h: 16 });
       expect(item.kind).toBe(id.startsWith("trinket-") ? "trinket" : "instrument");
       expect(fits(slot, item)).toBe(true);
-      expect(DECOR_SLOTS.filter((s) => fits(s, item)).map((s) => s.id)).toEqual(["trinket-desk"]);
+      expect(DECOR_SLOTS.filter((s) => fits(s, item)).map((s) => s.id)).toEqual(id.startsWith("trinket-") ? ["trinket-desk", "sill-window-upper", "sill-window-lower"] : ["trinket-desk"]); // issue 235: a trinket also stands on a sill
       expect(fresh.owns(id)).toBe(false);
     }
   });

@@ -3,6 +3,7 @@ import type { ActivitySpec } from "./activity";
 import type { DialogNode } from "./dialog";
 import type { HourWindow } from "./time-of-day/hours";
 import type { Rect } from "./world";
+import type { DecorKind } from "./decor-data";
 
 // A task the player can do, placed in the room. Pure data: adding a task
 // means adding an entry to a data file, never changing the engine.
@@ -67,6 +68,9 @@ export interface Interactable {
   // A skill level the task waits for (issue 220): not offered, no prompt, until the skill is at this level (1-based). A game with no
   // skill records (tests, a build that left them out) offers it.
   skill?: { id: string; level: number };
+  // With `heldSlot` (issue 235): only offered while the item in that slot is of one of these kinds, so a slot that takes trinkets and plants
+  // (the window sills) offers Examine only for a trinket.
+  heldKinds?: DecorKind[];
   // Narrows the task to the one tile of its object that holds this x (a decor slot's centre, issue 185): the prompt only
   // appears where the item is, not along the whole desk.
   zoneX?: number;

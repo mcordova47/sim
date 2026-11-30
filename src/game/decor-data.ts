@@ -31,8 +31,9 @@ export type DecorKind = "art" | "plant" | "lamp" | "prop" | "rug" | "instrument"
 
 // What a plant item is, so a pot takes only its own kind (issue 182, docs/plant-pots-design.md section 3): `house` for the plants
 // that grow and are watered (and the empty pot), `dried` for dried arrangements (and later cut flowers) and the empty vase,
-// `low` for the bowl's low plants and the empty bowl. Later kinds (a tree, a window plant) are one more word here.
-export type PlantKind = "house" | "dried" | "low" | "tree";
+// `low` for the bowl's low plants and the empty bowl, `tree` for the floor tree, and `window` (issue 235) for the cuttings that will
+// stand on the window sills (docs/window-sill-design.md; no item has it yet). Later kinds are one more word here.
+export type PlantKind = "house" | "dried" | "low" | "tree" | "window";
 
 // A place that holds one item. `area` is where the item's sprite is drawn, in
 // pixels from the room's top left; an item fits only if its size is the same.
@@ -198,6 +199,12 @@ export const DECOR_SLOTS: DecorSlot[] = [
   // lamp table, the record stand and two walls. Starts EMPTY (no default), so a fresh game looks the same. A 16x16 prop on the record stand,
   // changed from the stand (Change tree, beside Choose a record); a small tree, its crown inside the tile.
   { id: "tree-floor", where: "IN THE NOOK", room: "main", name: "TREE IN THE NOOK", area: { x: 128, y: 112, w: 16, h: 16 }, kinds: ["plant"], plantKinds: ["tree"], object: "record stand" },
+  // The window sills (issue 235, stage A of docs/window-sill-design.md): one place on the lower part of each east window (4 px above the half, so every item's feet, up to cell row 15, stand on the sill's top: round 4), both sharing the
+  // ledge drawn into the two window sprites. Each starts EMPTY (no default), so a fresh game looks the same but for the ledge. A place takes any
+  // still 16x16 thing: a trinket, a dried arrangement, a low plant (still, so far) and later a cutting (`window`). Not the four houseplants
+  // (the plant pot is theirs) and not the empty vase and bowl (their `slots` keep them out). No care variables: nothing to water or forget.
+  { id: "sill-window-upper", where: "ON THE UPPER SILL", room: "main", name: "UPPER WINDOW SILL", area: { x: 288, y: 60, w: 16, h: 16 }, kinds: ["plant", "trinket"], plantKinds: ["dried", "low", "window"], object: "upper window" },
+  { id: "sill-window-lower", where: "ON THE LOWER SILL", room: "main", name: "LOWER WINDOW SILL", area: { x: 288, y: 108, w: 16, h: 16 }, kinds: ["plant", "trinket"], plantKinds: ["dried", "low", "window"], object: "lower window" },
   // The two coffee stations (issue 168): the pour-over cone on the dining table (today's look), and a burner on the stove that starts empty.
   // Each apparatus fits one of them (its item's `slots`). The make-coffee task is offered where an apparatus sits.
   { id: "coffee-table", where: "ON THE TABLE", room: "main", name: "COFFEE ON THE TABLE", area: { x: 62, y: 18, w: 16, h: 16 }, kinds: ["coffee"], default: "coffee-pourover", object: "dining table" },
@@ -214,8 +221,8 @@ export const DECOR_ITEMS: DecorItem[] = [
   // from counting as spares. The vase arrangement is the vase's default: the dried arrangement the bookshelf used to have baked in.
   { id: "plant-pot-empty", name: "EMPTY POT", kind: "plant", plantKind: "house", empty: true, sprite: "plant-pot-empty", w: 16, h: 16, color: "mist", how: "start", from: "ALREADY HERE", note: "SOIL AND HOPE. MOSTLY SOIL." },
   { id: "plant-vase-dried", name: "VASE ARRANGEMENT", kind: "plant", plantKind: "dried", sprite: "plant-vase-dried", w: 16, h: 16, color: "dusk", how: "start", from: "ALREADY HERE", note: "PASTEL SPRAYS IN A WHITE VASE. THEY WERE ALREADY HERE AND ALREADY DRY." },
-  { id: "plant-vase-empty", name: "EMPTY VASE", kind: "plant", plantKind: "dried", empty: true, sprite: "plant-vase-empty", w: 16, h: 16, color: "paper", how: "start", from: "ALREADY HERE", note: "A VASE, MAKING ITS POINT." },
-  { id: "plant-bowl-empty", name: "EMPTY BOWL", kind: "plant", plantKind: "low", empty: true, sprite: "plant-bowl-empty", w: 16, h: 16, color: "paper", how: "start", from: "ALREADY HERE", note: "A WHITE BOWL. IT HAS NOTHING TO SAY YET." },
+  { id: "plant-vase-empty", name: "EMPTY VASE", kind: "plant", plantKind: "dried", empty: true, slots: ["pot-vase"], sprite: "plant-vase-empty", w: 16, h: 16, color: "paper", how: "start", from: "ALREADY HERE", note: "A VASE, MAKING ITS POINT." },
+  { id: "plant-bowl-empty", name: "EMPTY BOWL", kind: "plant", plantKind: "low", empty: true, slots: ["pot-bowl"], sprite: "plant-bowl-empty", w: 16, h: 16, color: "paper", how: "start", from: "ALREADY HERE", note: "A WHITE BOWL. IT HAS NOTHING TO SAY YET." },
   { id: "lamp-table", name: "LAMP", kind: "lamp", sprite: "lamp-table", w: 16, h: 16, color: "butter", how: "start", from: "ALREADY HERE", note: "A LAMP. IT'S A GOOD LAMP, YOU THINK.", glow: { radius: 40, alpha: 0.2 } },
   { id: "outfit-home", name: "EVERYDAY CLOTHES", kind: "outfit", sprite: "player-idle-down", w: 16, h: 16, color: "dusk", how: "start", from: "ALREADY HERE", note: "THE USUAL. IT HAS WORKED SO FAR." },
   { id: "outfit-towel", name: "BATH TOWEL", kind: "outfit", empty: true, sprite: "player-towel-idle-down", w: 16, h: 16, color: "mist", how: "start", from: "ALREADY HERE", note: "BIG, SOFT AND ONLY A LITTLE DAMP." },

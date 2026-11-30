@@ -242,7 +242,7 @@ export class Game {
     this.interaction.host = this.activityHost();
     // A swap with nothing to swap to is not offered (no prompt, not in the choice cycle).
     this.interaction.hidden = (item) =>
-      (item.decorSlot !== undefined && !this.decor.canChange(item.decorSlot)) || (item.liveSlot !== undefined && !this.decor.isLive(item.liveSlot)) || (item.heldSlot !== undefined && (!this.decor.heldIn(item.heldSlot) || (item.fullSlot === true && this.decor.heldIn(item.heldSlot)!.empty === true))) || (item.skill !== undefined && !this.decor.skillAtLeast(item.skill.id, item.skill.level)) || (item.delivery === true && !this.deliveries.waiting) ||
+      (item.decorSlot !== undefined && !this.decor.canChange(item.decorSlot)) || (item.liveSlot !== undefined && !this.decor.isLive(item.liveSlot)) || (item.heldSlot !== undefined && (!this.decor.heldIn(item.heldSlot) || (item.fullSlot === true && this.decor.heldIn(item.heldSlot)!.empty === true))) || (item.heldSlot !== undefined && item.heldKinds !== undefined && !item.heldKinds.includes(this.decor.heldIn(item.heldSlot)!.kind)) || (item.skill !== undefined && !this.decor.skillAtLeast(item.skill.id, item.skill.level)) || (item.delivery === true && !this.deliveries.waiting) ||
       // Taking out the recycling is only offered at the boxes when they are flat (issues 070 and 071); otherwise Flatten the boxes is what shows.
       (item.id === "recycle-boxes" && this.state.has("boxes") && this.state.get("boxes") !== 0);
     this.dialog = new DialogRunner({

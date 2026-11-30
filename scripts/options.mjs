@@ -286,7 +286,37 @@ function towelSection(g) {
   return `<p>${esc(g.blurb)}</p><div class="row">${nowCard}${g.candidates.map((c) => towelCard(g, c)).join("")}</div>`;
 }
 
+// Window ledge (issue 235): the two east windows share two sprites (blinds open, blinds closed), so one ledge drawn into them serves both.
+// Each candidate: the open and closed window at 8x, a fresh game (the places start empty) and the likely contents (a trinket, a dried
+// arrangement, a low plant) in the real room, as 8x crops of the east wall, and the whole room at 1x. `now` is the window without a ledge.
+function sillCard(g, c, now) {
+  const prefix = now ? g.now.prefix : c.file;
+  const open = load(`art/options/${prefix}-open.sprite`), closed = load(`art/options/${prefix}-closed.sprite`);
+  if (!open || !closed) return "";
+  const k = g.contents;
+  const part = (name) => load(`art/src/${name}.sprite`);
+  const pick = (swapOpen, swapClosed, closedBlinds, sill) => composeMainRoom({ swap: closedBlinds ? { "window-blinds-closed": swapClosed } : { "window-blinds-open": swapOpen }, closed: closedBlinds, sill });
+  const shot = (room) => { const cr = cropScale(room, g.crop.x, g.crop.y, g.crop.w, g.crop.h, 8); return `<div class="scroll"><img src="${png(cr)}" width="${cr.width}" height="${cr.height}"></div>`; };
+  const fresh = pick(open, closed, false, null);
+  const rows = [
+    ["a fresh game, blinds open (both places start empty)", pick(open, closed, false, null)],
+    ["a fresh game, blinds closed", pick(open, closed, true, null)],
+    ["a trinket on the lower sill, a dried arrangement on the upper, blinds open", pick(open, closed, false, { lower: part(k.trinket), upper: part(k.dried) })],
+    ["a low plant on the lower sill, a trinket on the upper, blinds closed", pick(open, closed, true, { lower: part(k.low), upper: part(k.trinket) })],
+    ["the dried arrangement in its vase (16 rows tall) on the lower sill, a low plant on the upper, blinds open", pick(open, closed, false, { lower: part(k.vase), upper: part(k.low) })],
+  ];
+  return `<figure class="card sill${now ? " cur" : ""}"><figcaption><b>${now ? "NOW" : esc(c.letter)}</b>${!now && c.build ? ' <span class="tag chosen">IN THE BUILD, NOT FINAL</span>' : ""} ${esc(now ? g.now.label : c.label)}</figcaption>${!now && c.differs ? `<p class="differs">${esc(c.differs)}</p>` : ""}
+<div class="shots"><div><img class="big" src="${png(open)}" width="${open.width * 8}" height="${open.height * 8}"><small>blinds open, 8x</small></div><div><img class="big" src="${png(closed)}" width="${closed.width * 8}" height="${closed.height * 8}"><small>blinds closed, 8x</small></div><div><img class="small" src="${png(open)}" width="16" height="32"><small>1x</small></div></div>
+${rows.map(([t, room]) => `${shot(room)}<small>${esc(t)}, 8x (the east wall: both windows)</small>`).join("")}
+<div class="scroll"><img src="${png(fresh)}" width="${fresh.width}" height="${fresh.height}"></div><small>the whole room at 1x, a fresh game</small>
+<div class="scroll"><img src="${png(rows[2][1])}" width="${fresh.width}" height="${fresh.height}"></div><small>the whole room at 1x with a trinket and a dried arrangement on the sills</small></figure>`;
+}
+function sillSection(g) {
+  return `<p>${esc(g.blurb)}</p><div class="row">${sillCard(g, null, true)}${g.candidates.map((c) => sillCard(g, c, false)).join("")}</div>`;
+}
+
 const bodies = config.groups.map((g) => {
+  if (g.kind === "sill") return sillSection(g);
   if (g.kind === "towel") return towelSection(g);
   if (g.kind === "furniture") return furnitureSection(g);
   if (g.kind === "swatches") return swatchSection(g);
@@ -326,7 +356,7 @@ figcaption{margin-bottom:8px;min-height:3em}figcaption b{display:inline-block;ba
 .shots{display:flex;gap:16px;align-items:flex-end}.shots>div{display:flex;flex-direction:column;gap:2px}
 img{image-rendering:pixelated;display:block}.big,.small{background:repeating-conic-gradient(#242538 0 25%,#2b2d42 0 50%) 0 0/16px 16px}
 .card.furn{width:auto;max-width:100%}.card.furn img{margin-top:6px}.card.rug{width:auto;max-width:100%}.card.shipped{border:2px solid #5fae6b}.tag{background:#5fae6b;color:#1a1a2e;border-radius:4px;padding:0 6px;font-size:12px;font-weight:700}.card.rug img{margin-top:8px}.scroll{overflow-x:auto;max-width:100%}.layout{margin:24px 0;padding:12px;border:1px solid #3b3e5c;border-radius:8px}.layout h3{margin:0 0 6px}.L{background:#f2a7c0;color:#1a1a2e;border-radius:4px;padding:0 8px;margin-right:6px}.layout ul{color:#a9adc9;margin:6px 0;padding-left:20px;max-width:90ch}
-.card.towel{width:auto;max-width:100%}.card.towel img{margin-top:8px}.small{background-size:2px 2px}.card.alebrije{width:auto;max-width:100%}.pair{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}.night{background:#2b2d42;border:2px solid #1a1a2e;display:inline-block;padding:0}.night.sm{background:#b5835a}.card.alebrije img{margin-top:6px}.exam{display:flex;gap:12px;margin-top:10px;background:#edf2f4;color:#1a1a2e;border:2px solid #1a1a2e;padding:8px;max-width:520px}.exam-img{background:#2b2d42;border:2px solid #1a1a2e}.exam-txt{display:flex;flex-direction:column;gap:6px;font:12px/1.5 ui-monospace,monospace}.exam-txt span{color:#6b6f94}.exam-txt p{margin:0;color:#1a1a2e;max-width:22ch}.scene{margin-top:12px;max-width:100%;height:auto}small{color:#a9adc9;font-size:12px}.sheet{display:flex;flex-wrap:wrap;gap:4px;background:#2b2d42;padding:6px;border-radius:8px}.sh{position:relative}.sh.fav{outline:3px solid #5fae6b}.sh b,.si b{background:#f08a4b;color:#1a1a2e;border-radius:4px;padding:0 5px;font-size:12px}.sh b{position:absolute;left:2px;top:2px}.sil{display:flex;flex-wrap:wrap;gap:10px}.si{background:#b5835a;border-radius:6px;padding:6px}.card.draft{width:auto;max-width:100%}.card.draft figcaption{max-width:520px}wgrid{display:flex;flex-wrap:wrap;gap:10px}.sw{margin:0;width:192px}.sw figcaption{min-height:2.6em;margin:2px 0 0;font-size:12px}.sw img{border-radius:3px}
+.card.sill{width:auto;max-width:100%}.card.sill .differs{margin:0 0 6px;font-size:12px;color:#f7d154;max-width:56ch}.card.sill img{margin-top:6px}.card.towel{width:auto;max-width:100%}.card.towel img{margin-top:8px}.small{background-size:2px 2px}.card.alebrije{width:auto;max-width:100%}.pair{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}.night{background:#2b2d42;border:2px solid #1a1a2e;display:inline-block;padding:0}.night.sm{background:#b5835a}.card.alebrije img{margin-top:6px}.exam{display:flex;gap:12px;margin-top:10px;background:#edf2f4;color:#1a1a2e;border:2px solid #1a1a2e;padding:8px;max-width:520px}.exam-img{background:#2b2d42;border:2px solid #1a1a2e}.exam-txt{display:flex;flex-direction:column;gap:6px;font:12px/1.5 ui-monospace,monospace}.exam-txt span{color:#6b6f94}.exam-txt p{margin:0;color:#1a1a2e;max-width:22ch}.scene{margin-top:12px;max-width:100%;height:auto}small{color:#a9adc9;font-size:12px}.sheet{display:flex;flex-wrap:wrap;gap:4px;background:#2b2d42;padding:6px;border-radius:8px}.sh{position:relative}.sh.fav{outline:3px solid #5fae6b}.sh b,.si b{background:#f08a4b;color:#1a1a2e;border-radius:4px;padding:0 5px;font-size:12px}.sh b{position:absolute;left:2px;top:2px}.sil{display:flex;flex-wrap:wrap;gap:10px}.si{background:#b5835a;border-radius:6px;padding:6px}.card.draft{width:auto;max-width:100%}.card.draft figcaption{max-width:520px}wgrid{display:flex;flex-wrap:wrap;gap:10px}.sw{margin:0;width:192px}.sw figcaption{min-height:2.6em;margin:2px 0 0;font-size:12px}.sw img{border-radius:3px}
 nav{background:#2b2d42;border-radius:8px;padding:8px 16px;margin:16px 0;max-width:70ch}nav ul{margin:4px 0 0;padding-left:20px}a{color:#f2a7c0}
 details.gone{border:1px solid #3b3e5c;border-radius:8px;margin:8px 0;padding:0 12px;background:#202238}details.gone[open]{padding-bottom:12px}
 summary{cursor:pointer;padding:10px 0;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}summary .t{font-weight:700}summary .p{color:#a9adc9;flex:1 1 30ch}summary .n{color:#a9adc9;font-size:13px}

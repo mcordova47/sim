@@ -31,6 +31,14 @@ decisions:
     answer: "SNAKE is an ordinary subject at ART level 3, and about one snake in six has the lump"
     by: planner
     on: 2026-11-30
+  - id: d3
+    who: marc
+    q: "One more round on the snake with the elephant? Marc shared two book illustrations as a guide: the hat-like silhouette (a dome with a small head at one end), the elephant seen inside the snake, and a snake coiling around its prey."
+    options:
+      - "yes, one more round with a progression: low levels a hat-like lump, middle levels the elephant visible inside, high levels the snake coiling around its prey"
+      - "drop it"
+    recommendation: "yes, one more round with a progression: low levels a hat-like lump, middle levels the elephant visible inside, high levels the snake coiling around its prey"
+    status: open
 needs: [{who: marc, kind: try, why: "Look at the snake with the elephant in it: ~/Dev/repos/mcordova47/sim-worktrees/258-art-skill/docs/drawing-mockups/09-snake-lump-levels-1-to-6-8x.png (and the last row of 01-ladder-all-subjects-by-level-4x.png); read the revised ART sections of ~/Dev/repos/mcordova47/sim-worktrees/258-art-skill/docs/drawing-design.md (8.1 the medium model, 11 the later mediums). Say if the snake works as a subtle nod or needs another round", since: 2026-11-30}]
 ---
 

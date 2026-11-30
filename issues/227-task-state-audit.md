@@ -16,7 +16,10 @@ decisions:
       - "a normal build issue for the full version; update learn module 5 afterwards to point at the real result"
       - "Marc builds the 0 or 1 version as learn module 5; a follow-up issue adds the third look and the takeout fill"
     recommendation: "a normal build issue for the full version; update learn module 5 afterwards to point at the real result"
-    status: open
+    status: answered
+    answer: "Marc builds the 0 or 1 version as learn module 5; a follow-up issue adds the third look and the takeout fill"
+    by: marc
+    on: 2026-11-29
   - id: d2
     who: marc
     q: "Should the bin also fill with the passing of time, or only with what you do (cooking, eating takeout)?"

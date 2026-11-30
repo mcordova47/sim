@@ -8,6 +8,19 @@ depends_on: ["224", "220"]
 summary: "Botany took the old watering history and put Marc at the top level on release; new skills must start at level 1, and botany must be reset."
 kind: fix
 changelog: none
+decisions:
+  - id: d1
+    who: marc
+    q: "Keep the guitar's tie rule when two records at the same level merge (the smaller base wins, crediting more progress), or let the larger base win so a merge never credits unearned progress?"
+    options:
+      - "keep the smaller base wins (the guitar's rule; consistent)"
+      - "the larger base wins (a merge never credits unearned progress)"
+    recommendation: "keep the smaller base wins (the guitar's rule; consistent)"
+    status: answered
+    answer: "keep the smaller base wins (the guitar's rule; consistent)"
+    by: planner
+    on: 2026-11-30
+needs: [{who: marc, kind: try, why: "Check the botany reset: cd ~/Dev/repos/mcordova47/sim-worktrees/253-skills-start-fresh && npm run dev, open http://localhost:5173/?skills=botany:70&skillrecord=botany:6:0 (an old-shaped level-6 record with 70 waterings), reload once WITHOUT ?skillrecord, press L then K: BOTANY 1/6, A MUG OF WATER. For Change plants: place a pothos with ?skills=botany:12, then reload with ?skillrecord=botany:6:0: the pothos stays and the list shows TOO FUSSY UNTIL BOTANY 3", since: 2026-11-30}]
 ---
 
 ## Goal

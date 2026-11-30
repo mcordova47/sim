@@ -8,6 +8,16 @@ depends_on: ["228"]
 summary: "A script that prints a fingerstyle pattern (the loop's plucks and the melody notes) as a guitar tab Marc can read."
 kind: chore
 changelog: none
+decisions:
+  - id: d1
+    who: marc
+    q: "The game plays every melody arrow 24 semitones above the chord root, so every arrow lands on the high e string at frets 5 to 24 (fret 24 does not exist on many guitars); the loop reads like a Travis pattern but the melody sits very high. Keep it, or bring the melody down an octave?"
+    options:
+      - "keep it for now: try the tab, and settle the octave by ear in the sound issue (229)"
+      - "lower the melody by one octave (12 semitones) in a small follow-up issue"
+      - "lower it by two octaves (24 semitones, into a normal guitar range)"
+    recommendation: "keep it for now: try the tab, and settle the octave by ear in the sound issue (229)"
+    status: open
 ---
 
 ## Goal

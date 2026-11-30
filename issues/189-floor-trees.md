@@ -20,6 +20,7 @@ decisions:
     answer: "palm easy, rubber plant normal, fiddle-leaf fig hard"
     by: planner
     on: 2026-11-29
+needs: [{who: marc, kind: try, why: "Look at the three floor trees in the nook: cd ~/Dev/repos/mcordova47/sim-worktrees/189-floor-trees && npm run dev, open /?own=plant-tree-palm,plant-tree-rubber,plant-tree-fig, stand at col 9 row 6 (below the lamp table, left of the record stand) facing south, Tab to Change tree, E, pick a tree, E", since: 2026-11-29}]
 ---
 
 ## Goal

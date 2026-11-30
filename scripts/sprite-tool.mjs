@@ -1,5 +1,5 @@
 // Sprite converter and checker (issue 241, stage 1 of docs/pixel-art-tool-research.md).
-// .sprite <-> indexed PNG, a palette-lock check, and art/palette.gpl for editors. Dev tooling only: nothing here
+// .sprite <-> indexed PNG, a palette-lock check, and palette files (.ase, .gpl, a swatch strip PNG) for editors. Dev tooling only: nothing here
 // is imported by the game. Run through `npm run tools -- sprite <command>`.
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from "node:fs";
 import { inflateSync, deflateSync } from "node:zlib";
@@ -10,6 +10,16 @@ import { HEADER_MARK } from "./outfits.mjs";
 export const srcDir = join(root, "art", "src");
 export const editDir = join(root, "art", "edit");
 export const gplPath = join(root, "art", "palette.gpl");
+export const asePath = join(root, "art", "palette.ase");
+export const stripPath = join(root, "art", "palette-strip.png");
+export const stripTxtPath = join(root, "art", "palette-strip.txt");
+
+// PNG files, with a plain message for a path that does not exist.
+const readPng = (path) => {
+  const full = resolve(path);
+  if (!existsSync(full)) throw new Error(`no such file: ${path}`);
+  return readFileSync(full);
+};
 
 const hex = (rgb) => "#" + rgb.map((v) => v.toString(16).padStart(2, "0")).join("");
 const keyByHex = new Map([...colors].map(([k, rgb]) => [hex(rgb), k]));
@@ -235,7 +245,7 @@ export function checkOne(arg, log = console.log) {
   if (/\.png$/i.test(arg)) {
     const name = nameOf(arg);
     const sprite = existsSync(spriteFile(name)) ? parseSprite(`${name}.sprite`, readFileSync(spriteFile(name), "utf8")) : null;
-    const { problems } = pixelsToRows(decodePng(readFileSync(resolve(arg))), name, sprite && !sprite.errors.length ? sprite : null);
+    const { problems } = pixelsToRows(decodePng(readPng(arg)), name, sprite && !sprite.errors.length ? sprite : null);
     log(problems.length ? `${arg}: ${problems.length} problem(s)` : `${arg}: ok (${name})`);
     if (problems.length) show(problems);
     return problems.length;
@@ -273,20 +283,26 @@ function cmdToPng(name, out) {
   return 0;
 }
 
-function cmdFromPng(png, name, { dryRun = false } = {}) {
+function cmdFromPng(png, name, { dryRun = false, isNew = false } = {}) {
   if (!png) throw new Error("usage: sprite from-png <file.png> [name]");
+  readPng(png); // fail early, plainly, if the file is missing
   name = name ? nameOf(name) : nameOf(png);
   const file = spriteFile(name);
   const existing = existsSync(file) ? readFileSync(file, "utf8") : null;
   if (existing && isGenerated(existing)) throw new Error(`${name} is GENERATED (see art/outfits.json); change the data and run npm run sprites instead. Nothing written.`);
+  if (!existing && !isNew) {
+    const c = suggest(name, allNames());
+    console.log(`no sprite called ${name} in art/src, so nothing was written.${c.length ? ` Did you mean: ${c.join(", ")}?` : ""}`);
+    console.log(`To create ${name} as a new sprite, add --new: npm run tools -- sprite from-png ${png} ${name} --new`);
+    return 1;
+  }
   const old = existing ? parseSprite(`${name}.sprite`, existing) : null;
-  const result = pixelsToRows(decodePng(readFileSync(resolve(png))), name, old && !old.errors.length ? old : null);
+  const result = pixelsToRows(decodePng(readPng(png)), name, old && !old.errors.length ? old : null);
   if (result.problems.length) {
     console.log(`${png}: ${result.problems.length} problem(s), nothing written`);
     show(result.problems);
     return 1;
   }
-  if (!existing) { const c = suggest(name, allNames()); if (c.length) console.log(`note: ${name} is a new sprite. Did you mean: ${c.join(", ")}?`); }
   const parsed = parseSprite(`${name}.sprite`, serializeSprite(result));
   if (parsed.errors.length) { show(parsed.errors); console.log("nothing written"); return 1; }
   const text = serializeSprite(result, existing ? leadingComments(existing) : []);
@@ -299,15 +315,60 @@ function cmdFromPng(png, name, { dryRun = false } = {}) {
   return 0;
 }
 
+// Adobe Swatch Exchange (what Affinity imports): "ASEF", version 1.0, a block count, then one colour entry per
+// colour: block type 0x0001, block length, name (u16 length in UTF-16 units including the null, UTF-16BE, null),
+// model "RGB ", three big-endian float32 in 0..1, colour type u16 (0 = global).
+export function aseBytes() {
+  const blocks = keys.map((k) => {
+    const name = paletteData.colors[k].name;
+    const nameBytes = Buffer.alloc((name.length + 1) * 2);
+    for (let i = 0; i < name.length; i++) nameBytes.writeUInt16BE(name.charCodeAt(i), i * 2);
+    const body = Buffer.alloc(2 + nameBytes.length + 4 + 12 + 2);
+    let o = body.writeUInt16BE(name.length + 1, 0);
+    o += nameBytes.copy(body, o);
+    o += body.write("RGB ", o, "ascii");
+    for (const v of colors.get(k)) o = body.writeFloatBE(v / 255, o);
+    body.writeUInt16BE(0, o);
+    const head = Buffer.alloc(6);
+    head.writeUInt16BE(0x0001, 0);
+    head.writeUInt32BE(body.length, 2);
+    return Buffer.concat([head, body]);
+  });
+  const file = Buffer.alloc(12);
+  file.write("ASEF", 0, "ascii");
+  file.writeUInt16BE(1, 4);
+  file.writeUInt16BE(0, 6);
+  file.writeUInt32BE(blocks.length, 8);
+  return Buffer.concat([file, ...blocks]);
+}
+
+// A swatch picture to eyedrop from: 11 columns, one 16x16 square per colour in palette order, no text.
+const STRIP_COLS = 11, SWATCH = 16;
+export function stripPng() {
+  const rowsN = Math.ceil(keys.length / STRIP_COLS), width = STRIP_COLS * SWATCH, height = rowsN * SWATCH;
+  const rgba = Buffer.alloc(width * height * 4);
+  keys.forEach((k, i) => {
+    const x0 = (i % STRIP_COLS) * SWATCH, y0 = Math.floor(i / STRIP_COLS) * SWATCH;
+    for (let y = 0; y < SWATCH; y++) for (let x = 0; x < SWATCH; x++) rgba.set([...colors.get(k), 255], ((y0 + y) * width + x0 + x) * 4);
+  });
+  return encodePng({ width, height, rgba });
+}
+
+export function stripText() {
+  const lines = [`Order of the squares in art/palette-strip.png: left to right, top to bottom, ${STRIP_COLS} per row, each ${SWATCH}x${SWATCH} px. Generated by \`npm run tools -- sprite palette\`.`, ""];
+  keys.forEach((k, i) => lines.push(`${String(i + 1).padStart(2)}. row ${Math.floor(i / STRIP_COLS) + 1}, column ${(i % STRIP_COLS) + 1}: ${paletteData.colors[k].name} ${paletteData.colors[k].hex} (key ${k})`));
+  return lines.join("\n") + "\n";
+}
+
 function cmdPalette(check) {
-  const text = gplText();
+  const outputs = [[gplPath, gplText()], [asePath, aseBytes()], [stripPath, stripPng()], [stripTxtPath, stripText()]];
+  const rel = (p) => p.slice(root.length + 1);
   if (check) {
-    const same = existsSync(gplPath) && readFileSync(gplPath, "utf8") === text;
-    console.log(same ? "art/palette.gpl is up to date" : "art/palette.gpl is out of date; run npm run tools -- sprite palette");
-    return same ? 0 : 1;
+    const stale = outputs.filter(([p, d]) => !existsSync(p) || !readFileSync(p).equals(Buffer.from(d)));
+    console.log(stale.length ? `out of date: ${stale.map(([p]) => rel(p)).join(", ")}; run npm run tools -- sprite palette` : "art/palette.gpl, palette.ase, palette-strip.png and palette-strip.txt are up to date");
+    return stale.length ? 1 : 0;
   }
-  writeFileSync(gplPath, text);
-  console.log(`wrote ${gplPath} (${keys.length} colours)`);
+  for (const [p, d] of outputs) { writeFileSync(p, d); console.log(`wrote ${rel(p)}`); }
   return 0;
 }
 
@@ -316,8 +377,8 @@ const HELP = `Sprite converter and checker. npm run tools -- sprite <command>
   list [part of a name]           print sprite names (all, or those containing the text)
   check <name|file.png|all>       check a sprite (palette, size) or a PNG you edited (off-palette, semi-transparent, wrong size, with positions)
   to-png <name> [out.png]         write art/edit/<name>.png, an indexed PNG with the game's 22 colours (plus transparent)
-  from-png <file.png> [name]      write the PNG back into art/src/<name>.sprite, keeping its # comment lines (name defaults to the file name)
-  palette [--check]               write art/palette.gpl, the palette file for image editors
+  from-png <file.png> [name] [--new]  write the PNG back into art/src/<name>.sprite, keeping its # comment lines (name defaults to the file name; --new to create a sprite that does not exist yet)
+  palette [--check]               write the palette files for image editors: art/palette.ase (Affinity), art/palette.gpl, art/palette-strip.png (+ .txt)
 
 Example, from the repo folder:
   npm run tools -- sprite list bin          (find the name: prints bin and others containing "bin")
@@ -330,7 +391,7 @@ export function main(argv) {
     if (cmd === "list") return cmdList(rest[0]);
     if (cmd === "check") return cmdCheck(rest[0]);
     if (cmd === "to-png") return cmdToPng(rest[0], rest[1]);
-    if (cmd === "from-png") return cmdFromPng(rest[0], rest[1]);
+    if (cmd === "from-png") { const a = rest.filter((x) => x !== "--new"); return cmdFromPng(a[0], a[1], { isNew: rest.includes("--new") }); }
     if (cmd === "palette") return cmdPalette(rest.includes("--check"));
     console.log(HELP);
     return cmd && cmd !== "help" ? 1 : 0;

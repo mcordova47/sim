@@ -1,9 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { readdirSync, readFileSync, mkdtempSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { root, parseSprite, rasterize, encodePng } from "./sprite-lib.mjs";
-import { decodePng, encodeIndexedPng, pixelsToRows, serializeSprite, leadingComments, isGenerated, gplText, gplPath, checkOne, suggest, unknownMessage, listNames } from "./sprite-tool.mjs";
+import { decodePng, encodeIndexedPng, pixelsToRows, serializeSprite, leadingComments, isGenerated, gplText, gplPath, checkOne, suggest, unknownMessage, listNames, main, aseBytes, asePath, stripPng, stripPath, stripText, stripTxtPath } from "./sprite-tool.mjs";
 
 const srcDir = join(root, "art", "src");
 const files = readdirSync(srcDir).filter((f) => f.endsWith(".sprite")).sort();
@@ -117,5 +117,93 @@ describe("finding names", () => {
   });
   it("says how to list names even with no close match", () => {
     expect(unknownMessage("qqqqqqqqqq", names)).toMatch(/^no sprite called qqqqqqqqqq in art\/src\. List names with: npm run tools -- sprite list/);
+  });
+});
+
+// An independent small ASE reader, written from the published format and not sharing code with the writer.
+function readAse(buf) {
+  expect(buf.toString("latin1", 0, 4)).toBe("ASEF");
+  expect([buf.readUInt16BE(4), buf.readUInt16BE(6)]).toEqual([1, 0]);
+  const count = buf.readUInt32BE(8);
+  let pos = 12;
+  const entries = [];
+  for (let b = 0; b < count; b++) {
+    const type = buf.readUInt16BE(pos), len = buf.readUInt32BE(pos + 2);
+    const body = buf.subarray(pos + 6, pos + 6 + len);
+    expect(body.length).toBe(len);
+    pos += 6 + len;
+    if (type !== 0x0001) continue;
+    const n = body.readUInt16BE(0);
+    let name = "";
+    for (let i = 0; i < n - 1; i++) name += String.fromCharCode(body.readUInt16BE(2 + i * 2));
+    expect(body.readUInt16BE(2 + (n - 1) * 2)).toBe(0); // null terminator
+    const o = 2 + n * 2;
+    expect(body.toString("latin1", o, o + 4)).toBe("RGB ");
+    const rgb = [0, 1, 2].map((i) => body.readFloatBE(o + 4 + i * 4));
+    const ctype = body.readUInt16BE(o + 16);
+    expect(len).toBe(o + 18);
+    entries.push({ name, rgb, ctype });
+  }
+  expect(pos).toBe(buf.length);
+  return entries;
+}
+
+describe("palette.ase", () => {
+  const pal = JSON.parse(readFileSync(join(root, "art", "palette.json"), "utf8"));
+  it("re-parses to the 22 palette colours in order, as float32 r/255, global type", () => {
+    const entries = readAse(readFileSync(asePath));
+    const want = Object.values(pal.colors);
+    expect(entries).toHaveLength(22);
+    entries.forEach((e, i) => {
+      expect(e.name).toBe(want[i].name);
+      const n = parseInt(want[i].hex.slice(1), 16);
+      [(n >> 16) & 255, (n >> 8) & 255, n & 255].forEach((v, c) => expect(e.rgb[c]).toBe(Math.fround(v / 255)));
+      expect(e.ctype).toBe(0);
+    });
+  });
+  it("is committed and matches the generator", () => {
+    expect(readFileSync(asePath).equals(aseBytes())).toBe(true);
+  });
+});
+
+describe("palette strip", () => {
+  it("is committed, matches the generator, and has each colour exactly where the text says", () => {
+    expect(readFileSync(stripPath).equals(stripPng())).toBe(true);
+    expect(readFileSync(stripTxtPath, "utf8")).toBe(stripText());
+    const img = decodePng(readFileSync(stripPath));
+    expect([img.width, img.height]).toEqual([176, 32]);
+    Object.values(pal2()).forEach((c, i) => {
+      const x = (i % 11) * 16 + 7, y = Math.floor(i / 11) * 16 + 9, o = (y * img.width + x) * 4;
+      expect("#" + [...img.rgba.subarray(o, o + 3)].map((v) => v.toString(16).padStart(2, "0")).join("")).toBe(c.hex);
+    });
+  });
+});
+const pal2 = () => JSON.parse(readFileSync(join(root, "art", "palette.json"), "utf8")).colors;
+
+describe("from-png refusals (nothing is written)", () => {
+  const run = (...args) => {
+    const out = [], err = [];
+    const l = vi.spyOn(console, "log").mockImplementation((m) => out.push(m));
+    const e = vi.spyOn(console, "error").mockImplementation((m) => err.push(m));
+    const code = main(args);
+    l.mockRestore(); e.mockRestore();
+    return { code, text: [...out, ...err].join("\n") };
+  };
+  const bin = join(root, "art", "src", "bin.sprite");
+  it("a missing PNG says no such file, not ENOENT", () => {
+    const r = run("from-png", "/nonexistent/x.png", "bin");
+    expect(r.code).toBe(1);
+    expect(r.text).toBe("no such file: /nonexistent/x.png");
+    expect(run("check", "/nonexistent/x.png").text).toMatch(/^no such file/);
+  });
+  it("a typo'd name does not create a sprite and lists close names; --new is needed", () => {
+    const dir = mkdtempSync(join(tmpdir(), "s241-"));
+    const png = join(dir, "x.png");
+    writeFileSync(png, encodeIndexedPng({ width: 16, height: 16, rows: Array(16).fill(".".repeat(16)) }));
+    const r = run("from-png", png, "bn");
+    expect(r.code).toBe(1);
+    expect(r.text).toMatch(/no sprite called bn.*nothing was written.*Did you mean: .*bin.*--new/s);
+    expect(readdirSync(srcDir).includes("bn.sprite")).toBe(false);
+    expect(readFileSync(bin, "utf8")).toMatch(/^# Trash bin/);
   });
 });

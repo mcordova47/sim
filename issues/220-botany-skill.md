@@ -2,7 +2,7 @@
 id: "220"
 title: "Botany: a plant skill"
 short: "Botany skill"
-status: review
+status: done
 owner: marc + claude
 depends_on: ["218"]
 summary: "Watering counts toward BOTANY and the plant lines get more particular as you go; never points or growth."
@@ -102,7 +102,7 @@ decisions:
     recommendation: "no, only the two watering tasks count; no line after watering (it would show on every watering)"
     status: open
 unverified:
-  - "Not seen on a phone: the Change plants reason line at the narrow view and the touch layer."
+  - "Not seen on a real phone or the touch buttons: the narrow 224 wide Change plants list was seen in an emulated mobile viewport only (review, 2026-11-29)."
   - "Pothos at stages 4 and 5 over a repotted pot (the vine may cross the new pot colour); only the small pothos was looked at."
   - "How the misted drops and the three pot colours feel at 1x on a real screen; looked at in a headless browser at 1x and 4x."
 ---
@@ -130,3 +130,12 @@ Stage 3 of the skills plan (docs/skills-research.md, issue C; decision d2: the s
   - Files: config.ts, state-vars.ts, state.ts, tasks.ts, interactable.ts, apartment.ts (one task-list edit and two scenery props: expect a merge with issue 235 there), decor.ts, decor-data.ts, game.ts, features.ts, achievements/stats.ts, activities/pot-slots.ts, four sprites, tests (botany-220.test.ts new; four older tests adjusted for the new tasks, props and the bowl reset), docs (decor.md, skills-research.md, text-review.md, ideas.md, plant-pots-design.md).
   - Looked at in the dev server (headless Chrome, 1x and 4x, `?own=...&skills=botany:55`): the list with the reason, misted bowl, repotted pot in three colours, pothos in a teal pot.
   - Checks: `npm test` (4727 pass), `npm run build`, `npm run sprites` leaves git clean, `npm run check:dist`, `npm run issues:check -- --validate`. Golden frames unchanged.
+- 2026-11-29 (reviewer, independent, fresh agent): verdict APPROVE.
+  - Checks re-run: `npm test` 4727 pass; `npm run build`; `npm run sprites` leaves git clean; `npm run check:dist`; `npm run issues:check -- --validate` (281 valid, two long-summary warnings on other issues).
+  - Own scratch tests (outside the repo, vitest with a scratchpad config) passed: a save with the pothos and bonsai placed reloaded at level 1 keeps both placed and owned, check-plant still offered, mist and repot hidden; the list with only a locked spare shows it third in the cycle with TOO FUSSY UNTIL BOTANY 3, E does nothing, Escape leaves the shelf and calls setState never; E on another row while the bowl pick is locked leaves the bowl alone; repot hidden with the empty pot in the plant pot, `potLook` goes 1,2,3,0,1; `bowlMist` never goes below 0 after a large negative add; no botany record or an empty record gives level 1, old watering history (60 waterings) gives level 6 at once; new state vars start at 0 on a game with no saved values.
+  - Narrow: the reason is 24 characters, narrower than the 180 px row at 224 wide (computed), and seen in headless Chrome at a 390 px phone viewport (narrow layout, 224 wide): list plus footer TOO FUSSY UNTIL BOTANY 5, no overflow.
+  - Criteria: BOTANY row over the two watering tasks, six levels 0/4/6/10/15/20, names and lines font-safe capitals, in docs/text-review.md: pass. Check-plant lines by real stage and level, never contradicting (the task is only offered damp; tested every stage and level for the pothos): pass. Misting (2), repotting (6), pothos (3) and bonsai (5) gating at placing only, placed stays placed, always owned, reason in the list: pass. Each unlocked action has a visible effect (drops, pot colour with fresh soil): pass. No points, growth, decay, nothing required: pass. Cutting (237) and drying flowers (171) not built, noted in docs/ideas.md: pass. Skills page row: pass (SKILLS row, issue 219 present).
+  - Defaults d6 to d9 are sensible and visible in the issue file and docs.
+  - Merge risk: `src/game/apartment.ts` (cube bookshelf task list and two scenery props) overlaps with issue 235; `src/game/tasks.ts` and `config.ts` are also touched.
+  - Minor, not blocking: with a locked pick on a row other than the cursor, E places the others and skips the locked one without a word; the old watering history gives existing players a high BOTANY level at once (the same as the guitar's settling, so as designed).
+  - Not seen: real phone and touch layer, pothos stages 4 and 5 over a repotted pot, feel at 1x on a real screen.

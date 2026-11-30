@@ -95,6 +95,15 @@ decisions:
       - "a second fresher picture per low plant (four more sprites)"
     recommendation: "small drops over the plant for 8 game hours"
     status: open
+  - id: d9
+    who: marc
+    q: "Does check-plant count toward BOTANY, and is a line said after watering?"
+    options:
+      - "neither"
+      - "check-plant counts"
+      - "a line after watering"
+    recommendation: "neither"
+    status: open
 ---
 
 ## Goal

@@ -31,6 +31,14 @@ decisions:
     answer: "yes"
     by: planner
     on: 2026-12-01
+  - id: d3
+    who: marc
+    q: "Refuse levels outside 1 to 6 instead of clamping them?"
+    options:
+      - "refuse"
+      - "clamp"
+    recommendation: "refuse"
+    status: open
 ---
 
 ## Goal

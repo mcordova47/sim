@@ -8,6 +8,16 @@ depends_on: ["259"]
 summary: "A calm Draw task at the table: choose what to draw, watch it appear, see the finished drawing; a six-level ART skill w"
 kind: build
 changelog: "A new ART skill: draw at the desk, watch the page appear, and see your drawings get better."
+decisions:
+  - id: d1
+    who: marc
+    q: "The snake's hat look (a smooth dome) only exists at drawing levels 1 and 2, but the snake unlocks at level 3, so nobody would ever see it. What should we do?"
+    options:
+      - "Unlock the snake at level 1 (as the very first elephant joke: a hat, then a cut-away at 3, then a coil at 5), other subjects stay as planned"
+      - "Keep the snake at level 3 and drop the hat; the cut-away becomes its first look"
+      - "other"
+    recommendation: "Unlock the snake at level 1 (as the very first elephant joke: a hat, then a cut-away at 3, then a coil at 5), other subjects stay as planned"
+    status: open
 ---
 
 ## Goal

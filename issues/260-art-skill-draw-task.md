@@ -30,6 +30,16 @@ decisions:
     note: "Replaced by d3: I misread the idea; Marc means repeats are not offered, not that they do not count."
     by: marc
     on: 2026-12-01
+  - id: d3
+    who: marc
+    q: "How does ART level progress work? Marc's idea: at each level the list offers only subjects you have not drawn yet at that level (no repeats offered); once you have drawn each one, you level up."
+    options:
+      - "Yes: the list hides subjects already drawn at this level; drawing the last one levels you up; at the top level the whole list is back; a new unlock joins the current level's list"
+      - "Same, but fewer needed per level (draw any 4 of the offered subjects, then level up)"
+      - "Any finished drawing counts, as now; no hiding"
+      - "other"
+    recommendation: "Yes: the list hides subjects already drawn at this level; drawing the last one levels you up; at the top level the whole list is back; a new unlock joins the current level's list"
+    status: open
 ---
 
 ## Goal

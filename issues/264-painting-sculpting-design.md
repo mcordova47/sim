@@ -105,7 +105,10 @@ decisions:
       - "the desk corner and the two window sills; the wall shelf later"
       - "wait for the wall shelf (issue 169)"
     recommendation: "the desk corner and the two window sills; the wall shelf later"
-    status: open
+    status: answered
+    answer: "the desk corner and the two window sills; the wall shelf later"
+    by: marc
+    on: 2026-12-01
   - id: d10
     who: marc
     q: "May the player touch up the small version of a made piece?"

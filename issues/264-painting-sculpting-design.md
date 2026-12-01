@@ -50,7 +50,10 @@ decisions:
       - "painting 48x36 and sculpture 48x48 (1,440 and 1,920 characters saved)"
       - "32x24 and 32x32 (bigger pixels, a rougher reduction, fewer bytes)"
     recommendation: "painting 48x36 and sculpture 48x48 (1,440 and 1,920 characters saved)"
-    status: open
+    status: answered
+    answer: "painting 48x36 and sculpture 48x48 (1,440 and 1,920 characters saved)"
+    by: marc
+    on: 2026-12-01
   - id: d5
     who: marc
     q: "Is an unfinished page kept on an easel (saved and synced), one per medium?"

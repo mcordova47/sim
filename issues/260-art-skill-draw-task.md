@@ -26,7 +26,10 @@ decisions:
       - "Each level needs one drawing of each subject you have unlocked; a repeat at the same level is allowed but does not count (needs a new saved record beside the skills one, and a level's length grows as subjects unlock)"
       - "other"
     recommendation: "Any finished drawing counts, as now; the list shows a small tick by subjects you have not drawn yet at this level, so variety is invited, never required"
-    status: open
+    status: dropped
+    note: "Replaced by d3: I misread the idea; Marc means repeats are not offered, not that they do not count."
+    by: marc
+    on: 2026-12-01
 ---
 
 ## Goal

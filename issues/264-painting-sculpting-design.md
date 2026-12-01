@@ -118,7 +118,10 @@ decisions:
       - "8 levels: 2 fridge, 3 snake, 4 frames, 5 paint by numbers, 7 painting, 8 sculpting; only 6 is quiet"
       - "other"
     recommendation: "10 levels: 2 fridge, 3 snake, 4 frames, 6 paint by numbers, 8 painting, 10 sculpting; levels 5, 7 and 9 unlock nothing and only make drawings look better"
-    status: open
+    status: answered
+    answer: "10 levels: 2 fridge, 4 frames, 6 paint by numbers, 8 painting, 10 sculpting; levels 3, 5, 7 and 9 unlock nothing and only make drawings look better (the snake is now there from level 1, see 260 d1)"
+    by: marc
+    on: 2026-12-01
 needs: [{who: marc, kind: try, why: "Look at the mock-ups in ~/Dev/repos/mcordova47/sim-worktrees/264-painting-sculpting/docs/painting-mockups/ (start with 02-large-and-their-small-versions-a.png, 04-three-rules-16x12-mean-vote-outline.png, 06-sculptures-large-trinket-cell-and-on-a-shelf.png, 08-paint-by-numbers-picture-page-own-colours-finished.png) and read ~/Dev/repos/mcordova47/sim-worktrees/264-painting-sculpting/docs/painting-sculpting-design.md (headline and section 8.2); then answer d1 to d12 in the issues tool, d1 then d2 then d3 first", since: 2026-12-01}]
 ---
 

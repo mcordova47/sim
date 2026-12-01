@@ -94,7 +94,10 @@ decisions:
       - "a digit in each region, and you may change what a number means (your colours)"
       - "only the number of the region under the cursor, no digits on the page"
     recommendation: "a digit in each region, and you may change what a number means (your colours)"
-    status: open
+    status: answered
+    answer: "a digit in each region, and you may change what a number means (your colours)"
+    by: marc
+    on: 2026-12-01
   - id: d9
     who: marc
     q: "Where can a sculpture stand at first?"

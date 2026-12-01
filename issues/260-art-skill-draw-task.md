@@ -42,7 +42,10 @@ decisions:
       - "Any finished drawing counts, as now; no hiding"
       - "other"
     recommendation: "Yes: the list hides subjects already drawn at this level; drawing the last one levels you up; at the top level the whole list is back; a new unlock joins the current level's list"
-    status: open
+    status: answered
+    answer: "Yes: the list hides subjects already drawn at this level; drawing the last one levels you up; at the top level the whole list is back; a new unlock joins the current level's list"
+    by: marc
+    on: 2026-12-01
   - id: d4
     who: marc
     q: "Is the snake always the elephant one (no plain snakes, no one-in-six choice)?"

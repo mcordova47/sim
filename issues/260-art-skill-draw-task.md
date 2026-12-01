@@ -47,7 +47,10 @@ decisions:
       - "yes, always the elephant"
       - "no, one in six"
     recommendation: "yes, always the elephant"
-    status: open
+    status: answered
+    answer: "yes, always the elephant"
+    by: marc
+    on: 2026-12-01
 ---
 
 ## Goal

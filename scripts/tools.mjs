@@ -18,6 +18,14 @@ const TOOLS = {
     what: "music lab: edit a .track live with the game's own synth (dev server, opens the page)",
     run: () => run("npx", ["vite", "--open", "/music-lab.html"]),
   },
+  "drawing-lab": {
+    what: "drawing lab: the drawing generator's output at any seed, level and size (dev server, opens the page)",
+    run: () => run("npx", ["vite", "--open", "/drawing-lab.html"]),
+  },
+  drawings: {
+    what: "render sample drawings to PNG files: [out-folder] [scale] (default dist-drawings/ at 6x)",
+    run: () => run("npx", ["vite-node", "scripts/render-drawings.ts", "--", ...process.argv.slice(3)]),
+  },
   pixel: {
     what: "pixel looks: see a picture through the game's palette at several sizes (opens the page)",
     run: () => openFile(resolve(root, "art/tools/pixel-looks.html")),

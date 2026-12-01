@@ -34,6 +34,10 @@ export function problemsIn(dist) {
   // and its saved-state key must not be in the bundle, and no lab page may be in dist/.
   if (existsSync(join(dist, "music-lab.html"))) problems.push("dist/ contains music-lab.html (the dev music lab)");
   if (/life\.musiclab|labEncounterMusic|LabMusicPlayer|IntroPreview|dev-lab-encounter|simSoundEngine|labmusic/.test(js + html)) problems.push("the dev music lab code is in the bundle");
+  // The dev drawing lab and the drawing generator (issue 259): a root page the dev server serves and a build never includes, and a generator
+  // that no part of the game calls yet. Its code (and its marker string) must not be in the bundle until a game stage uses it on purpose.
+  if (existsSync(join(dist, "drawing-lab.html"))) problems.push("dist/ contains drawing-lab.html (the dev drawing lab)");
+  if (/life-drawing-generator|drawing-lab/.test(js + html)) problems.push("the drawing generator or the dev drawing lab is in the bundle");
   // ?set= is also read once by the flashcards practice deck, which is off in a build (its backend is
   // the real one); the main.ts shortcut would be a second read.
   if ((js.match(/get\("set"\)/g) ?? []).length > 1) problems.push("the bundle reads ?set= outside the flashcards demo");

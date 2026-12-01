@@ -75,7 +75,10 @@ decisions:
       - "the earlier level (earlier levels are easier)"
       - "the later level"
     recommendation: "the earlier level (earlier levels are easier)"
-    status: open
+    status: answered
+    answer: "Always default to earlier levels being easier. With a pool of 9: level 1 is 4 drawings, level 2 is 5, level 3 is 4 (better looking), and so on in pairs; a level that has its look to itself (9 and 10) asks for the whole pool, 9 each. The earlier level of a pair gets the smaller half (floor), the later gets the rest."
+    by: marc
+    on: 2026-12-01
 ---
 
 ## Goal

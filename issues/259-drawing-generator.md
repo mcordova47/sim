@@ -8,6 +8,15 @@ depends_on: []
 summary: "A seeded, palette-only drawing generator and a tiny saved sketchbook of drawings, as pure code with tests and no chang"
 kind: build
 changelog: none
+decisions:
+  - id: d1
+    who: marc
+    q: "The new plain snake (no mock-up; an orange, green or teal snake with two bends and a tongue; the reviewer found it a little thin with a small head). Fine?"
+    options:
+      - "yes"
+      - "redraw it (say how)"
+    recommendation: "yes"
+    status: open
 ---
 
 ## Goal

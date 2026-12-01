@@ -27,7 +27,10 @@ decisions:
       - "starts on KEEP PAINTING; FRAME IT or LET IT GO; then TAKE IT BACK until you leave, no timer"
       - "ask 'let it go?' first, no take-it-back"
     recommendation: "starts on KEEP PAINTING; FRAME IT or LET IT GO; then TAKE IT BACK until you leave, no timer"
-    status: open
+    status: answered
+    answer: "starts on KEEP PAINTING; FRAME IT or LET IT GO; then TAKE IT BACK until you leave, no timer"
+    by: marc
+    on: 2026-12-01
   - id: d3
     who: marc
     q: "At which ART levels do paint by numbers, painting and sculpting unlock?"

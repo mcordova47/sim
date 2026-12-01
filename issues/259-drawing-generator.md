@@ -16,7 +16,10 @@ decisions:
       - "yes"
       - "redraw it (say how)"
     recommendation: "yes"
-    status: open
+    status: answered
+    answer: "yes"
+    by: planner
+    on: 2026-12-01
 ---
 
 ## Goal

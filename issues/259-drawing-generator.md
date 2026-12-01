@@ -42,7 +42,7 @@ decisions:
     answer: "refuse"
     by: planner
     on: 2026-12-01
-needs: [{who: marc, kind: try, why: "Look at the drawing samples: cd ~/Dev/repos/mcordova47/sim-worktrees/259-drawing-generator && npm run tools -- drawing-lab (a lab page with seed, scale and subject controls) and npm run tools -- drawings ~/drawing-samples 6 (PNG sheets; open 02-snake-plain-levels-1-to-6.png for the new plain snake); compare with the mock-ups in docs/drawing-mockups/", since: 2026-12-01}]
+needs: []
 ---
 
 ## Goal

@@ -20,6 +20,14 @@ decisions:
     answer: "yes"
     by: planner
     on: 2026-12-01
+  - id: d2
+    who: marc
+    q: "Leave the version out of a saved mark when it is 1 (keeps the save smaller)?"
+    options:
+      - "yes"
+      - "always write it"
+    recommendation: "yes"
+    status: open
 ---
 
 ## Goal

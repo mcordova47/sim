@@ -2,12 +2,123 @@
 id: "264"
 title: "Design: painting and sculpting in the ART skill"
 short: "Painting and sculpting design"
-status: todo
+status: review
 owner: marc + claude
 depends_on: ["233", "258"]
 summary: "Design the interactive painting task (the pixel art tool in the game) and sculpting, with the keeping rule, paint by numbers and scale-down."
 kind: design
 changelog: none
+unverified:
+  - "Nothing was seen in the game or a browser: the 320x192 and 224x208 layouts are measured on paper from the Examine card, not tried."
+  - "The feel of the controls (E for pen down and up, Q and W for colours, key repeat, Space to fill) and of tap-per-pixel on a phone; only E and Escape were checked in the key map."
+  - "The large mock-up pictures are procedural stand-ins, cleaner than a player's wobbly dabs, so the real reduction quality is unknown and probably worse."
+  - "That a registered run-time canvas can go through every sprite drawing path, and that a trinket-kind ephemeral item needs no engine change beyond issue 236, is assumed from reading the code."
+  - "How often the progress group saves and syncs while an easel page changes, and a worst-case document against the 128 KB server cap, were not run."
+  - "The three new level lines were not measured against the toast width."
+needs:
+  - who: marc
+    kind: decide
+    why: "Twelve open decisions with defaults (ask where a painting is kept first); then file the stage issues."
+    since: 2026-12-01
+decisions:
+  - id: d1
+    who: marc
+    q: "Where is a free painting kept?"
+    options:
+      - "in a frame only (the fridge keeps drawings and paint-by-numbers pictures, which are seeds)"
+      - "in a frame or on the fridge (3 more bitmaps; the 8x6 version is only a colour chip)"
+    recommendation: "in a frame only (the fridge keeps drawings and paint-by-numbers pictures, which are seeds)"
+    status: open
+  - id: d2
+    who: marc
+    q: "The finishing card: how does letting a piece go work?"
+    options:
+      - "starts on KEEP PAINTING; FRAME IT or LET IT GO; then TAKE IT BACK until you leave, no timer"
+      - "ask 'let it go?' first, no take-it-back"
+    recommendation: "starts on KEEP PAINTING; FRAME IT or LET IT GO; then TAKE IT BACK until you leave, no timer"
+    status: open
+  - id: d3
+    who: marc
+    q: "At which ART levels do paint by numbers, painting and sculpting unlock?"
+    options:
+      - "3, 4 and 5 (painting with frames at 4; sculpting where the light matters)"
+      - "3, 4 and 6 (the drawing note's sculpting level)"
+      - "other levels"
+    recommendation: "3, 4 and 5 (painting with frames at 4; sculpting where the light matters)"
+    status: open
+  - id: d4
+    who: marc
+    q: "How big is the working page?"
+    options:
+      - "painting 48x36 and sculpture 48x48 (1,440 and 1,920 characters saved)"
+      - "32x24 and 32x32 (bigger pixels, a rougher reduction, fewer bytes)"
+    recommendation: "painting 48x36 and sculpture 48x48 (1,440 and 1,920 characters saved)"
+    status: open
+  - id: d5
+    who: marc
+    q: "Is an unfinished page kept on an easel (saved and synced), one per medium?"
+    options:
+      - "yes, one easel page for painting and one for sculpting"
+      - "no, leaving loses it"
+    recommendation: "yes, one easel page for painting and one for sculpting"
+    status: open
+  - id: d6
+    who: marc
+    q: "When two devices disagree about kept pieces, who wins?"
+    options:
+      - "the newer-played side wins whole, never a union (as the cuttings)"
+      - "the newest piece per frame or spot"
+    recommendation: "the newer-played side wins whole, never a union (as the cuttings)"
+    status: open
+  - id: d7
+    who: marc
+    q: "How many colours does painting start with?"
+    options:
+      - "12 at ART 4, 18 at 5, all 22 at 6"
+      - "all 22 from the start"
+    recommendation: "12 at ART 4, 18 at 5, all 22 at 6"
+    status: open
+  - id: d8
+    who: marc
+    q: "How do the numbers of paint by numbers show?"
+    options:
+      - "a digit in each region, and you may change what a number means (your colours)"
+      - "only the number of the region under the cursor, no digits on the page"
+    recommendation: "a digit in each region, and you may change what a number means (your colours)"
+    status: open
+  - id: d9
+    who: marc
+    q: "Where can a sculpture stand at first?"
+    options:
+      - "the desk corner and the two window sills; the wall shelf later"
+      - "wait for the wall shelf (issue 169)"
+    recommendation: "the desk corner and the two window sills; the wall shelf later"
+    status: open
+  - id: d10
+    who: marc
+    q: "May the player touch up the small version of a made piece?"
+    options:
+      - "yes, in a later stage (a tidy page for the little one)"
+      - "yes, in the first build"
+      - "never, the game's reduction is final"
+    recommendation: "yes, in a later stage (a tidy page for the little one)"
+    status: open
+  - id: d11
+    who: marc
+    q: "Does sculpting get a LIGHT button (lit top left, dithered shadow side)?"
+    options:
+      - "yes, as one undo step, tuned by eye"
+      - "no, shade by hand"
+    recommendation: "yes, as one undo step, tuned by eye"
+    status: open
+  - id: d12
+    who: marc
+    q: "In what order do we build it?"
+    options:
+      - "pixel canvas, scale-down, run-time pictures, then paint by numbers, painting, sculpting"
+      - "a different order"
+    recommendation: "pixel canvas, scale-down, run-time pictures, then paint by numbers, painting, sculpting"
+    status: open
 ---
 
 ## Goal
@@ -19,3 +130,5 @@ Marc (2026-12-01) asked to design the painting and sculpting features and file t
 
 ## Progress log
 - 2026-12-01 (planner): filed on main from Marc's request and started.
+- 2026-12-01 (claude): started in worktree ~/Dev/repos/mcordova47/sim-worktrees/264-painting-sculpting. Plan: read the ideas, drawing design, pixel art research, 236, window sill, trinket display, skills and sync code; write docs/painting-sculpting-design.md; a throwaway script (docs/painting-mockups/painting-mockups.mjs) renders large pictures and their down-scaled versions with three rules, sculptures to trinket cells, a shading help and paint by numbers; look at every image with the Read tool; file the decisions here.
+- 2026-12-01 (claude): done, in review. Files: docs/painting-sculpting-design.md, docs/painting-mockups/ (script and ten PNGs), this file (twelve decisions d1 to d12, unverified, a need). No game code changed. What I saw (viewed with the Read tool): the large pictures read; a mean-colour reduction is mush (rejected); a vote reads at 16x12 for broad scenes (hills, boat, flowers, house); 8x6 does NOT read as the same picture (colour chip only), so the default keeps paintings to frames; sculptures reduce to a trinket cell that reads for a bold silhouette (the sprout) and poorly for detail (the cat), so a live preview and a later touch-up are proposed; the shading help is rough; paint by numbers works for a fish and a house, not the cat. Findings from the code that shape the design: sprites load only from PNG files (a run-time hook is needed), no pointer drag exists, a new ART unlock stays in the one count, the sync merge takes the newer-played side whole. Fixed during the work: the still-life window looked like a currency sign and was redrawn.

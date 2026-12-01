@@ -33,7 +33,10 @@ decisions:
       - "3, 4 and 6 (the drawing note's sculpting level)"
       - "other levels"
     recommendation: "3, 4 and 5 (painting with frames at 4; sculpting where the light matters)"
-    status: open
+    status: dropped
+    note: "Replaced by d13: Marc asked for empty levels between the unlocks, which needs more than six levels."
+    by: marc
+    on: 2026-12-01
   - id: d4
     who: marc
     q: "How big is the working page?"

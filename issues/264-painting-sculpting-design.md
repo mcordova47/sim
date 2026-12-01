@@ -128,7 +128,10 @@ decisions:
       - "yes, as one undo step, tuned by eye"
       - "no, shade by hand"
     recommendation: "yes, as one undo step, tuned by eye"
-    status: open
+    status: answered
+    answer: "yes, as one undo step, tuned by eye"
+    by: marc
+    on: 2026-12-01
   - id: d12
     who: marc
     q: "In what order do we build it?"

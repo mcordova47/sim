@@ -27,7 +27,10 @@ decisions:
       - "yes"
       - "always write it"
     recommendation: "yes"
-    status: open
+    status: answered
+    answer: "yes"
+    by: planner
+    on: 2026-12-01
 ---
 
 ## Goal

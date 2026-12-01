@@ -107,6 +107,7 @@ decisions:
       - "a different order"
     recommendation: "pixel canvas, scale-down, run-time pictures, then paint by numbers, painting, sculpting"
     status: open
+needs: [{who: marc, kind: try, why: "Look at the mock-ups in ~/Dev/repos/mcordova47/sim-worktrees/264-painting-sculpting/docs/painting-mockups/ (start with 02-large-and-their-small-versions-a.png, 04-three-rules-16x12-mean-vote-outline.png, 06-sculptures-large-trinket-cell-and-on-a-shelf.png, 08-paint-by-numbers-picture-page-own-colours-finished.png) and read ~/Dev/repos/mcordova47/sim-worktrees/264-painting-sculpting/docs/painting-sculpting-design.md (headline and section 8.2); then answer d1 to d12 in the issues tool, d1 then d2 then d3 first", since: 2026-12-01}]
 ---
 
 ## Goal

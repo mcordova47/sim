@@ -72,7 +72,10 @@ decisions:
       - "the newer-played side wins whole, never a union (as the cuttings)"
       - "the newest piece per frame or spot"
     recommendation: "the newer-played side wins whole, never a union (as the cuttings)"
-    status: open
+    status: answered
+    answer: "the newer-played side wins whole, never a union (as the cuttings)"
+    by: marc
+    on: 2026-12-01
   - id: d7
     who: marc
     q: "How many colours does painting start with?"

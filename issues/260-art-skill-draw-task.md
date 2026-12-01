@@ -17,7 +17,10 @@ decisions:
       - "Keep the snake at level 3 and drop the hat; the cut-away becomes its first look"
       - "other"
     recommendation: "Unlock the snake at level 1 (as the very first elephant joke: a hat, then a cut-away at 3, then a coil at 5), other subjects stay as planned"
-    status: open
+    status: answered
+    answer: "Unlock the snake at level 1 (as the very first elephant joke: a hat, then a cut-away at 3, then a coil at 5), other subjects stay as planned"
+    by: marc
+    on: 2026-12-01
   - id: d2
     who: marc
     q: "How does ART level progress count? Today it is any finished drawing (the skills way). Marc suggests: at each level you draw each subject once, no repeats, to move up."

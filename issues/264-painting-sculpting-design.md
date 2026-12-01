@@ -83,7 +83,10 @@ decisions:
       - "12 at ART 4, 18 at 5, all 22 at 6"
       - "all 22 from the start"
     recommendation: "12 at ART 4, 18 at 5, all 22 at 6"
-    status: open
+    status: answered
+    answer: "12 at ART 4, 18 at 5, all 22 at 6"
+    by: marc
+    on: 2026-12-01
   - id: d8
     who: marc
     q: "How do the numbers of paint by numbers show?"

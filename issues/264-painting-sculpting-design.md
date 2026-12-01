@@ -139,7 +139,10 @@ decisions:
       - "pixel canvas, scale-down, run-time pictures, then paint by numbers, painting, sculpting"
       - "a different order"
     recommendation: "pixel canvas, scale-down, run-time pictures, then paint by numbers, painting, sculpting"
-    status: open
+    status: answered
+    answer: "pixel canvas, scale-down, run-time pictures, then paint by numbers, painting, sculpting"
+    by: marc
+    on: 2026-12-01
   - id: d13
     who: marc
     q: "How many ART levels, and which ones unlock something? Marc wants quiet levels between unlocks so progress is felt without everything arriving at once."

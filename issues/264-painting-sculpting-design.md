@@ -117,7 +117,10 @@ decisions:
       - "yes, in the first build"
       - "never, the game's reduction is final"
     recommendation: "yes, in a later stage (a tidy page for the little one)"
-    status: open
+    status: answered
+    answer: "let's say no, for now, reconsider if anything looks bad"
+    by: marc
+    on: 2026-12-01
   - id: d11
     who: marc
     q: "Does sculpting get a LIGHT button (lit top left, dithered shadow side)?"

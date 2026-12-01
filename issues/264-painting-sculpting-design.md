@@ -16,7 +16,10 @@ decisions:
       - "in a frame only (the fridge keeps drawings and paint-by-numbers pictures, which are seeds)"
       - "in a frame or on the fridge (3 more bitmaps; the 8x6 version is only a colour chip)"
     recommendation: "in a frame only (the fridge keeps drawings and paint-by-numbers pictures, which are seeds)"
-    status: open
+    status: answered
+    answer: "in a frame only (the fridge keeps drawings and paint-by-numbers pictures, which are seeds)"
+    by: marc
+    on: 2026-12-01
   - id: d2
     who: marc
     q: "The finishing card: how does letting a piece go work?"

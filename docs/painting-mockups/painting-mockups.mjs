@@ -255,6 +255,7 @@ export function trinketFrom(large) {
   }).join(""));
   let x0 = w, x1 = -1, y0 = h, y1 = -1;
   peeled.forEach((r, y) => [...r].forEach((c, x) => { if (c !== ".") { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } }));
+  if (x1 < 0) return null; // an empty page makes no trinket
   const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
   // 2 scale the fill into at most 8 x 6 (the art box is 10 x 8 with its ring)
   const s = Math.min(8 / bw, 6 / bh);

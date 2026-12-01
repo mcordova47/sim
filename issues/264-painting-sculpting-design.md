@@ -61,7 +61,10 @@ decisions:
       - "yes, one easel page for painting and one for sculpting"
       - "no, leaving loses it"
     recommendation: "yes, one easel page for painting and one for sculpting"
-    status: open
+    status: answered
+    answer: "yes, one easel page for painting and one for sculpting"
+    by: marc
+    on: 2026-12-01
   - id: d6
     who: marc
     q: "When two devices disagree about kept pieces, who wins?"

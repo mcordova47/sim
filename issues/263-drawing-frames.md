@@ -21,3 +21,4 @@ a `frame` item kind and two or three frame designs (20 x 16, 16 x 12 window), ar
 
 ## Progress log
 - 2026-11-30 (planner): filed on main from the drawing design (issues 256 and 258) after Marc's answers.
+- 2026-12-01 (planner): from the painting and sculpting design (issue 264, docs/painting-sculpting-design.md): that note keys a framed painting by the FRAME ITEM id, while this issue and drawing-design section 7.3 key a hung drawing by place id; the painting note recommends keying by frame item. Settle this before building (check docs/painting-sculpting-design.md section on frames) so painting can reuse the frames.

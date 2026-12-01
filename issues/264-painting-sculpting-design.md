@@ -8,6 +8,105 @@ depends_on: ["233", "258"]
 summary: "Design the interactive painting task (the pixel art tool in the game) and sculpting, with the keeping rule, paint by numbers and scale-down."
 kind: design
 changelog: none
+decisions:
+  - id: d1
+    who: marc
+    q: "Where is a free painting kept?"
+    options:
+      - "in a frame only (the fridge keeps drawings and paint-by-numbers pictures, which are seeds)"
+      - "in a frame or on the fridge (3 more bitmaps; the 8x6 version is only a colour chip)"
+    recommendation: "in a frame only (the fridge keeps drawings and paint-by-numbers pictures, which are seeds)"
+    status: open
+  - id: d2
+    who: marc
+    q: "The finishing card: how does letting a piece go work?"
+    options:
+      - "starts on KEEP PAINTING; FRAME IT or LET IT GO; then TAKE IT BACK until you leave, no timer"
+      - "ask 'let it go?' first, no take-it-back"
+    recommendation: "starts on KEEP PAINTING; FRAME IT or LET IT GO; then TAKE IT BACK until you leave, no timer"
+    status: open
+  - id: d3
+    who: marc
+    q: "At which ART levels do paint by numbers, painting and sculpting unlock?"
+    options:
+      - "3, 4 and 5 (painting with frames at 4; sculpting where the light matters)"
+      - "3, 4 and 6 (the drawing note's sculpting level)"
+      - "other levels"
+    recommendation: "3, 4 and 5 (painting with frames at 4; sculpting where the light matters)"
+    status: open
+  - id: d4
+    who: marc
+    q: "How big is the working page?"
+    options:
+      - "painting 48x36 and sculpture 48x48 (1,440 and 1,920 characters saved)"
+      - "32x24 and 32x32 (bigger pixels, a rougher reduction, fewer bytes)"
+    recommendation: "painting 48x36 and sculpture 48x48 (1,440 and 1,920 characters saved)"
+    status: open
+  - id: d5
+    who: marc
+    q: "Is an unfinished page kept on an easel (saved and synced), one per medium?"
+    options:
+      - "yes, one easel page for painting and one for sculpting"
+      - "no, leaving loses it"
+    recommendation: "yes, one easel page for painting and one for sculpting"
+    status: open
+  - id: d6
+    who: marc
+    q: "When two devices disagree about kept pieces, who wins?"
+    options:
+      - "the newer-played side wins whole, never a union (as the cuttings)"
+      - "the newest piece per frame or spot"
+    recommendation: "the newer-played side wins whole, never a union (as the cuttings)"
+    status: open
+  - id: d7
+    who: marc
+    q: "How many colours does painting start with?"
+    options:
+      - "12 at ART 4, 18 at 5, all 22 at 6"
+      - "all 22 from the start"
+    recommendation: "12 at ART 4, 18 at 5, all 22 at 6"
+    status: open
+  - id: d8
+    who: marc
+    q: "How do the numbers of paint by numbers show?"
+    options:
+      - "a digit in each region, and you may change what a number means (your colours)"
+      - "only the number of the region under the cursor, no digits on the page"
+    recommendation: "a digit in each region, and you may change what a number means (your colours)"
+    status: open
+  - id: d9
+    who: marc
+    q: "Where can a sculpture stand at first?"
+    options:
+      - "the desk corner and the two window sills; the wall shelf later"
+      - "wait for the wall shelf (issue 169)"
+    recommendation: "the desk corner and the two window sills; the wall shelf later"
+    status: open
+  - id: d10
+    who: marc
+    q: "May the player touch up the small version of a made piece?"
+    options:
+      - "yes, in a later stage (a tidy page for the little one)"
+      - "yes, in the first build"
+      - "never, the game's reduction is final"
+    recommendation: "yes, in a later stage (a tidy page for the little one)"
+    status: open
+  - id: d11
+    who: marc
+    q: "Does sculpting get a LIGHT button (lit top left, dithered shadow side)?"
+    options:
+      - "yes, as one undo step, tuned by eye"
+      - "no, shade by hand"
+    recommendation: "yes, as one undo step, tuned by eye"
+    status: open
+  - id: d12
+    who: marc
+    q: "In what order do we build it?"
+    options:
+      - "pixel canvas, scale-down, run-time pictures, then paint by numbers, painting, sculpting"
+      - "a different order"
+    recommendation: "pixel canvas, scale-down, run-time pictures, then paint by numbers, painting, sculpting"
+    status: open
 ---
 
 ## Goal

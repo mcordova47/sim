@@ -38,7 +38,10 @@ decisions:
       - "refuse"
       - "clamp"
     recommendation: "refuse"
-    status: open
+    status: answered
+    answer: "refuse"
+    by: planner
+    on: 2026-12-01
 ---
 
 ## Goal

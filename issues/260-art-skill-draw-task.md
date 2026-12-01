@@ -57,6 +57,14 @@ decisions:
     answer: "yes, always the elephant"
     by: marc
     on: 2026-12-01
+  - id: d5
+    who: marc
+    q: "How do the generator's six looks line up with ten ART levels?"
+    options:
+      - "pairs of levels share a look"
+      - "ten distinct looks"
+    recommendation: "pairs of levels share a look"
+    status: open
 ---
 
 ## Goal

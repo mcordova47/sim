@@ -18,6 +18,15 @@ decisions:
       - "other"
     recommendation: "Unlock the snake at level 1 (as the very first elephant joke: a hat, then a cut-away at 3, then a coil at 5), other subjects stay as planned"
     status: open
+  - id: d2
+    who: marc
+    q: "How does ART level progress count? Today it is any finished drawing (the skills way). Marc suggests: at each level you draw each subject once, no repeats, to move up."
+    options:
+      - "Any finished drawing counts, as now; the list shows a small tick by subjects you have not drawn yet at this level, so variety is invited, never required"
+      - "Each level needs one drawing of each subject you have unlocked; a repeat at the same level is allowed but does not count (needs a new saved record beside the skills one, and a level's length grows as subjects unlock)"
+      - "other"
+    recommendation: "Any finished drawing counts, as now; the list shows a small tick by subjects you have not drawn yet at this level, so variety is invited, never required"
+    status: open
 ---
 
 ## Goal

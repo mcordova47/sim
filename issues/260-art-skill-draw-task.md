@@ -68,6 +68,14 @@ decisions:
     answer: "Pairs until the higher levels: look 1 = levels 1 and 2; look 2 = levels 3 and 4; look 3 = levels 5 and 6; look 4 = levels 7 and 8; look 5 = level 9; look 6 = level 10. Within a pair the pool is shared: half of it done moves up one level, the rest moves up into the next look."
     by: marc
     on: 2026-12-01
+  - id: d6
+    who: marc
+    q: "When a pair of levels shares a pool of an odd size, which level gets the smaller half?"
+    options:
+      - "the earlier level (earlier levels are easier)"
+      - "the later level"
+    recommendation: "the earlier level (earlier levels are easier)"
+    status: open
 ---
 
 ## Goal

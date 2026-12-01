@@ -330,6 +330,7 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 261 | [Sketchbook look](issues/261-sketchbook-look.md) | marc + claude | todo | 260 |
 | 262 | [Fridge drawings](issues/262-fridge-drawings.md) | marc + claude | todo | 260 |
 | 263 | [Drawing frames](issues/263-drawing-frames.md) | marc + claude | todo | 260 |
+| 264 | [Painting and sculpting design](issues/264-painting-sculpting-design.md) | marc + claude | todo | 233, 258 |
 <!-- issues:table:end -->
 
 ## Order of work

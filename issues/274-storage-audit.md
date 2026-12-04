@@ -2,7 +2,7 @@
 id: "274"
 title: "Audit: how much storage the save and the sync use, and a budget"
 short: "Storage audit"
-status: in-progress
+status: review
 owner: marc + claude
 depends_on: []
 summary: "Measure the real size of the save and the sync document, find what grows, and set a budget before more content lands."

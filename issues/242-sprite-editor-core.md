@@ -4,7 +4,7 @@ title: "Sprite editor, core (dev-only web tool)"
 short: "Sprite editor core"
 status: todo
 owner: marc + claude
-depends_on: ["241"]
+depends_on: ["241", "265"]
 summary: "A dev-only page to open, draw and save a .sprite on a grid with only the game's named colours."
 kind: build
 changelog: none

@@ -2,7 +2,7 @@
 id: "274"
 title: "Audit: how much storage the save and the sync use, and a budget"
 short: "Storage audit"
-status: review
+status: in-progress
 owner: marc + claude
 depends_on: []
 summary: "Measure the real size of the save and the sync document, find what grows, and set a budget before more content lands."
@@ -24,6 +24,7 @@ unverified:
   - "The planned pictures are a model (works.pieces is not a saved field until issues 268 to 270); packed lengths are exact, the JSON around them is estimated."
   - "Compression of real tracks and paintings is estimated from seven mock-up pictures plus a synthetic worst case."
   - "Review 2026-12-04: browser localStorage and Netlify limits still not tested; a real player save still not measured."
+  - "Review round 2: the 180 KB ceiling of a hand-edited blob (round 1 figure, in the note but not in the test) was not re-measured."
 needs:
   - who: marc
     kind: decide
@@ -60,3 +61,13 @@ Marc (2026-12-04) saw the painting and sculpting storage numbers and feels we ar
     - [x] State the true ceiling of a hand-edited blob (about 180 KB, over the server cap, refused with 413) and correct "hostile blob 93,716 / 72 percent" wording.
     - [x] Optionally assert the design maximum against the 60,000 hide-sync budget too (or say why not).
 - 2026-12-04 (claude): review round 1 fixed, status review. maxTrackText now really is the widest track (black keys, 24 letter title): 822 bytes; the worst planned document is 49,950 (83 percent of the 60,000 hide-sync limit), 36 tracks 31,069, local total 90,293. Added a test for the DemoStore.add path (12 tracks at 2 KB, life.tracks.v1 27,600, under its 32 KB budget) and asserted the design maximum (54,294) against the 60,000 limit too. The note now says 822 everywhere and gives the reviewer's figure for a blob with every cap maxed (about 180 KB, over the server cap, refused with 413; not in the test). `npm test`, `npm run build`, issues:check pass.
+- 2026-12-04 (review round 2, fresh agent): verdict CHANGES NEEDED, small and only in the note's arithmetic (the measurements, the test and the checks are good). Re-measured with my own scripts outside the repo (vite-node and vitest on the real gridToTrackText, DemoStore, normaliseDoc) and by running `STORAGE_REPORT=1` on the test.
+  - Confirmed: widest track 822 bytes (my own all-black-keys builder 822 for the editor's range; a random search of 3,000 grids never beat 796; parseTrack reads it); 36 widest tracks 31,068 to 31,069 (863 a track with the made time); worst planned doc 49,950 (83 percent of 60,000); worst doc today 39,484; 36 tracks are 79 percent; fresh 954; mid 5,722 / 10,103; design max 54,294 (under 60,000); hostile 36 x 2 KB 93,716; planned pictures 10,296 (14,568 at the design maximum); local total 90,293; progress 8,352; life.tracks.v1 13,018. DemoStore.add with 14 padded 2,048-byte tracks: 12 added, 2 refused ("full"), life.tracks.v1 25,196 without a draft (27,600 with, as the test). Deflate 4,370 (doc), 1,232 (tracks), 1,921 for the seven real pictures. Test: 13 pass, deterministic. npm test 223 files / 5,280 tests pass; npm run build ok; issues:check --validate 309 valid (only the 268 to 270 length warnings, not this issue's). Diff is still the note, the test and this file only.
+  - Stale numbers: 781, 48,570, 38,104, 12,544, 52,914, 88,439 and 29,689 no longer appear in docs/storage-budget.md or the test. They remain only in earlier log entries here, which is right (history). The log line "12 tests" is now 13; not worth a change.
+  - FAIL 1 (note section 6, option 1): "SYNC.maxTracks 36 to 24 saves 9.7 KB worst". The code gives 10,356 bytes (12 of the 36 entries at 863; 31,068 down to 20,712). Say about 10.4 KB.
+  - FAIL 2 (note section 5, "Spare" column): the spare figures use 1,000 bytes to the KB (23 KB, 19 KB, 4 KB, 5.7 KB, 1.4 KB) but the budgets in the test are 32 * 1024 and 16 * 1024. Against the test's real budgets: progress 32,768 - 8,352 = 24.4 KB (note 23); tracks 32,768 - 13,018 = 19.7 KB (note 19) and 32,768 - 27,600 = 5.2 KB (note 4); pictures 16,384 - 10,296 = 6.1 KB (note 5.7) and 16,384 - 14,568 = 1.8 KB (note 1.4). Either use 1,024 or state the budgets as 32,000 and 16,000 and change the test to match; the note should say which.
+  - Minor, optional: stats are 5.4 percent of the worst document (note 6); the pasted-save share is 19 percent of 262,144 (note 20).
+  - Not re-measured: the reviewer figure of about 180 KB for a blob with every cap maxed (kept in the note, labelled as not in the test). Browser localStorage and Netlify limits still general knowledge.
+  - To do (author):
+    - [ ] Option 1 saving: 9.7 KB becomes about 10.4 KB.
+    - [ ] Spare column in section 5: recompute against 1,024-byte KB (or change the budgets to round decimal numbers in test and note together).

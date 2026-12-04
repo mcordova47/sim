@@ -7,12 +7,12 @@ import { ART_LEVELS, LEVELS, SUBJECTS, type Subject } from "./drawing/kinds";
 // Ten levels. The generator has six looks that pair up: levels 1 and 2 share look 1, 3 and 4 look 2, 5 and 6 look 3, 7 and 8 look 4, level 9
 // look 5 and level 10 look 6. The look is what a drawing is made with (`Mark.l`); the level is the skill.
 //
-// How a level is earned: at each level the Draw list offers only the subjects not yet drawn at that level, and the level asks for that many
-// drawings. So a finished drawing is always a new subject for the level, which makes "draw each offered subject once" the same thing as
+// How a level is earned: the two levels of a pair share one pool (issue 272). The Draw list offers only the subjects of the pool not yet drawn
+// in the pair; the first level asks for the smaller half of it and the second for the rest. So a finished drawing is always a new subject for the level, which makes "draw each offered subject once" the same thing as
 // "N more finished sessions", and the skills table's plain increments (`SkillLevel.more`, `settleSkill`) carry it with no change to the
 // level-up code. `more` is not a number picked by hand: it is worked out here from how many subjects are unlocked at the level it is earned
 // at (`pool`), so unlocking a subject changes the table in one place and the arithmetic follows. The only thing saved beside the skill
-// record is which subjects were drawn at the current level (the `here` record in drawing/works.ts), because the list needs it.
+// record is which subjects were drawn at the current level (the `here` record in drawing/works.ts, keyed by `poolKey`), because the list needs it.
 
 export const ART_SKILL = {
   taskIds: ["draw"],
@@ -52,16 +52,26 @@ export const pool = (level: number): number => unlockedAt(level).length;
 // The look a drawing made at an ART level uses (1 to 6).
 export const lookFor = (level: number): number => ART_SKILL.looks[clampLevel(level) - 1];
 
-// How many drawings a level asks for before the next one: the earlier level of a pair the smaller half of its pool (rounded down), the later
-// level the rest, and a level that has its look to itself the whole pool. Never less than 1. The top level asks for nothing (it has no next
-// level), so this answers its whole pool for completeness.
+// The key of the shared pool a level draws from (the `here` record's `l`): the later level of its pair, so both levels of a pair read and
+// write the one record, and a level outside a pair (9, 10) is its own key. Entering the later level of a pair therefore keeps what the earlier
+// one drew; the first level of the next pair has a higher key, which makes the old record stale (it reads as empty), so no reset is needed.
+export function poolKey(level: number): number {
+  const at = clampLevel(level);
+  const pair = ART_SKILL.pairs.find((x) => x.includes(at));
+  return pair ? pair[1] : at;
+}
+
+// How many drawings a level asks for before the next one (issue 272: a pair shares ONE pool). The earlier level of a pair asks for the smaller
+// half of its pool (rounded down). The later level asks for everything left of the pair's pool: its own pool (which may have grown, a subject
+// unlocked at the later level joins) minus what the earlier level used, so by the end of the pair every subject has been drawn once. A level
+// that has its look to itself (9 and 10) asks for the whole pool. Never less than 1. The top level asks for nothing (no next level), so this
+// answers its whole pool for completeness.
 export function drawingsNeeded(level: number): number {
   const at = clampLevel(level);
-  const p = pool(at);
   const pair = ART_SKILL.pairs.find((x) => x.includes(at));
-  if (!pair) return Math.max(1, p);
-  const half = Math.floor(p / 2);
-  return Math.max(1, at === pair[0] ? half : p - half);
+  if (!pair) return Math.max(1, pool(at));
+  const first = Math.floor(pool(pair[0]) / 2);
+  return Math.max(1, at === pair[0] ? first : pool(at) - first);
 }
 
 // The plain words of each level (the skills page's row and footer, and the level-up toast's line). Short, in the game's deadpan capitals.
@@ -83,7 +93,8 @@ const WORDS: readonly (readonly [id: string, name: string, line: string])[] = [
 // The levels as the skills table wants them: `more` for level i + 1 is what level i asks for (the first level has 0).
 export const ART_LEVELS_TABLE: readonly SkillLevel[] = WORDS.map(([id, name, line], i) => ({ id, name, line, more: i === 0 ? 0 : drawingsNeeded(i) }));
 
-// What the Draw list offers: the subjects unlocked at this level that are not in `drawn` (the subject numbers drawn at this level). At the top
+// What the Draw list offers: the subjects unlocked at this level that are not in `drawn` (the subject numbers drawn in this level's pool: both
+// levels of a pair). At the top
 // level (nothing is asked, so nothing is used up) the whole list is back. If everything unlocked has somehow been drawn at a level that has
 // not moved up (two devices' records joined), the whole list is offered too, so the menu is never empty.
 export function offered(level: number, drawn: readonly number[], top: boolean = clampLevel(level) >= ART_LEVELS): Subject[] {

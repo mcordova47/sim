@@ -19,9 +19,10 @@ export interface Mark {
   v?: number;
 }
 
-// Which subjects have been drawn at the ART level you are at now (issue 260): the Draw list offers the others. `l` is the ART level it
-// was made at (1 to 10) and `k` the subject numbers, sorted and without repeats. It only means something while `l` is the level you are at:
-// a higher level makes it old and the list reads it as empty, so it is never "reset" anywhere, and it is tiny (at most 9 numbers).
+// Which subjects have been drawn in the pool you are drawing from (issues 260 and 272): the Draw list offers the others. `l` is the pool's key
+// (art-skill.ts `poolKey`: the later level of a pair, so both levels of a pair share it; 1 to 10) and `k` the subject numbers, sorted and without
+// repeats. It only means something while `l` is your pool's key:
+// a higher key makes it old and the list reads it as empty, so it is never "reset" anywhere, and it is tiny (at most 9 numbers).
 export interface Here {
   l: number;
   k: number[];

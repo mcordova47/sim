@@ -7,7 +7,7 @@ import { BaseActivity, needHost, registerActivity, type ActivityHost } from "../
 import { ART_LEVELS } from "../drawing/kinds";
 import { makeSteps, MAX_SEED, MEDIUM_DRAWING, PAGE, SUBJECTS, type Subject } from "../drawing";
 import { choice, menu, wrapText, type DialogResult } from "../dialog";
-import { lookFor, offered } from "../art-skill";
+import { lookFor, offered, poolKey } from "../art-skill";
 import { examineLayout } from "./examine";
 
 // Draw (issue 260, docs/drawing-design.md section 3): a calm task at the standing desk (the player stands at the desk, facing it, with the
@@ -65,7 +65,7 @@ export class DrawActivity extends BaseActivity {
   list(): Subject[] {
     const art = this.host.art;
     const level = Math.min(ART_LEVELS, Math.max(1, Math.floor(art?.level() ?? 1)));
-    return offered(level, art?.sketchbook.drawnAt(level) ?? []);
+    return offered(level, art?.sketchbook.drawnAt(poolKey(level)) ?? []);
   }
 
   start(): void {
@@ -123,7 +123,7 @@ export class DrawActivity extends BaseActivity {
       if (art) {
         const k = SUBJECTS.indexOf(this.subject);
         art.sketchbook.add({ s: this.seed, k, l: lookFor(this.level) });
-        art.sketchbook.noteDrawn(this.level, k);
+        art.sketchbook.noteDrawn(poolKey(this.level), k);
       }
     }
     this.finish({ completed: true });

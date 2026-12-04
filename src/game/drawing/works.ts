@@ -37,9 +37,9 @@ export interface Here {
 // out of the book or is tossed. The order made (`n`) and a toss mark (`x`) belong to the book and are left off.
 export type Hung = Record<string, Mark>;
 
-// The places that exist: the fridge's three (issue 262). A saved place this build does not know is kept if it looks like a place id (a later build's
+// The places that exist: the fridge's one (issue 262; Marc: one for now, a later fridge may have more, like furniture). A saved place this build does not know is kept if it looks like a place id (a later build's
 // frames), so a sync through an older build loses nothing, and drawn as nothing.
-export const FRIDGE_PLACES = ["fridge-1", "fridge-2", "fridge-3"] as const;
+export const FRIDGE_PLACES = ["fridge-1"] as const;
 const PLACE_ID = /^[a-z][a-z0-9-]{0,15}$/;
 const HUNG_MAX = 16;
 
@@ -200,9 +200,12 @@ export class Sketchbook {
     this.onChange();
   }
 
-  // The pages that can be looked at: the book without the tossed placeholders, oldest first.
+  // The pages that can be looked at: the book without the tossed placeholders and without what is hung on the fridge, oldest first. A hung drawing
+  // is not taken out of the saved book (so the sync's union of books stays what it was and nothing can come back or double): it is only left out of
+  // the list while it is hung, and is in the list again the moment it is taken down or replaced (issue 262).
   list(): readonly Mark[] {
-    return this.book.filter((x) => x.x !== 1);
+    const up = new Set(Object.values(this.hung).map(markKey));
+    return this.book.filter((x) => x.x !== 1 && !up.has(markKey(x)));
   }
 
   get size(): number {
@@ -238,9 +241,9 @@ export class Sketchbook {
     return x ? { ...x } : null;
   }
 
-  // How many places have a drawing hung.
+  // How many of the fridge's places have a drawing hung (a place id this build does not know is kept in the save but is not counted).
   get hungCount(): number {
-    return Object.keys(this.hung).length;
+    return FRIDGE_PLACES.filter((id) => this.hung[id]).length;
   }
 
   // Hangs a copy of `work` in `place`. What was there is not lost: if it is no longer a page in the book (it rolled out or was tossed) it goes back

@@ -87,7 +87,7 @@ export interface Interactable {
   delivery?: boolean;
   // The look through the sketchbook (issue 261): only offered while the book holds a drawing. It pays nothing and ends quietly.
   sketchbook?: boolean;
-  // The fridge door (issue 262): `hang` is only offered while the book holds a drawing that can go on the door, `door` only while something is
+  // The fridge door (issue 262): `hang` is only offered while the book holds a drawing that can go on the door or one is hung, `door` only while something is
   // hung on it. Both pay nothing and end quietly.
   hang?: boolean;
   door?: boolean;

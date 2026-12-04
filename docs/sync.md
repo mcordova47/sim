@@ -43,7 +43,7 @@ The synced **document** is `{ app: "life", format: 1, device, activeAt, progress
 | `stats.rooms` | union |
 | `decor.owned` | union (never holds a cutting: an ephemeral id is stripped, issue 236) |
 | `decor.cuttings` (the cuttings held now, issue 236) | the winner's, like `decor.placed`; only known ephemeral ids |
-| `works` (the sketchbook, issue 259: marks `{s,k,l,n?,m?,v?}`) | union of drawings (the larger `n` of a pair), the newest 12 by `n` then by the marks' own numbers (a fixed key, so it stays associative); left out when empty; `works.hung` (what is hung on the fridge, issue 262: a place id to its own copy `{s,k,l,m?,v?}`) is part of the apartment, so it comes whole from the side played more recently, like `decor.placed` |
+| `works` (the sketchbook, issue 259: marks `{s,k,l,n?,m?,v?}`) | union of drawings (the larger `n` of a pair), the newest 12 by `n` then by the marks' own numbers (a fixed key, so it stays associative); left out when empty; `works.hung` (what is hung on the fridge, issue 262: a place id to its own copy `{s,k,l,m?,v?}`) is part of the apartment, so it comes whole from the side played more recently, like `decor.placed`; the saved book is not edited by hanging (the list only hides a page whose numbers are hung), so the book union is unchanged |
 | the **world group**: `world` (vars, room, position, facing), `decor.placed`, `deliveries`, `encounters` | **taken whole from the winner**, then two repairs: a placed slot whose item is not in the unioned `owned` is dropped, and any item in the unioned `owned` is removed from the winner's `pending` and `waiting` deliveries |
 | `tracks` | union by content (4.2) |
 | `activeAt`, `device` | the winner's |

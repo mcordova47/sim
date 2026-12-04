@@ -2,10 +2,10 @@
 id: "262"
 title: "Drawings on the fridge"
 short: "Fridge drawings"
-status: done
+status: review
 owner: marc + claude
 depends_on: ["260"]
-summary: "Hang up to three drawings on the fridge door from ART level 2, and look closely at the door."
+summary: "Hang a drawing on the fridge door from ART level 2, and look closely at the door."
 kind: build
 changelog: "You can hang your drawings on the fridge."
 unverified:
@@ -31,23 +31,23 @@ decisions:
     who: agent
     q: "Does hanging a drawing take it out of the sketchbook, and what happens to the one it replaces?"
     options:
-      - "Hanging copies it; the page stays in the book. A replaced or taken-down drawing goes back into the book if it is no longer there"
-      - "Hanging moves it out of the book; the replaced one goes back"
-    recommendation: "Copy; a replaced one goes back if missing"
+      - "Hanging takes it out of the list while it hangs; a replaced or taken-down drawing is a page again"
+      - "Hanging copies it and the page stays in the list"
+    recommendation: "Out of the list while hung"
     status: answered
-    answer: "A copy (the hung record is self-contained: docs/drawing-design.md 7.3), so nothing can dangle, and nothing is lost when the page rolls out of the twelve. A drawing that is replaced or taken down is put back in the book as the newest page when it is no longer there, so it is never thrown away (this can push the oldest page out of the twelve like any new page). A drawing already hung and hung again in another place moves."
-    by: agent
+    answer: "Marc, 2026-12-04: a sketch is REMOVED from the sketchbook when hung; taking it down or replacing it puts it back. Built as a hidden-while-hung rule, not an edit of the saved book: `Sketchbook.list()` leaves out any page whose numbers match a hung place, and the saved `works.book` is untouched, so the sync's union of books is exactly what it was (no toss placeholder is used: a placeholder is sticky and would lose the page on the first take down after a sync). The hung record is still its own copy, so it survives the page rolling out of the twelve; a replaced or taken-down drawing that is no longer in the book is added back as the newest page. The hung place is the whole of the side played more recently, so no drawing can show as a page and as hung at once after a merge, or double (tested over fixed cases and random documents)."
+    by: marc
     on: 2026-12-04
   - id: d3
     who: agent
-    q: "Which ART levels say something about the fridge in the level-up line?"
+    q: "How many places does the fridge have, and which ART levels say something about it?"
     options:
-      - "2, 4 and 6 (the first, second and third place)"
-      - "Only 2"
-    recommendation: "2, 4 and 6"
+      - "One place, from ART 2; only the level 2 line names the fridge"
+      - "1, 2 and 3 places at ART 2, 4 and 6"
+    recommendation: "One place"
     status: answered
-    answer: "2, 4 and 6: A PLACE ON THE FRIDGE. / A SECOND PLACE ON THE FRIDGE. / A THIRD PLACE ON THE FRIDGE. Each names only the unlock (no word about the drawings; the word DRAW stays out of every line). Issue 263 also unlocks at level 4, so its author should extend that line (the two edits to level 4 will touch the same line in src/game/art-skill.ts)."
-    by: agent
+    answer: "Marc, 2026-12-04: one place per fridge for now (a later fridge may have a different count, like furniture). Only ART 2 says A PLACE ON THE FRIDGE.; the lines at 4 and 6 are gone again, so issue 263 (frames, level 4) writes its own level 4 line from scratch. The saved record still holds any place id (`FRIDGE_PLACES` in drawing/works.ts is the list this build uses), so a later fridge can have more; with one place the card has no place chooser and says plainly what the place holds."
+    by: marc
     on: 2026-12-04
   - id: d4
     who: agent
@@ -90,3 +90,5 @@ the fridge door papers and magnets painted over the fridge sprite (8 x 6, sectio
   - Judgement calls and minor findings, none blocking: (a) `hungCount` counts every saved place id, so a save carrying only a later build's place (for example a frame) or a hung mark of a newer drawing version offers Look at fridge door, which then ends at once with nothing shown. Cannot happen in this build (only fridge ids are written); worth a one-line guard when frames (263) land. (b) A save hung beyond the level's places shows all its papers on the door and in the close-up but cannot be taken down until the level allows; harmless, and nothing is lost. (c) The narrow Hang and Take down buttons are small (31 x 14 and 61 x 14 game pixels), same family as the sketchbook's TOSS. (d) The Hang card at 4x and on the phone is sparse. (e) `T DOWN` and `E`/`ESC` words are shown on the phone card, which the author already listed.
   - Could not verify: real touch hardware, how it feels, two real devices syncing, other browsers (listed in `unverified`).
   - Tell the planner: PLAN.md's table needs 262 marked done; branch to merge is issue/262-fridge-drawings. Issue 263 should extend the ART level 4 line (d3 of this issue).
+- 2026-12-04 (planner relay of Marc, changes after trying it): four changes, all on this branch. (1) One place per fridge: `FRIDGE_PLACES` is `["fridge-1"]`, places are 1 from ART 2 (`FRIDGE_STEPS`), the paper is centred on the door strip, the level 4 and 6 lines are removed (only ART 2 keeps A PLACE ON THE FRIDGE.), the place chooser is gone; the card says plainly what the place holds (FRIDGE: NOTHING, or FRIDGE: <name>) and, when the book has nothing left to look at, shows the hung drawing so T can still take it down (the task is offered while a page can be hung or one is hung); the saved record still holds any place id and `hungCount` counts only this build's places (this also answers the reviewer's note about a later build's place offering a look at an empty door). (2) A sketch leaves the sketchbook while hung: `Sketchbook.list()` hides a page whose numbers are hung; taking down or replacing returns it (put back in the book if it had rolled out). The saved book is not edited, so the merge rules are unchanged and sound (d2); new tests in fridge-262.test.ts: fixed cases for either device winning, a stale device not undoing a take down, a drawing that rolled out of one device's book, and a random-document check that nothing is listed and hung at once and the book is the plain union as before. (3) HANG, TAKE DOWN and the sketchbook's TOSS are boxes on the touch layer only (`touchHints()`): on a desktop they are not drawn or tappable and the note names the keys; the arrows stay. (4) Tests, docs (drawing-design.md as-built note, sync.md row) updated. For 263: its level 4 line has to be its own now (nothing else says anything at level 4), and a frame's place ids can use the same `works.hung` record.
+  - Viewed in the dev server (headless Chrome): desktop 1280 x 768 (4x) and 320 x 192 (1x): the card has no boxes, shows FRIDGE: NOTHING under the name, the three-line key note and the two arrows; hanging leaves one paper and magnet in the middle of the door strip in the room. Phone 390 x 844 touch emulation: HANG and TAKE DOWN boxes at the right of the two lines under the picture, FRIDGE: HOUSE on the left (the first render had them touching; moved 2 px apart). Checks: npm test, build, sprites, check:dist, issues:check run again (see below).

@@ -7,13 +7,9 @@ import { markKey, FRIDGE_PLACES, type Mark } from "./works";
 // who can hang what. Pure data and a painter that takes a canvas context; the game and the two cards (activities/hang-drawing.ts and
 // fridge-door.ts) share it.
 
-// A paper's top left on the 32 x 32 fridge sprite: three on the door strip (the 7 pixels under the top edge), 8 x 6 each, 2 pixels apart. The magnet is
+// A paper's top left on the 32 x 32 fridge sprite: one, in the middle of the door strip (the 7 pixels under the top edge), 8 x 6. The magnet is
 // 2 pixels wide on the sprite's top edge, above the paper's middle (docs/drawing-mockups picture 06).
-export const PAPER_SPOTS: readonly { x: number; y: number }[] = [
-  { x: 2, y: 1 },
-  { x: 12, y: 1 },
-  { x: 22, y: 1 },
-];
+export const PAPER_SPOTS: readonly { x: number; y: number }[] = [{ x: 12, y: 1 }];
 
 // The palette keys the page is drawn with (generator.ts `K`): the page's own white is `6`, a paper on the door is the cream `a`, the door's steel
 // is the mist `5`, and the magnets are one of these.
@@ -24,13 +20,9 @@ const MAGNET_KEYS = ["b", "h", "d", "g", "c", "j"] as const;
 
 export const hexOf = (key: string): string => (palette.colors as Record<string, { hex: string }>)[key]?.hex ?? COLOR.ink;
 
-// How many places the fridge has at an ART level (decision d4 of issue 256: one at level 2, two at level 4, three at level 6), and below the first
+// How many places the fridge has at an ART level (Marc, issue 262: one place from level 2 for now), and below the first
 // level the fridge takes nothing.
-export const FRIDGE_STEPS: readonly (readonly [level: number, places: number])[] = [
-  [2, 1],
-  [4, 2],
-  [6, 3],
-];
+export const FRIDGE_STEPS: readonly (readonly [level: number, places: number])[] = [[2, 1]];
 
 export function fridgePlaces(level: number): number {
   let places = 0;

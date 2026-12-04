@@ -49,8 +49,8 @@ describe("the ART table", () => {
     }
     expect(new Set(art.levels.map((l) => l.id)).size).toBe(10);
   });
-  it("has a level-up line only where something built unlocks (the fridge's places, issue 262), and the drawings improve silently (issue 272 d4 and d5)", () => {
-    const lines: Record<number, string> = { 2: "A PLACE ON THE FRIDGE.", 4: "A SECOND PLACE ON THE FRIDGE.", 6: "A THIRD PLACE ON THE FRIDGE." };
+  it("has a level-up line only where something built unlocks (the fridge's place, issue 262), and the drawings improve silently (issue 272 d4 and d5)", () => {
+    const lines: Record<number, string> = { 2: "A PLACE ON THE FRIDGE." };
     for (const [i, l] of art.levels.entries()) {
       expect(l.line, `level ${i + 1}`).toBe(lines[i + 1] ?? "");
       expect(`${l.name} ${l.line}`).not.toMatch(/COLOUR|NEAT|LINES|STEADY|SHADOW|SKY|BORDER|GROUND|FLOOR|LIGHT|BETTER|SQUIGGLE|INSIDE|DRAW/);

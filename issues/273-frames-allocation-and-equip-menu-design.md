@@ -62,3 +62,4 @@ Marc (2026-12-04), after trying issue 263 (frames for drawings), asked to rethin
 
 ## Progress log
 - 2026-12-04 (planner): filed on main from Marc's feedback on issue 263 (see that issue's log). Decisions d1 to d3 recorded as open with defaults; Marc answers in the issues tool, or here in chat.
+- 2026-12-04 (marc): levels changed: paint by numbers at ART 4 (was 6), painting and the first frame at ART 7 (was 8), sculpting stays at ART 10. Storage: he is worried about running low; ONE sculpture spot (was 3; 264 d9 had a desk corner and two sills) and frames kept few; issue 274 is a storage audit and sets the real budget; use its numbers if it lands first. The design must keep the frame count and the paintings' size a small, tunable constant.

@@ -21,3 +21,4 @@ Stage 4. Regions from the generator's bold 16x12 page doubled (peel ink, cut to 
 
 ## Progress log
 - 2026-12-03 (planner): filed on main from the painting and sculpting design (issue 264) after Marc's answers.
+- 2026-12-04 (planner, Marc's new levels): paint by numbers is ART 4 (268), painting and the first frame ART 7 (269), sculpting ART 10 (270), where earlier text says 6, 8 and 10. Sculptures: ONE spot for now (storage, issue 274). Frames are designed in issue 273 (paintings only), which replaces the finishing card's frame choices in 269.

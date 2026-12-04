@@ -40,6 +40,7 @@ const TOOLS = {
   sprites: { what: "rebuild public/sprites from art/src/*.sprite", run: () => run("node", ["scripts/sprites.mjs"]) },
   brand: { what: "rebuild the favicon and link-preview images (add --check to only verify)", run: () => run("node", ["scripts/brand.mjs", ...process.argv.slice(3)]) },
   sprite: { what: "sprite converter and checker: check, to-png, from-png, palette (run with no command for help)", run: () => run("node", ["scripts/sprite-tool.mjs", ...process.argv.slice(3)]) },
+  "sprite-editor": { what: "sprite editor: open, draw and save a .sprite in the browser with the 22 colours (local server on 127.0.0.1; add --no-open to not open the browser)", run: () => run("node", ["scripts/sprite-editor-serve.mjs", ...process.argv.slice(3)]) },
   walk: { what: "walk-cycle preview sheet to art/walk-preview.png", run: () => run("node", ["scripts/walk-preview.mjs"]) },
   room: { what: "main room mockup to art/main-room-mockup.png", run: () => run("node", ["scripts/main-room-mockup.mjs"]) },
   check: { what: "everything before a release: tests, build, check:dist", run: () => run("npm", ["test"]) || run("npm", ["run", "build"]) || run("npm", ["run", "check:dist"]) },
@@ -50,7 +51,7 @@ const name = process.argv[2];
 if (!name || name === "list" || name === "help" || !TOOLS[name]) {
   if (name && !TOOLS[name] && name !== "list" && name !== "help") console.log(`Unknown tool: ${name}\n`);
   console.log("Tools (npm run tools -- <name>):\n");
-  for (const [k, t] of Object.entries(TOOLS)) console.log(`  ${k.padEnd(10)} ${t.what}`);
+  for (const [k, t] of Object.entries(TOOLS)) console.log(`  ${k.padEnd(14)} ${t.what}`);
   console.log("\nShortcuts: npm run lab, npm run pixel");
   process.exit(name && !TOOLS[name] && name !== "list" && name !== "help" ? 1 : 0);
 }

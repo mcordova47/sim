@@ -71,6 +71,13 @@ describe("deploy setup", () => {
   });
 });
 
+describe("check-dist and the dev sprite editor (issue 242)", () => {
+  it("flags the editor's marker in the bundle", () => {
+    expect(problemsIn(fakeDist('"x-sprite-token"')).join()).toMatch(/sprite editor/);
+    expect(problemsIn(fakeDist('console.log("sprites")')).join()).toBe("");
+  });
+});
+
 describe("check-dist and the sync server (issue 103)", () => {
   it("flags the sync dev fake, server code and a baked-in pairing link, and accepts the client's own mentions", () => {
     expect(problemsIn(fakeDist('"life-dev-sync-fake"')).join()).toMatch(/sync dev fake/);

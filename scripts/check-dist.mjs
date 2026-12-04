@@ -38,6 +38,9 @@ export function problemsIn(dist) {
   // that no part of the game calls yet. Its code (and its marker string) must not be in the bundle until a game stage uses it on purpose.
   if (existsSync(join(dist, "drawing-lab.html"))) problems.push("dist/ contains drawing-lab.html (the dev drawing lab)");
   if (/life-drawing-generator|drawing-lab/.test(js + html)) problems.push("the drawing generator or the dev drawing lab is in the bundle");
+  // The dev sprite editor (issue 242) lives under art/tools and is served only by scripts/sprite-editor-serve.mjs; no page, script or marker of it may ship.
+  if (existsSync(join(dist, "sprite-editor")) || existsSync(join(dist, "sprite-editor.html"))) problems.push("dist/ contains the dev sprite editor");
+  if (/sprite-editor|sprite-token|x-sprite-token/.test(js + html)) problems.push("the dev sprite editor is in the bundle");
   // ?set= is also read once by the flashcards practice deck, which is off in a build (its backend is
   // the real one); the main.ts shortcut would be a second read.
   if ((js.match(/get\("set"\)/g) ?? []).length > 1) problems.push("the bundle reads ?set= outside the flashcards demo");

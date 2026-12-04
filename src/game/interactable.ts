@@ -87,6 +87,10 @@ export interface Interactable {
   delivery?: boolean;
   // The look through the sketchbook (issue 261): only offered while the book holds a drawing. It pays nothing and ends quietly.
   sketchbook?: boolean;
+  // The fridge door (issue 262): `hang` is only offered while the book holds a drawing that can go on the door or one is hung, `door` only while something is
+  // hung on it. Both pay nothing and end quietly.
+  hang?: boolean;
+  door?: boolean;
   // The stand-in task of an ad encounter (issue 043 stage B). It is never in a room: the game
   // starts it after a completed task, it draws its own full-screen card, pays nothing and always ends quietly.
   encounter?: boolean;

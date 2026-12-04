@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { NO_INPUT, type Controls } from "../input/controls";
 import { fakeHost } from "./activities/fake-host";
 import { SketchbookActivity, TAP_GRACE, TOSS_KEYS, paintBook, sketchbookLayout } from "./activities/sketchbook";
+import { setTouchHints } from "../render/hints";
 import { createActivity } from "./activity";
 import { SKILLS } from "./config";
 import { makeMark } from "./drawing";
@@ -303,7 +304,15 @@ describe("the card", () => {
     at(lay.newer).run();
     expect(a.page!.s).toBe(3);
     expect(book.size).toBe(3);
-    at(lay.toss).run();
+    // TOSS is a box for the touch layer only: on a desktop a tap there just closes
+    expect(a.tapTargets(screen)).toHaveLength(3);
+    setTouchHints(true);
+    try {
+      expect(a.tapTargets(screen)).toHaveLength(4);
+      at(lay.toss).run();
+    } finally {
+      setTouchHints(false);
+    }
     expect(book.size).toBe(2);
     // anywhere else closes
     a.tapTargets(screen)[0].run();

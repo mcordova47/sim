@@ -3,6 +3,7 @@ import type { TapTarget } from "../../input/tap";
 import palette from "../../../art/palette.json";
 import { COLOR, withAlpha } from "../../render/colors";
 import { drawText, textWidth } from "../../render/font";
+import { touchHints } from "../../render/hints";
 import { BaseActivity, needHost, registerActivity, type ActivityHost } from "../activity";
 import { makeMark, PAGE } from "../drawing";
 import type { Mark } from "../drawing/works";
@@ -178,7 +179,8 @@ export class SketchbookActivity extends BaseActivity {
       { x: 0, y: 0, w: screen.width, h: screen.height, run: () => this.close() },
       { ...lay.older, run: () => this.look(-1) },
       { ...lay.newer, run: () => this.look(1) },
-      { ...lay.toss, run: () => this.toss() },
+      // TOSS is a box for the touch layer only: on a desktop nothing highlights it and no key is shown on it, so the note names the key instead.
+      ...(touchHints() ? [{ ...lay.toss, run: () => this.toss() }] : []),
     ];
   }
 
@@ -231,7 +233,7 @@ export class SketchbookActivity extends BaseActivity {
     wrapText(dx === 0 ? LOOK_NOTE : LOOK_NOTE_NARROW, lay.note.width - dx).forEach((line, i) => drawText(ctx, line, lay.note.x + dx, lay.note.y + (dx === 0 ? 0 : 2) + i * lay.note.pitch, opts));
     this.button(ctx, btn.older, (ink) => this.arrow(ctx, btn.older, -1, ink), this.hasOlder);
     this.button(ctx, btn.newer, (ink) => this.arrow(ctx, btn.newer, 1, ink), this.hasNewer);
-    this.button(ctx, btn.toss, () => drawText(ctx, "TOSS", btn.toss.x + 4, btn.toss.y + Math.floor((btn.toss.h - 7) / 2), opts));
+    if (touchHints()) this.button(ctx, btn.toss, () => drawText(ctx, "TOSS", btn.toss.x + 4, btn.toss.y + Math.floor((btn.toss.h - 7) / 2), opts));
   }
 }
 

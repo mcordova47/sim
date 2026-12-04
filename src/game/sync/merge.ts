@@ -270,8 +270,9 @@ export function mergeSaves(a: SyncDoc, b: SyncDoc, now: number): SyncDoc {
         fired: [...w.deliveries.fired],
       },
       encounters: w.encounters,
-      // The sketchbook only grows, like what you own: the union of both sides, the newest twelve by a fixed key (issue 259).
-      ...worksField({ book: mergeBooks(a.progress.works?.book ?? [], b.progress.works?.book ?? []), here: mergeHere(a.progress.works?.here, b.progress.works?.here) }),
+      // The sketchbook only grows, like what you own: the union of both sides, the newest twelve by a fixed key (issue 259). What is hung on the
+      // fridge is part of the apartment, so it is the whole of the side that was played more recently, like where things are placed (issue 262).
+      ...worksField({ book: mergeBooks(a.progress.works?.book ?? [], b.progress.works?.book ?? []), here: mergeHere(a.progress.works?.here, b.progress.works?.here), hung: w.works?.hung }),
     },
     tracks: mergeTracks(a.tracks, b.tracks),
   };

@@ -281,7 +281,7 @@ const KITCHEN: Record<string, ObjectDef> = {
   // The pantry (issue 072): a stack of clear bins with food on top, its own piece, 1 by 2 down the
   // east wall. A decor slot candidate (docs/decor.md), nothing to swap yet.
   P: { name: "pantry", sprite: "pantry", color: "mist", slot: "pantry" },
-  F: { name: "fridge", sprite: "fridge", color: "mist", tasks: ["fridge-stare", "humidifier"] },
+  F: { name: "fridge", sprite: "fridge", color: "mist", tasks: ["fridge-stare", "hang-drawing", "look-fridge-door", "humidifier"] },
   c: { name: "window curtain", sprite: "window-curtain", color: "mist" },
   "1": { door: { to: "main", arrive: { col: 1, row: 3, facing: "right" } } },
   "2": { door: { to: "main", arrive: { col: 1, row: 4, facing: "right" } } },

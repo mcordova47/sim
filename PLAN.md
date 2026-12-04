@@ -326,7 +326,7 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 257 | [Quiet window only for mashing](issues/257-key-gate-only-for-mashing.md) | marc + claude | done | 212 |
 | 258 | [ART skill revision](issues/258-art-skill-design-revision.md) | marc + claude | done | 256 |
 | 259 | [Drawing generator](issues/259-drawing-generator.md) | marc + claude | done | |
-| 260 | [Art skill and Draw task](issues/260-art-skill-draw-task.md) | marc + claude | todo | 259 |
+| 260 | [Art skill and Draw task](issues/260-art-skill-draw-task.md) | marc + claude | done | 259 |
 | 261 | [Sketchbook look](issues/261-sketchbook-look.md) | marc + claude | todo | 260 |
 | 262 | [Fridge drawings](issues/262-fridge-drawings.md) | marc + claude | todo | 260 |
 | 263 | [Drawing frames](issues/263-drawing-frames.md) | marc + claude | todo | 260 |

@@ -245,8 +245,8 @@ describe("the close-up art convention", () => {
   });
 
   it("falls back to the small sprite at 8x while a close-up is missing", () => {
-    expect(closeUp(() => true, "trinket-worry-doll")).toEqual({ name: "trinket-worry-doll-close", size: 48, scale: 3 });
-    expect(closeUp((n) => !n.endsWith("-close"), "trinket-worry-doll")).toEqual({ name: "trinket-worry-doll", size: 16, scale: 8 });
+    expect(closeUp(() => true, "trinket-worry-doll")).toEqual({ name: "trinket-worry-doll-close", w: 48, h: 48, scale: 3 });
+    expect(closeUp((n) => !n.endsWith("-close"), "trinket-worry-doll")).toEqual({ name: "trinket-worry-doll", w: 16, h: 16, scale: 8 });
   });
 });
 

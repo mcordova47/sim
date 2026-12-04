@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Picture lab (dev only)</title>
+    <!-- Issue 267: served by `npm run dev` only (npm run tools -- picture-lab). It is not a build input, so a production build has no copy of it,
+         and `npm run check:dist` fails if one turns up in dist/. -->
+    <style>
+      body { font: 14px/1.4 system-ui, sans-serif; background: #1b1b1f; color: #e8e6e3; margin: 0; padding: 16px; }
+      h1 { font-size: 18px; margin: 0 0 4px; }
+      .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 10px 0; }
+      select, button { font: inherit; padding: 4px 8px; background: #2a2a31; color: inherit; border: 1px solid #4a4a54; border-radius: 4px; }
+      canvas { image-rendering: pixelated; display: block; margin: 10px 0; max-width: 100%; height: auto; }
+      .dim { color: #9a9aa2; }
+    </style>
+  </head>
+  <body>
+    <h1>Picture lab <span class="dim">(dev only)</span></h1>
+    <div class="bar">
+      <label>piece <select id="piece"><option value="painting">painting 48 x 36</option><option value="sculpture">sculpture 48 x 48</option></select></label>
+      <label>zoom <select id="zoom"><option>1</option><option>2</option><option selected>4</option></select></label>
+    </div>
+    <div class="dim">A picture made at run time (nothing loaded from a PNG), registered as a sprite and shown by the game's own Examine card, wide and narrow, then its framed (16 x 12) or trinket (16 x 16) size.</div>
+    <canvas id="wide"></canvas>
+    <canvas id="narrow"></canvas>
+    <canvas id="small"></canvas>
+    <script type="module" src="/src/lab/picture-lab.ts"></script>
+  </body>
+</html>

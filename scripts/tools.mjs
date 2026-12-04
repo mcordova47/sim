@@ -22,6 +22,10 @@ const TOOLS = {
     what: "drawing lab: the drawing generator's output at any seed, level and size (dev server, opens the page)",
     run: () => run("npx", ["vite", "--open", "/drawing-lab.html"]),
   },
+  "picture-lab": {
+    what: "picture lab: a picture made at run time shown in the Examine card, wide and narrow (dev server, opens the page)",
+    run: () => run("npx", ["vite", "--open", "/picture-lab.html"]),
+  },
   drawings: {
     what: "render sample drawings to PNG files: [out-folder] [scale] (default dist-drawings/ at 6x)",
     run: () => run("npx", ["vite-node", "scripts/render-drawings.ts", "--", ...process.argv.slice(3)]),

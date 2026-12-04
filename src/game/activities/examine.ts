@@ -23,10 +23,20 @@ const DIM = withAlpha(COLOR.night, 0.72);
 export { closeName };
 
 // Which picture the card draws and how big: the close-up at 3x, or, while the close-up is missing, the item's small
-// 16 x 16 sprite at 8x (so nothing breaks while art is missing).
-export function closeUp(has: (name: string) => boolean, sprite: string): { name: string; size: number; scale: number } {
-  if (has(closeName(sprite))) return { name: closeName(sprite), size: CLOSE_SIZE, scale: CLOSE_SCALE };
-  return { name: sprite, size: 16, scale: 8 };
+// 16 x 16 sprite at 8x (so nothing breaks while art is missing). A close-up made at run time may be a page that is not square (a painting is
+// 48 x 36, issue 267): `sizeOf` gives its real size, and it is drawn at the same 3x, centred in the square field. Without `sizeOf` it is 48 x 48.
+export function closeUp(
+  has: (name: string) => boolean,
+  sprite: string,
+  sizeOf?: (name: string) => { width: number; height: number } | undefined,
+): { name: string; w: number; h: number; scale: number } {
+  const close = closeName(sprite);
+  if (has(close)) {
+    const s = sizeOf?.(close);
+    const fits = s && s.width > 0 && s.height > 0 && s.width <= CLOSE_SIZE && s.height <= CLOSE_SIZE;
+    return { name: close, w: fits ? s.width : CLOSE_SIZE, h: fits ? s.height : CLOSE_SIZE, scale: CLOSE_SCALE };
+  }
+  return { name: sprite, w: 16, h: 16, scale: 8 };
 }
 
 export interface Rect {
@@ -138,17 +148,17 @@ export class ExamineActivity extends BaseActivity {
     ctx.fillRect(field.x + 2, field.y + 2, field.w - 4, field.h - 4);
     const sprites = this.sprites;
     if (sprites) {
-      const pic = closeUp((n) => sprites.has(n), item.sprite);
-      const side = pic.size * pic.scale;
-      // Centred in the field (the 8x fallback is smaller than the close-up).
-      const x = lay.picture.x + Math.floor((FIELD - 4 - side) / 2);
-      const y = lay.picture.y + Math.floor((FIELD - 4 - side) / 2);
+      const pic = closeUp((n) => sprites.has(n), item.sprite, sprites.sizeOf?.bind(sprites));
+      const pw = pic.w * pic.scale, ph = pic.h * pic.scale;
+      // Centred in the field (the 8x fallback and a wide page are smaller than the square close-up).
+      const x = lay.picture.x + Math.floor((FIELD - 4 - pw) / 2);
+      const y = lay.picture.y + Math.floor((FIELD - 4 - ph) / 2);
       if (sprites.has(pic.name) && sprites.drawRegion) {
         ctx.save();
         ctx.translate(x, y);
-        sprites.drawRegion(ctx, pic.name, { x: 0, y: 0, w: pic.size, h: pic.size }, { width: side, height: side });
+        sprites.drawRegion(ctx, pic.name, { x: 0, y: 0, w: pic.w, h: pic.h }, { width: pw, height: ph });
         ctx.restore();
-      } else if (sprites.has(pic.name)) sprites.draw(ctx, pic.name, x, y, { width: side, height: side });
+      } else if (sprites.has(pic.name)) sprites.draw(ctx, pic.name, x, y, { width: pw, height: ph });
     }
     const opts = { color: COLOR.ink, shadow: null } as const;
     drawText(ctx, item.name, lay.name.x, lay.name.y, opts);

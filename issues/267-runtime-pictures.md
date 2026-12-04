@@ -2,11 +2,14 @@
 id: "267"
 title: "Pictures made at run time: a sprite hook and the Examine card"
 short: "Run-time pictures"
-status: todo
+status: review
 owner: marc + claude
 depends_on: ["266"]
 summary: "Let the game draw a picture made while playing (a registered canvas) and show it in the Examine card, so a painting or sculpture needs no PNG file."
 kind: build
+unverified:
+  - "Looked only at the painting at 4x in headless Chrome (wide and the top of narrow); the sculpture, 1x and a real phone were not looked at by me."
+  - "Whether the night bands above and below a 48 x 36 page in the square field look right is for the painting stage to judge."
 changelog: none
 ---
 
@@ -21,3 +24,5 @@ Stage 3. Sprites.register(name, ...) so has() and draw() work; the Examine card 
 
 ## Progress log
 - 2026-12-03 (planner): filed on main from the painting and sculpting design (issue 264) after Marc's answers.
+- 2026-12-04 (claude): started; plan: Sprites.register/unregister/sizeOf, pure toRgba, Examine card takes a non-square <sprite>-close, dev picture lab.
+- 2026-12-04 (claude): done, in review. Added src/pixel/rgba.ts (toRgba, pure); Sprites.register(name, grid)/unregister/sizeOf in src/render/sprites.ts (a canvas stands in for a loaded image, so has/draw/drawRegion/drawFlat/drawScaled all work; `sizeOf` is an optional SpriteDrawer method); closeUp(has, sprite, sizeOf?) now returns {name, w, h, scale} (48x36 page draws at 3x = 144x108, centred in the square field; a size over 48 or no sizeOf falls back to 48x48; 185's two closeUp expectations were updated from `size` to `w`/`h`); dev page picture-lab.html + src/lab/picture-lab.ts (`npm run tools -- picture-lab`) shows a sample painting or sculpture through the real ExamineActivity, wide and narrow; check-dist now fails if the lab ships. No save field, no gameplay change; nothing in the game registers a picture yet. Tests: src/render/sprites-register.test.ts (toRgba, register with fake DOM, non-square closeUp, card draws 144x108 with the fake drawer). npm test 5267 pass, build ok, check:dist ok, npm run sprites leaves git clean, issues:check valid. Looked at the lab in headless Chrome at 4x: the painting shows centred in the card, wide and narrow, with night bands above and below inside the field. No text in sprites; palette only (lab colours come from palette.json).

@@ -6,6 +6,7 @@ import type { SpriteDrawer } from "../render/sprites";
 import type { Interactable } from "./interactable";
 import type { Track } from "./music/track";
 import type { Decor } from "./decor";
+import type { Sketchbook } from "./drawing/works";
 import type { Effect } from "./state";
 import type { SleepScene } from "./sleep";
 import type { EncounterScene } from "./encounter-scene";
@@ -93,8 +94,17 @@ export interface ActivityHost {
   // time with it (the fingerstyle game). Missing in tests and in a game with no sound: the activity then
   // uses its own clock.
   audioNow?(): number;
+  // What the Draw task needs (issue 260): the ART level, the sketchbook that keeps the drawings and the subjects drawn at this level,
+  // and whether the player asked for reduced motion. Missing in a bare game, where the level is 1.
+  readonly art?: ArtHost;
   // Game minutes played so far (the clock held still by an activity does not count).
   gameMinutes?(): number;
+}
+
+export interface ArtHost {
+  level(): number;
+  readonly sketchbook: Sketchbook;
+  reducedMotion(): boolean;
 }
 
 // The id of the record or demo on the player (null: none) and whether a choice

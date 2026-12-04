@@ -78,6 +78,9 @@ const CONTENT: Task[] = [
   { id: 'work', name: 'Answer emails', prompt: 'Work at desk', duration: 8, points: 80 },
   { id: 'tidy-desk', name: 'Clean desk', prompt: 'Clean desk', duration: 4, points: 30 },
   { id: 'journal', name: 'Write in journal', prompt: 'Write in journal', duration: 5, points: 50 },
+  // Draw (issue 260): at the standing desk, with the sketchbook. The activity (activities/draw.ts) runs the list, the six-second reveal and the card
+  // itself; the points are the base, whatever the drawing looks like. The skill ART counts it (config.ts SKILLS).
+  { id: 'draw', name: 'Draw', prompt: 'Draw', duration: 0, points: 55 },
   // No cooldown (issue 068): the menu is always open to you. It pays only for a change of
   // record, at most once per MUSIC.payoutEveryMinutes (activities/record-player.ts).
   { id: 'record-play', name: 'Choose a record', prompt: 'Choose a record', duration: 2, points: 25, cooldown: 0 },
@@ -227,6 +230,7 @@ const STATE_RULES: Record<string, Partial<Task>> = {
   // Issue 088: the phone fills up. Nothing drains it and nothing reads it, so this is all it does.
   "charge-phone": { effects: [{ var: "battery", set: 100 }] },
   journal: { effects: [{ var: "mood", add: 6 }], pointsBonus: { var: "mood", perUnit: 0.2 } },
+  draw: { effects: [{ var: "mood", add: 6 }], activity: { type: "draw" } },
   shower: { effects: [{ var: "mood", add: 6 }] },
   "brush-teeth": { effects: [{ var: "mood", add: 2 }] },
   "water-plant-droop": { ...STATE_GATED, requires: REVIVE_REQUIRES, effects: [...WATER_EFFECTS, { var: "mood", add: 4 }] },
@@ -354,6 +358,7 @@ const LOOKS: Record<string, Pick<Task, "pose" | "held">> = {
   work: { pose: "type-desk", held: "laptop" },
   "study-spanish": { pose: "type-desk", held: "laptop" },
   journal: { held: "book" },
+  draw: { held: "book" },
   guitar: { pose: "guitar", held: "guitar" },
   sleep: { pose: "sleep-bed" },
   shower: { pose: "shower-tub" },
@@ -391,6 +396,7 @@ const GOOD_HOURS: Record<string, HourWindow[]> = {
   "eat-takeout": [at(18, 21)],
   nap: [at(13, 16)],
   "admire-art": [at(15, 19)],
+  draw: [at(15, 19)], // the afternoon, so it does not compete with the journal (issue 260)
   guitar: [at(17, 23)],
   "take-trash": [at(18, 22)],
   cook: [at(17, 20)],

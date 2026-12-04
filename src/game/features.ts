@@ -22,6 +22,9 @@ export function attachFeatures(game: Game): { unlockAudio(): void; offerPairing(
     const skill = skillById(id);
     return skill ? levelNumber(achievements.stats.skillRecord(id), skill.levels) : 1;
   };
+  // ART (issue 260): the Draw task asks for the level.
+  const art = skillById("art")!;
+  game.artLevel = () => levelNumber(achievements.stats.skillRecord(art.id), art.levels);
   attachTimeOfDay(game);
   // After the time of day, so particles are drawn over its tint and stay bright at night.
   // The notes from the record player stop while the record is ducked for the night's sleep.

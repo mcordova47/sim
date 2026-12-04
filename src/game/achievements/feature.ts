@@ -179,6 +179,14 @@ export class AchievementsFeature implements Layer {
     this.game.encounters.onChange = () => {
       if (!this.resetting) this.save();
     };
+    // The sketchbook and the subjects drawn at this ART level (issue 260): a missing field is an empty book. Saving at once after a drawing
+    // keeps it if the tab closes. A drawing is real play for the sync's "most recent" rule.
+    this.game.sketchbook.load(saved.works);
+    this.game.sketchbook.onChange = () => {
+      if (this.resetting) return;
+      this.acts();
+      this.save();
+    };
     // A merge held for later (issue 102) is applied at load, before anything can be played over it.
     this.applyHeld();
     this.stats.visited(this.room);
@@ -235,6 +243,7 @@ export class AchievementsFeature implements Layer {
       decor: this.game.decor.toJSON(),
       deliveries: this.game.deliveries.toJSON(),
       encounters: this.game.encounters.toJSON(),
+      works: this.game.sketchbook.toJSON(),
     };
     const tracks = this.demos.list().map((d) => ({ text: d.text, made: d.made }));
     const read = normaliseDoc({ app: SYNC.app, format: SYNC.format, device: this.sync.device(), activeAt: this.activeAt, progress: raw, tracks }, this.syncEnv());
@@ -258,6 +267,7 @@ export class AchievementsFeature implements Layer {
       this.game.decor.load(p.decor);
       this.game.deliveries.load(p.deliveries);
       this.game.encounters.load(p.encounters, this.game.deliveries.hours);
+      this.game.sketchbook.load(p.works);
     } finally {
       this.resetting = false;
     }
@@ -381,7 +391,7 @@ export class AchievementsFeature implements Layer {
   save(): boolean {
     this.sinceSave = 0;
     // Round trip the snapshot through the parser so anything we write can be read back.
-    return this.store.save(this.unlocks.ids(), this.stats.toJSON(), parseWorld(this.snapshot()), this.game.decor.toJSON(), this.game.deliveries.toJSON(), this.game.encounters.toJSON(), this.activeAt);
+    return this.store.save(this.unlocks.ids(), this.stats.toJSON(), parseWorld(this.snapshot()), this.game.decor.toJSON(), this.game.deliveries.toJSON(), this.game.encounters.toJSON(), this.activeAt, this.game.sketchbook.toJSON());
   }
 
   // Runs a stats change, then unlocks whatever it earned.
@@ -426,6 +436,7 @@ export class AchievementsFeature implements Layer {
       this.game.deliveries.reset();
       // The cooldown and the ads seen start over; the ad blocker is a preference and stays.
       this.game.encounters.reset();
+      this.game.sketchbook.reset();
     } finally {
       this.resetting = false;
     }

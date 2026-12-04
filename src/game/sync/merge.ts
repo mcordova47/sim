@@ -9,7 +9,7 @@ import { parseEncounters, type EncounterSave } from "../encounters";
 import { nameProblem } from "../music/demos";
 import { trackBody } from "../music/track-body";
 import { parseTrack } from "../music/track";
-import { mergeBooks, parseWorks, worksField, type WorksSave } from "../drawing/works";
+import { mergeBooks, mergeHere, parseWorks, worksField, type WorksSave } from "../drawing/works";
 import { mergeRecords } from "../skills";
 import { STATE_VARS } from "../state-vars";
 
@@ -271,7 +271,7 @@ export function mergeSaves(a: SyncDoc, b: SyncDoc, now: number): SyncDoc {
       },
       encounters: w.encounters,
       // The sketchbook only grows, like what you own: the union of both sides, the newest twelve by a fixed key (issue 259).
-      ...worksField({ book: mergeBooks(a.progress.works?.book ?? [], b.progress.works?.book ?? []) }),
+      ...worksField({ book: mergeBooks(a.progress.works?.book ?? [], b.progress.works?.book ?? []), here: mergeHere(a.progress.works?.here, b.progress.works?.here) }),
     },
     tracks: mergeTracks(a.tracks, b.tracks),
   };

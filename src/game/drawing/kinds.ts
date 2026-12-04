@@ -12,7 +12,9 @@ export const MEDIA: readonly number[] = [MEDIUM_DRAWING];
 // The subjects, in the order of their number `k` (the order the mock-up used, so a seed gives the same colours). The numbers never change.
 export const SUBJECTS = ["cat", "plant", "mug", "house", "sun", "face", "fish", "lamp", "snake"] as const;
 export type Subject = (typeof SUBJECTS)[number];
+// The generator's looks (1 to 6). The ART skill has ten levels that share them in pairs (art-skill.ts, issue 260): a mark keeps the look it was made with.
 export const LEVELS = 6;
+export const ART_LEVELS = 10;
 
 export interface DrawSize {
   readonly w: number;

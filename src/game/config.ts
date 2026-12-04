@@ -1,3 +1,5 @@
+import { ART_LEVELS_TABLE, ART_SKILL } from "./art-skill";
+
 export const TILE = 16;
 
 // The size of the picture the game draws, in game pixels. It is one shared object that is set once,
@@ -1232,6 +1234,9 @@ export const BOTANY_SKILL = {
 export const SKILLS: readonly Skill[] = [
   { id: "guitar", name: "GUITAR", accrues: { kind: "tasks", ids: GUITAR_SKILL.taskIds }, levels: GUITAR_SKILL.levels, legacyFrom: [0, 4, 10, 20, 35, 55] },
   { id: "botany", name: "BOTANY", accrues: { kind: "tasks", ids: BOTANY_SKILL.taskIds }, levels: BOTANY_SKILL.levels, epoch: 1 },
+  // ART (issue 260): drawing first. A new skill: epoch 0, no `legacyFrom`, so it starts at level 1 on any save and never counts old history
+  // (issue 253). Ten levels whose `more` come from how many subjects each level offers (art-skill.ts).
+  { id: "art", name: "ART", accrues: { kind: "tasks", ids: ART_SKILL.taskIds }, levels: ART_LEVELS_TABLE },
 ];
 
 export const SOUND = {

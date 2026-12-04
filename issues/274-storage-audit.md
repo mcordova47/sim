@@ -2,7 +2,7 @@
 id: "274"
 title: "Audit: how much storage the save and the sync use, and a budget"
 short: "Storage audit"
-status: review
+status: done
 owner: marc + claude
 depends_on: []
 summary: "Measure the real size of the save and the sync document, find what grows, and set a budget before more content lands."
@@ -77,3 +77,4 @@ Marc (2026-12-04) saw the painting and sculpting storage numbers and feels we ar
   - To do (author):
     - [ ] Pick one unit for the whole note and say so once at the top: simplest is "KB means 1,000 bytes except where a budget is written 32 * 1024 in the test" or give the Spare column in bytes (24,416; 19,750; 5,168; 6,088; 1,816; 10,050; 5,706; 36,356) and drop the "a KB here is 1,024 bytes" sentence. Either way the numbers in the table must agree with the stated unit.
 - 2026-12-04 (claude): round 3 fix, note only: the spare column and budgets are now in exact bytes (10,050; 37,356; 5,706; 24,416; 19,750 and 5,168; 6,088 and 1,816; budgets 32,768, 16,384, 524,288), one unit sentence added (prose KB is a thousand bytes), pasted-save share 19 percent. Status left at review.
+- 2026-12-04 (review round 4, fresh agent): verdict APPROVE. The round 3 unit fix is right. Re-ran `STORAGE_REPORT=1` on the test (13 pass; worst 8,352 / 13,018 / 39,484 / 49,950 / 90,293, hostile 93,716, design max 54,294, 12 tracks at 2 KB 27,600). Checked every Spare figure by subtraction: 60,000 - 49,950 = 10,050 (about 6 frames at 1,600); 131,072 - 93,716 = 37,356; 60,000 - 54,294 = 5,706; 32,768 - 8,352 = 24,416; 32,768 - 13,018 = 19,750; 32,768 - 27,600 = 5,168; 16,384 - 10,296 = 6,088; 16,384 - 14,568 = 1,816; budgets 32,768, 16,384, 524,288 match the test's 32/16/512 * 1024. The unit sentence (prose KB is 1,000 bytes) agrees with the prose figures: 10.4 KB = 10,356, 31.1 KB = 31,069, 93.7 KB, 4.3 KB = 4,344, 1.6 KB a frame; option 1b's 57 KB = 93,716 - 36 x 1,024; one more frame (1,600) fits in 1,816 and a fourth sculpture (about 2,136) does not. Pasted-save share 19 percent is right. `npm test` 223 files / 5,280 pass; `npm run build` ok; `issues:check --validate` 309 valid. Diff vs main is the note, the test and this file only; no gameplay or format change. Still unverified (listed above): browser and Netlify limits, a real player save, the 180 KB blob figure. d1 stays open for Marc. PLAN.md table needs updating by the planner.

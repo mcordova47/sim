@@ -20,3 +20,4 @@ Stage 2 of the pixel art tool plan (issue 233).
 
 ## Progress log
 - 2026-11-29 (planner): filed on main from the pixel art tool research (issue 233).
+- 2026-12-03 (planner): issue 265 is merged: src/pixel/ already has the browser-safe .sprite parse and serialise, PixelGrid (fill, line, rect, flip, shift), Palette and History (64 strokes). Use them; do not write a second reader. The "split out of scripts/sprite-lib.mjs" criterion is met by 265, so build the page and the server on top of it.

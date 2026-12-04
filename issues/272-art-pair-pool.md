@@ -2,7 +2,7 @@
 id: "272"
 title: "ART levels: a pair of levels shares one pool"
 short: "ART pair pool"
-status: review
+status: done
 owner: marc + claude
 depends_on: ["260"]
 summary: "Fix: two ART levels that share a look draw from one pool, so every subject is seen once per pair."
@@ -100,3 +100,8 @@ Make the pair share its pool: entering the second level of a pair keeps the subj
   - Not checked: the Draw list in the browser after this commit (only the numbers changed; the previous review saw it at several levels and widths), and a toast sliding in after a real level-up. Earlier nits stand: the old six-level table stays below the superseding note in section 8, and a few art-skill.ts comment lines run long.
   - Verdict: approve. PLAN.md's table needs updating by the planner.
 - 2026-12-04 (author): Marc's answer d5: no subject unlocks. Removed `subjectsAt` and `unlockedAt` (art-skill.ts has `POOL`, the nine); asks 4, 5, 4, 5, 4, 5, 4, 5, 9 = 45 drawings to level 10; every level line is empty (quiet toast ART n/10), names neutral (ANOTHER PAGE, A FEW MORE PAGES, A SPOT AT THE DESK among them); saved `here` record and `poolKey` unchanged, so existing saves keep working; tests and docs section 8 updated; the 'whole list again if a merge emptied it' guard stays.
+- 2026-12-04 (reviewer): REVIEW of the no-unlocks version (HEAD cfa1f7f5, d5), approve. Own checks in the worktree: npm test 5138 passed, 1 skipped (an earlier run during heavy machine load had one timeout failure and three failed files; the rerun on a quiet machine is clean, 218 files passed); npm run build ok; npm run sprites leaves git clean; check:dist ok; issues:check --validate 307 files valid (only the unrelated summary-length warnings on 268, 269, 270).
+  - Own throwaway test (deleted, not committed): asks per level 1 to 9 are 4,5,4,5,4,5,4,5,9 = 45; poolKey 2,2,4,4,6,6,8,8,9,10; every WORDS line is empty. For each pair, drawing the first level's ask leaves the second level offering exactly the later ask (5) and none of the first's subjects. `offered` is never empty for levels 1 to 10 over all 512 drawn-subsets. Old-style here records keyed 1, 2 and 3 still parse unchanged (an old key-1 record reads as stale at pool key 2, the known d2 trade). mergeHere over keys 1,2,3,4,6,8,9,10 with empty, small and full k plus undefined: commutative, associative, idempotent.
+  - Greps: no `unlockedAt`, `subjectsAt` or `rounds` left in src or docs; docs/drawing-design.md section 8 "as built" says all nine from level 1, pool 9, asks 4,5,4,5,4,5,4,5,9 = 45, every line empty, no house/cat/fish/lamp/face unlock lines there (older six-level text below it is marked superseded; an old snake-unlock sentence at line 124 is in that superseded text, a nit). Level names are neutral and no level line says the drawings improve. Scope of the commit: docs/drawing-design.md, art-260.test.ts, art-skill.ts, this issue only.
+  - Not checked: the Draw list in the browser after this commit (only the pool became the constant nine; the earlier review saw the list at several widths), and a toast sliding in after a real level-up (a title-only toast was seen only as a canvas render earlier). Nits: a awkwardly wrapped comment above `offered`; superseded old text remains in the docs.
+  - Verdict: approve. PLAN.md's table needs updating by the planner.

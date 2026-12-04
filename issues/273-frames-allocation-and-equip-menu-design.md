@@ -27,7 +27,10 @@ decisions:
       - "a few at the unlock, more later from the shop or as quiet gifts, never required"
       - "one per painting kept, so a frame is always waiting"
     recommendation: "a few at the unlock, more later quietly"
-    status: open
+    status: answered
+    answer: "Marc: one frame arrives as a quiet gift with painting (ART 7) and the others come through encounters; keep the total small because of storage (the design note default is 3; the storage arc, issue 274, may lower it)"
+    by: marc
+    on: 2026-12-04
   - id: d3
     who: marc
     q: "Should the pause menu get an equip page (Outfits and Frames as submenus), and what happens to the crowded pause screen and task menus?"

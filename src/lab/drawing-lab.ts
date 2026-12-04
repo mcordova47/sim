@@ -1,7 +1,7 @@
 // The dev-only drawing lab (issue 259): draws the generator's output on canvases at any seed and scale. A root page the dev server serves and a
 // production build never includes (like the music lab); nothing in the game imports this.
 import palette from "../../art/palette.json";
-import { FRAME, isLump, make, PAGE, PAPER, SUBJECTS, type DrawSize } from "../game/drawing";
+import { FRAME, make, PAGE, PAPER, SUBJECTS, type DrawSize } from "../game/drawing";
 
 const hex = (k: string): string => (palette.colors as Record<string, { hex: string }>)[k].hex;
 const el = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
@@ -27,7 +27,7 @@ function render(): void {
   const seed = Math.max(0, Math.min(4294967295, Math.floor(Number(el<HTMLInputElement>("seed").value) || 0)));
   const scale = Number(el<HTMLSelectElement>("scale").value);
   const subject = SUBJECTS[Number(el<HTMLSelectElement>("subject").value)];
-  el("note").textContent = subject === "snake" ? (isLump(seed) ? "this seed's snake has the lump" : "this seed's snake is a plain one") : "";
+  el("note").textContent = subject === "snake" ? "the snake is always the one with the lump" : "";
   const sizes: DrawSize[] = subject === "snake" ? [PAGE] : [PAGE, FRAME, PAPER];
   const cw = PAGE.w + GAP;
   const height = sizes.reduce((t, z) => t + z.h + GAP, GAP);

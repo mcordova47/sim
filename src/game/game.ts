@@ -21,6 +21,7 @@ import { tierOf } from "./encounter-ladder";
 import { drawAd, drawLineAd, itemPool, type ItemPool } from "./encounter-draw";
 import { lineById } from "./encounter-lines";
 import { Encounters } from "./encounters";
+import { Sketchbook } from "./drawing/works";
 import { BOTANY_SKILL, CLOCK, DEBUG, DELIVERIES, DIALOG, ENERGY, MOOD, OUTFIT_OCCASIONS, TASK_FRAMES, TASK_PHASES, TILE, TURN_AWAY_AFTER, VIEW } from "./config";
 import type { ActivityHost, RecordState } from "./activity";
 import type { Interactable } from "./interactable";
@@ -122,6 +123,10 @@ export class Game {
   readonly deliveries: Deliveries;
   // When an ad may appear after a task, and what is remembered about the last ones (issue 043 stage B).
   readonly encounters = new Encounters();
+  // The sketchbook and what was drawn at this ART level (issue 260); the activity reads and writes it through the host.
+  readonly sketchbook = new Sketchbook();
+  // The ART skill's level (1 to 10), set by the achievements feature; a bare game has none, which is level 1.
+  artLevel?: () => number;
   // The ad blocker switch (issue 043 stage B). The sound feature loads it from and saves it to the
   // settings; `setAdBlocker` is what the list screen's key calls.
   adBlockerOn = false;
@@ -391,6 +396,7 @@ export class Game {
       reward: (points, effects) => this.interaction.award(points, effects)?.points ?? null,
       gameMinutes: () => this.minutes,
       decor: this.decor,
+      art: { level: () => this.artLevel?.() ?? 1, sketchbook: this.sketchbook, reducedMotion: () => this.reducedMotionAsked },
       collectDeliveries: (onClosed) => this.collectDeliveries(onClosed),
       sprites: this.spriteDrawer,
       getState: (id) => this.state.get(id),

@@ -71,16 +71,6 @@ const LOOK: readonly Look[] = [
   { wobble: 0.08, size: 1, shift: 0, fill: "on", detail: 6 }, //      6: dithered shading, a scene, a border
 ];
 
-// About one snake in six, chosen by the seed alone (a hash of it, so it does not depend on the run of random numbers), is the one with a
-// lump (section 4.5). The rest are plain snakes.
-export function isLump(seed: number): boolean {
-  let h = Math.imul(seed ^ 0x9e3779b9, 0x85ebca6b);
-  h ^= h >>> 13;
-  h = Math.imul(h, 0xc2b2ae35);
-  h ^= h >>> 16;
-  return (h >>> 0) % 6 === 0;
-}
-
 interface Ctx {
   F: number;
   R: Rng;
@@ -96,7 +86,7 @@ interface Ctx {
 
 // Draws one picture. Inputs are assumed valid (index.ts checks them): `subject` a name, `seed` a whole number, `level` 1 to 6, `out` one of the
 // three sizes. `out` is the size it is drawn at: the shapes are drawn again at that size rather than shrunk, so the outline stays one pixel.
-export function drawRows(subject: Subject, seed: number, level: number, out: DrawSize = PAGE): string[] {
+export function drawRows(subject: Subject, seed: number, level: number, out: DrawSize = PAGE, trace?: string[][]): string[] {
   const OW = out.w;
   const OH = out.h;
   const F = OW / PAGE.w;
@@ -187,8 +177,18 @@ export function drawRows(subject: Subject, seed: number, level: number, out: Dra
     }
   };
 
-  const ctx: Ctx = { F, R, L, D, shape, stroke, dot, dither, tint, border };
-  if (subject === "snake") (isLump(seed) ? snakeLump : snakePlain)(ctx);
+  let ctx: Ctx = { F, R, L, D, shape, stroke, dot, dither, tint, border };
+  if (trace) {
+    // Issue 260's reveal: the page as it stands after every shape, line, dot, shading and border, in the order they were drawn. Only watches
+    // (it draws and uses the random numbers exactly as without it), so the last page is the finished one.
+    const after = <A extends unknown[], T>(f: (...args: A) => T) => (...args: A): T => {
+      const r = f(...args);
+      trace.push(grid.map((row) => row.join("")));
+      return r;
+    };
+    ctx = { ...ctx, shape: after(shape), stroke: after(stroke), dot: after(dot), dither: after(dither), tint: after(tint), border: after(border) };
+  }
+  if (subject === "snake") snake(ctx);
   else SUBJECT[subject](ctx);
   return grid.map((r) => r.join(""));
 }
@@ -363,11 +363,11 @@ const SUBJECT: Record<Exclude<Subject, "snake">, (c: Ctx) => void> = {
   },
 };
 
-// A snake that has had a big meal, drawn three ways as the drawer improves (docs/drawing-design.md section 4.5). Levels 1 and 2: a smooth dome
+// The snake: always one that has had a big meal (issue 260 d4: no plain snakes), drawn three ways as the drawer improves (docs/drawing-design.md section 4.5). Levels 1 and 2: a smooth dome
 // with a tiny head and a thin tail, which looks like a hat. Levels 3 and 4: the same dome as a thin snake skin round a clearly drawn elephant in
 // profile. Levels 5 and 6: the snake coiled in a short stack of rings round a small elephant whose head sticks out of the top.
 // Nothing in the picture says what; the shapes do. For the 32 x 24 page only (the elephant cannot be read smaller).
-function snakeLump({ R, L, D, shape, stroke, dot, dither, tint, border }: Ctx): void {
+function snake({ R, L, D, shape, stroke, dot, dither, tint, border }: Ctx): void {
   const skin = R.pick([K.fern, K.teal, K.leaf]);
   const hat = R.pick([K.oak, K.walnut, K.denim]);
   const trunkSkin = L <= 2 ? hat : skin;
@@ -414,28 +414,5 @@ function snakeLump({ R, L, D, shape, stroke, dot, dither, tint, border }: Ctx): 
     for (const m of sets) dither(m, (x) => x % 4 < 2, light(skin));
     if (D >= 6) for (const m of sets) dither(m, (x) => x > 19, shade(skin));
   }
-  if (L >= 6) border(K.cream);
-}
-
-// The plain snake (the other five in six): a long body in two slow bends across the page, a head with an eye and a tongue, and nothing inside it.
-// It follows the same ladder as the other subjects (a pen outline, colour, tidy lines, a ground, shadow and sky, shading and a border).
-function snakePlain({ R, L, D, shape, stroke, dot, dither, tint, border }: Ctx): void {
-  const skin = R.pick([K.fern, K.teal, K.leaf, K.tangerine]);
-  const belly = light(skin);
-  if (L >= 4) tint(0, 20, 31, 23, K.cream);
-  if (L >= 5) tint(0, 0, 31, 19, K.sky);
-  if (L >= 5) shape(ell(16, 21.2, 12, 1), K.putty, { line: false });
-  // the body: a tail at the left rising into two bends, ending in the head at the right
-  const spine: Pt[] = [[1.5, 19.6], [5, 19.2], [8.5, 16.4], [11.6, 15], [14.6, 16.6], [17.4, 19], [20.6, 19], [23.2, 16.6], [24.6, 13.4]];
-  shape(path(spine, 3.6), skin, { wob: 1.1, holes: false });
-  shape(poly([[0.2, 20.6], [3, 18.6], [3, 20.4]]), skin, { wob: 1.1, holes: false }); // the thin tip of the tail
-  shape(union(ell(25.4, 11.6, 3, 2.4), path([[24.2, 13.6], [25.2, 12.2]], 3)), skin, { wob: 0.8, holes: false }); // the head
-  dot(26.2, 10.8, K.ink);
-  if (D >= 2) dot(26.2, 10.2, K.paper);
-  if (D >= 3) stroke(path([[27.6, 12.4], [29.2, 12.8], [30.6, 12.2]], 0.7), K.brick, 0);
-  if (D >= 3) stroke(path([[29.2, 12.8], [30.4, 13.6]], 0.7), K.brick, 0);
-  if (D >= 4) for (let i = 0; i < 5; i++) { const x = 6.2 + i * 3.6; stroke(seg(x, 14.6, x + 0.6, 18.4, 0.5), dark(skin), 0.1); } // bands
-  if (D >= 5) stroke(path([[8.5, 17.8], [11.6, 16.6], [14.6, 18]], 0.7), belly, 0.1);
-  if (D >= 6) { const m = shape(path(spine.slice(2, 8), 3.2), skin, { line: false, wob: 0 }); dither(m, (_x, y) => y > 17.2, shade(skin)); }
   if (L >= 6) border(K.cream);
 }

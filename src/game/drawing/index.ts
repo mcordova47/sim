@@ -2,13 +2,13 @@
 // Drawing is the only medium. Everything is checked first: the mock-up clamped a level but threw on a fractional one, NaN or an unknown subject
 // from deep inside a shape, so here a bad input is refused up front with a plain error, and a stored mark is drawn through `makeMark`, which
 // answers null for anything this build cannot draw instead of throwing.
-import { drawRows, isLump } from "./generator";
+import { drawRows } from "./generator";
 import { DRAWING_VERSION, LEVELS, MEDIA, MEDIUM_DRAWING, PAGE, PAGE_ONLY, SIZES, SUBJECTS, type DrawSize, type Subject } from "./kinds";
 
 export { DRAWING_VERSION, FRAME, LEVELS, MEDIA, MEDIUM_DRAWING, PAGE, PAPER, SIZES, SUBJECTS, type DrawSize, type Subject } from "./kinds";
-export { isLump } from "./generator";
 
 export const MAX_SEED = 4294967295;
+const PAPER_KEY = "6"; // the palette key of an untouched page (generator.ts `K.paper`)
 
 // A subject by name or by its number `k`.
 export function subjectOf(subject: string | number): Subject {
@@ -38,6 +38,17 @@ export function make(medium: number, subject: string | number, seed: number, lev
   return drawRows(name, seed, level, out);
 }
 
+// The pages a drawing passes through on the way to the finished one (issue 260's reveal), after each shape, line and shading in the order they
+// were drawn, ending at the page `make` gives (a blank page first). Checked like `make`.
+export function makeSteps(medium: number, subject: string | number, seed: number, level: number, size: DrawSize = PAGE): string[][] {
+  const done = make(medium, subject, seed, level, size);
+  const trace: string[][] = [];
+  drawRows(subjectOf(subject), seed, level, sizeOf(size), trace);
+  const pages = [done.map((r) => r.replace(/./g, PAPER_KEY)), ...trace.map((t) => [...t]), done];
+  // a step that changed nothing (a shape wholly under a later one, a line off the page) is not a step
+  return pages.filter((p, i) => i === 0 || p.join("") !== pages[i - 1].join(""));
+}
+
 // The drawing medium, as the design note names it: draw(subject, seed, level, size).
 export const draw = (subject: string | number, seed: number, level: number, size: DrawSize = PAGE): string[] => make(MEDIUM_DRAWING, subject, seed, level, size);
 
@@ -62,6 +73,3 @@ export function makeMark(mark: MarkLike, size: DrawSize = PAGE): string[] | null
 
 // Whether `subject` can be drawn at `size` (the snake only on the page): for a menu that must not offer what cannot be drawn.
 export const drawableAt = (subject: Subject, size: DrawSize): boolean => !PAGE_ONLY.includes(subject) || (size.w === PAGE.w && size.h === PAGE.h);
-
-// Whether this seed's snake is the one with the lump (about one in six). Only the snake has one.
-export const snakeHasLump = (seed: number): boolean => isLump(seed);

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import palette from "../../../art/palette.json";
 import golden from "./golden/drawings.json";
-import { draw, drawableAt, FRAME, isLump, make, makeMark, MAX_SEED, MEDIUM_DRAWING, PAGE, PAPER, SIZES, SUBJECTS, type DrawSize } from "./index";
+import { draw, drawableAt, FRAME, make, makeMark, MAX_SEED, MEDIUM_DRAWING, PAGE, PAPER, SIZES, SUBJECTS, type DrawSize } from "./index";
 import { cos, sin } from "./noise";
 
 // Issue 259: the drawing generator ported from the mock-up (docs/drawing-design.md section 4).
@@ -109,23 +109,12 @@ describe("every level adds something", () => {
 });
 
 describe("the snake", () => {
-  it("is the one with the lump for about one seed in six, chosen by the seed alone", () => {
-    let n = 0;
-    for (let seed = 0; seed < 12000; seed++) if (isLump(seed)) n++;
-    expect(n / 12000).toBeGreaterThan(0.15);
-    expect(n / 12000).toBeLessThan(0.185);
-    expect(LUMP_SEEDS.every(isLump)).toBe(true);
-    expect(isLump(1)).toBe(false);
-  });
-  const LUMP_SEEDS = [4, 6, 9, 11];
-  it("shows the grey elephant at levels 3 to 6 only for the seeds that chose the lump", () => {
-    for (let seed = 0; seed < 60; seed++) for (let level = 3; level <= 6; level++) {
-      const grey = draw("snake", seed, level).join("").includes("5");
-      expect(grey, `${seed} L${level}`).toBe(isLump(seed));
-    }
-  });
-  it("is a hat at levels 1 and 2 for the lump, with the same seed and a different picture at level 3", () => {
-    for (const seed of LUMP_SEEDS) {
+  // Issue 260 d4: the snake is always the elephant one (no plain snake, no one in six).
+  const SEEDS = [0, 1, 2, 3, 4, 5, 6, 9, 11, 424242];
+  it("is always the elephant one: a hat at looks 1 and 2, the grey cut-away at 3 and 4, the coil at 5 and 6, for any seed", () => {
+    for (const seed of SEEDS) {
+      for (const level of [3, 4, 5, 6]) expect(draw("snake", seed, level).join(""), `${seed} L${level}`).toContain("5");
+      for (const level of [1, 2]) expect(draw("snake", seed, level).join(""), `${seed} L${level}`).not.toContain("5");
       expect(draw("snake", seed, 1)).not.toEqual(draw("snake", seed, 3));
       expect(colours(draw("snake", seed, 1))).toBeLessThanOrEqual(3);
     }

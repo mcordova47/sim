@@ -2,14 +2,14 @@
 // A work is never stored as a picture, only the few numbers that draw it again: `{ s, k, l, n?, m?, v? }`, a seed, a subject number, the skill
 // level at the time, the order made, a medium (left out for drawing, which is 0) and a generator version (left out for version 1).
 // Pure data and parsers, no generator code, so the sync can read and merge it. Nothing in the game calls this yet (stage B is the first).
-import { BOOK_MAX, DRAWING_VERSION, LEVELS, MEDIA, MEDIUM_DRAWING, SUBJECTS } from "./kinds";
+import { ART_LEVELS, BOOK_MAX, DRAWING_VERSION, LEVELS, MEDIA, MEDIUM_DRAWING, SUBJECTS } from "./kinds";
 
 export interface Mark {
   // the seed: a whole number from 0 to 4294967295
   s: number;
   // the subject number: the index into SUBJECTS
   k: number;
-  // the skill level the work was made at, 1 to 6
+  // the generator look the work was made with, 1 to 6 (the ART level's look: art-skill.ts pairs ten levels onto six looks)
   l: number;
   // the order made (a counter), when known
   n?: number;
@@ -19,8 +19,17 @@ export interface Mark {
   v?: number;
 }
 
+// Which subjects have been drawn at the ART level you are at now (issue 260): the Draw list offers the others. `l` is the ART level it
+// was made at (1 to 10) and `k` the subject numbers, sorted and without repeats. It only means something while `l` is the level you are at:
+// a higher level makes it old and the list reads it as empty, so it is never "reset" anywhere, and it is tiny (at most 9 numbers).
+export interface Here {
+  l: number;
+  k: number[];
+}
+
 export interface WorksSave {
   book: Mark[];
+  here?: Here;
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -75,36 +84,80 @@ export function mergeBooks(...books: readonly (readonly Mark[])[]): Mark[] {
   return [...byKey.values()].sort(newestFirst).slice(0, BOOK_MAX).reverse();
 }
 
+// The record read tolerantly: not a record is none, a level or subject out of range is junk (a subject number out of range alone is dropped).
+export function parseHere(raw: unknown): Here | undefined {
+  if (!isRecord(raw) || !whole(raw.l, 1, ART_LEVELS) || !Array.isArray(raw.k)) return undefined;
+  const k = [...new Set(raw.k.filter((x): x is number => whole(x, 0, SUBJECTS.length - 1)))].sort((a, b) => a - b);
+  return { l: raw.l, k };
+}
+
+// Two devices' records, joined: the higher level wins (it is further along, and the other is old), and at the same level the union of
+// what each has drawn (the safer side: a subject drawn on either device stays hidden, so nothing is offered again that was already drawn
+// at this level; the skill's own merge decides when the level moves). Commutative, associative and idempotent.
+export function mergeHere(a: Here | undefined, b: Here | undefined): Here | undefined {
+  if (!a || !b) return a ?? b;
+  if (a.l !== b.l) return a.l > b.l ? a : b;
+  return { l: a.l, k: [...new Set([...a.k, ...b.k])].sort((x, y) => x - y) };
+}
+
 // The saved field read tolerantly: not a list is empty, junk marks are dropped, repeats and the overflow are trimmed. Undefined when empty, so a
 // save with nothing drawn is the same text as before the field existed.
 export function parseWorks(raw: unknown): WorksSave | undefined {
-  if (!isRecord(raw) || !Array.isArray(raw.book)) return undefined;
+  if (!isRecord(raw)) return undefined;
   const marks: Mark[] = [];
-  for (const item of raw.book.slice(0, BOOK_MAX * 4)) {
-    const x = parseMark(item);
-    if (x) marks.push(x);
+  if (Array.isArray(raw.book)) {
+    for (const item of raw.book.slice(0, BOOK_MAX * 4)) {
+      const x = parseMark(item);
+      if (x) marks.push(x);
+    }
   }
   const book = mergeBooks(marks);
-  return book.length > 0 ? { book } : undefined;
+  const here = parseHere(raw.here);
+  if (book.length === 0 && !here) return undefined;
+  return here ? { book, here } : { book };
 }
 
 // The same, for a sync document: the field as an object to spread in, left out when empty.
-export const worksField = (works: WorksSave | undefined): { works?: WorksSave } => (works && works.book.length > 0 ? { works } : {});
+export const worksField = (works: { book: Mark[]; here?: Here | undefined } | undefined): { works?: WorksSave } => {
+  if (!works || (works.book.length === 0 && !works.here)) return {};
+  return { works: works.here ? { book: works.book, here: works.here } : { book: works.book } };
+};
 
 // The sketchbook: the last twelve works, oldest first. The 13th makes the oldest fall out without a word (section 4.6).
 export class Sketchbook {
   private book: Mark[] = [];
+  private here: Here | undefined;
   // Called after any change (a later stage saves from it).
   onChange: () => void = () => {};
 
   // Reads a saved `works` field. Anything unreadable is an empty book, never an error.
   load(raw: unknown): void {
-    this.book = parseWorks(raw)?.book ?? [];
+    const works = parseWorks(raw);
+    this.book = works?.book ?? [];
+    this.here = works?.here;
   }
 
   // The saved form, or undefined when there is nothing to save.
   toJSON(): WorksSave | undefined {
-    return this.book.length > 0 ? { book: this.book.map((x) => ({ ...x })) } : undefined;
+    if (this.book.length === 0 && !this.here) return undefined;
+    const out: WorksSave = { book: this.book.map((x) => ({ ...x })) };
+    if (this.here) out.here = { l: this.here.l, k: [...this.here.k] };
+    return out;
+  }
+
+  // The subject numbers drawn at ART level `level` (none when the record is for another level).
+  drawnAt(level: number): readonly number[] {
+    return this.here && this.here.l === level ? this.here.k : [];
+  }
+
+  // Notes that subject `k` was drawn at ART level `level`. A record of an older level is replaced; one of a higher level is left alone.
+  noteDrawn(level: number, k: number): void {
+    const made = parseHere({ l: level, k: [k] });
+    if (!made || (this.here && this.here.l > level)) return;
+    const had = this.here && this.here.l === level ? this.here.k : [];
+    if (had.includes(k)) return;
+    this.here = { l: level, k: [...had, k].sort((x, y) => x - y) };
+    this.onChange();
   }
 
   list(): readonly Mark[] {
@@ -137,8 +190,9 @@ export class Sketchbook {
   }
 
   reset(): void {
-    if (this.book.length === 0) return;
+    if (this.book.length === 0 && !this.here) return;
     this.book = [];
+    this.here = undefined;
     this.onChange();
   }
 }

@@ -1,6 +1,6 @@
 // Parse and serialise the .sprite text, browser-safe (issue 265, split out for issue 242). It reads exactly what scripts/sprite-lib.mjs reads and
 // gives the same error messages; the tests compare the two over every sprite in art/src. No DOM, no node:fs.
-import { PixelGrid } from "./grid";
+import { MAX_SIDE, PixelGrid } from "./grid";
 import { TILE, TRANSPARENT_KEY, indexOf, keyOf } from "./palette";
 
 export type ParsedSprite = {
@@ -33,6 +33,10 @@ export function parseSprite(file: string, text: string): ParsedSprite {
   if (!m) return { width: 0, height: 0, rows: [], comments, errors: [`${file}: first non-comment line must be "size: WxH"`] };
   const width = Number(m[1]);
   const height = Number(m[2]);
+  if (!(width <= MAX_SIDE && height <= MAX_SIDE)) {
+    errors.push(`${file}: size ${m[1]}x${m[2]} is too big (the most is ${MAX_SIDE} on a side)`);
+    return { width: 0, height: 0, rows: [], comments, errors };
+  }
 
   const isIcon = file.startsWith("icon-");
   if (!isIcon && (width % TILE || height % TILE)) {

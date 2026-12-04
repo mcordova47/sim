@@ -2,7 +2,7 @@
 id: "265"
 title: "The pixel canvas as pure code"
 short: "Pixel canvas"
-status: in-progress
+status: review
 owner: marc + claude
 depends_on: []
 summary: "A tested pixel grid with palette indices, fill, line, undo and redo and the .sprite text reader, shared by the sprite editor and painting."
@@ -40,3 +40,4 @@ Stage 1. src/pixel/, no DOM and no node:fs; PixelGrid, Palette (from art/palette
     - [ ] parseSprite (src/pixel/sprite-text.ts): cap the size before allocating (for instance refuse a header over a stated maximum such as 1024 wide or tall, or a cell count over a few million, returning the size error and no `grid`), never throw, and keep sprite-lib's messages for everything else.
     - [ ] Add a test for it (huge width, huge height, both huge, and the largest size that is accepted), and say in the issue what the cap is.
   - Not a blocker, for the author's note only: PixelGrid's constructor has the same unbounded allocation for a caller that passes a huge size; the cap above covers the reader, which is the one that takes outside text.
+- 2026-12-03 (claude): round 2, review finding fixed: parseSprite allocated the grid from the declared size before checking it (a huge size threw or hung). Now the size is capped at 1024 on a side (MAX_SIDE in grid.ts; the largest sprite is 80x96) before anything is allocated: parseSprite returns an error and no grid, and the PixelGrid constructor gives an empty grid for a bigger or bad size. Test added (huge width, height, both, 1025, the 1024 edge, constructor). Ticked: cap before allocating and never throw; test; cap stated here.

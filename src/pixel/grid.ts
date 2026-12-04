@@ -7,6 +7,8 @@ export type Cell = { i: number; old: number; new: number };
 const isInt = Number.isInteger;
 /** The longest line drawn, in cells: far more than any page, and a stop against a runaway coordinate. */
 export const MAX_LINE = 100000;
+/** The longest side of a grid, in cells (far above the largest sprite, 80 x 96, and any page). A bigger size gives an empty grid, never an allocation. */
+export const MAX_SIDE = 1024;
 
 export class PixelGrid {
   readonly width: number;
@@ -14,8 +16,9 @@ export class PixelGrid {
   readonly cells: Uint8Array;
 
   constructor(width: number, height: number, cells?: Uint8Array) {
-    this.width = isInt(width) && width > 0 ? width : 0;
-    this.height = isInt(height) && height > 0 ? height : 0;
+    const ok = isInt(width) && isInt(height) && width > 0 && height > 0 && width <= MAX_SIDE && height <= MAX_SIDE;
+    this.width = ok ? width : 0;
+    this.height = ok ? height : 0;
     this.cells = new Uint8Array(this.width * this.height);
     if (cells) for (let i = 0; i < Math.min(cells.length, this.cells.length); i++) this.cells[i] = clean(cells[i]);
   }

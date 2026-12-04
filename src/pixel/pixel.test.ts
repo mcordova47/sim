@@ -307,6 +307,18 @@ describe("sprite text", () => {
       expect(ours.rows).toEqual(lib.rows ?? []);
     }
   });
+  it("refuses a huge declared size at once, without throwing, allocating or looping", () => {
+    for (const size of ["99999999999x99999999999", "40000x40000", "1025x16", "16x1025", "1e3x2"]) {
+      const p = parseSprite("a.sprite", `size: ${size}\n1111\n`);
+      expect(p.errors.length, size).toBeGreaterThan(0);
+      expect(p.grid, size).toBeUndefined();
+    }
+    const edge = parseSprite("icon-a.sprite", `size: 1024x1\n${"1".repeat(1024)}\n`);
+    expect(edge.errors).toEqual([]);
+    expect(edge.grid!.width).toBe(1024);
+    expect(new PixelGrid(1e9, 1e9).cells.length).toBe(0);
+    expect(new PixelGrid(1025, 1).cells.length).toBe(0);
+  });
   it("keeps comments, and an unknown key reads as transparent", () => {
     const p = parseSprite("icon-x.sprite", "# one\n# two\nsize: 3x1\n1z6\n");
     expect(p.comments).toEqual(["# one", "# two"]);

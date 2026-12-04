@@ -8,7 +8,7 @@ import { ART_LEVELS, LEVELS, SUBJECTS, type Subject } from "./drawing/kinds";
 // look 5 and level 10 look 6. The look is what a drawing is made with (`Mark.l`); the level is the skill.
 //
 // How a level is earned: the two levels of a pair share one pool (issue 272). The Draw list offers only the subjects of the pool not yet drawn
-// in the pair, so every subject is seen; the pair asks for `rounds` times its pool (the first level the smaller half, the second the rest). Each finished drawing is one more session, so the skills table's plain increments (`SkillLevel.more`, `settleSkill`) carry it with no change to the
+// in the pair, so every subject is seen once; the pair asks for its pool (the first level the smaller half, the second the rest). Each finished drawing is one more session, so the skills table's plain increments (`SkillLevel.more`, `settleSkill`) carry it with no change to the
 // level-up code. `more` is not a number picked by hand: it is worked out here from how many subjects are unlocked at the level it is earned
 // at (`pool`), so unlocking a subject changes the table in one place and the arithmetic follows. The only thing saved beside the skill
 // record is which subjects were drawn at the current level (the `here` record in drawing/works.ts, keyed by `poolKey`), because the list needs it.
@@ -25,10 +25,6 @@ export const ART_SKILL = {
   } as Readonly<Record<number, readonly Subject[]>>,
   // The look (1 to 6) each level draws with (d5).
   looks: [1, 1, 2, 2, 3, 3, 4, 4, 5, 6] as readonly number[],
-  // The pace, the one number to tune (issue 272 d3): how many times over a pair's pool is drawn before the pair is finished (and a level
-  // outside a pair draws its pool). 1 is each subject once (41 drawings to level 10), 2 twice (82), 3 three times (123). Within a round no
-  // subject is offered twice, so every unlocked subject is seen; after it the whole list is offered again.
-  rounds: 2,
   // Levels that share a look and so share a pool: the earlier asks for the smaller half (floor), the later for the rest (d6). Levels
   // outside a pair (9 and 10) ask for the whole pool.
   pairs: [
@@ -64,17 +60,17 @@ export function poolKey(level: number): number {
   return pair ? pair[1] : at;
 }
 
-// How many drawings a level asks for before the next one (issue 272: a pair shares ONE pool). The pair asks for `rounds` times its pool in all
-// (the later level's pool, which includes what unlocked in the pair). The earlier level asks for the smaller half of that (rounded down, with
-// its own smaller pool), the later for the rest, so earlier levels are the easier ones. A level that has its look to itself (9 and 10) asks for
-// its whole pool `rounds` times over. Never less than 1. The top level asks for nothing (it has no next level), so this answers the same
-// for completeness.
+// How many drawings a level asks for before the next one (issue 272: a pair shares ONE pool, drawn once). The pair asks for the later level's pool
+// (which includes what unlocked in the pair). The earlier level asks for the smaller half of its own pool (rounded down), the later for the
+// rest, so earlier levels are the easier ones and every subject is drawn once per pair. A level that has its look to itself (9 and 10) asks for
+// its whole pool. Never less than 1. The top level asks for nothing (it has no next level), so this answers its whole pool for completeness.
+// The numbers follow from the unlock table (`subjectsAt`) and the pairs: retune those, not this.
 export function drawingsNeeded(level: number): number {
   const at = clampLevel(level);
   const pair = ART_SKILL.pairs.find((x) => x.includes(at));
-  if (!pair) return Math.max(1, pool(at) * ART_SKILL.rounds);
-  const first = Math.floor((pool(pair[0]) * ART_SKILL.rounds) / 2);
-  return Math.max(1, at === pair[0] ? first : pool(pair[1]) * ART_SKILL.rounds - first);
+  if (!pair) return Math.max(1, pool(at));
+  const first = Math.floor(pool(pair[0]) / 2);
+  return Math.max(1, at === pair[0] ? first : pool(pair[1]) - first);
 }
 
 // The words of each level (the skills page's row and footer, and the level-up toast's line). A level's line says only what it UNLOCKS to draw

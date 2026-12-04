@@ -2,30 +2,24 @@
 id: "272"
 title: "ART levels: a pair of levels shares one pool"
 short: "ART pair pool"
-status: done
+status: review
 owner: marc + claude
 depends_on: ["260"]
-summary: "Fix: two ART levels that share a look draw from one pool, so every subject is seen, and levelling is slower."
+summary: "Fix: two ART levels that share a look draw from one pool, so every subject is seen once per pair."
 kind: fix
 changelog: none
 unverified:
   - "The toast and skills-page renders were drawn by the game's own draw code into canvases in the dev server (wide and phone views), not seen as a toast sliding in after a real level-up (the reviewer did not see one either)."
-  - "Whether 82 drawings to level 10 feels slow enough is Marc's to say (d3); it is one number, ART_SKILL.rounds."
-needs:
-  - who: marc
-    kind: try
-    why: "Play the Draw task at a few ART levels and say whether the pace (82 drawings to level 10) feels right."
-    since: 2026-12-03
 decisions:
   - id: d1
     who: agent
     q: "How is the second level's ask computed when a subject unlocks mid-pair (house and cat at level 2, fish and lamp at 4, face at 6)?"
     options:
-      - "the pair asks `rounds` times the later level's pool (so the unlocked subjects join it); the earlier level asks the smaller half of its own, the later the rest"
+      - "the pair asks the later level's pool (so the unlocked subjects join it); the earlier level asks the smaller half of its own, the later the rest"
       - "the later level asks half of its own pool, ignoring the earlier one"
-    recommendation: "the pair asks `rounds` times the later level's pool; the later level asks what the earlier did not"
+    recommendation: "the pair asks the later level's pool; the later level asks what the earlier did not"
     status: answered
-    answer: "Planner default (Marc's 'the rest', applied to a pool that grows): first = floor(pool(earlier) x rounds / 2); second = pool(later) x rounds - first. A subject unlocked at the later level joins the pool, is offered (only the undrawn ones are offered in the first round) and is asked for. With rounds 1 and a pool of 9 this is Marc's 4 and 5."
+    answer: "Planner default (Marc's 'the rest', applied to a pool that grows): first = floor(pool(earlier) / 2); second = pool(later) - first. A subject unlocked at the later level joins the pool, is offered (only the undrawn ones are offered in the first round) and is asked for. With rounds 1 and a pool of 9 this is Marc's 4 and 5."
     by: agent
     on: 2026-12-03
   - id: d2
@@ -41,17 +35,15 @@ decisions:
     on: 2026-12-03
   - id: d3
     who: marc
-    q: "Is the pair-shared pool alone slow enough? Which pace: the pair's pool drawn once (41 drawings to level 10), twice (82) or three times (123)?"
+    q: "Is the pair-shared pool alone slow enough, or should a pair's pool be drawn more than once?"
     options:
-      - "rounds 1: 2, 4, 3, 5, 4, 5, 4, 5, 9 = 41 drawings (the pair-shared pool alone; pool of 9 gives Marc's 4 and 5)"
-      - "rounds 2: 4, 8, 6, 10, 8, 10, 9, 9, 18 = 82 drawings"
-      - "rounds 3: 6, 12, 9, 15, 12, 15, 13, 14, 27 = 123 drawings"
-      - "other (set `ART_SKILL.rounds`, or give per-level numbers)"
-    recommendation: "rounds 2"
+      - "a single pass: 2, 4, 3, 5, 4, 5, 4, 5, 9 = 41 drawings to level 10 (pool of 9 gives Marc's 4 and 5)"
+      - "the pool drawn twice (82 drawings)"
+    recommendation: "a single pass"
     status: answered
-    answer: "Planner default built: rounds 2. The pair-shared pool alone (41) is barely slower than the 39 Marc found too quick, so it does not meet his second goal; it does meet the first (every subject is seen, and the later level's list shows the subjects not yet drawn first). Doubling keeps 'earlier levels are easier' within a pair (4 then 8, 6 then 10, 8 then 10, 9 then 9). One number, `ART_SKILL.rounds` in src/game/art-skill.ts, retunes the whole table; `more` and the tests follow. After the pool is drawn once the whole list is offered again (so the second round lets the player pick anything)."
-    by: agent
-    on: 2026-12-03
+    answer: "Marc: no second round at the same level; the original pair-shared design, one pass. Built as such: the pair asks for the later level's pool, the earlier level floor(pool(earlier) / 2), the later the rest, levels 9 and 10 their whole pool. Asks per level 1 to 9: 2, 4, 3, 5, 4, 5, 4, 5, 9 = 41 drawings to level 10 (was 39 before this fix). The asks derive from the unlock table `subjectsAt` and `pairs` in src/game/art-skill.ts (retune those). A planner-default `rounds` multiplier (2 = 82) was built first and removed."
+    by: marc
+    on: 2026-12-04
   - id: d4
     who: agent
     q: "How do level-up words read when a level unlocks nothing, and must they avoid saying the drawings look better? (Marc's clarification relayed by the planner)"
@@ -91,3 +83,4 @@ Make the pair share its pool: entering the second level of a pair keeps the subj
   - Not checked: a toast sliding in after a real level-up played in the browser (the real-session tests cover the level-up and the `levelUpToast` output; a title-only toast box was seen only as the author's canvas render, and the ToastQueue test shows it has no lines); whether the pace feels right (Marc's call, still in `needs`).
   - Scope: only art-skill.ts, activities/draw.ts, achievements/toasts.ts (the empty description), drawing/works.ts (comment only), the two test files, docs/drawing-design.md and this issue; no other issues, PLAN.md, skills or sketchbook.ts touched; nothing from reference-photos. Nit, not blocking: the long comment lines in art-skill.ts (the "How a level is earned" header and `offered` comment) run past the file's wrapping, and the docs note leaves the old six-level table below it (it says it is superseded).
   - Verdict: approve. PLAN.md's table needs updating by the planner.
+- 2026-12-04 (author): Marc chose a single pass (d3): removed the `rounds` multiplier from art-skill.ts, asks 2, 4, 3, 5, 4, 5, 4, 5, 9 = 41 drawings to level 10; tests, docs section 8 and d1 to d3 updated; the pace `needs` closed; quiet-level words unchanged.

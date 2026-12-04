@@ -8,6 +8,16 @@ depends_on: ["260"]
 summary: "A quiet look at the table through the last twelve drawings, with a way to throw one away."
 kind: build
 changelog: "You can look back through your last drawings and toss one."
+decisions:
+  - id: d7
+    who: marc
+    q: "How many drawings should the sketchbook keep?"
+    options:
+      - "48"
+      - "every drawing ever made"
+      - "12 as first designed"
+    recommendation: "48"
+    status: open
 ---
 
 ## Goal

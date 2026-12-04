@@ -58,14 +58,15 @@ const say = (...a: unknown[]) => {
 
 // The fullest track the editor can write: 32 steps, every step of every channel a note of one step, the longest pitch names, a 24 letter title.
 function maxTrackText(n: number): string {
-  const g: DemoGrid = emptyGrid(`Track number ${String(n).padStart(2, "0")} abcdefg`.slice(0, M.nameMax));
+  const g: DemoGrid = emptyGrid(`Track number ${String(n).padStart(2, "0")} abcdefgh`.slice(0, M.nameMax));
   g.steps = M.steps.max;
   g.tempo = M.tempo.max;
   for (const ch of ["melody", "bass", "beat"] as const) {
     const { low, high } = keyRange(ch);
     for (let s = 0; s < g.steps; s++) {
-      // alternate black and white keys so the names are as long as they get ("A#4" is longer than "A4")
-      const key = ch === "beat" ? s % (high + 1) : low + ((s * 5 + n) % (high - low + 1));
+      // black keys only, so every name is as long as it gets ("A#4" is longer than "A4")
+      let key = ch === "beat" ? s % (high + 1) : low + ((s * 5 + n) % (high - low + 1));
+      if (ch !== "beat") while (![1, 3, 6, 8, 10].includes(key % 12)) key = key < high ? key + 1 : key - 1;
       placeNote(g, ch, s, key, 1);
     }
   }
@@ -306,10 +307,19 @@ describe("storage budget (issue 274)", () => {
     expect(bytes(text)).toBeLessThan(BUDGET.serverCap);
   });
 
-  it("the design maximum (3 frames and 3 sculptures) with the worst document today is reported, and still fits the hide-sync limit or says by how much not", () => {
+  it("the design maximum (3 frames and 3 sculptures) with the worst document today stays under the hide-sync limit too", () => {
     const text = withPlanned(docFor(MAX), 1, DESIGN_MAX);
     say("worst doc, design maximum:", bytes(text), "hide-sync limit:", BUDGET.hideSyncMax);
-    expect(bytes(text)).toBeLessThan(BUDGET.serverCap);
+    expect(bytes(text)).toBeLessThanOrEqual(BUDGET.syncDocMax);
+  });
+
+  it("a device can hold 12 tracks at the full 2 KB (DemoStore.add on a sync arrival stores text as given); life.tracks.v1 stays under its budget", () => {
+    const pad = (text: string) => text + "# " + "x".repeat(M.maxTextBytes - bytes(text) - 3) + "\n";
+    const doc = docFor({ ...MAX, tracks: 0 });
+    const padded = { ...doc, tracks: Array.from({ length: M.maxTracks }, (_, i) => ({ text: pad(maxTrackText(i)), made: i })) };
+    const size = bytes(tracksText(padded, true));
+    say("12 tracks at 2,048 bytes with a draft, life.tracks.v1:", size);
+    expect(size).toBeLessThanOrEqual(BUDGET.tracksLocalMax);
   });
 
   it("each group stays under its budget in the worst case", () => {

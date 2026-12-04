@@ -2,7 +2,7 @@
 id: "274"
 title: "Audit: how much storage the save and the sync use, and a budget"
 short: "Storage audit"
-status: in-progress
+status: review
 owner: marc + claude
 depends_on: []
 summary: "Measure the real size of the save and the sync document, find what grows, and set a budget before more content lands."
@@ -27,7 +27,7 @@ unverified:
 needs:
   - who: marc
     kind: decide
-    why: "Read docs/storage-budget.md: nothing is tight now (worst case 48.6 KB of a 60 KB hide-sync limit); answer d1 on what gives first when it is."
+    why: "Read docs/storage-budget.md: nothing is tight now (worst case 50.0 KB of a 60 KB hide-sync limit); answer d1 on what gives first when it is."
     since: "2026-12-04"
 ---
 
@@ -55,7 +55,8 @@ Marc (2026-12-04) saw the painting and sculpting storage numbers and feels we ar
   - Minor: the design maximum (52,914) is only asserted under the server cap, not under 60,000, although the note's headline is the hide-sync limit; the test would not fail if a planned design maximum passed 60,000. The hung marks and book marks in the builder omit the optional m, v and x fields and use short place ids (about 0.5 KB more in a real worst case, immaterial).
   - Out of scope: none (diff touches only docs/storage-budget.md, the test and this issue file).
   - To do (author):
-    - [ ] Fix maxTrackText so it really is the widest track (all black keys on melody and bass; 822 bytes), say 822 and the 31,069 / about 49,950 figures in the note and the issue log, and drop "781" everywhere.
-    - [ ] Add the DemoStore.add path (12 tracks at 2,048 bytes, about 25 KB in life.tracks.v1) to the local worst case or say it in the note.
-    - [ ] State the true ceiling of a hand-edited blob (about 180 KB, over the server cap, refused with 413) and correct "hostile blob 93,716 / 72 percent" wording.
-    - [ ] Optionally assert the design maximum against the 60,000 hide-sync budget too (or say why not).
+    - [x] Fix maxTrackText so it really is the widest track (all black keys on melody and bass; 822 bytes), say 822 and the 31,069 / about 49,950 figures in the note and the issue log, and drop "781" everywhere.
+    - [x] Add the DemoStore.add path (12 tracks at 2,048 bytes, about 25 KB in life.tracks.v1) to the local worst case or say it in the note.
+    - [x] State the true ceiling of a hand-edited blob (about 180 KB, over the server cap, refused with 413) and correct "hostile blob 93,716 / 72 percent" wording.
+    - [x] Optionally assert the design maximum against the 60,000 hide-sync budget too (or say why not).
+- 2026-12-04 (claude): review round 1 fixed, status review. maxTrackText now really is the widest track (black keys, 24 letter title): 822 bytes; the worst planned document is 49,950 (83 percent of the 60,000 hide-sync limit), 36 tracks 31,069, local total 90,293. Added a test for the DemoStore.add path (12 tracks at 2 KB, life.tracks.v1 27,600, under its 32 KB budget) and asserted the design maximum (54,294) against the 60,000 limit too. The note now says 822 everywhere and gives the reviewer's figure for a blob with every cap maxed (about 180 KB, over the server cap, refused with 413; not in the test). `npm test`, `npm run build`, issues:check pass.

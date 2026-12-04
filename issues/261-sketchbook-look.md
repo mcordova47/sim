@@ -28,7 +28,10 @@ decisions:
       - "keep as now (backing out discards it)"
       - "always keep a started drawing"
     recommendation: "always keep a started drawing"
-    status: open
+    status: answered
+    answer: "keep as now (backing out discards it)"
+    by: marc
+    on: 2026-12-03
 ---
 
 ## Goal

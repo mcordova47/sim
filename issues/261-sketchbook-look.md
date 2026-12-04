@@ -21,6 +21,14 @@ decisions:
     answer: "12 as first designed; browsing a long book gets annoying. Marc also asked whether the storage could be smaller (one master seed and deterministic seeds); the planner answer is no, not worth it: a drawing is about 40 bytes and 12 of them are under 500 bytes, far below the sync limit"
     by: marc
     on: 2026-12-03
+  - id: d9
+    who: marc
+    q: "Closing the Draw card before the 6-second reveal ends keeps nothing. Keep that?"
+    options:
+      - "keep as now (backing out discards it)"
+      - "always keep a started drawing"
+    recommendation: "always keep a started drawing"
+    status: open
 ---
 
 ## Goal

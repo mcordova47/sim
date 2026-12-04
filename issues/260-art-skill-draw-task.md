@@ -90,6 +90,7 @@ decisions:
     answer: "yes, freeze version 1 when this ships"
     by: planner
     on: 2026-12-03
+needs: [{who: marc, kind: try, why: "Play it: cd ~/Dev/repos/mcordova47/sim-worktrees/260-art-skill-draw-task && npm run dev; walk to the standing desk, Tab until it reads Draw, E. ?skillrecord=art:5:0 starts at another level. Judge: is the pace of levelling right (39 drawings to level 10 as built; the numbers are one table in src/game/art-skill.ts), and do you see every subject over time? Then say merge, or what to change", since: 2026-12-03}]
 ---
 
 ## Goal

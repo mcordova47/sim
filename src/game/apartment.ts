@@ -156,7 +156,7 @@ const MAIN: Record<string, ObjectDef> = {
       { sprite: "table", color: "tangerine" },
     ],
   },
-  D: { name: "standing desk", sprite: "desk", color: "butter", slot: "furniture-desk", tasks: ["work", "side-project-game", "journal", "draw", "tidy-desk", "make-track", "study-spanish", "swap-art-desk", "swap-furniture-desk", "examine-trinket-desk", "swap-trinket-desk"] },
+  D: { name: "standing desk", sprite: "desk", color: "butter", slot: "furniture-desk", tasks: ["work", "side-project-game", "journal", "draw", "look-sketchbook", "tidy-desk", "make-track", "study-spanish", "swap-art-desk", "swap-furniture-desk", "examine-trinket-desk", "swap-trinket-desk"] },
   C: { name: "desk chair", sprite: "desk-chair", color: "ink" },
   H: { name: "cube bookshelf", sprite: "bookshelf", color: "butter", slot: "furniture-bookshelf", tasks: ["water-plant-droop", "water-plant", "check-plant", "mist-bowl", "repot-plant", "take-cutting", "sort-records", "sort-records-year", "sort-records-fav", "sort-records-color", "swap-plant-shelf", "swap-worn", "swap-furniture-bookshelf"] },
   N: { name: "nightstand", sprite: "nightstand", color: "tangerine", slot: "furniture-nightstand", tasks: ["charge-phone", "order-takeout", "swap-art-bed", "swap-furniture-nightstand"] },

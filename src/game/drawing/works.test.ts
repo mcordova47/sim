@@ -57,9 +57,12 @@ describe("the sketchbook", () => {
     expect(b.remove(a)).toBe(true);
     expect(b.remove(a)).toBe(false);
     expect(b.list()).toEqual([c]);
-    expect(b.toJSON()).toEqual({ book: [c] });
+    expect(b.toJSON()).toEqual({ book: [{ ...a, x: 1 }, c] });
     b.remove(c);
-    expect(b.toJSON()).toBeUndefined();
+    // A toss stays as a hidden placeholder (issue 261), so a sync cannot bring the page back: an all-tossed book still saves.
+    expect(b.size).toBe(0);
+    expect(b.list()).toEqual([]);
+    expect(b.toJSON()!.book.every((x) => x.x === 1)).toBe(true);
   });
   it("refuses a work that cannot be drawn, and saves and loads back the same", () => {
     const b = new Sketchbook();

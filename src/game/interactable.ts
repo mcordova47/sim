@@ -85,6 +85,8 @@ export interface Interactable {
   // The task of opening a delivered package (issue 062 stage 3a). Only offered
   // while a package waits, ends quietly and pays nothing.
   delivery?: boolean;
+  // The look through the sketchbook (issue 261): only offered while the book holds a drawing. It pays nothing and ends quietly.
+  sketchbook?: boolean;
   // The stand-in task of an ad encounter (issue 043 stage B). It is never in a room: the game
   // starts it after a completed task, it draws its own full-screen card, pays nothing and always ends quietly.
   encounter?: boolean;

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="data:," />
+    <meta name="sprite-token" content="__TOKEN__" />
+    <title>Sprite editor (dev only)</title>
+    <!-- Issue 242: served only by `npm run tools -- sprite-editor` (scripts/sprite-editor-serve.mjs). It lives under art/tools, which neither the Vite
+         root nor the build reads, so no production build can include it; `npm run check:dist` also fails if a copy turns up in dist/. -->
+    <style>
+      body { font: 14px/1.4 system-ui, sans-serif; background: #1b1b1f; color: #e8e6e3; margin: 0; padding: 12px 16px; }
+      h1 { font-size: 18px; margin: 0 0 6px; }
+      .dim { color: #9a9aa2; }
+      .bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 8px 0; }
+      input, select, button, textarea { font: inherit; padding: 4px 8px; background: #2a2a31; color: inherit; border: 1px solid #4a4a54; border-radius: 4px; }
+      button { cursor: pointer; min-height: 32px; }
+      button:disabled { opacity: 0.4; cursor: default; }
+      button[aria-pressed="true"] { background: #3d5a80; border-color: #7aa7d6; }
+      #desc { width: min(100%, 60em); box-sizing: border-box; }
+      #newbox { display: none; gap: 8px; align-items: center; flex-wrap: wrap; }
+      #newbox.open { display: flex; }
+      #newbox input[type="number"] { width: 5em; }
+      #palette { display: grid; grid-template-columns: repeat(11, 30px); gap: 4px; }
+      .sw { width: 30px; height: 30px; padding: 0; border: 2px solid #4a4a54; border-radius: 3px; min-height: 0; }
+      .sw[aria-pressed="true"] { border-color: #fff; outline: 2px solid #3d5a80; }
+      #stage { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; margin-top: 8px; }
+      #board { overflow: auto; max-width: 100%; max-height: 72vh; border: 1px solid #4a4a54; background: #111; }
+      #canvas { display: block; image-rendering: pixelated; touch-action: none; cursor: crosshair; }
+      #canvas.ro { cursor: not-allowed; }
+      #actual { image-rendering: pixelated; background: repeating-conic-gradient(#2b2d42 0 25%, #24253a 0 50%) 50% / 8px 8px; border: 1px solid #4a4a54; }
+      #status { min-height: 1.4em; }
+      #status.bad { color: #ff8f8f; }
+      #banner { display: none; background: #4a3a14; border: 1px solid #b08a2a; padding: 6px 10px; border-radius: 4px; margin: 8px 0; }
+      #banner.open { display: block; }
+      #hover { font-variant-numeric: tabular-nums; }
+    </style>
+  </head>
+  <body>
+    <h1>Sprite editor <span class="dim">(dev only)</span></h1>
+    <div class="bar">
+      <label>open <select id="files"></select></label>
+      <button id="new">New sprite...</button>
+      <span id="newbox">
+        <input id="newname" placeholder="name-like-this" size="22" aria-label="new sprite name" />
+        <input id="neww" type="number" min="1" max="96" value="16" aria-label="width" /> x
+        <input id="newh" type="number" min="1" max="96" value="16" aria-label="height" />
+        <button id="newgo">Make it</button> <button id="newcancel">Cancel</button>
+      </span>
+    </div>
+    <div id="banner"></div>
+    <div class="bar" id="tools">
+      <button data-tool="pencil" title="Pencil (P)">Pencil</button>
+      <button data-tool="erase" title="Erase (E)">Erase</button>
+      <button data-tool="fill" title="Fill (F)">Fill</button>
+      <button data-tool="eyedropper" title="Eyedropper (I)">Eyedropper</button>
+      <button id="undo" title="Undo (Ctrl or Cmd Z)">Undo</button>
+      <button id="redo" title="Redo (Shift Ctrl or Cmd Z)">Redo</button>
+      <button id="zoomout" title="Zoom out (-)">-</button>
+      <span id="zoomnum" class="dim"></span>
+      <button id="zoomin" title="Zoom in (+)">+</button>
+      <button id="save" title="Save (Ctrl or Cmd S)">Save</button>
+      <span id="hover" class="dim"></span>
+    </div>
+    <div class="bar"><label style="flex:1">description (the first # line) <br /><input id="desc" maxlength="2000" /></label></div>
+    <div id="palette" role="group" aria-label="the 22 colours"></div>
+    <div id="status" role="status"></div>
+    <div id="stage">
+      <div id="board"><canvas id="canvas"></canvas></div>
+      <div><div class="dim">actual size (1x)</div><canvas id="actual"></canvas></div>
+    </div>
+    <script src="/client.js"></script>
+  </body>
+</html>

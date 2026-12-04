@@ -17,7 +17,10 @@ decisions:
       - "every drawing ever made"
       - "12 as first designed"
     recommendation: "48"
-    status: open
+    status: answered
+    answer: "12 as first designed; browsing a long book gets annoying. Marc also asked whether the storage could be smaller (one master seed and deterministic seeds); the planner answer is no, not worth it: a drawing is about 40 bytes and 12 of them are under 500 bytes, far below the sync limit"
+    by: marc
+    on: 2026-12-03
 ---
 
 ## Goal

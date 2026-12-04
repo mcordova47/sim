@@ -2,7 +2,7 @@
 id: "272"
 title: "ART levels: a pair of levels shares one pool"
 short: "ART pair pool"
-status: done
+status: review
 owner: marc + claude
 depends_on: ["260"]
 summary: "Fix: two ART levels that share a look draw from one pool, so every subject is seen once per pair."
@@ -13,13 +13,12 @@ unverified:
 decisions:
   - id: d1
     who: agent
-    q: "How is the second level's ask computed when a subject unlocks mid-pair (house and cat at level 2, fish and lamp at 4, face at 6)?"
+    q: "How is the second level's ask computed (and what if a subject unlocks mid-pair)?"
     options:
-      - "the pair asks the later level's pool (so the unlocked subjects join it); the earlier level asks the smaller half of its own, the later the rest"
-      - "the later level asks half of its own pool, ignoring the earlier one"
-    recommendation: "the pair asks the later level's pool; the later level asks what the earlier did not"
+      - "the pair asks the pool: the earlier level floor(pool / 2), the later the rest"
+    recommendation: "the pair asks the pool: the earlier level floor(pool / 2), the later the rest"
     status: answered
-    answer: "Planner default (Marc's 'the rest', applied to a pool that grows): first = floor(pool(earlier) / 2); second = pool(later) - first. A subject unlocked at the later level joins the pool, is offered (only the undrawn ones are offered in the first round) and is asked for. With rounds 1 and a pool of 9 this is Marc's 4 and 5."
+    answer: "Superseded in part by d5: there are no subject unlocks any more, so the pool is the nine subjects at every level and nothing joins mid-pair. The earlier level of a pair asks floor(9 / 2) = 4, the later 5, levels 9 and 10 ask 9."
     by: agent
     on: 2026-12-03
   - id: d2
@@ -55,6 +54,17 @@ decisions:
     answer: "Built as the first option. WORDS in art-skill.ts: level 2 'A HOUSE AND A CAT TO DRAW.', 4 'A FISH AND A LAMP TO DRAW.', 6 'A FACE TO DRAW.', every other line empty. Names no longer describe the pictures: A PEN AND A PAGE, A LITTLE MORE TO DRAW, KEEPS AT IT, MORE TO DRAW, STILL AT IT, A FACE FOR THE PAGE, BACK AT THE DESK, A BIT OF A HABIT, PENS EVERYWHERE, ALWAYS A PEN IN HAND. `ToastQueue.push` shows no body for an empty description (a one-row toast, the title alone); the skills page footer is simply blank. A test blocks quality words in names and lines."
     by: agent
     on: 2026-12-03
+  - id: d5
+    who: marc
+    q: "Do ART levels unlock drawing subjects (house and cat at 2, fish and lamp at 4, face at 6)?"
+    options:
+      - "no: all nine subjects from level 1; only the fridge, frames, paint by numbers, painting and sculpting unlock; the drawings improve on their own"
+      - "yes, as issue 260 d9 had it"
+    recommendation: "no: all nine subjects from level 1"
+    status: answered
+    answer: "Marc never discussed subject unlocks (issue 260 d9 was a planner default, now superseded): all nine subjects are available from level 1, so the pool is 9 at every level. Asks 4, 5, 4, 5, 4, 5, 4, 5, 9 = 45 drawings to level 10. A level-up line may only name an unlock that is built; the fridge (262), frames (263) and paint by numbers (268) are not, so every line is empty for now (title-only toast ART n/10) and those issues add theirs. Built: `subjectsAt` and `unlockedAt` removed, `POOL` is the list of nine, `drawingsNeeded` and `offered` are plain."
+    by: marc
+    on: 2026-12-04
 ---
 
 ## Goal
@@ -89,3 +99,4 @@ Make the pair share its pool: entering the second level of a pair keeps the subj
   - No `rounds` left in src or docs (grep; the only hits are unrelated words). docs/drawing-design.md section 8 ("How levels are earned, as built") matches the code: single pass, 2,4,3,5,4,5,4,5,9 = 41, poolKey, merge by higher key then union. The commit changed only that note, art-skill.ts, art-260.test.ts and the issue file; the Draw list code is untouched. d3 and the progress log record the choice.
   - Not checked: the Draw list in the browser after this commit (only the numbers changed; the previous review saw it at several levels and widths), and a toast sliding in after a real level-up. Earlier nits stand: the old six-level table stays below the superseding note in section 8, and a few art-skill.ts comment lines run long.
   - Verdict: approve. PLAN.md's table needs updating by the planner.
+- 2026-12-04 (author): Marc's answer d5: no subject unlocks. Removed `subjectsAt` and `unlockedAt` (art-skill.ts has `POOL`, the nine); asks 4, 5, 4, 5, 4, 5, 4, 5, 9 = 45 drawings to level 10; every level line is empty (quiet toast ART n/10), names neutral (ANOTHER PAGE, A FEW MORE PAGES, A SPOT AT THE DESK among them); saved `here` record and `poolKey` unchanged, so existing saves keep working; tests and docs section 8 updated; the 'whole list again if a merge emptied it' guard stays.

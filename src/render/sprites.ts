@@ -1,5 +1,6 @@
 import { TILE } from "../game/config";
 import { COLOR } from "./colors";
+import { toRgba, type PixelGrid } from "../pixel";
 
 const SPRITE_DIR = "sprites";
 
@@ -44,6 +45,8 @@ export interface SpriteDrawer {
     color: string,
     rows?: number,
   ): void;
+  // The size of a sprite that has loaded (or been registered), or undefined. Optional; the Examine card uses it for a page that is not square.
+  sizeOf?(name: string): SpriteSize | undefined;
   // Draws one window of a picture, scaled to fill `into` (a whole-number scale, so
   // the pixels stay sharp). Optional; without it a zoom shows the whole picture.
   drawRegion?(
@@ -55,7 +58,7 @@ export interface SpriteDrawer {
 }
 
 export class Sprites implements SpriteDrawer {
-  private images = new Map<string, HTMLImageElement | null>();
+  private images = new Map<string, HTMLImageElement | HTMLCanvasElement | null>();
   private placeholders = new Map<string, HTMLCanvasElement>();
   private flats = new Map<string, HTMLCanvasElement>();
 
@@ -66,6 +69,32 @@ export class Sprites implements SpriteDrawer {
 
   has(name: string): boolean {
     return !!this.images.get(name);
+  }
+
+  sizeOf(name: string): SpriteSize | undefined {
+    const image = this.images.get(name);
+    return image ? { width: image.width, height: image.height } : undefined;
+  }
+
+  // Makes a picture drawn while playing (issue 267) a sprite: from then on has(), draw(), drawRegion() and the rest treat `name` like a loaded PNG.
+  // Registering a name again replaces the picture (and forgets its flat shapes). An empty grid registers nothing and returns false.
+  register(name: string, grid: PixelGrid): boolean {
+    if (!grid.width || !grid.height) return false;
+    const canvas = document.createElement("canvas");
+    canvas.width = grid.width;
+    canvas.height = grid.height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return false;
+    ctx.putImageData(new ImageData(toRgba(grid) as Uint8ClampedArray<ArrayBuffer>, grid.width, grid.height), 0, 0);
+    this.images.set(name, canvas);
+    for (const key of [...this.flats.keys()]) if (key.startsWith(`${name}|`)) this.flats.delete(key);
+    return true;
+  }
+
+  // Forgets a registered (or loaded) picture.
+  unregister(name: string): void {
+    this.images.delete(name);
+    for (const key of [...this.flats.keys()]) if (key.startsWith(`${name}|`)) this.flats.delete(key);
   }
 
   drawRegion(

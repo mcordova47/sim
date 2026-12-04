@@ -38,6 +38,9 @@ export function problemsIn(dist) {
   // that no part of the game calls yet. Its code (and its marker string) must not be in the bundle until a game stage uses it on purpose.
   if (existsSync(join(dist, "drawing-lab.html"))) problems.push("dist/ contains drawing-lab.html (the dev drawing lab)");
   if (/life-drawing-generator|drawing-lab/.test(js + html)) problems.push("the drawing generator or the dev drawing lab is in the bundle");
+  // The dev picture lab (issue 267): a root page the dev server serves and a build never includes.
+  if (existsSync(join(dist, "picture-lab.html"))) problems.push("dist/ contains picture-lab.html (the dev picture lab)");
+  if (/picture-lab|lab-piece-close/.test(js + html)) problems.push("the dev picture lab is in the bundle");
   // The dev sprite editor (issue 242) lives under art/tools and is served only by scripts/sprite-editor-serve.mjs; no page, script or marker of it may ship.
   if (existsSync(join(dist, "sprite-editor")) || existsSync(join(dist, "sprite-editor.html"))) problems.push("dist/ contains the dev sprite editor");
   if (/sprite-editor|sprite-token|x-sprite-token/.test(js + html)) problems.push("the dev sprite editor is in the bundle");

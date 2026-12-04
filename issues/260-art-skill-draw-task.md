@@ -79,6 +79,14 @@ decisions:
     answer: "Always default to earlier levels being easier. With a pool of 9: level 1 is 4 drawings, level 2 is 5, level 3 is 4 (better looking), and so on in pairs; a level that has its look to itself (9 and 10) asks for the whole pool, 9 each. The earlier level of a pair gets the smaller half (floor), the later gets the rest."
     by: marc
     on: 2026-12-01
+  - id: d12
+    who: marc
+    q: "Freeze generator version 1 now (a later look ships as version 2 beside it, so saved drawings never change)?"
+    options:
+      - "yes, freeze version 1 when this ships"
+      - "not yet"
+    recommendation: "yes, freeze version 1 when this ships"
+    status: open
 ---
 
 ## Goal

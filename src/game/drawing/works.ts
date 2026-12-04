@@ -32,9 +32,21 @@ export interface Here {
   k: number[];
 }
 
+// A hung drawing (issue 262, docs/drawing-design.md sections 6 and 7.3): a place on the fridge or a frame holds its own copy of the numbers that draw
+// it (`s`, `k`, `l`, and `m` and `v` when not the defaults), not a reference to the sketchbook, so a hung drawing cannot dangle when its page rolls
+// out of the book or is tossed. The order made (`n`) and a toss mark (`x`) belong to the book and are left off.
+export type Hung = Record<string, Mark>;
+
+// The places that exist: the fridge's three (issue 262). A saved place this build does not know is kept if it looks like a place id (a later build's
+// frames), so a sync through an older build loses nothing, and drawn as nothing.
+export const FRIDGE_PLACES = ["fridge-1", "fridge-2", "fridge-3"] as const;
+const PLACE_ID = /^[a-z][a-z0-9-]{0,15}$/;
+const HUNG_MAX = 16;
+
 export interface WorksSave {
   book: Mark[];
   here?: Here;
+  hung?: Hung;
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -109,6 +121,21 @@ export function mergeHere(a: Here | undefined, b: Here | undefined): Here | unde
   return { l: a.l, k: [...new Set([...a.k, ...b.k])].sort((x, y) => x - y) };
 }
 
+// The places read tolerantly: junk ids and junk marks are dropped, a mark is kept as `{ s, k, l, m?, v? }` only, at most `HUNG_MAX` places (the first
+// by id, so the same text gives the same places). Undefined when nothing is hung.
+export function parseHung(raw: unknown): Hung | undefined {
+  if (!isRecord(raw)) return undefined;
+  const out: Hung = {};
+  for (const id of Object.keys(raw).sort()) {
+    if (!PLACE_ID.test(id) || Object.keys(out).length >= HUNG_MAX) continue;
+    const mark = parseMark(raw[id]);
+    if (!mark) continue;
+    const { s, k, l, m, v } = mark;
+    out[id] = { s, k, l, ...(m !== undefined ? { m } : {}), ...(v !== undefined ? { v } : {}) };
+  }
+  return Object.keys(out).length > 0 ? out : undefined;
+}
+
 // The saved field read tolerantly: not a list is empty, junk marks are dropped, repeats and the overflow are trimmed. Undefined when empty, so a
 // save with nothing drawn is the same text as before the field existed.
 export function parseWorks(raw: unknown): WorksSave | undefined {
@@ -122,20 +149,22 @@ export function parseWorks(raw: unknown): WorksSave | undefined {
   }
   const book = mergeBooks(marks);
   const here = parseHere(raw.here);
-  if (book.length === 0 && !here) return undefined;
-  return here ? { book, here } : { book };
+  const hung = parseHung(raw.hung);
+  if (book.length === 0 && !here && !hung) return undefined;
+  return { book, ...(here ? { here } : {}), ...(hung ? { hung } : {}) };
 }
 
 // The same, for a sync document: the field as an object to spread in, left out when empty.
-export const worksField = (works: { book: Mark[]; here?: Here | undefined } | undefined): { works?: WorksSave } => {
-  if (!works || (works.book.length === 0 && !works.here)) return {};
-  return { works: works.here ? { book: works.book, here: works.here } : { book: works.book } };
+export const worksField = (works: { book: Mark[]; here?: Here | undefined; hung?: Hung | undefined } | undefined): { works?: WorksSave } => {
+  if (!works || (works.book.length === 0 && !works.here && !works.hung)) return {};
+  return { works: { book: works.book, ...(works.here ? { here: works.here } : {}), ...(works.hung ? { hung: works.hung } : {}) } };
 };
 
 // The sketchbook: the last twelve works (`BOOK_MAX`), oldest first. The 13th makes the oldest fall out without a word (section 4.6).
 export class Sketchbook {
   private book: Mark[] = [];
   private here: Here | undefined;
+  private hung: Hung = {};
   // Called after any change (a later stage saves from it).
   onChange: () => void = () => {};
 
@@ -144,13 +173,15 @@ export class Sketchbook {
     const works = parseWorks(raw);
     this.book = works?.book ?? [];
     this.here = works?.here;
+    this.hung = works?.hung ?? {};
   }
 
   // The saved form, or undefined when there is nothing to save.
   toJSON(): WorksSave | undefined {
-    if (this.book.length === 0 && !this.here) return undefined;
+    if (this.book.length === 0 && !this.here && Object.keys(this.hung).length === 0) return undefined;
     const out: WorksSave = { book: this.book.map((x) => ({ ...x })) };
     if (this.here) out.here = { l: this.here.l, k: [...this.here.k] };
+    if (Object.keys(this.hung).length > 0) out.hung = Object.fromEntries(Object.entries(this.hung).map(([id, x]) => [id, { ...x }]));
     return out;
   }
 
@@ -201,10 +232,48 @@ export class Sketchbook {
     return true;
   }
 
+  // The drawing hung in a place (a copy of its numbers), or null when the place is empty.
+  hungAt(place: string): Mark | null {
+    const x = this.hung[place];
+    return x ? { ...x } : null;
+  }
+
+  // How many places have a drawing hung.
+  get hungCount(): number {
+    return Object.keys(this.hung).length;
+  }
+
+  // Hangs a copy of `work` in `place`. What was there is not lost: if it is no longer a page in the book (it rolled out or was tossed) it goes back
+  // into the book as the newest page, so replacing a drawing never throws one away. Returns false for a place id that cannot be saved or a work
+  // that cannot be kept.
+  hang(place: string, work: { s: number; k: number; l: number; m?: number; v?: number }): boolean {
+    const made = parseHung({ [place]: work })?.[place];
+    if (!made) return false;
+    const was = this.hung[place];
+    // A drawing is on the door once: hanging it again somewhere else moves it.
+    const moved = Object.fromEntries(Object.entries(this.hung).filter(([id, x]) => id === place || markKey(x) !== markKey(made)));
+    this.hung = { ...moved, [place]: made };
+    if (was && markKey(was) !== markKey(made) && !this.book.some((x) => x.x !== 1 && markKey(x) === markKey(was))) this.add(was);
+    else this.onChange();
+    return true;
+  }
+
+  // Takes down what is in `place` and puts it back in the book if it is no longer there (as `hang` does). False when the place is empty.
+  takeDown(place: string): boolean {
+    const was = this.hung[place];
+    if (!was) return false;
+    const { [place]: _gone, ...rest } = this.hung;
+    this.hung = rest;
+    if (!this.book.some((x) => x.x !== 1 && markKey(x) === markKey(was))) this.add(was);
+    else this.onChange();
+    return true;
+  }
+
   reset(): void {
-    if (this.book.length === 0 && !this.here) return;
+    if (this.book.length === 0 && !this.here && Object.keys(this.hung).length === 0) return;
     this.book = [];
     this.here = undefined;
+    this.hung = {};
     this.onChange();
   }
 }

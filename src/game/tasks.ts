@@ -84,6 +84,10 @@ const CONTENT: Task[] = [
   // Look at the sketchbook (issue 261): the same desk, next to Draw, offered once there is a drawing in the book. A look, like Examine: no points
   // (so nothing to farm and nothing to level: its id is not in the ART row), no cooldown, and it always ends quietly (activities/sketchbook.ts).
   { id: 'look-sketchbook', name: 'Look at sketchbook', prompt: 'Look at sketchbook', duration: 0, points: 0, cooldown: 0, sketchbook: true, activity: { type: 'sketchbook' } },
+  // The fridge door (issue 262): from ART level 2 (the `skill` gate hides it before) a drawing from the sketchbook can go on the door, and once one
+  // is hung you can look at the door close up. Looks, like Examine: no points, no cooldown, always a quiet end, and neither id is in the ART row.
+  { id: 'hang-drawing', name: 'Hang a drawing', prompt: 'Hang a drawing', duration: 0, points: 0, cooldown: 0, hang: true, skill: { id: 'art', level: 2 }, activity: { type: 'hang-drawing' } },
+  { id: 'look-fridge-door', name: 'Look at fridge door', prompt: 'Look at fridge door', duration: 0, points: 0, cooldown: 0, door: true, activity: { type: 'fridge-door' } },
   // No cooldown (issue 068): the menu is always open to you. It pays only for a change of
   // record, at most once per MUSIC.payoutEveryMinutes (activities/record-player.ts).
   { id: 'record-play', name: 'Choose a record', prompt: 'Choose a record', duration: 2, points: 25, cooldown: 0 },
@@ -363,6 +367,7 @@ const LOOKS: Record<string, Pick<Task, "pose" | "held">> = {
   journal: { held: "book" },
   draw: { held: "book" },
   "look-sketchbook": { held: "book" },
+  "hang-drawing": { held: "book" },
   guitar: { pose: "guitar", held: "guitar" },
   sleep: { pose: "sleep-bed" },
   shower: { pose: "shower-tub" },

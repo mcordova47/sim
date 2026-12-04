@@ -52,7 +52,7 @@ export function randomDoc(r: ReturnType<typeof rng>, opts: { devices?: string[];
     const s = r.int(5), k = r.int(9), l = 1 + r.int(6);
     return { s, k, l, n: (s * 7 + k * 3 + l) % 20, ...(tossed || r.next() < 0.2 ? { x: 1 } : {}) };
   };
-  const works = r.next() < 0.5 ? undefined : { book: Array.from({ length: r.int(16) }, () => r.pick([drawn(), drawn(), drawn(true), { s: r.int(5), k: r.int(9), l: 1 + r.int(6) }, { s: 1, k: 99, l: 1 }, { s: 1.5, k: 1, l: 1 }])), ...(r.next() < 0.5 ? {} : { here: { l: 1 + r.int(11), k: Array.from({ length: r.int(6) }, () => r.int(11)) } }) };
+  const works = r.next() < 0.5 ? undefined : { book: Array.from({ length: r.int(16) }, () => r.pick([drawn(), drawn(), drawn(true), { s: r.int(5), k: r.int(9), l: 1 + r.int(6) }, { s: 1, k: 99, l: 1 }, { s: 1.5, k: 1, l: 1 }])), ...(r.next() < 0.5 ? {} : { here: { l: 1 + r.int(11), k: Array.from({ length: r.int(6) }, () => r.int(11)) } }), ...(r.next() < 0.5 ? {} : { hung: Object.fromEntries(r.some(["fridge-1", "fridge-2", "fridge-3", "frame-1", "Bad Place", "x".repeat(40)], 0.5).map((id) => [id, r.pick([{ s: r.int(5), k: r.int(9), l: 1 + r.int(6) }, { s: r.int(5), k: 99, l: 1 }, { s: r.int(5), k: r.int(9), l: 1 + r.int(6), n: 3, x: 1 }])])) }) };
   const queue = r.some(items, 0.2);
   const hours = r.int(4) * 24 + r.int(24);
   const vars: Record<string, number> = {};

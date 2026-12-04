@@ -100,7 +100,7 @@ describe("after a menu or list closes", () => {
 const CLASS: Record<string, "mashing" | "menu" | "other"> = {
   typing: "mashing", notes: "mashing", fingerstyle: "mashing", flashcards: "mashing",
   "make-track": "other", // mashing only while a name is typed (the flag is a getter)
-  "swap-decor": "menu", "outfit-slots": "menu", "pot-slots": "menu", "pot-look": "menu", examine: "menu", draw: "menu", sketchbook: "menu", // a list, a watched page and a card: no letters, no mashing (issue 260)
+  "swap-decor": "menu", "outfit-slots": "menu", "pot-slots": "menu", "pot-look": "menu", examine: "menu", draw: "menu", sketchbook: "menu", "hang-drawing": "menu", "fridge-door": "menu", // a list, a watched page and a card: no letters, no mashing (issue 260)
   wait: "other", sleep: "other", dialog: "other", cutscene: "other", "take-cutting": "other", "collect-delivery": "other", "record-player": "other",
 };
 

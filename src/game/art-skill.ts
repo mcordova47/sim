@@ -59,17 +59,17 @@ export function drawingsNeeded(level: number): number {
 }
 
 // The words of each level (the skills page's row and footer, and the level-up toast's line). A line may only name something a level UNLOCKS that
-// is built (issue 272 d4 and d5), and the drawings improve silently, so nothing here says they got better. None is built yet (the fridge 262,
-// frames 263, paint by numbers 268, painting and sculpting come later), so every line is empty: the toast is just "ART n/10" and the footer is
-// blank. Those issues add a line to the level that unlocks theirs (a wording change, not a rule change, so no epoch). Names are neutral
-// deadpan phrases that say nothing about the pictures.
+// is built (issue 272 d4 and d5), and the drawings improve silently, so nothing here says they got better. The fridge is built (issue 262): level 2
+// names its first place, 4 its second and 6 its third (the places are `FRIDGE_STEPS` in drawing/fridge.ts). The rest are empty until their issues
+// add a line (frames 263, which also unlock at level 4 and should join the fridge's line there, paint by numbers 268, painting and sculpting
+// later); a wording change, not a rule change, so no epoch. Names are neutral deadpan phrases that say nothing about the pictures.
 const WORDS: readonly (readonly [id: string, name: string, line: string])[] = [
   ["pen", "A PEN AND A PAGE", ""],
-  ["more", "ANOTHER PAGE", ""],
+  ["more", "ANOTHER PAGE", "A PLACE ON THE FRIDGE."],
   ["again", "KEEPS AT IT", ""],
-  ["fish", "A FEW MORE PAGES", ""],
+  ["fish", "A FEW MORE PAGES", "A SECOND PLACE ON THE FRIDGE."],
   ["still", "STILL AT IT", ""],
-  ["face", "A SPOT AT THE DESK", ""],
+  ["face", "A SPOT AT THE DESK", "A THIRD PLACE ON THE FRIDGE."],
   ["desk", "BACK AT THE DESK", ""],
   ["habit", "A BIT OF A HABIT", ""],
   ["pens", "PENS EVERYWHERE", ""],

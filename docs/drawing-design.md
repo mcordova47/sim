@@ -164,6 +164,8 @@ A task at the fridge, **Hang a drawing** (offered when there is a drawing to han
 
 **The rule (decision d4): the fridge unlocks at ART level 2, and takes any drawing, including the level 1 ones.** Reason: fridge art is for the proud and the early, nobody grades it; the early scribbles are the best fridge art. Places: one at level 2, two at level 4, three at level 6 (a quiet reward, not a gate).
 
+**As built (issue 262).** The fridge is a drawing-only mechanism (6.4's second way): `works.hung` holds `place id -> { s, k, l, m?, v? }` (`fridge-1` to `fridge-3`), saved in the same `works` field, and the papers are painted over the fridge sprite in `game.ts` (`paintPapers`, src/game/drawing/fridge.ts). Hanging copies a page, so the book is untouched; a drawing hung once moves when hung again; the drawing a new one replaces, or a taken-down one, goes back into the book if it is no longer there, so nothing is lost. The snake is not offered (it is for the page only, 4.5). Tasks: `hang-drawing` (hidden below ART 2) and `look-fridge-door` (hidden until something is hung), both at the fridge, both pay nothing. The level lines for ART 2, 4 and 6 name the first, second and third place.
+
 ### 6.4 The fridge is not a decor slot
 
 A decor slot item is a fixed sprite of the slot's size (decor-data.ts line 39). A generated picture is not an item. So the fridge uses the decor system for **where** (a slot with an area and a name, so it appears in the THINGS and swap language) but the picture comes from the drawing record, painted as an overlay (like the goldfish). If that is too bent, the fridge can be a drawing-only mechanism with its own small draw hook. Either way the decor save is untouched.

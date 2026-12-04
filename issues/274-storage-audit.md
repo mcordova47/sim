@@ -2,7 +2,7 @@
 id: "274"
 title: "Audit: how much storage the save and the sync use, and a budget"
 short: "Storage audit"
-status: in-progress
+status: review
 owner: marc + claude
 depends_on: []
 summary: "Measure the real size of the save and the sync document, find what grows, and set a budget before more content lands."
@@ -71,3 +71,4 @@ Marc (2026-12-04) saw the painting and sculpting storage numbers and feels we ar
   - To do (author):
     - [ ] Option 1 saving: 9.7 KB becomes about 10.4 KB.
     - [ ] Spare column in section 5: recompute against 1,024-byte KB (or change the budgets to round decimal numbers in test and note together).
+- 2026-12-04 (claude): review round 2 items fixed in the note (24 to 36 tracks saves 10.4 KB; spare column in 1,024-byte KB: 24.4, 19.7 and 5.2, 6.1 and 1.8; stats 5 percent). Not re-reviewed (two rounds done): numbers only, no code change.

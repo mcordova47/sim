@@ -40,7 +40,7 @@ Worst document today (39,484 bytes), by part:
 |---|---|---|---|
 | Made tracks (36) | 31,069 | 79 percent | up to 863 bytes each (822 text plus the made time and quotes); typical 275 |
 | Decor owned (145 items) | 3,181 | 8 percent | about 22 bytes an item; the cap is 500 items, which would be about 11 KB |
-| Stats (77 task counts, rooms, skills) | 2,148 | 6 percent | about 23 bytes a task |
+| Stats (77 task counts, rooms, skills) | 2,148 | 5 percent | about 23 bytes a task |
 | Sketchbook (12 marks, 16 hung, the pool) | 1,218 | 3 percent | about 45 bytes a mark |
 | Deliveries, world, achievements, encounters | 1,669 | 4 percent | nearly flat |
 
@@ -67,7 +67,7 @@ The finding is that **we are not tight on any limit today.** The nearest is the 
 Netlify's own limits (the function request size, the Blobs object size and the plan's credits) were not checked and are not what binds. Blobs for 1,000 keys at the cap would be at most 128 MB, which no honest player gets near.
 
 ## 5. The budget
-Bytes, with the case each is tested against. The test `src/game/sync/storage-budget.test.ts` fails the build when a figure goes over; it is small and fast (about 20 ms).
+Bytes (a KB here is 1,024 bytes), with the case each is tested against. The test `src/game/sync/storage-budget.test.ts` fails the build when a figure goes over; it is small and fast (about 20 ms).
 
 | What | Budget | Worst case now | Spare |
 |---|---|---|---|
@@ -75,9 +75,9 @@ Bytes, with the case each is tested against. The test `src/game/sync/storage-bud
 | Sync document, a hand-made blob of 36 tracks at 2 KB, planned | under the server cap, 131,072 | 93,716 | 37 KB |
 | Design maximum (3 frames, 3 sculptures) with the worst save today | 60,000 as well | 54,294 | 5.7 KB |
 | Typical mid game document with planned pictures | under 60,000, and a fresh one under 2 KB | 10,103 and 954 | |
-| Progress group (`life.progress.v1`) | 32 KB | 8,352 | 23 KB |
-| Tracks on a device (`life.tracks.v1`) | 32 KB | 13,018 (27,600 with 12 tracks at 2 KB) | 19 KB (4 KB) |
-| Planned made pictures together | 16 KB | 10,296 (14,568 at the design maximum) | 5.7 KB (1.4 KB) |
+| Progress group (`life.progress.v1`) | 32 KB | 8,352 | 24.4 KB |
+| Tracks on a device (`life.tracks.v1`) | 32 KB | 13,018 (27,600 with 12 tracks at 2 KB) | 19.7 KB (5.2 KB) |
+| Planned made pictures together | 16 KB | 10,296 (14,568 at the design maximum) | 6.1 KB (1.8 KB) |
 | Everything in localStorage on one device | 512 KB, and under half the browser's limit | 90,293 | |
 
 The picture budget is deliberately tight: a design that adds one more frame (1.6 KB) still fits, and a fourth sculpture does not, so adding spots is a decision and not an accident. **A budget is only as good as its model**: the test builds a fixed `PLAN` (3 frames, 1 sculpture), and whoever adds a spot or a frame must raise it there (and so face the number). It does not read the game's own list, because the pieces do not exist in code yet; issues 268 to 270 should make the test read the real count when they land.
@@ -87,7 +87,7 @@ The numbers are for the worst case unless said. Cost is what changes.
 
 | # | Option | Saves | Cost and risk |
 |---|---|---|---|
-| 1 | **Trim the tracks.** `SYNC.maxTracks` 36 to 24 (two devices of 12 are still covered) | 9.7 KB worst, about 3.3 KB typical | A third device's extra tracks wait in the blob instead of arriving; a constant, no saved-format change |
+| 1 | **Trim the tracks.** `SYNC.maxTracks` 36 to 24 (two devices of 12 are still covered) | 10.4 KB worst, about 3.3 KB typical | A third device's extra tracks wait in the blob instead of arriving; a constant, no saved-format change |
 | 1b | `MAKE_TRACKS.maxTextBytes` 2,048 to 1,024 (the editor tops out at 822) | 0 for real play; the hostile blob falls from 93.7 KB to about 57 KB | Hand-pasted tracks over 1 KB are refused |
 | 2 | **Compress the body** (deflate the PUT and the stored blob, as the save code already does) | about 80 to 90 percent: 50 KB to about 4.4 KB in the synthetic worst case, an estimated 3 to 5 to 1 for real content | A changed wire format (`format: 2` or a header), a server that inflates and re-checks, and the hide-sync limit must be measured on the compressed size; the largest saving, and the largest change |
 | 2b | **Pack the biggest growers** harder: tracks as a compact line instead of `.track` text | 822 to maybe 300 bytes a track (not measured) | A changed saved format and a merge key change (tracks are identified by their body) |

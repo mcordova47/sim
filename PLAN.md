@@ -331,7 +331,7 @@ A top-down, Pokemon-style game set in Marc's real studio apartment. There is no 
 | 262 | [Fridge drawings](issues/262-fridge-drawings.md) | marc + claude | todo | 260 |
 | 263 | [Drawing frames](issues/263-drawing-frames.md) | marc + claude | todo | 260 |
 | 264 | [Painting and sculpting design](issues/264-painting-sculpting-design.md) | marc + claude | done | 233, 258 |
-| 265 | [Pixel canvas](issues/265-pixel-canvas.md) | marc + claude | todo | |
+| 265 | [Pixel canvas](issues/265-pixel-canvas.md) | marc + claude | done | |
 | 266 | [Scale-down and packing](issues/266-scale-down-packing.md) | marc + claude | todo | 265 |
 | 267 | [Run-time pictures](issues/267-runtime-pictures.md) | marc + claude | todo | 266 |
 | 268 | [Paint by numbers](issues/268-paint-by-numbers.md) | marc + claude | todo | 265, 259, 260 |

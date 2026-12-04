@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { NO_INPUT, type Controls } from "../input/controls";
 import { fakeHost } from "./activities/fake-host";
-import { SketchbookActivity, TAP_GRACE, TOSS_KEYS, sketchbookLayout } from "./activities/sketchbook";
+import { SketchbookActivity, TAP_GRACE, TOSS_KEYS, paintBook, sketchbookLayout } from "./activities/sketchbook";
 import { createActivity } from "./activity";
 import { SKILLS } from "./config";
 import { makeMark } from "./drawing";
@@ -12,6 +12,7 @@ import type { Interactable } from "./interactable";
 import { canon, mergeSaves, normaliseDoc } from "./sync/merge";
 import { emptyDoc, NOW, randomDoc, rng } from "./sync/gen";
 import { APARTMENT } from "./apartment";
+import palette from "../../art/palette.json";
 import { TASKS } from "./tasks";
 import { parseTileMap } from "./tilemap";
 
@@ -71,20 +72,23 @@ describe("the toss mark and the merge", () => {
     const R = rng(261);
     // The order made belongs to the drawing and travels with it, so every copy of a drawing agrees on `n`.
     const one = (): Mark => {
-      const s = R.int(6), k = R.int(3), l = 1 + R.int(2);
-      const base = { s, k, l, n: (s * 7 + k * 3 + l) % 25 };
+      const s = R.int(40), k = R.int(3), l = 1 + R.int(2);
+      const base = { s, k, l, n: (s * 7 + k * 3 + l) % 90 };
       return R.next() < 0.3 ? { ...base, x: 1 } : base;
     };
     let tossedSeen = 0;
+    let trimmed = 0;
     for (let i = 0; i < 400; i++) {
-      const [a, b, c] = [0, 1, 2].map(() => mergeBooks(Array.from({ length: R.int(16) }, one)));
+      const [a, b, c] = [0, 1, 2].map(() => mergeBooks(Array.from({ length: R.int(BOOK_MAX + 20) }, one)));
       tossedSeen += a.filter((x) => x.x).length;
+      if (mergeBooks(a, b, c).length === BOOK_MAX) trimmed++;
       expect(canon(mergeBooks(a, b))).toBe(canon(mergeBooks(b, a)));
       expect(canon(mergeBooks(mergeBooks(a, b), c))).toBe(canon(mergeBooks(a, mergeBooks(b, c))));
       expect(canon(mergeBooks(a, a))).toBe(canon(a));
       expect(mergeBooks(a, b).length).toBeLessThanOrEqual(BOOK_MAX);
     }
     expect(tossedSeen).toBeGreaterThan(100);
+    expect(trimmed).toBeGreaterThan(50);
   });
   it("keeps the sync merge commutative, associative and idempotent over random documents with tossed pages", () => {
     const r = rng(2610);
@@ -142,7 +146,7 @@ describe("the sketchbook store", () => {
     book.remove(book.list()[1]);
     const next = book.add({ s: 99, k: 0, l: 1 });
     expect(next.n).toBe(3);
-    for (let i = 0; i < 20; i++) book.add({ s: 200 + i, k: 0, l: 1 });
+    for (let i = 0; i < BOOK_MAX + 8; i++) book.add({ s: 200 + i, k: 0, l: 1 });
     expect(book.toJSON()!.book.length).toBe(BOOK_MAX);
   });
   it("a tossed book that is empty saves as a book of placeholders, and a tossed-out book looks empty", () => {
@@ -158,6 +162,42 @@ describe("the sketchbook store", () => {
     book.remove(book.list()[0]);
     book.add({ s: 1, k: 2, l: 3 });
     expect(book.size).toBe(1);
+  });
+});
+
+describe("the book keeps more than twelve", () => {
+  it("keeps every drawing of a long run up to BOOK_MAX, so none of the first twenty is lost, and the card reaches the oldest", () => {
+    const book = new Sketchbook();
+    for (let i = 0; i < 20; i++) book.add({ s: 500 + i, k: i % 9, l: 1 });
+    expect(book.size).toBe(20);
+    expect(BOOK_MAX).toBeGreaterThan(12);
+    const f = fakeHost(3);
+    (f.host as unknown as { art: unknown }).art = { level: () => 1, sketchbook: book, reducedMotion: () => false };
+    const a = createActivity({ ...LOOK, zones: [] } as Interactable, f.host) as SketchbookActivity;
+    a.start();
+    for (let i = 0; i < 40; i++) a.update(dt, left);
+    expect(a.page!.s).toBe(500);
+  });
+});
+
+describe("the sketchbook's cover and page", () => {
+  it("paints only palette colours, inside the card, wide and narrow", () => {
+    const hexes = new Set(Object.values(palette.colors as Record<string, { hex: string }>).map((c) => c.hex.toLowerCase()));
+    for (const view of [{ width: 320, height: 192 }, { width: 224, height: 208 }]) {
+      const used = new Set<string>();
+      const boxes: { x: number; y: number; w: number; h: number }[] = [];
+      let style = "";
+      const ctx = { set fillStyle(v: string) { style = v; }, fillRect: (x: number, y: number, w: number, h: number) => { used.add(style.toLowerCase()); boxes.push({ x, y, w, h }); } };
+      const card = { x: 12, y: 22, w: view.width - 24, h: view.height - 28 };
+      paintBook(ctx as unknown as CanvasRenderingContext2D, card);
+      for (const c of used) expect(hexes.has(c), c).toBe(true);
+      for (const b of boxes) {
+        expect(b.x).toBeGreaterThanOrEqual(card.x);
+        expect(b.y).toBeGreaterThanOrEqual(card.y);
+        expect(b.x + b.w).toBeLessThanOrEqual(card.x + card.w);
+        expect(b.y + b.h).toBeLessThanOrEqual(card.y + card.h);
+      }
+    }
   });
 });
 

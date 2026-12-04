@@ -27,10 +27,10 @@ describe("the saved field", () => {
     for (const raw of [undefined, null, 5, "x", [], {}, { book: [] }, { book: "x" }, { book: [null, 3, {}] }]) expect(parseWorks(raw)).toBeUndefined();
   });
   it("keeps the good marks, drops the bad ones, trims repeats and the overflow, oldest first", () => {
-    const book = Array.from({ length: 20 }, (_, i) => m(1000 + i, i + 1));
+    const book = Array.from({ length: BOOK_MAX + 8 }, (_, i) => m(1000 + i, i + 1));
     const got = parseWorks({ book: [...book, null, { s: "x" }, m(1000, 1)] });
     expect(got?.book).toHaveLength(BOOK_MAX);
-    expect(got?.book.map((x) => x.n)).toEqual([9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]);
+    expect(got?.book.map((x) => x.n)).toEqual(Array.from({ length: BOOK_MAX }, (_, i) => i + 9));
     expect(parseWorks(JSON.parse(JSON.stringify(got)))).toEqual(got);
   });
   it("survives a huge or hostile list without trouble", () => {
@@ -41,14 +41,15 @@ describe("the saved field", () => {
 });
 
 describe("the sketchbook", () => {
-  it("numbers each new drawing after the newest, keeps twelve, and lets the oldest fall out quietly", () => {
+  it("numbers each new drawing after the newest, keeps the newest BOOK_MAX, and lets the oldest fall out quietly", () => {
     const b = new Sketchbook();
     let changes = 0;
     b.onChange = () => changes++;
-    for (let i = 1; i <= 14; i++) expect(b.add({ s: 100 + i, k: i % 9, l: 1 + (i % 6) }).n).toBe(i);
-    expect(b.size).toBe(12);
-    expect(b.list().map((x) => x.n)).toEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
-    expect(changes).toBe(14);
+    const total = BOOK_MAX + 2;
+    for (let i = 1; i <= total; i++) expect(b.add({ s: 100 + i, k: i % 9, l: 1 + (i % 6) }).n).toBe(i);
+    expect(b.size).toBe(BOOK_MAX);
+    expect(b.list().map((x) => x.n)).toEqual(Array.from({ length: BOOK_MAX }, (_, i) => i + 3));
+    expect(changes).toBe(total);
   });
   it("can remove one, and says so when it is not there", () => {
     const b = new Sketchbook();
@@ -81,10 +82,11 @@ describe("the sketchbook", () => {
 describe("merging books", () => {
   const R = rng(5);
   const randomBook = (): Mark[] => Array.from({ length: R.int(16) }, () => (R.next() < 0.2 ? m(R.int(6), undefined, R.int(3)) : m(R.int(6), R.int(25), R.int(3))));
-  it("is a union of the drawings, the larger n for a drawing both have, the newest twelve", () => {
+  it("is a union of the drawings, the larger n for a drawing both have, the newest BOOK_MAX", () => {
     expect(mergeBooks([m(1, 1), m(2, 2)], [m(2, 5), m(3, 3)])).toEqual([m(1, 1), m(3, 3), m(2, 5)]);
-    const wide = mergeBooks(Array.from({ length: 10 }, (_, i) => m(i, i)), Array.from({ length: 10 }, (_, i) => m(100 + i, 10 + i)));
-    expect(wide.map((x) => x.n)).toEqual([8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]);
+    const half = BOOK_MAX - 2;
+    const wide = mergeBooks(Array.from({ length: half }, (_, i) => m(i, i)), Array.from({ length: half }, (_, i) => m(100 + i, half + i)));
+    expect(wide.map((x) => x.n)).toEqual(Array.from({ length: BOOK_MAX }, (_, i) => half * 2 - BOOK_MAX + i));
   });
   it("is commutative, associative and idempotent (so it can be merged in any order and again)", () => {
     for (let i = 0; i < 300; i++) {
@@ -116,7 +118,7 @@ describe("in the synced document", () => {
     expect(canon(normaliseProgress(old))).not.toContain("works");
     expect("works" in emptyDoc().progress).toBe(false);
   });
-  it("merges as a union capped at twelve, either way round, and the drawings of both devices survive", () => {
+  it("merges as a union capped at the book's size, either way round, and the drawings of both devices survive", () => {
     const a = doc([m(1, 1), m(2, 2), m(3, 3)]);
     const b = doc([m(3, 3), m(4, 4)]);
     const ab = mergeSaves(a, b, NOW);

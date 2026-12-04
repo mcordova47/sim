@@ -2,10 +2,10 @@
 id: "261"
 title: "Look through the sketchbook"
 short: "Sketchbook look"
-status: done
+status: review
 owner: marc + claude
 depends_on: ["260"]
-summary: "A quiet look at the table through the last twelve drawings, with a way to throw one away."
+summary: "A quiet look at the table through your drawings in a spiral sketchbook, with a way to throw one away."
 kind: build
 changelog: "You can look back through your last drawings and toss one."
 unverified:
@@ -15,6 +15,11 @@ unverified:
   - "Reduced motion was not turned on in a browser: the card has no motion at all (a page change is instant), which the code and tests show."
   - "Other browsers and engines (Safari, Firefox, phones): only one Chrome."
   - "Reviewer, 2026-12-03: held keys were simulated through the DevTools protocol with autoRepeat; a real keyboard's repeat and a real finger were not tried. Touch was emulated only, so the card was seen after the touch layer woke and the pad drew under it (the screen is 336 px wide then, not the 195 px of the first frame)."
+needs:
+  - who: marc
+    kind: decide
+    why: "The sketchbook now keeps the last 48 drawings instead of 12 after you did not see all of yours (d7): is 48 right, or keep every drawing?"
+    since: 2026-12-03
 decisions:
   - id: d1
     who: agent
@@ -82,6 +87,29 @@ decisions:
     answer: "No number, no 'of 12', no limit text anywhere (the note says only: left and right to look, T to toss, E to close). The arrow towards a missing page greys out so the ends are felt, not counted. The hint line is keyboard words; on a phone it is harmless and the buttons are drawn."
     by: agent
     on: 2026-12-03
+  - id: d7
+    who: marc
+    q: "You did not see all your drawings in the sketchbook. The book kept only the last 12 (docs/drawing-design.md 4.6). How many should it keep?"
+    options:
+      - "48 (built now): about 2 KB in the save and the sync, four times a full ART run's first levels, still a bounded quiet book"
+      - "Every drawing you ever make (grows without end: about 40 bytes each, 1000 drawings is 40 KB of the 128 KB sync body; browsing gets long)"
+      - "Keep 12 (as designed)"
+      - "other"
+    recommendation: "48 (built now)"
+    status: open
+    note: "Evidence in the 2026-12-03 entry: all of E, Esc, a tap and a reload keep a finished drawing; only the 13th made the oldest fall out, and a page backed out of mid-reveal is never kept (by design, 260). Raising the cap is one constant (BOOK_MAX in drawing/kinds.ts). A toss still costs a slot (d4): freeing it would break the merge laws, so a bigger book is the honest fix. Not mentioned anywhere in the game."
+  - id: d8
+    who: agent
+    q: "Marc wants the card to look like a sketchbook, not a plain white card. Which chrome?"
+    options:
+      - "Spiral: brown cover, wire rings through punched holes down the left, a warm grey-white sheet, a pencil-grey edge round the drawing"
+      - "Stitched: the same cover with a line of tan thread stitches beside a gutter shade"
+      - "Corner curl and a red ribbon marker over a blue-grey cover"
+    recommendation: "Spiral"
+    status: answered
+    answer: "Spiral. I drew all three and looked at each at 3x: the spiral says sketchbook at a glance, even at 1x, and stays quiet (brown, grey-white and ink, no bright colour). The stitched one read as a plain wooden frame, and the curl was hidden under the TOSS button and made the corner busy. The sheet is the palette's cream grey (key l) so the drawings' own white pages sit on it with a pencil-grey edge like a print laid down. The page keeps the same layout as before: the arrows and TOSS stay on the sheet, clear of the rings (narrow: the words start right of the rings, and its note is one shorter line so it cannot touch TOSS). Palette only, no readable text; a test checks every colour and that nothing is painted outside the card."
+    by: agent
+    on: 2026-12-03
 ---
 
 ## Goal
@@ -114,3 +142,8 @@ a Look at the sketchbook task and a card with a left and right browse and TOSS; 
   - Criteria: standard checks pass; read the design; viewed at 1x, 4x, wide and narrow, with what I saw said above; no readable text, palette only; unverified items listed (author's five plus mine in the front matter).
   - Not tried by me: real touch hardware, real hand feel of browsing and TOSS, two real paired devices, reduced motion turned on in a browser (the card has no motion), other browsers. Listed in `unverified:`.
   - PLAN.md table needs updating by the planner (261 done). Branch to merge: issue/261-sketchbook-look.
+- 2026-12-03 (author, after Marc tried it): two changes asked by the planner. (1) The card looks like a sketchbook (d8). (2) Marc did not see all his drawings: investigated before changing anything.
+  - Investigation of the missing drawings, reproduced in the dev server (headless Chrome, fresh profile, reduced motion on so each page shows at once, the real list and keys; works.book read from localStorage after every step). Drawing 15 pages, closing alternately with E and with Esc: every one was kept at once (the saved list grew 1, 2, 3 ... 12 with its n, look and subject each time); with the 13th drawing the oldest (n 1) was gone, with the 14th n 2, with the 15th n 3 (the saved list read `[12] 4:... 15:...`). Closing with a tap was not drivable in the browser without the touch layer; the code path is the same `close()` and it is tested in art-260.test.ts. A drawing backed out of with Esc during the reveal is not kept (the saved list stayed empty: by design from 260, nothing is paid or counted for it). A reload keeps what was saved (the first run's saved book was read again by the next page load). The card opens on the newest page (seen). So: no bug. What Marc sees is the design: `BOOK_MAX` was 12, so only the last 12 are there, and ART needs many more drawings than that (the first levels alone ask 2, 3, 3, 4), so older ones fall out without a word. Other candidates ruled out: a toss costs a slot (d4) but only if you toss; parse caps (the load cap is four times the book); the merge keeps the newest by `n` and loses nothing else; two dev servers on different ports do keep separate saves (localStorage is per origin), which could also make a book look short, and I cannot tell if Marc did that. One harness note for the record: my first runs lost writes when Chrome was killed before it flushed localStorage, and the second draw once started Answer emails because the choice at the desk resets to the first task after a task ends; both were my script, not the game.
+  - Fix: `BOOK_MAX` raised from 12 to 48 (drawing/kinds.ts, comments in works.ts), decision d7 for Marc, recommendation 48 as built. Size: about 40 bytes a mark, so 48 is about 2 KB against the 128 KB sync body and the 256 KB save code limit. Placeholders are not bounded separately: freeing a slot on a toss makes the merge lose associativity (a trimmed page could return from another device), so tossed placeholders still hold a slot (d4); at 48 that costs far less. The levelling rules (art-skill.ts) were not touched. The fuzz laws now exercise the trim for real (books of up to 68 marks, 240 possible drawings, 400 triples: about every second merge hits the cap): commutative, associative, idempotent still hold. Tests that said twelve now use `BOOK_MAX`; a new test keeps twenty drawings and reaches the oldest with the arrows. Browsing a long book is one page per press (no key repeat, no jump keys); say so if that is too slow.
+  - Chrome (d8): `paintBook` in activities/sketchbook.ts paints a brown cover with an ink edge, a cream-grey sheet inset from it, wire rings and punched holes down the left, and the drawing laid on the sheet with a pencil-grey edge (the dark field is gone). Seen at 960x576 (3x), 1280x768 (4x), 320x192 (1x) and phone 390x844 with touch emulation: the three candidates side by side at 3x, then the chosen one at all four. First phone render had the name and note over the rings and the note touching TOSS; the words now start right of the rings and the narrow note is one short line ("ARROWS LOOK. T TOSS. E CLOSE."). A test checks every painted colour is in the palette and nothing leaves the card. No readable text in the art.
+  - Checks: npm test 219 files, 5169 tests with 1 skipped (was 5167: one new test for the cap, one for the chrome, the fuzz made stronger); npm run build, npm run sprites (git clean), check:dist and issues:check --validate pass (re-run after the last edit, see the review entry below).

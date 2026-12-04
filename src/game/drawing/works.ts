@@ -18,7 +18,7 @@ export interface Mark {
   // the generator version it was made with, left out for version 1
   v?: number;
   // 1 when it was tossed (issue 261): the mark stays in the saved list as a hidden placeholder, so the union of two devices cannot bring a tossed
-  // page back (a page one device threw away would otherwise return from the other), and it keeps its place in the newest twelve, so the merge
+  // page back (a page one device threw away would otherwise return from the other), and it keeps its place in the newest `BOOK_MAX`, so the merge
   // stays commutative, associative and idempotent. It is never drawn or counted. Left out for a page that is kept.
   x?: 1;
 }
@@ -67,7 +67,7 @@ export const markKey = (x: Mark): string => `${x.s}.${x.k}.${x.l}.${x.m ?? MEDIU
 const keyParts = (x: Mark): number[] => [x.s, x.k, x.l, x.m ?? MEDIUM_DRAWING, x.v ?? DRAWING_VERSION];
 
 // The one fixed order the book is trimmed by: newest first (larger `n`; no `n` is the oldest), then by the inputs, so the same set of marks gives
-// the same twelve whatever order it was joined in (this is what keeps the merge associative).
+// the same newest pages whatever order it was joined in (this is what keeps the merge associative).
 function newestFirst(a: Mark, b: Mark): number {
   const dn = (b.n ?? -1) - (a.n ?? -1);
   if (dn !== 0) return dn;
@@ -78,7 +78,7 @@ function newestFirst(a: Mark, b: Mark): number {
 }
 
 // The union of any number of lists of marks, one per drawing (the larger `n` wins; a toss is sticky: tossed on either side is tossed), the newest
-// `BOOK_MAX` of them (tossed placeholders count in the twelve), oldest first.
+// `BOOK_MAX` of them (tossed placeholders count in them), oldest first.
 export function mergeBooks(...books: readonly (readonly Mark[])[]): Mark[] {
   const byKey = new Map<string, Mark>();
   for (const book of books) {
@@ -131,7 +131,7 @@ export const worksField = (works: { book: Mark[]; here?: Here | undefined } | un
   return { works: works.here ? { book: works.book, here: works.here } : { book: works.book } };
 };
 
-// The sketchbook: the last twelve works, oldest first. The 13th makes the oldest fall out without a word (section 4.6).
+// The sketchbook: the last `BOOK_MAX` works, oldest first. One past that makes the oldest fall out without a word (section 4.6).
 export class Sketchbook {
   private book: Mark[] = [];
   private here: Here | undefined;

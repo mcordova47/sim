@@ -25,6 +25,8 @@ import { examineLayout, type Rect } from "./examine";
 export const SKETCHBOOK_CARD_SCALE = 4;
 export const TOSS_KEYS = ["KeyT", "Delete", "Backspace"] as const;
 export const LOOK_NOTE = "LEFT AND RIGHT TO LOOK. T TO TOSS. E TO CLOSE.";
+// The narrow card has one line under the picture, so the words are shorter.
+export const LOOK_NOTE_NARROW = "ARROWS LOOK. T TOSS. E CLOSE.";
 // Taps before this many seconds are ignored (the tap that opened the card).
 export const TAP_GRACE = 0.25;
 const DIM = withAlpha(COLOR.night, 0.72);
@@ -32,6 +34,33 @@ const BUTTON_H = 14;
 const ARROW_W = 20;
 
 const hexOf = (key: string): string => (palette.colors as Record<string, { hex: string }>)[key]?.hex ?? COLOR.paper;
+
+// The chrome round the page: a spiral sketchbook seen from above (issue 261, decision d8). The cover is brown with an ink edge, the page a sheet
+// of the palette's warm grey-white with a pencil-grey edge round the drawing, and wire rings run through punched holes down the left edge.
+// Palette keys only, nothing readable.
+const PAPER_KEY = "l";
+const SPINE = 11;
+const rect = (ctx: CanvasRenderingContext2D, key: string, x: number, y: number, w: number, h: number): void => {
+  ctx.fillStyle = hexOf(key);
+  ctx.fillRect(x, y, w, h);
+};
+
+// Paints the cover and the page over the whole card (text and buttons sit on the page).
+export function paintBook(ctx: CanvasRenderingContext2D, card: Rect): void {
+  rect(ctx, "1", card.x, card.y, card.w, card.h);
+  rect(ctx, "8", card.x + 1, card.y + 1, card.w - 2, card.h - 2);
+  const page = { x: card.x + SPINE, y: card.y + 5, w: card.w - SPINE - 5, h: card.h - 10 };
+  // the sheet, with an ink edge and a shade on the cover below it
+  rect(ctx, "7", page.x - 1, page.y + 1, page.w + 2, page.h + 1);
+  rect(ctx, "1", page.x - 1, page.y - 1, page.w + 2, page.h + 2);
+  rect(ctx, PAPER_KEY, page.x, page.y, page.w, page.h);
+  // wire rings through punched holes
+  for (let y = card.y + 8; y + 5 <= card.y + card.h - 5; y += 9) {
+    rect(ctx, "1", page.x + 2, y + 1, 3, 3);
+    rect(ctx, "3", card.x + 2, y, 10, 3);
+    rect(ctx, "5", card.x + 3, y, 8, 1);
+  }
+}
 
 export interface SketchbookLayout {
   older: Rect;
@@ -49,13 +78,13 @@ export function sketchbookLayout(view: { width: number; height: number }): Sketc
     return {
       older: { x: lay.note.x, y, w: ARROW_W, h: BUTTON_H },
       newer: { x: lay.note.x + ARROW_W + 4, y, w: ARROW_W, h: BUTTON_H },
-      toss: { x: lay.card.x + lay.card.w - 8 - tossW, y: lay.card.y + lay.card.h - 6 - BUTTON_H, w: tossW, h: BUTTON_H },
+      toss: { x: lay.card.x + lay.card.w - 8 - tossW, y: lay.card.y + lay.card.h - 11 - BUTTON_H, w: tossW, h: BUTTON_H },
     };
   }
   const y = lay.field.y + Math.floor((lay.field.h - BUTTON_H) / 2);
   return {
-    older: { x: lay.card.x + 2, y, w: ARROW_W + 4, h: BUTTON_H + 6 },
-    newer: { x: lay.card.x + lay.card.w - 2 - (ARROW_W + 4), y, w: ARROW_W + 4, h: BUTTON_H + 6 },
+    older: { x: lay.card.x + 19, y, w: ARROW_W + 4, h: BUTTON_H + 6 },
+    newer: { x: lay.card.x + lay.card.w - 8 - (ARROW_W + 4), y, w: ARROW_W + 4, h: BUTTON_H + 6 },
     toss: { x: lay.card.x + lay.card.w - 8 - tossW, y: lay.name.y - 2, w: tossW, h: 11 },
   };
 }
@@ -180,19 +209,14 @@ export class SketchbookActivity extends BaseActivity {
     ctx.fillStyle = DIM;
     ctx.fillRect(0, 0, screen.width, screen.height);
     const { card, field } = lay;
-    ctx.fillStyle = COLOR.ink;
-    ctx.fillRect(card.x, card.y, card.w, card.h);
-    ctx.fillStyle = COLOR.paper;
-    ctx.fillRect(card.x + 1, card.y + 1, card.w - 2, card.h - 2);
-    ctx.fillStyle = COLOR.ink;
-    ctx.fillRect(field.x, field.y, field.w, field.h);
-    ctx.fillStyle = COLOR.night;
-    ctx.fillRect(field.x + 2, field.y + 2, field.w - 4, field.h - 4);
+    paintBook(ctx, card);
     // The page at 4x, centred in the field.
     const w = PAGE.w * SKETCHBOOK_CARD_SCALE;
     const h = PAGE.h * SKETCHBOOK_CARD_SCALE;
     const x0 = lay.picture.x + Math.floor((field.w - 4 - w) / 2);
     const y0 = lay.picture.y + Math.floor((field.h - 4 - h) / 2);
+    // a thin pencil-grey edge round the drawing, like a print laid on the sheet
+    rect(ctx, "m", x0 - 1, y0 - 1, w + 2, h + 2);
     rows.forEach((row, y) => {
       for (let x = 0; x < row.length; x++) {
         ctx.fillStyle = hexOf(row[x]);
@@ -201,8 +225,10 @@ export class SketchbookActivity extends BaseActivity {
     });
     const opts = { color: COLOR.ink, shadow: null } as const;
     const mark = this.page;
-    if (mark) drawText(ctx, SUBJECTS[mark.k].toUpperCase(), lay.name.x, lay.name.y, opts);
-    wrapText(LOOK_NOTE, lay.note.width).forEach((line, i) => drawText(ctx, line, lay.note.x, lay.note.y + i * lay.note.pitch, opts));
+    // Narrow, the words run under the picture across the whole card, so they start right of the rings.
+    const dx = screen.width >= 300 ? 0 : SPINE;
+    if (mark) drawText(ctx, SUBJECTS[mark.k].toUpperCase(), lay.name.x + dx, lay.name.y, opts);
+    wrapText(dx === 0 ? LOOK_NOTE : LOOK_NOTE_NARROW, lay.note.width - dx).forEach((line, i) => drawText(ctx, line, lay.note.x + dx, lay.note.y + (dx === 0 ? 0 : 2) + i * lay.note.pitch, opts));
     this.button(ctx, btn.older, (ink) => this.arrow(ctx, btn.older, -1, ink), this.hasOlder);
     this.button(ctx, btn.newer, (ink) => this.arrow(ctx, btn.newer, 1, ink), this.hasNewer);
     this.button(ctx, btn.toss, () => drawText(ctx, "TOSS", btn.toss.x + 4, btn.toss.y + Math.floor((btn.toss.h - 7) / 2), opts));

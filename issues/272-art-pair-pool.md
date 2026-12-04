@@ -2,7 +2,7 @@
 id: "272"
 title: "ART levels: a pair of levels shares one pool"
 short: "ART pair pool"
-status: review
+status: done
 owner: marc + claude
 depends_on: ["260"]
 summary: "Fix: two ART levels that share a look draw from one pool, so every subject is seen once per pair."
@@ -84,3 +84,8 @@ Make the pair share its pool: entering the second level of a pair keeps the subj
   - Scope: only art-skill.ts, activities/draw.ts, achievements/toasts.ts (the empty description), drawing/works.ts (comment only), the two test files, docs/drawing-design.md and this issue; no other issues, PLAN.md, skills or sketchbook.ts touched; nothing from reference-photos. Nit, not blocking: the long comment lines in art-skill.ts (the "How a level is earned" header and `offered` comment) run past the file's wrapping, and the docs note leaves the old six-level table below it (it says it is superseded).
   - Verdict: approve. PLAN.md's table needs updating by the planner.
 - 2026-12-04 (author): Marc chose a single pass (d3): removed the `rounds` multiplier from art-skill.ts, asks 2, 4, 3, 5, 4, 5, 4, 5, 9 = 41 drawings to level 10; tests, docs section 8 and d1 to d3 updated; the pace `needs` closed; quiet-level words unchanged.
+- 2026-12-04 (reviewer): REVIEW of the single-pass version (HEAD 3f3433d, after the rounds removal), approve. Own checks in the worktree: npm test 5139 passed, 1 skipped; npm run build ok; npm run sprites leaves git clean; check:dist ok; issues:check --validate 307 files valid (only the unrelated summary-length warnings on 268, 269, 270).
+  - Own throwaway script (outside the repo): asks per level 1 to 9 are 2,4,3,5,4,5,4,5,9 = 41; levels 9 and 10 ask 9; pool of 9 gives 4 and 5 (levels 7 and 8); poolKey 2,2,4,4,6,6,8,8,9,10. Simulated each pair: after the first level's drawings the second offers exactly the later level's pool minus what the first drew (4, 5, 5, 5 subjects, so the unlocked house and cat, fish and lamp, face are included), and drawing what is offered covers every subject exactly once per pair. `offered` is never empty for any level 1 to 10 and all 512 drawn-subsets.
+  - No `rounds` left in src or docs (grep; the only hits are unrelated words). docs/drawing-design.md section 8 ("How levels are earned, as built") matches the code: single pass, 2,4,3,5,4,5,4,5,9 = 41, poolKey, merge by higher key then union. The commit changed only that note, art-skill.ts, art-260.test.ts and the issue file; the Draw list code is untouched. d3 and the progress log record the choice.
+  - Not checked: the Draw list in the browser after this commit (only the numbers changed; the previous review saw it at several levels and widths), and a toast sliding in after a real level-up. Earlier nits stand: the old six-level table stays below the superseding note in section 8, and a few art-skill.ts comment lines run long.
+  - Verdict: approve. PLAN.md's table needs updating by the planner.

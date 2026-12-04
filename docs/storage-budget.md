@@ -13,6 +13,8 @@ One test, `src/game/sync/storage-budget.test.ts`, builds three saves from the re
 - **Pictures** use the real packer from issue 266 (`src/pixel/pack.ts`): 1,440 characters a painting, 1,920 a sculpture, 216 and 160 for touch-ups. Made pictures are not a saved field yet (issues 268 to 270), so they are added to the document after the normaliser as `works.pieces` and `works.easel`. That part is a **model** of the design's shape, not a measurement of shipped code.
 - Sizes are UTF-8 bytes; everything here is ASCII, so a byte is a character.
 
+Units: sizes are in bytes. In prose, "KB" means a thousand bytes (1.6 KB is about 1,600 bytes); the cap and the budgets are written in exact bytes where they matter, and the `* 1024` ones are the test's own constants.
+
 Run it and see the numbers: `STORAGE_REPORT=1 npx vitest run src/game/sync/storage-budget.test.ts`. Without the variable it prints nothing and only enforces the budget.
 
 The three cases: **fresh** (nothing done); **typical mid game** (40 percent of the achievements, 60 percent of the tasks done 25 times, a quarter of the items, 6 sketchbook pages, 1 hung, 4 tracks of typical size, a quarter of the planned pictures); **worst case** (everything built so far at its cap: all achievements, all tasks, all items, all slots, the full book of 12, 16 hung, all 36 tracks the sync carries, each the fullest the editor writes, plus every planned picture).
@@ -55,7 +57,7 @@ Planned pictures add 10,296 characters for the plan (14,568 for the design maxim
 |---|---|---|---|---|
 | Server body cap | 128 KB (131,072 bytes) | `netlify/lib/sync-handler.mjs` `maxBytes` | 49,950 (a blob of 36 tracks at 2 KB: 93,716; a blob with every cap maxed: about 180 KB, see below) | 38 percent (72 percent; over the cap) |
 | Hide-sync (fetch `keepalive`) | 60,000 characters (the browser's own is 64 KB) | `SYNC.auto.keepaliveMaxChars` | 49,950 | **83 percent: the nearest limit** |
-| Pasted save code or file, and decoded text | 256 KB | `SYNC.maxChars` | 49,950 | 20 percent |
+| Pasted save code or file, and decoded text | 256 KB | `SYNC.maxChars` | 49,950 | 19 percent |
 | Server keys | 1,000 | `LIMITS.maxKeys` | n/a | n/a |
 | Browser `localStorage` for one site | about 5 MB, which may be counted in UTF-16 units and so as little as 2.5 million characters (from general knowledge of Chrome, Firefox and Safari; **not measured here**) | the browser | 90,293 | under 4 percent |
 | A saved track | 2,048 bytes, 12 per device | `MAKE_TRACKS` | 822 | 40 percent |
@@ -67,18 +69,18 @@ The finding is that **we are not tight on any limit today.** The nearest is the 
 Netlify's own limits (the function request size, the Blobs object size and the plan's credits) were not checked and are not what binds. Blobs for 1,000 keys at the cap would be at most 128 MB, which no honest player gets near.
 
 ## 5. The budget
-Bytes (a KB here is 1,024 bytes), with the case each is tested against. The test `src/game/sync/storage-budget.test.ts` fails the build when a figure goes over; it is small and fast (about 20 ms).
+Bytes, with the case each is tested against. The test `src/game/sync/storage-budget.test.ts` fails the build when a figure goes over; it is small and fast (about 20 ms).
 
 | What | Budget | Worst case now | Spare |
 |---|---|---|---|
-| Sync document, planned worst case (36 fullest tracks, everything planned) | 60,000 (the hide-sync limit) | 49,950 | 10.0 KB, about 6 more frames |
-| Sync document, a hand-made blob of 36 tracks at 2 KB, planned | under the server cap, 131,072 | 93,716 | 37 KB |
-| Design maximum (3 frames, 3 sculptures) with the worst save today | 60,000 as well | 54,294 | 5.7 KB |
+| Sync document, planned worst case (36 fullest tracks, everything planned) | 60,000 (the hide-sync limit) | 49,950 | 10,050, about 6 more frames |
+| Sync document, a hand-made blob of 36 tracks at 2 KB, planned | under the server cap, 131,072 | 93,716 | 37,356 |
+| Design maximum (3 frames, 3 sculptures) with the worst save today | 60,000 as well | 54,294 | 5,706 |
 | Typical mid game document with planned pictures | under 60,000, and a fresh one under 2 KB | 10,103 and 954 | |
-| Progress group (`life.progress.v1`) | 32 KB | 8,352 | 24.4 KB |
-| Tracks on a device (`life.tracks.v1`) | 32 KB | 13,018 (27,600 with 12 tracks at 2 KB) | 19.7 KB (5.2 KB) |
-| Planned made pictures together | 16 KB | 10,296 (14,568 at the design maximum) | 6.1 KB (1.8 KB) |
-| Everything in localStorage on one device | 512 KB, and under half the browser's limit | 90,293 | |
+| Progress group (`life.progress.v1`) | 32,768 (32 * 1024) | 8,352 | 24,416 |
+| Tracks on a device (`life.tracks.v1`) | 32,768 (32 * 1024) | 13,018 (27,600 with 12 tracks at 2 KB) | 19,750 (5,168) |
+| Planned made pictures together | 16,384 (16 * 1024) | 10,296 (14,568 at the design maximum) | 6,088 (1,816) |
+| Everything in localStorage on one device | 524,288 (512 * 1024), and under half the browser's limit | 90,293 | |
 
 The picture budget is deliberately tight: a design that adds one more frame (1.6 KB) still fits, and a fourth sculpture does not, so adding spots is a decision and not an accident. **A budget is only as good as its model**: the test builds a fixed `PLAN` (3 frames, 1 sculpture), and whoever adds a spot or a frame must raise it there (and so face the number). It does not read the game's own list, because the pieces do not exist in code yet; issues 268 to 270 should make the test read the real count when they land.
 

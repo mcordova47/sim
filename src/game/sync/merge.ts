@@ -9,6 +9,7 @@ import { parseEncounters, type EncounterSave } from "../encounters";
 import { nameProblem } from "../music/demos";
 import { trackBody } from "../music/track-body";
 import { parseTrack } from "../music/track";
+import { mergeBooks, parseWorks, worksField, type WorksSave } from "../drawing/works";
 import { mergeRecords } from "../skills";
 import { STATE_VARS } from "../state-vars";
 
@@ -24,6 +25,8 @@ export interface SyncProgress {
   decor: DecorSave;
   deliveries: DeliverySave;
   encounters: EncounterSave;
+  // The sketchbook (issue 259): a union of drawings, left out when empty.
+  works?: WorksSave;
 }
 
 export interface SyncTrack {
@@ -154,6 +157,7 @@ export function normaliseProgress(raw: unknown, env: SyncEnv = {}): SyncProgress
     decor: { owned: capOwned(decorParsed.owned), placed: decorParsed.placed, ...seenField(decorParsed.seen ?? [], owned), ...outfitsField(decorParsed.outfits, owned), ...cuttingsField(decorParsed.cuttings) },
     deliveries,
     encounters: parseEncounters(r.encounters, deliveries.hours),
+    ...worksField(parseWorks(r.works)),
   };
 }
 
@@ -214,7 +218,7 @@ export function normaliseDoc(raw: unknown, env: SyncEnv = {}): { ok: true; doc: 
 
 // The part of the progress group the winner keeps whole, as text, with and without the delivery queues
 // (the only part the merge repairs, so a tie is decided before the repair is looked at).
-const worldText = (p: SyncProgress) => canon({ world: p.world, placed: p.decor.placed, outfits: p.decor.outfits, cuttings: p.decor.cuttings, hours: p.deliveries.hours, fired: p.deliveries.fired, encounters: p.encounters });
+const worldText = (p: SyncProgress) => canon({ world: p.world, placed: p.decor.placed, outfits: p.decor.outfits, cuttings: p.decor.cuttings, works: p.works, hours: p.deliveries.hours, fired: p.deliveries.fired, encounters: p.encounters });
 const queueText = (p: SyncProgress) => canon({ pending: p.deliveries.pending, waiting: p.deliveries.waiting });
 
 // Positive when `a` is the side that was played more recently: larger activeAt (clamped), then more game
@@ -266,6 +270,8 @@ export function mergeSaves(a: SyncDoc, b: SyncDoc, now: number): SyncDoc {
         fired: [...w.deliveries.fired],
       },
       encounters: w.encounters,
+      // The sketchbook only grows, like what you own: the union of both sides, the newest twelve by a fixed key (issue 259).
+      ...worksField({ book: mergeBooks(a.progress.works?.book ?? [], b.progress.works?.book ?? []) }),
     },
     tracks: mergeTracks(a.tracks, b.tracks),
   };

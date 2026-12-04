@@ -45,6 +45,8 @@ export function randomDoc(r: ReturnType<typeof rng>, opts: { devices?: string[];
   const placed: Record<string, string> = {};
   for (const slot of r.some(slots, 0.3)) placed[slot.id] = r.pick(items);
   const cuttings = r.some(DECOR_DATA.items.filter((i) => i.ephemeral).map((i) => i.id), 0.4);
+  // A few drawings, some repeated or out of range (the normaliser must drop or trim them), most of the time none at all.
+  const works = r.next() < 0.5 ? undefined : { book: Array.from({ length: r.int(16) }, () => r.pick([{ s: r.int(5), k: r.int(9), l: 1 + r.int(6), n: r.int(20) }, { s: r.int(5), k: r.int(9), l: 1 + r.int(6) }, { s: 1, k: 99, l: 1 }, { s: 1.5, k: 1, l: 1 }])) };
   const queue = r.some(items, 0.2);
   const hours = r.int(4) * 24 + r.int(24);
   const vars: Record<string, number> = {};
@@ -85,6 +87,7 @@ export function randomDoc(r: ReturnType<typeof rng>, opts: { devices?: string[];
         waiting: queue.slice(3, 5),
         fired: r.some(CHECKPOINTS.map((c) => c.id), 0.4),
       },
+      ...(works ? { works } : {}),
       encounters: { last: r.int(hours + 1), day: r.int(5), today: r.int(3), soon: r.next() < 0.3, seen: r.some(ADS.map((a) => a.id), 0.3) },
     },
     tracks,

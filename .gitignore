@@ -16,5 +16,6 @@ docs/tasks-v2.md
 dist-issues/
 # Generated art options page (issue 155).
 dist-options/
+dist-drawings/
 # PNGs made by `npm run tools -- sprite to-png` for editing in an image editor (issue 241).
 art/edit/

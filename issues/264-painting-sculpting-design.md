@@ -2,7 +2,7 @@
 id: "264"
 title: "Design: painting and sculpting in the ART skill"
 short: "Painting and sculpting design"
-status: todo
+status: done
 owner: marc + claude
 depends_on: ["233", "258"]
 summary: "Design the interactive painting task (the pixel art tool in the game) and sculpting, with the keeping rule, paint by numbers and scale-down."

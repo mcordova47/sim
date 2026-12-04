@@ -33,6 +33,7 @@ const esc: Controls = { ...NO_INPUT, keys: ["Escape"], cancelPressed: true };
 const mk = (s: number, n: number, k = s % 8, l = 1 + (s % 6)): Mark => ({ s, k, l, n });
 const SNAKE = SUBJECTS.indexOf("snake");
 const HEXES = new Set(Object.values(palette.colors as Record<string, { hex: string }>).map((c) => c.hex.toLowerCase()));
+const HEXES_BY_KEY = (k: string) => (palette.colors as Record<string, { hex: string }>)[k].hex.toLowerCase();
 const VIEWS = [{ width: 320, height: 192 }, { width: 224, height: 208 }];
 
 // Text is drawn from a cached glyph canvas; a bare test has no document, so give it one that draws nothing.
@@ -563,6 +564,22 @@ describe("markKey", () => {
 });
 
 describe("the fridge chrome", () => {
+  it("paints no grey field in the close-up: the pages hang straight on the enamel, and the close hint keeps clear of the bottom border", () => {
+    for (const view of VIEWS) {
+      const f = fakeHost(3);
+      const book = new Sketchbook();
+      book.load({ book: [], hung: { "fridge-1": { s: 1, k: 0, l: 1 } } });
+      (f.host as unknown as { art: unknown }).art = { level: () => 2, sketchbook: book, reducedMotion: () => false };
+      const a = createActivity({ ...DOOR, zones: [] } as Interactable, f.host) as FridgeDoorActivity;
+      a.start();
+      const { ctx, boxes } = ctxRecorder();
+      a.draw(ctx, view);
+      const steel = HEXES_BY_KEY("5");
+      // the only large steel box is the card's own edge (the whole card, inset one pixel)
+      const cardW = view.width >= 300 ? view.width - 24 : view.width - 8;
+      expect(boxes.filter((b) => b.c === steel && b.w > 60 && b.h > 40 && b.w < cardW - 2)).toEqual([]);
+    }
+  });
   it("paints palette colours only, inside the card, wide and narrow, and leaves the content clear of the handle", () => {
     for (const view of VIEWS) {
       const card = { x: view.width >= 300 ? 12 : 4, y: view.width >= 300 ? 22 : 16, w: view.width >= 300 ? view.width - 24 : view.width - 8, h: view.width >= 300 ? view.height - 28 : view.height - 18 };
@@ -575,7 +592,7 @@ describe("the fridge chrome", () => {
         expect(b.x + b.w).toBeLessThanOrEqual(card.x + card.w);
         expect(b.y + b.h).toBeLessThanOrEqual(card.y + card.h);
       }
-      // the door's steel in the close-up starts right of the handle and ends left of the hinges
+      // the close-up's cells are laid out right of the handle and left of the hinges (no steel field is painted: the pages hang on the enamel)
       const { door } = doorCells(view, [0]);
       expect(door.x).toBeGreaterThanOrEqual(card.x + HANDLE);
       expect(door.x + door.w).toBeLessThanOrEqual(card.x + card.w - 5);

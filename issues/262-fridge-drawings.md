@@ -2,7 +2,7 @@
 id: "262"
 title: "Drawings on the fridge"
 short: "Fridge drawings"
-status: done
+status: review
 owner: marc + claude
 depends_on: ["260"]
 summary: "Hang a drawing on the fridge door from ART level 2, and look closely at the door."
@@ -109,3 +109,4 @@ the fridge door papers and magnets painted over the fridge sprite (8 x 6, sectio
   - B. Paper. `PAPER_SPOTS` is now x 21, y 1. In the room at 1x, 4x and a 4x crop scaled to 640 x 560: the paper (a small house doodle with its magnet on the top edge) is on the right-hand door face; the two handle bars and the seam are left of it and untouched, the left badge is untouched, nothing overlaps; it no longer reads as covering the door gap. The player standing at the fridge does not cover it in this save. Nothing else in the room differs (the golden test passes unchanged).
   - Could not verify: real touch hardware and hand feel, two real devices syncing, other browsers (still in `unverified`).
   - Tell the planner: PLAN.md's table needs 262 marked done; branch to merge is issue/262-fridge-drawings.
+- 2026-12-04 (author, Marc's grey-field note): the big mist-grey rectangle in the Look at fridge door close-up is gone (`fridge-door.ts` no longer paints a steel field): the pages hang straight on the cream enamel with a thin pencil-grey edge so their white reads, each with its magnet over the top edge and its name below; handle and hinges kept. The hang card never had that field (its page sits on the enamel with the same pencil edge and a magnet). The close hint ("E TO CLOSE", "TAP TO CLOSE" on a phone) moved up 5 px, clear of the bottom border. Tests: a new check that the close-up paints no steel box except the card's own edge, and the cells stay right of the handle and left of the hinges. Seen in the dev server at 1x, 4x and phone 390 x 844 touch (close-up: one page with magnet and name on the white door; hint clear of the border). A fresh review is next.

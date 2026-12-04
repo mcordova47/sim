@@ -6,12 +6,12 @@ import { BaseActivity, needHost, registerActivity, type ActivityHost } from "../
 import { PAGE } from "../drawing";
 import { SUBJECTS } from "../drawing/kinds";
 import { FRIDGE_PLACES, type Mark } from "../drawing/works";
-import { hexOf, magnetKey, pageRows, STEEL_KEY } from "../drawing/fridge";
+import { hexOf, magnetKey, pageRows } from "../drawing/fridge";
 import { examineLayout, type Rect } from "./examine";
 import { HANDLE, paintFridge } from "./fridge-chrome";
 
 // Look at fridge door (issue 262, docs/drawing-design.md section 6.2): a quiet look at the door in Examine's style, offered once something is hung.
-// A card over the dimmed room shows the door as steel with each hung drawing as a full page at 2x under its magnet, with its plain name below, so
+// A card over the dimmed room shows the enamel door (activities/fridge-chrome.ts) with each hung drawing as a full page at 2x under its magnet, with its plain name below, so
 // this is where you read what you drew (on the door in the room each is a doodle of 8 by 6 pixels). E, Escape or a tap anywhere closes it. It pays
 // nothing, stores nothing, has no cooldown and always ends quietly; nothing moves. The player stands in front of the fridge, facing it.
 
@@ -19,7 +19,7 @@ export const DOOR_CARD_SCALE = 2;
 const DIM = withAlpha(COLOR.night, 0.72);
 // a page at 2x with a 1 pixel paper border, then room for the magnet above and the name below
 const CELL_W = PAGE.w * DOOR_CARD_SCALE + 2;
-const CELL_H = 3 + PAGE.h * DOOR_CARD_SCALE + 2 + 11;
+const CELL_H = 4 + PAGE.h * DOOR_CARD_SCALE + 2 + 11;
 const GAP = 6;
 
 export interface DoorCell extends Rect {
@@ -98,18 +98,17 @@ export class FridgeDoorActivity extends BaseActivity {
     ctx.fillStyle = DIM;
     ctx.fillRect(0, 0, screen.width, screen.height);
     const { card } = examineLayout(screen);
-    const { door, cells } = doorCells(screen, this.hung.map((h) => h.place));
+    const { cells } = doorCells(screen, this.hung.map((h) => h.place));
     paintFridge(ctx, card);
-    rect("1", door.x, door.y, door.w, door.h);
-    rect(STEEL_KEY, door.x + 1, door.y + 1, door.w - 2, door.h - 2);
     const opts = { color: COLOR.ink, shadow: null } as const;
     cells.forEach((cell, i) => {
       const { mark } = this.hung[i];
       const rows = pageRows(mark);
       if (!rows) return;
       const px = cell.x;
-      const py = cell.y + 3;
-      // the page with a paper border, as it hangs
+      const py = cell.y + 4;
+      // the page hangs straight on the enamel, with a thin pencil-grey edge so its white reads against the door
+      rect("m", px - 1, py - 1, PAGE.w * DOOR_CARD_SCALE + 4, PAGE.h * DOOR_CARD_SCALE + 4);
       rect("6", px, py, PAGE.w * DOOR_CARD_SCALE + 2, PAGE.h * DOOR_CARD_SCALE + 2);
       rows.forEach((row, y) => {
         for (let x = 0; x < row.length; x++) rect(row[x], px + 1 + x * DOOR_CARD_SCALE, py + 1 + y * DOOR_CARD_SCALE, DOOR_CARD_SCALE, DOOR_CARD_SCALE);
@@ -121,7 +120,7 @@ export class FridgeDoorActivity extends BaseActivity {
       const name = SUBJECTS[mark.k].toUpperCase();
       drawText(ctx, name, px + Math.floor((CELL_W - textWidth(name)) / 2), py + PAGE.h * DOOR_CARD_SCALE + 4, opts);
     });
-    drawText(ctx, screen.width < 300 ? "TAP TO CLOSE" : "E TO CLOSE", card.x + HANDLE + 4, card.y + card.h - 12, opts);
+    drawText(ctx, screen.width < 300 ? "TAP TO CLOSE" : "E TO CLOSE", card.x + HANDLE + 4, card.y + card.h - 17, opts);
   }
 }
 

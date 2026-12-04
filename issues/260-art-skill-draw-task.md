@@ -86,7 +86,10 @@ decisions:
       - "yes, freeze version 1 when this ships"
       - "not yet"
     recommendation: "yes, freeze version 1 when this ships"
-    status: open
+    status: answered
+    answer: "yes, freeze version 1 when this ships"
+    by: planner
+    on: 2026-12-03
 ---
 
 ## Goal

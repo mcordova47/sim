@@ -131,7 +131,7 @@ export const worksField = (works: { book: Mark[]; here?: Here | undefined } | un
   return { works: works.here ? { book: works.book, here: works.here } : { book: works.book } };
 };
 
-// The sketchbook: the last `BOOK_MAX` works, oldest first. One past that makes the oldest fall out without a word (section 4.6).
+// The sketchbook: the last twelve works (`BOOK_MAX`), oldest first. The 13th makes the oldest fall out without a word (section 4.6).
 export class Sketchbook {
   private book: Mark[] = [];
   private here: Here | undefined;

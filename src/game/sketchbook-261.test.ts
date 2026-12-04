@@ -165,18 +165,18 @@ describe("the sketchbook store", () => {
   });
 });
 
-describe("the book keeps more than twelve", () => {
-  it("keeps every drawing of a long run up to BOOK_MAX, so none of the first twenty is lost, and the card reaches the oldest", () => {
+describe("the book keeps the last twelve", () => {
+  it("keeps twelve, the card reaches the oldest of them with the arrows, and older pages have quietly gone", () => {
+    expect(BOOK_MAX).toBe(12);
     const book = new Sketchbook();
     for (let i = 0; i < 20; i++) book.add({ s: 500 + i, k: i % 9, l: 1 });
-    expect(book.size).toBe(20);
-    expect(BOOK_MAX).toBeGreaterThan(12);
+    expect(book.size).toBe(12);
     const f = fakeHost(3);
     (f.host as unknown as { art: unknown }).art = { level: () => 1, sketchbook: book, reducedMotion: () => false };
     const a = createActivity({ ...LOOK, zones: [] } as Interactable, f.host) as SketchbookActivity;
     a.start();
     for (let i = 0; i < 40; i++) a.update(dt, left);
-    expect(a.page!.s).toBe(500);
+    expect(a.page!.s).toBe(508);
   });
 });
 

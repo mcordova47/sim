@@ -5,10 +5,11 @@ short: "Sketchbook look"
 status: done
 owner: marc + claude
 depends_on: ["260"]
-summary: "A quiet look at the table through your drawings in a spiral sketchbook, with a way to throw one away."
+summary: "A quiet look at the table through your last twelve drawings in a spiral sketchbook, with a way to throw one away."
 kind: build
 changelog: "You can look back through your last drawings and toss one."
 unverified:
+  - "A toss keeps a hidden placeholder that holds one of the twelve slots, so a player who draws twelve, tosses eleven and draws one more loses the one kept page. I tried to see whether placeholders could be bounded apart from the pages and found they cannot while keeping the merge laws: if a toss frees a slot, a page trimmed out on one device can return from another (A has x, y, k; B tosses y; (A then B) keeps k live but (A trimmed, then B) has lost k), so the laws fail. Left as built; the cost is small at twelve only for someone who tosses almost everything."
   - "Real touch hardware: the phone view was a headless Chrome page at 390 x 844 with touch emulation; the first tap on the card did nothing there (the touch layer wakes on the first touch, as for every card) and the next ones worked. A real finger and the real pad and A button were not tried."
   - "How browsing and TOSS feel under a real hand (the 0.25 second tap grace, the size of the arrow buttons and TOSS) was not judged by a person."
   - "Two real devices syncing a toss: the merge is tested through the sync documents and fuzzed, but no two real browsers were paired."
@@ -17,11 +18,6 @@ unverified:
   - "Reviewer, 2026-12-03: held keys were simulated through the DevTools protocol with autoRepeat; a real keyboard's repeat and a real finger were not tried. Touch was emulated only, so the card was seen after the touch layer woke and the pad drew under it (the screen is 336 px wide then, not the 195 px of the first frame)."
   - "Reviewer 2, 2026-12-03: the spiral card was judged from headless Chrome renders only (1x, 3x, 4x, phone 390 x 844 touch-emulated at 3x pixels); not seen on a real phone screen, in other browsers, or by Marc."
   - "Reviewer 2, 2026-12-03: closing a finished drawing with a tap (touch) was not driven in the browser; keys E and Esc were."
-needs:
-  - who: marc
-    kind: decide
-    why: "The sketchbook now keeps the last 48 drawings instead of 12 after you did not see all of yours (d7): is 48 right, or keep every drawing?"
-    since: 2026-12-03
 decisions:
   - id: d1
     who: agent
@@ -93,13 +89,15 @@ decisions:
     who: marc
     q: "You did not see all your drawings in the sketchbook. The book kept only the last 12 (docs/drawing-design.md 4.6). How many should it keep?"
     options:
-      - "48 (built now): about 2 KB in the save and the sync, four times a full ART run's first levels, still a bounded quiet book"
-      - "Every drawing you ever make (grows without end: about 40 bytes each, 1000 drawings is 40 KB of the 128 KB sync body; browsing gets long)"
+      - "48: about 2 KB in the save and the sync, still a bounded quiet book"
+      - "Every drawing you ever make (grows without end; browsing gets long)"
       - "Keep 12 (as designed)"
       - "other"
-    recommendation: "48 (built now)"
-    status: open
-    note: "Evidence in the 2026-12-03 entry: all of E, Esc, a tap and a reload keep a finished drawing; only the 13th made the oldest fall out, and a page backed out of mid-reveal is never kept (by design, 260). Raising the cap is one constant (BOOK_MAX in drawing/kinds.ts). A toss still costs a slot (d4): freeing it would break the merge laws, so a bigger book is the honest fix. Not mentioned anywhere in the game."
+    recommendation: "48"
+    status: answered
+    answer: "Keep 12: browsing a long book gets annoying. The encoding stays as it is (a mark is about 40 bytes, twelve under 500 bytes; one master seed with derived seeds would save nothing worth the change)."
+    by: marc
+    on: 2026-12-03
   - id: d8
     who: agent
     q: "Marc wants the card to look like a sketchbook, not a plain white card. Which chrome?"
@@ -111,6 +109,17 @@ decisions:
     status: answered
     answer: "Spiral. I drew all three and looked at each at 3x: the spiral says sketchbook at a glance, even at 1x, and stays quiet (brown, grey-white and ink, no bright colour). The stitched one read as a plain wooden frame, and the curl was hidden under the TOSS button and made the corner busy. The sheet is the palette's cream grey (key l) so the drawings' own white pages sit on it with a pencil-grey edge like a print laid down. The page keeps the same layout as before: the arrows and TOSS stay on the sheet, clear of the rings (narrow: the words start right of the rings, and its note is one shorter line so it cannot touch TOSS). Palette only, no readable text; a test checks every colour and that nothing is painted outside the card."
     by: agent
+    on: 2026-12-03
+  - id: d9
+    who: marc
+    q: "A drawing backed out of during the six-second reveal is not kept, counted or paid (260). Should it be kept?"
+    options:
+      - "Keep as now: backing out keeps nothing"
+      - "Keep it anyway"
+    recommendation: "Keep as now: backing out keeps nothing"
+    status: answered
+    answer: "Keep as now: nothing changes."
+    by: marc
     on: 2026-12-03
 ---
 
@@ -149,7 +158,7 @@ a Look at the sketchbook task and a card with a left and right browse and TOSS; 
   - Fix: `BOOK_MAX` raised from 12 to 48 (drawing/kinds.ts, comments in works.ts), decision d7 for Marc, recommendation 48 as built. Size: about 40 bytes a mark, so 48 is about 2 KB against the 128 KB sync body and the 256 KB save code limit. Placeholders are not bounded separately: freeing a slot on a toss makes the merge lose associativity (a trimmed page could return from another device), so tossed placeholders still hold a slot (d4); at 48 that costs far less. The levelling rules (art-skill.ts) were not touched. The fuzz laws now exercise the trim for real (books of up to 68 marks, 240 possible drawings, 400 triples: about every second merge hits the cap): commutative, associative, idempotent still hold. Tests that said twelve now use `BOOK_MAX`; a new test keeps twenty drawings and reaches the oldest with the arrows. Browsing a long book is one page per press (no key repeat, no jump keys); say so if that is too slow.
   - Chrome (d8): `paintBook` in activities/sketchbook.ts paints a brown cover with an ink edge, a cream-grey sheet inset from it, wire rings and punched holes down the left, and the drawing laid on the sheet with a pencil-grey edge (the dark field is gone). Seen at 960x576 (3x), 1280x768 (4x), 320x192 (1x) and phone 390x844 with touch emulation: the three candidates side by side at 3x, then the chosen one at all four. First phone render had the name and note over the rings and the note touching TOSS; the words now start right of the rings and the narrow note is one short line ("ARROWS LOOK. T TOSS. E CLOSE."). A test checks every painted colour is in the palette and nothing leaves the card. No readable text in the art.
   - Checks: npm test 219 files, 5169 tests with 1 skipped (was 5167: one new test for the cap, one for the chrome, the fuzz made stronger); npm run build, npm run sprites (git clean), check:dist and issues:check --validate pass (re-run after the last edit, see the review entry below).
-- 2026-12-03 (reviewer 2, of commit 4eb8e331: the spiral card and the 48 cap): verdict APPROVE. d7 stays open for Marc (48 or every drawing); that is his call, not a failure.
+- 2026-12-03 (reviewer 2, of commit 4eb8e331: the spiral card and the cap): verdict APPROVE. d7 stays open for Marc (48 or every drawing); that is his call, not a failure.
   - Checks, in the worktree: npm test 219 files, 5169 passed, 1 skipped; npm run build ok; npm run sprites leaves git clean; check:dist ok; issues:check --validate 306 valid. `git diff main...HEAD --stat`: 14 files, all 261's (sketchbook, drawing/works and kinds, tasks, apartment, game, interactable, sync/gen, three updated tests, this file); art-skill.ts untouched (empty diff); no other issue file, PLAN.md, .claude or reference-photos changed.
   - Card, seen in a dev server (headless Chrome, save with ?skillrecord=art:5:0 and eight written marks, walked to the standing desk, Tab x4 to LOOK AT SKETCHBOOK, E). At 320 x 192, 960 x 576, 1280 x 768 and phone 390 x 844 (touch emulation, 3x pixels): it reads as a spiral sketchbook at first glance, even at 1x: brown cover with an ink edge, a warm grey-white sheet, a column of wire rings with dark punched holes down the left, the drawing laid on the sheet with a thin pencil-grey edge. It is calm (brown, grey-white, ink, the drawing's own colours; nothing bright, nothing moves). Wide: the name, the note and the two arrows sit in the right column, TOSS bottom right; none touches the rings, the picture or each other; the picture has equal margins. Phone: picture on top with an arrow button at each side clear of the rings and the picture, the name with TOSS on its right and the one-line note under it; the words start a few pixels right of the holes (close but not touching) and TOSS has about two native pixels of air above the note (tight, readable, no overlap). No clipping at any size; the dimmed room shows round the card. No readable text in the art; palette colours only (also checked by the new test over every fillRect).
   - The 48 cap, reproduced rather than taken on trust (fresh Chrome profiles, reduced motion on, works.book read from localStorage after every step). Drawings finished and closed alternately with E and Esc: each one kept at once (book 1; 1,2; 1,2,3; 1,2,3,4). A book seeded with 47 then drawn 3 more: 48 after the first, then the oldest falls out each time (2..49, 3..50): the cap is exactly 48 and trims the oldest. A seeded book of 60 loads as the newest 48 (n 13 to 60) after a reload; the card reaches the oldest of them with left presses and T tossed it (the book stays 48 entries, the oldest now a placeholder, as d4 says). Reload keeps the book.
@@ -157,3 +166,4 @@ a Look at the sketchbook task and a card with a left and right browse and TOSS; 
   - Merge laws with the bigger cap, my own fuzz outside the repo (20,000 random triples of books of up to 78 marks, 30 percent tossed, 18,999 of 20,000 triples hit the 48 trim): where one drawing has one `n` on every copy (as the game makes it): commutative 0 failures, associative 0, idempotent 0. Where the same drawing carries different `n` on different copies: commutative and idempotent hold, associative fails in 3,480 of 20,000. That is the case I recorded in the first review (the game cannot make it: the order is copied with the drawing); the larger cap does not change it. Not a failure.
   - Criteria: the card now matches the stated sketchbook look (d8); the standard checks pass; no readable text, palette only; unverified items listed. Nothing else changed since the first approval except what the commit says.
   - PLAN.md table needs updating by the planner (261 done) if not already. Branch to merge: issue/261-sketchbook-look.
+- 2026-12-03 (author, Marc's answers): d7 answered by Marc: keep the book at twelve, the encoding unchanged; d9 (backing out of the reveal keeps nothing) answered: keep as now, nothing changed. `BOOK_MAX` is back to 12 (drawing/kinds.ts, comments in works.ts), the 48 note and the `needs` entry are gone, the test that kept twenty now keeps twelve of twenty and reaches the oldest of them with the arrows, and the summary says twelve again. The merge fuzz still exercises the trim (books of up to 32 marks over 240 possible drawings). The spiral card (d8) stays. Tossed placeholders still hold a slot: I looked for a way to bound them apart from pages and there is none that keeps commutative, associative and idempotent (counterexample in `unverified:`), so it is stated rather than fixed.

@@ -21,3 +21,4 @@ a Look at the sketchbook task and a card with a left and right browse and TOSS; 
 
 ## Progress log
 - 2026-11-30 (planner): filed on main from the drawing design (issues 256 and 258) after Marc's answers.
+- 2026-12-03 (planner): ART skill and Draw task (260) are merged, with works.book and works.here in src/game/drawing/works.ts, the draw activity in src/game/activities/draw.ts and the 4x result card reusing Examine's layout. Marc: 261 is next. ART now has 10 levels with six looks paired; drawings are kept with the look they were made at; generator version 1 is frozen (260 d12). Build on those; the book holds the last 12 and a drawing hung later (262, 263) is kept by its place record, so toss only removes from the book. The Look task is offered once there is a drawing; it is not a way to level and counts nothing (do not add its id to the art row).

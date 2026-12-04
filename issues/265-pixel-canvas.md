@@ -2,13 +2,14 @@
 id: "265"
 title: "The pixel canvas as pure code"
 short: "Pixel canvas"
-status: review
+status: done
 owner: marc + claude
 depends_on: []
 summary: "A tested pixel grid with palette indices, fill, line, undo and redo and the .sprite text reader, shared by the sprite editor and painting."
 kind: build
 changelog: none
 unverified:
+  - "Reviewer round 2 (2026-12-03): still nothing drawn on screen (no rendering in this stage); only Node (vitest) and one Chrome (the author's earlier run) were used, no second engine; the ART level for each palette tier is left to a later stage."
   - "Reviewer (2026-12-03): no pixel was drawn on screen and no rendering exists in this stage; only Node and the vite dev server (curl of src/pixel/*.ts and palette.json?import, all 200) were used here, no browser; which ART level each palette tier belongs to is left to a later stage."
   - "Nothing was drawn on screen: this stage has no rendering. The dev server was checked with a throwaway page in headless Chrome (src/pixel imported, a sprite fetched, parsed and serialised back identically), then the page was deleted."
   - "Only one JavaScript engine (Node and Chrome on one machine) was used; the code is plain integer arithmetic, so other browsers are expected to agree but were not run."
@@ -41,3 +42,8 @@ Stage 1. src/pixel/, no DOM and no node:fs; PixelGrid, Palette (from art/palette
     - [ ] Add a test for it (huge width, huge height, both huge, and the largest size that is accepted), and say in the issue what the cap is.
   - Not a blocker, for the author's note only: PixelGrid's constructor has the same unbounded allocation for a caller that passes a huge size; the cap above covers the reader, which is the one that takes outside text.
 - 2026-12-03 (claude): round 2, review finding fixed: parseSprite allocated the grid from the declared size before checking it (a huge size threw or hung). Now the size is capped at 1024 on a side (MAX_SIDE in grid.ts; the largest sprite is 80x96) before anything is allocated: parseSprite returns an error and no grid, and the PixelGrid constructor gives an empty grid for a bigger or bad size. Test added (huge width, height, both, 1025, the 1024 edge, constructor). Ticked: cap before allocating and never throw; test; cap stated here.
+- 2026-12-03 (reviewer, independent, round 2): verdict APPROVE. Standard checks run by me in the worktree: npm test 215 files, 5062 passed, 1 skipped; npm run build ok; npm run sprites leaves git clean; check:dist ok; issues:check --validate ok (306 valid, one unrelated length warning on 270).
+  - Round 1 checklist: (1) cap before allocating, never throws: pass. My throwaway test (deleted, not committed) gave a 'too big (the most is 1024 on a side)' error and no grid for 99999999999x99999999999, 40000x40000, 1025x8, 8x1025 and a 23-digit width, all instantly (whole run under 100 ms); 1024x1024 is accepted and allocates a grid; 0x0, 00008x00008, '1e3x8', '-1x8' and '8X8' behave sensibly and never throw. PixelGrid constructor given NaN, Infinity, 1.5, -1, 1025, 2**31 or 0 gives an empty grid and every op on it (fill, line, flip, shift) is safe. (2) test added and cap stated in the issue (1024 a side, MAX_SIDE in grid.ts): pass; the author's test covers huge width, height, both, 1025, the 1024 edge and the constructor.
+  - Regression check of round 1 claims: all 573 files in art/src still parse with no errors and serialise byte for byte; the earlier 150 x 11 mutations comparison against sprite-lib was not rerun, but the diff since my review touches only the size check, MAX_SIDE, one test and the issue file.
+  - Note, not a blocker: a header of 1025 to 1024+ sides that sprite-lib would accept now gets a size error from parseSprite (no real sprite is over 80x96). Scope: round 2 changed only grid.ts, sprite-text.ts, pixel.test.ts and this file; nothing from reference-photos/.
+  - Unverified, recorded in the front matter: nothing drawn on screen (no rendering here); only Node and one Chrome; ART level per palette tier left to a later stage. Planner: update the PLAN.md table (only the planner edits it) and add 265 to 242's depends_on if not done.

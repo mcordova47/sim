@@ -270,8 +270,10 @@ describe("the papers on the door", () => {
       expect(b.y).toBeGreaterThanOrEqual(50);
       expect(b.y + b.h).toBeLessThanOrEqual(58);
     }
-    expect(boxes.some((b) => b.x >= 100 + 20)).toBe(false);
-    expect(boxes.some((b) => b.x >= 100 + 12 && b.x < 100 + 20)).toBe(true);
+    expect(boxes.some((b) => b.x >= 100 + 29)).toBe(false);
+    expect(boxes.some((b) => b.x >= 100 + 21 && b.x < 100 + 29)).toBe(true);
+    // nothing over the handles (columns 13 to 17), the seam between them or the badge (columns 3 and 4)
+    expect(boxes.some((b) => b.x < 100 + 19)).toBe(false);
     expect(paintCount(0)).toBe(0);
   });
   it("gives the same drawing the same magnet every time", () => {

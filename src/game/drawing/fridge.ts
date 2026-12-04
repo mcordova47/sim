@@ -7,9 +7,9 @@ import { markKey, FRIDGE_PLACES, type Mark } from "./works";
 // who can hang what. Pure data and a painter that takes a canvas context; the game and the two cards (activities/hang-drawing.ts and
 // fridge-door.ts) share it.
 
-// A paper's top left on the 32 x 32 fridge sprite: one, in the middle of the door strip (the 7 pixels under the top edge), 8 x 6. The magnet is
+// A paper's top left on the 32 x 32 fridge sprite: one, on the right-hand door face of the strip (the 7 pixels under the top edge), 8 x 6, clear of the handles (columns 13 to 17) and the badge so it does not look like it blocks the doors (Marc, issue 262). The magnet is
 // 2 pixels wide on the sprite's top edge, above the paper's middle (docs/drawing-mockups picture 06).
-export const PAPER_SPOTS: readonly { x: number; y: number }[] = [{ x: 12, y: 1 }];
+export const PAPER_SPOTS: readonly { x: number; y: number }[] = [{ x: 21, y: 1 }];
 
 // The palette keys the page is drawn with (generator.ts `K`): the page's own white is `6`, a paper on the door is the cream `a`, the door's steel
 // is the mist `5`, and the magnets are one of these.

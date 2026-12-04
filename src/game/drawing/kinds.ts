@@ -29,5 +29,6 @@ export const SIZES: readonly DrawSize[] = [PAGE, FRAME, PAPER];
 // The snake is drawn on the page only: the elephant cannot be read smaller (section 4.5).
 export const PAGE_ONLY: readonly Subject[] = ["snake"];
 
-// The sketchbook keeps the last twelve (section 4.6).
+// The sketchbook keeps the last twelve (section 4.6; Marc kept it at twelve in issue 261 d7: a longer book is tiresome to browse). Tossed
+// placeholders count in it (works.ts).
 export const BOOK_MAX = 12;

@@ -17,6 +17,10 @@ export interface Mark {
   m?: number;
   // the generator version it was made with, left out for version 1
   v?: number;
+  // 1 when it was tossed (issue 261): the mark stays in the saved list as a hidden placeholder, so the union of two devices cannot bring a tossed
+  // page back (a page one device threw away would otherwise return from the other), and it keeps its place in the newest `BOOK_MAX`, so the merge
+  // stays commutative, associative and idempotent. It is never drawn or counted. Left out for a page that is kept.
+  x?: 1;
 }
 
 // Which subjects have been drawn at the ART level you are at now (issue 260): the Draw list offers the others. `l` is the ART level it
@@ -39,7 +43,7 @@ const MAX_N = 2147483647;
 // One mark read tolerantly: junk is null, a field out of range makes the whole mark junk, and the defaults are left out (m 0, v 1).
 export function parseMark(raw: unknown): Mark | null {
   if (!isRecord(raw)) return null;
-  const { s, k, l, n, m, v } = raw;
+  const { s, k, l, n, m, v, x } = raw;
   if (!whole(s, 0, 4294967295) || !whole(k, 0, SUBJECTS.length - 1) || !whole(l, 1, LEVELS)) return null;
   const mark: Mark = { s, k, l };
   if (n !== undefined) {
@@ -54,6 +58,7 @@ export function parseMark(raw: unknown): Mark | null {
     if (!whole(v, 1, 1000000)) return null;
     mark.v = v; // a version newer than this build is kept (so a sync does not lose it) and drawn as nothing (index.ts `makeMark`)
   }
+  if (x === 1) mark.x = 1;
   return mark;
 }
 
@@ -62,7 +67,7 @@ export const markKey = (x: Mark): string => `${x.s}.${x.k}.${x.l}.${x.m ?? MEDIU
 const keyParts = (x: Mark): number[] => [x.s, x.k, x.l, x.m ?? MEDIUM_DRAWING, x.v ?? DRAWING_VERSION];
 
 // The one fixed order the book is trimmed by: newest first (larger `n`; no `n` is the oldest), then by the inputs, so the same set of marks gives
-// the same twelve whatever order it was joined in (this is what keeps the merge associative).
+// the same newest pages whatever order it was joined in (this is what keeps the merge associative).
 function newestFirst(a: Mark, b: Mark): number {
   const dn = (b.n ?? -1) - (a.n ?? -1);
   if (dn !== 0) return dn;
@@ -72,13 +77,16 @@ function newestFirst(a: Mark, b: Mark): number {
   return 0;
 }
 
-// The union of any number of lists of marks, one per drawing (the larger `n` wins), the newest `BOOK_MAX` of them, oldest first.
+// The union of any number of lists of marks, one per drawing (the larger `n` wins; a toss is sticky: tossed on either side is tossed), the newest
+// `BOOK_MAX` of them (tossed placeholders count in them), oldest first.
 export function mergeBooks(...books: readonly (readonly Mark[])[]): Mark[] {
   const byKey = new Map<string, Mark>();
   for (const book of books) {
     for (const x of book) {
       const had = byKey.get(markKey(x));
-      if (!had || (x.n ?? -1) > (had.n ?? -1)) byKey.set(markKey(x), x);
+      const tossed = x.x === 1 || had?.x === 1;
+      const winner = !had || (x.n ?? -1) > (had.n ?? -1) ? x : had;
+      byKey.set(markKey(x), tossed && winner.x !== 1 ? { ...winner, x: 1 } : winner);
     }
   }
   return [...byKey.values()].sort(newestFirst).slice(0, BOOK_MAX).reverse();
@@ -123,7 +131,7 @@ export const worksField = (works: { book: Mark[]; here?: Here | undefined } | un
   return { works: works.here ? { book: works.book, here: works.here } : { book: works.book } };
 };
 
-// The sketchbook: the last twelve works, oldest first. The 13th makes the oldest fall out without a word (section 4.6).
+// The sketchbook: the last twelve works (`BOOK_MAX`), oldest first. The 13th makes the oldest fall out without a word (section 4.6).
 export class Sketchbook {
   private book: Mark[] = [];
   private here: Here | undefined;
@@ -160,12 +168,13 @@ export class Sketchbook {
     this.onChange();
   }
 
+  // The pages that can be looked at: the book without the tossed placeholders, oldest first.
   list(): readonly Mark[] {
-    return this.book;
+    return this.book.filter((x) => x.x !== 1);
   }
 
   get size(): number {
-    return this.book.length;
+    return this.list().length;
   }
 
   // Keeps a new work made now, numbering it after the newest. `m` and `v` are left out for drawing at the current version. Returns the stored mark.
@@ -174,17 +183,19 @@ export class Sketchbook {
     if (!made) throw new RangeError("not a work that can be kept");
     const top = this.book.reduce((hi, x) => Math.max(hi, x.n ?? 0), 0);
     made.n = Math.min(top + 1, MAX_N);
-    this.book = mergeBooks(this.book, [made]);
+    // The very same drawing made again after it was tossed is a new page, not the old one's placeholder.
+    this.book = mergeBooks(this.book.filter((x) => markKey(x) !== markKey(made)), [made]);
     this.onChange();
     return made;
   }
 
-  // Throws one away (the only way besides the book rolling over). False when it is not in the book.
+  // Tosses one (the only way besides the book rolling over). It stays as a hidden placeholder so a sync cannot bring it back. False when it is
+  // not a page in the book.
   remove(work: Mark): boolean {
     const key = markKey(work);
-    const next = this.book.filter((x) => markKey(x) !== key);
-    if (next.length === this.book.length) return false;
-    this.book = next;
+    const at = this.book.findIndex((x) => markKey(x) === key && x.x !== 1);
+    if (at < 0) return false;
+    this.book = this.book.map((x, i) => (i === at ? { ...x, x: 1 as const } : x));
     this.onChange();
     return true;
   }

@@ -81,6 +81,9 @@ const CONTENT: Task[] = [
   // Draw (issue 260): at the standing desk, with the sketchbook. The activity (activities/draw.ts) runs the list, the six-second reveal and the card
   // itself; the points are the base, whatever the drawing looks like. The skill ART counts it (config.ts SKILLS).
   { id: 'draw', name: 'Draw', prompt: 'Draw', duration: 0, points: 55 },
+  // Look at the sketchbook (issue 261): the same desk, next to Draw, offered once there is a drawing in the book. A look, like Examine: no points
+  // (so nothing to farm and nothing to level: its id is not in the ART row), no cooldown, and it always ends quietly (activities/sketchbook.ts).
+  { id: 'look-sketchbook', name: 'Look at sketchbook', prompt: 'Look at sketchbook', duration: 0, points: 0, cooldown: 0, sketchbook: true, activity: { type: 'sketchbook' } },
   // No cooldown (issue 068): the menu is always open to you. It pays only for a change of
   // record, at most once per MUSIC.payoutEveryMinutes (activities/record-player.ts).
   { id: 'record-play', name: 'Choose a record', prompt: 'Choose a record', duration: 2, points: 25, cooldown: 0 },
@@ -359,6 +362,7 @@ const LOOKS: Record<string, Pick<Task, "pose" | "held">> = {
   "study-spanish": { pose: "type-desk", held: "laptop" },
   journal: { held: "book" },
   draw: { held: "book" },
+  "look-sketchbook": { held: "book" },
   guitar: { pose: "guitar", held: "guitar" },
   sleep: { pose: "sleep-bed" },
   shower: { pose: "shower-tub" },

@@ -2,7 +2,7 @@
 id: "274"
 title: "Audit: how much storage the save and the sync use, and a budget"
 short: "Storage audit"
-status: review
+status: in-progress
 owner: marc + claude
 depends_on: []
 summary: "Measure the real size of the save and the sync document, find what grows, and set a budget before more content lands."
@@ -72,3 +72,7 @@ Marc (2026-12-04) saw the painting and sculpting storage numbers and feels we ar
     - [ ] Option 1 saving: 9.7 KB becomes about 10.4 KB.
     - [ ] Spare column in section 5: recompute against 1,024-byte KB (or change the budgets to round decimal numbers in test and note together).
 - 2026-12-04 (claude): review round 2 items fixed in the note (24 to 36 tracks saves 10.4 KB; spare column in 1,024-byte KB: 24.4, 19.7 and 5.2, 6.1 and 1.8; stats 5 percent). Not re-reviewed (two rounds done): numbers only, no code change.
+- 2026-12-04 (review round 3, fresh agent): verdict CHANGES NEEDED, one small unit error in the note introduced by the round 2 fix; everything measured is right. Re-ran `STORAGE_REPORT=1 npx vitest run src/game/sync/storage-budget.test.ts` (13 pass) and compared to the note and this log: progress 876 / 4,498 / 8,352; tracks local 77 / 3,706 / 13,018; doc 954 / 5,722 / 39,484; planned doc 954 / 10,103 / 49,950; local total 2,951 / 27,341 / 90,293; 36 tracks 31,069; breakdown (decor 3,181, stats 2,148, works 1,218, others 1,669); widest track 822, typical 250; planned pictures 10,296 and 14,568; hostile 93,716; design max 54,294; 12 tracks at 2 KB 27,600; deflate 4,370, 1,232 and 1,921 for 10,102. All match. Limits (maxTracks 36 and 12, 60,000 hide-sync) match config. `npm test` 223 files / 5,280 pass; `npm run build` ok; `issues:check --validate` 309 valid (only the 268 to 270 summary-length warnings). Diff is the note, the test and this file only. Percentages re-derived: 38, 72, 83, 79, 8, 5, 3, 4 all right; pasted-save share is 19 percent (note 20, trivial).
+  - FAIL (note section 5 "Spare" column, and the units in sections 5 and 6): section 5 says "a KB here is 1,024 bytes" and the budgets are 32 * 1024 and 16 * 1024, but the round 2 spare figures are bytes divided by 1,000. In 1,024-byte KB: progress 32,768 - 8,352 = 24,416 = 23.8 KB (note 24.4); tracks 19,750 = 19.3 KB (note 19.7); tracks with 2 KB tracks 5,168 = 5.0 KB (note 5.2); pictures 6,088 = 5.9 KB (note 6.1); pictures at design max 1,816 = 1.8 KB (ok). The 60,000 rows are also decimal: 10,050 = 9.8 KB (note 10.0) and 5,706 = 5.6 KB (note 5.7); 131,072 - 93,716 = 36.5 KB (note 37). Round 2's FAIL 2 asked for 1,024 units but its own recomputation divided by 1,000, so the original 23 and 19 were nearer right; the fix went the wrong way. Likewise option 1's "10.4 KB" is 10,356 bytes in decimal KB (10.1 in 1,024 KB) and "31.1 KB" for the tracks is decimal.
+  - To do (author):
+    - [ ] Pick one unit for the whole note and say so once at the top: simplest is "KB means 1,000 bytes except where a budget is written 32 * 1024 in the test" or give the Spare column in bytes (24,416; 19,750; 5,168; 6,088; 1,816; 10,050; 5,706; 36,356) and drop the "a KB here is 1,024 bytes" sentence. Either way the numbers in the table must agree with the stated unit.

@@ -32,7 +32,10 @@ decisions:
       - "repurpose Outfits into an Equip page with Outfits and Frames as submenus, and audit every menu for crowding in this issue"
       - "keep Outfits as is, add Frames as its own page"
     recommendation: "repurpose Outfits into an Equip page"
-    status: open
+    status: answered
+    answer: "repurpose Outfits into an Equip page with Outfits and Frames as submenus, and audit every menu for crowding in this issue"
+    by: marc
+    on: 2026-12-04
 needs: []
 ---
 

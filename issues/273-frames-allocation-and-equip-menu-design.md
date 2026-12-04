@@ -5,7 +5,7 @@ short: "Frames and equip menu design"
 status: todo
 owner: marc + claude
 depends_on: ["263", "264", "176"]
-summary: "Design how paintings get framed and hung (n blank frames, allocation, wall options, examine) and how the pause menus stop being crowded."
+summary: "Design how paintings get framed and hung, with n blank frames, an allocation screen, and less crowded menus."
 kind: design
 changelog: none
 decisions:

@@ -42,7 +42,7 @@ export class ToastQueue {
   // `still` (reduced motion, issue 254): the toast does not slide, it only fades in and out.
   push(title: string, description: string, still = false): void {
     const inner = UI.toastWidth - 2 * UI.toastPadding;
-    this.waiting.push({ title, lines: wrapText(description, inner, textWidth), still });
+    this.waiting.push({ title, lines: description ? wrapText(description, inner, textWidth) : [], still });
   }
 
   get idle(): boolean {

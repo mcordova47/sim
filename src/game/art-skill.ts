@@ -8,8 +8,7 @@ import { ART_LEVELS, LEVELS, SUBJECTS, type Subject } from "./drawing/kinds";
 // look 5 and level 10 look 6. The look is what a drawing is made with (`Mark.l`); the level is the skill.
 //
 // How a level is earned: the two levels of a pair share one pool (issue 272). The Draw list offers only the subjects of the pool not yet drawn
-// in the pair; the first level asks for the smaller half of it and the second for the rest. So a finished drawing is always a new subject for the level, which makes "draw each offered subject once" the same thing as
-// "N more finished sessions", and the skills table's plain increments (`SkillLevel.more`, `settleSkill`) carry it with no change to the
+// in the pair, so every subject is seen; the pair asks for `rounds` times its pool (the first level the smaller half, the second the rest). Each finished drawing is one more session, so the skills table's plain increments (`SkillLevel.more`, `settleSkill`) carry it with no change to the
 // level-up code. `more` is not a number picked by hand: it is worked out here from how many subjects are unlocked at the level it is earned
 // at (`pool`), so unlocking a subject changes the table in one place and the arithmetic follows. The only thing saved beside the skill
 // record is which subjects were drawn at the current level (the `here` record in drawing/works.ts, keyed by `poolKey`), because the list needs it.
@@ -26,6 +25,10 @@ export const ART_SKILL = {
   } as Readonly<Record<number, readonly Subject[]>>,
   // The look (1 to 6) each level draws with (d5).
   looks: [1, 1, 2, 2, 3, 3, 4, 4, 5, 6] as readonly number[],
+  // The pace, the one number to tune (issue 272 d3): how many times over a pair's pool is drawn before the pair is finished (and a level
+  // outside a pair draws its pool). 1 is each subject once (41 drawings to level 10), 2 twice (82), 3 three times (123). Within a round no
+  // subject is offered twice, so every unlocked subject is seen; after it the whole list is offered again.
+  rounds: 2,
   // Levels that share a look and so share a pool: the earlier asks for the smaller half (floor), the later for the rest (d6). Levels
   // outside a pair (9 and 10) ask for the whole pool.
   pairs: [
@@ -61,33 +64,35 @@ export function poolKey(level: number): number {
   return pair ? pair[1] : at;
 }
 
-// How many drawings a level asks for before the next one (issue 272: a pair shares ONE pool). The earlier level of a pair asks for the smaller
-// half of its pool (rounded down). The later level asks for everything left of the pair's pool: its own pool (which may have grown, a subject
-// unlocked at the later level joins) minus what the earlier level used, so by the end of the pair every subject has been drawn once. A level
-// that has its look to itself (9 and 10) asks for the whole pool. Never less than 1. The top level asks for nothing (no next level), so this
-// answers its whole pool for completeness.
+// How many drawings a level asks for before the next one (issue 272: a pair shares ONE pool). The pair asks for `rounds` times its pool in all
+// (the later level's pool, which includes what unlocked in the pair). The earlier level asks for the smaller half of that (rounded down, with
+// its own smaller pool), the later for the rest, so earlier levels are the easier ones. A level that has its look to itself (9 and 10) asks for
+// its whole pool `rounds` times over. Never less than 1. The top level asks for nothing (it has no next level), so this answers the same
+// for completeness.
 export function drawingsNeeded(level: number): number {
   const at = clampLevel(level);
   const pair = ART_SKILL.pairs.find((x) => x.includes(at));
-  if (!pair) return Math.max(1, pool(at));
-  const first = Math.floor(pool(pair[0]) / 2);
-  return Math.max(1, at === pair[0] ? first : pool(at) - first);
+  if (!pair) return Math.max(1, pool(at) * ART_SKILL.rounds);
+  const first = Math.floor((pool(pair[0]) * ART_SKILL.rounds) / 2);
+  return Math.max(1, at === pair[0] ? first : pool(pair[1]) * ART_SKILL.rounds - first);
 }
 
-// The plain words of each level (the skills page's row and footer, and the level-up toast's line). Short, in the game's deadpan capitals.
+// The words of each level (the skills page's row and footer, and the level-up toast's line). A level's line says only what it UNLOCKS to draw
+// (issue 272 d4): the look of the drawings improves silently, so nothing here says the drawings got better. A level that unlocks nothing has
+// no line (the toast is just "ART n/10", the footer is blank), and its name is a neutral deadpan phrase that does not describe the pictures.
 // Words of the unlocks that are not built yet (the fridge, frames, paint by numbers, painting, sculpting) are left out until their issues
 // land, which reword the line of the level that unlocks them (a wording change, not a rule change, so no epoch).
 const WORDS: readonly (readonly [id: string, name: string, line: string])[] = [
-  ["pen", "ONE PEN, ONE PAGE", "THE DRAWINGS ARE ONE COLOUR."],
+  ["pen", "A PEN AND A PAGE", ""],
   ["more", "A LITTLE MORE TO DRAW", "A HOUSE AND A CAT TO DRAW."],
-  ["colour", "NEARLY INSIDE THE LINES", "THE DRAWINGS HAVE COLOUR."],
+  ["again", "KEEPS AT IT", ""],
   ["fish", "MORE TO DRAW", "A FISH AND A LAMP TO DRAW."],
-  ["neat", "NEAT, ON PURPOSE", "THE DRAWINGS HAVE NEAT LINES."],
+  ["still", "STILL AT IT", ""],
   ["face", "A FACE FOR THE PAGE", "A FACE TO DRAW."],
-  ["ground", "A FLOOR TO STAND ON", "THE DRAWINGS HAVE A GROUND."],
-  ["steady", "A STEADY HAND", "THE LINES ARE STEADIER."],
-  ["light", "KNOWS WHERE THE LIGHT IS", "THE DRAWINGS HAVE SHADOWS AND SKY."],
-  ["squiggle", "SIGNS IT WITH A SQUIGGLE", "THE DRAWINGS HAVE A BORDER."],
+  ["desk", "BACK AT THE DESK", ""],
+  ["habit", "A BIT OF A HABIT", ""],
+  ["pens", "PENS EVERYWHERE", ""],
+  ["always", "ALWAYS A PEN IN HAND", ""],
 ];
 
 // The levels as the skills table wants them: `more` for level i + 1 is what level i asks for (the first level has 0).

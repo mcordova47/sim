@@ -2,22 +2,31 @@
 id: "272"
 title: "ART levels: a pair of levels shares one pool"
 short: "ART pair pool"
-status: in-progress
+status: review
 owner: marc + claude
 depends_on: ["260"]
-summary: "Fix: two ART levels that share a look draw from one pool, so the second only offers what the first left, as Marc answered."
+summary: "Fix: two ART levels that share a look draw from one pool, so every subject is seen, and levelling is slower."
 kind: fix
 changelog: none
+unverified:
+  - "The Draw list was seen in the live dev server only with an empty record (level 2 offered six subjects, level 9 offered all nine, wide view); the list with part of a pair already drawn was covered by tests (the activity test reads the list after real drawings) but not captured in a browser, and the phone-width Draw list was not captured."
+  - "The toast and skills-page renders were drawn by the game's own draw code into canvases in the dev server (wide and phone views), not seen as a toast sliding in after a real level-up."
+  - "Whether 82 drawings to level 10 feels slow enough is Marc's to say (d3); it is one number, ART_SKILL.rounds."
+needs:
+  - who: marc
+    kind: try
+    why: "Play the Draw task at a few ART levels and say whether the pace (82 drawings to level 10) feels right."
+    since: 2026-12-03
 decisions:
   - id: d1
     who: agent
     q: "How is the second level's ask computed when a subject unlocks mid-pair (house and cat at level 2, fish and lamp at 4, face at 6)?"
     options:
-      - "ask = the later level's pool minus what the earlier level asked (the pair's whole pool is drawn once)"
-      - "ask = half of the later level's own pool, ignoring the earlier one"
-    recommendation: "ask = the later level's pool minus what the earlier level asked"
+      - "the pair asks `rounds` times the later level's pool (so the unlocked subjects join it); the earlier level asks the smaller half of its own, the later the rest"
+      - "the later level asks half of its own pool, ignoring the earlier one"
+    recommendation: "the pair asks `rounds` times the later level's pool; the later level asks what the earlier did not"
     status: answered
-    answer: "Planner default (Marc's rule, 'the rest', applied to a pool that grows): the earlier level asks floor(pool(earlier) / 2); the later asks pool(later) - that, so the unlocked subjects join the pool and are asked for, and by the end of the pair each subject has been drawn exactly once. Per-level asks 2, 4, 3, 5, 4, 5, 4, 5, 9 (pools 4, 6, 6, 8, 8, 9, 9, 9, 9): 41 drawings to level 10 (was 39). Pool of 9 gives Marc's 4 and 5."
+    answer: "Planner default (Marc's 'the rest', applied to a pool that grows): first = floor(pool(earlier) x rounds / 2); second = pool(later) x rounds - first. A subject unlocked at the later level joins the pool, is offered (only the undrawn ones are offered in the first round) and is asked for. With rounds 1 and a pool of 9 this is Marc's 4 and 5."
     by: agent
     on: 2026-12-03
   - id: d2
@@ -29,6 +38,30 @@ decisions:
     recommendation: "the pair's later level"
     status: answered
     answer: "Planner default: the later level, so a record already saved at level 2 under the old rule still means the same pool, and works.ts (merge: higher key wins, same key unions) needs no code change; only art-skill.ts `poolKey` and the Draw activity use it. A saved record from the old build at level 1 (key 1, below the new key 2) is replaced by the first new drawing, so a player part-way through level 1 may see one subject offered again once (a build that is only on Marc's machine)."
+    by: agent
+    on: 2026-12-03
+  - id: d3
+    who: marc
+    q: "Is the pair-shared pool alone slow enough? Which pace: the pair's pool drawn once (41 drawings to level 10), twice (82) or three times (123)?"
+    options:
+      - "rounds 1: 2, 4, 3, 5, 4, 5, 4, 5, 9 = 41 drawings (the pair-shared pool alone; pool of 9 gives Marc's 4 and 5)"
+      - "rounds 2: 4, 8, 6, 10, 8, 10, 9, 9, 18 = 82 drawings"
+      - "rounds 3: 6, 12, 9, 15, 12, 15, 13, 14, 27 = 123 drawings"
+      - "other (set `ART_SKILL.rounds`, or give per-level numbers)"
+    recommendation: "rounds 2"
+    status: answered
+    answer: "Planner default built: rounds 2. The pair-shared pool alone (41) is barely slower than the 39 Marc found too quick, so it does not meet his second goal; it does meet the first (every subject is seen, and the later level's list shows the subjects not yet drawn first). Doubling keeps 'earlier levels are easier' within a pair (4 then 8, 6 then 10, 8 then 10, 9 then 9). One number, `ART_SKILL.rounds` in src/game/art-skill.ts, retunes the whole table; `more` and the tests follow. After the pool is drawn once the whole list is offered again (so the second round lets the player pick anything)."
+    by: agent
+    on: 2026-12-03
+  - id: d4
+    who: agent
+    q: "How do level-up words read when a level unlocks nothing, and must they avoid saying the drawings look better? (Marc's clarification relayed by the planner)"
+    options:
+      - "a line only for levels that unlock a subject; the others have no line, so the toast is just ART n/10 and the skills footer is blank; neutral level names"
+      - "keep a neutral filler line for the quiet levels"
+    recommendation: "no line for quiet levels"
+    status: answered
+    answer: "Built as the first option. WORDS in art-skill.ts: level 2 'A HOUSE AND A CAT TO DRAW.', 4 'A FISH AND A LAMP TO DRAW.', 6 'A FACE TO DRAW.', every other line empty. Names no longer describe the pictures: A PEN AND A PAGE, A LITTLE MORE TO DRAW, KEEPS AT IT, MORE TO DRAW, STILL AT IT, A FACE FOR THE PAGE, BACK AT THE DESK, A BIT OF A HABIT, PENS EVERYWHERE, ALWAYS A PEN IN HAND. `ToastQueue.push` shows no body for an empty description (a one-row toast, the title alone); the skills page footer is simply blank. A test blocks quality words in names and lines."
     by: agent
     on: 2026-12-03
 ---
@@ -49,3 +82,6 @@ Make the pair share its pool: entering the second level of a pair keeps the subj
 ## Progress log
 - 2026-12-03 (planner): filed on main after Marc played 260 and said levelling does not work as he answered.
 - 2026-12-03 (author): starting. Plan: add `poolKey` (later level of a pair) in art-skill.ts, make `drawingsNeeded` ask the later level pool(later) - floor(pool(earlier)/2), key the Draw activity's reads and writes by it, extend the tests (real playthrough, shared-pool merge, the three laws across both levels of a pair), update docs/drawing-design.md section 8.
+- 2026-12-03 (planner relay of Marc): the pair-shared pool is only the recommended start; the goals are (a) every unlocked subject gets drawn and (b) levelling is not fast. And level-ups must not announce that the drawings improved. Handled as d3 (pace: `ART_SKILL.rounds`, built at 2) and d4 (words) above.
+- 2026-12-03 (author): changes: art-skill.ts (`poolKey`, `rounds`, `drawingsNeeded`, the level words), activities/draw.ts (reads and writes the pool by `poolKey`), achievements/toasts.ts (`ToastQueue.push` with an empty description shows a title-only toast), drawing/works.ts (a comment on `Here` only; merge code unchanged). Asks 4, 8, 6, 10, 8, 10, 9, 9, 18 = 82 drawings to level 10 (was 39). Tests: art-260.test.ts and one skills-page test now allow an empty line. Drew toast and skills-page renders for levels 2 to 8, wide and phone, in the dev server.
+- 2026-12-03 (author): what I saw. Draw list in the dev server (`?skillrecord=art:N:0`, the desk in the afternoon): level 2 wide: CAT, PLANT, MUG, HOUSE, SUN, SNAKE (six, the house and cat joined); level 9 wide: all nine, fits the menu. Level-up words rendered with the game's own draw code (skills page row and footer, and the toast) for levels 2 to 8, wide and phone: a quiet level's toast is the title alone (ART 3/10) in a one-row box, its footer line is blank, the name reads neutrally (KEEPS AT IT); level 4's toast says A FISH AND A LAMP TO DRAW. Checks: npm test 5139 passed, 1 skipped; build, sprites (git clean), check:dist, issues:check --validate pass. Set to review.

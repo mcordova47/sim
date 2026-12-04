@@ -60,7 +60,7 @@ describe("the skills table and the guitar's lines", () => {
           expect(text, text).not.toMatch(/\d/);
           expect(text, text).toBe(text.toUpperCase());
         }
-        expect(l.line, l.line).toMatch(/\.$/);
+        if (l.line !== "") expect(l.line, l.line).toMatch(/\.$/); // a level that unlocks nothing may have no line (ART, issue 272)
         expect(l.line, l.line).not.toMatch(/NEXT|LEVEL|UNTIL|MORE|BETTER|SKILL/);
         for (const view of [DESKTOP_VIEW, NARROW_VIEW]) {
           setView(view);

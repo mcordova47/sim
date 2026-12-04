@@ -3,7 +3,7 @@ import { NO_INPUT, type Controls } from "../input/controls";
 import { AchievementsFeature } from "./achievements/feature";
 import { FakeStorage } from "./achievements/fake-storage";
 import { Stats } from "./achievements/stats";
-import { levelUpToast } from "./achievements/toasts";
+import { ToastQueue, levelUpToast } from "./achievements/toasts";
 import { createActivity } from "./activity";
 import { fakeHost } from "./activities/fake-host";
 import { REVEAL_SECONDS, stepAt, DrawActivity } from "./activities/draw";
@@ -43,11 +43,25 @@ describe("the ART table", () => {
   it("names levels and lines in plain capitals short enough for the toast, and says nothing of what is not built", () => {
     for (const l of art.levels) {
       expect(l.name).toMatch(/^[A-Z ,.']+$/);
-      expect(l.line).toMatch(/^[A-Z ,.']+$/);
+      expect(l.line).toMatch(/^[A-Z ,.']*$/);
       expect(l.line.length).toBeLessThanOrEqual(42);
       expect(l.line).not.toMatch(/FRIDGE|FRAME|PAINT|SCULPT/);
     }
     expect(new Set(art.levels.map((l) => l.id)).size).toBe(10);
+  });
+  it("says only what a level unlocks, never that the drawings got better (issue 272 d4): the quiet levels have no line", () => {
+    const unlocking = Object.keys(ART_SKILL.subjectsAt).map(Number).filter((n) => n > 1);
+    art.levels.forEach((l, i) => {
+      if (i === 0) return;
+      expect(l.line === "", `level ${i + 1}`).toBe(!unlocking.includes(i + 1));
+      expect(`${l.name} ${l.line}`).not.toMatch(/COLOUR|NEAT|LINES|STEADY|SHADOW|SKY|BORDER|GROUND|FLOOR|LIGHT|BETTER|SQUIGGLE|INSIDE/);
+    });
+    // the toast of a quiet level is its title alone
+    expect(levelUpToast({ skill: "art", from: 2, to: 3 })).toEqual({ title: "ART 3/10", line: "" });
+    const q = new ToastQueue();
+    q.push("ART 3/10", "");
+    q.update(0.5);
+    expect(q.views()[0].lines).toEqual([]);
   });
   it("pairs the ten levels onto the generator's six looks: 1-2, 3-4, 5-6, 7-8, 9, 10", () => {
     expect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(lookFor)).toEqual([1, 1, 2, 2, 3, 3, 4, 4, 5, 6]);
@@ -64,26 +78,30 @@ describe("the ART table", () => {
     for (const level of [3, 5, 7, 9, 10]) expect(unlockedAt(level)).toEqual(unlockedAt(level - 1));
     expect(unlockedAt(10).length).toBe(SUBJECTS.length);
   });
-  it("asks the earlier level of a pair for the smaller half of the pool (floor), the later for everything left, and 9 and 10 for the whole pool", () => {
-    // pool of 9 as in the issue's answer: 4 then 5
-    expect(drawingsNeeded(7)).toBe(4);
-    expect(drawingsNeeded(8)).toBe(5);
-    expect([1, 2, 3, 4, 5, 6, 7, 8, 9].map(drawingsNeeded)).toEqual([2, 4, 3, 5, 4, 5, 4, 5, 9]);
-    expect(drawingsNeeded(10)).toBe(9);
+  it("asks the earlier level of a pair for the smaller half of the pair's rounds of its pool (floor), the later for the rest, and 9 and 10 for their whole pool", () => {
+    // a pool of 9 drawn once is Marc's 4 then 5 (rounds 1); the shipped pace is rounds 2
+    expect(ART_SKILL.rounds).toBe(2);
+    expect(drawingsNeeded(7)).toBe(9);
+    expect(drawingsNeeded(8)).toBe(9);
+    expect([1, 2, 3, 4, 5, 6, 7, 8, 9].map(drawingsNeeded)).toEqual([4, 8, 6, 10, 8, 10, 9, 9, 18]);
+    expect(drawingsNeeded(9)).toBe(18);
+    expect(drawingsNeeded(10)).toBe(18);
     // the pair draws its whole pool once: the later level's pool (with what unlocked in it) is exactly what both levels ask together
-    for (const [a, b] of ART_SKILL.pairs) expect(drawingsNeeded(a) + drawingsNeeded(b)).toBe(pool(b));
-    // 41 drawings to level 10
-    expect([1, 2, 3, 4, 5, 6, 7, 8, 9].map(drawingsNeeded).reduce((x, y) => x + y, 0)).toBe(41);
+    for (const [a, b] of ART_SKILL.pairs) expect(drawingsNeeded(a) + drawingsNeeded(b)).toBe(pool(b) * ART_SKILL.rounds);
+    // earlier is easier within a pair
+    for (const [a, b] of ART_SKILL.pairs) expect(drawingsNeeded(a)).toBeLessThanOrEqual(drawingsNeeded(b));
+    // 82 drawings to level 10
+    expect([1, 2, 3, 4, 5, 6, 7, 8, 9].map(drawingsNeeded).reduce((x, y) => x + y, 0)).toBe(82);
   });
   it("keys a pair's shared pool by its later level", () => {
     expect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(poolKey)).toEqual([2, 2, 4, 4, 6, 6, 8, 8, 9, 10]);
   });
   it("never asks for more than is offered", () => {
-    for (let level = 1; level <= 10; level++) expect(drawingsNeeded(level)).toBeLessThanOrEqual(pool(level));
+    for (let level = 1; level <= 10; level++) expect(drawingsNeeded(level)).toBeLessThanOrEqual(pool(level) * ART_SKILL.rounds);
   });
   it("sets each level's `more` from the pool rule, so the table is derived and not guessed", () => {
     expect(art.levels).toBe(ART_LEVELS_TABLE);
-    expect(art.levels.map((l) => l.more)).toEqual([0, 2, 4, 3, 5, 4, 5, 4, 5, 9]);
+    expect(art.levels.map((l) => l.more)).toEqual([0, 4, 8, 6, 10, 8, 10, 9, 9, 18]);
     expect(art.levels.slice(1).map((l, i) => l.more === drawingsNeeded(i + 1)).every(Boolean)).toBe(true);
   });
   it("clamps odd levels", () => {
@@ -132,31 +150,35 @@ describe("the level is earned by drawing each offered subject once", () => {
       const list = offered(level, book.drawnAt(key));
       // the list is exactly the pool minus what the pair has drawn so far, and never empty
       expect(list.length, `level ${level} offers something`).toBeGreaterThan(0);
-      expect(ids(list), `level ${level}`).toEqual(ids(unlockedAt(level)).filter((k) => !pairDrawn.includes(k)));
+      // (once every subject of the pool has been drawn, the whole list is offered again)
+      const fresh = ids(unlockedAt(level)).filter((k) => !pairDrawn.includes(k));
+      expect(ids(list), `level ${level}`).toEqual(fresh.length > 0 ? fresh : ids(unlockedAt(level)));
       let at = level;
       let in_a_level = 0;
       while (at === level) {
-        const pick = offered(level, book.drawnAt(key))[0];
-        expect(pairDrawn.includes(SUBJECTS.indexOf(pick)), `a repeat of ${pick} at level ${level}`).toBe(false);
-        pairDrawn.push(SUBJECTS.indexOf(pick));
+        const now = offered(level, book.drawnAt(key));
+        const pick = now[in_a_level % now.length];
+        // while subjects of the pool are still undrawn, only those are offered (a repeat is never offered in the first round)
+        if (ids(unlockedAt(level)).some((k) => !pairDrawn.includes(k))) expect(pairDrawn.includes(SUBJECTS.indexOf(pick)), `a repeat of ${pick} at level ${level}`).toBe(false);
+        if (!pairDrawn.includes(SUBJECTS.indexOf(pick))) pairDrawn.push(SUBJECTS.indexOf(pick));
         book.noteDrawn(key, SUBJECTS.indexOf(pick));
         const ups = stats.completed(task, { points: 1, repeatFactor: 1, chain: 1 }, 1);
         in_a_level++;
         drawn++;
         at = levelNumber(stats.skillRecord("art"), art.levels);
         if (at !== level) expect(ups).toEqual([{ skill: "art", from: level, to: at }]);
-        expect(in_a_level).toBeLessThanOrEqual(10);
+        expect(in_a_level).toBeLessThanOrEqual(20);
       }
       expect(in_a_level, `level ${level}`).toBe(drawingsNeeded(level));
       expect(at).toBe(level + 1);
       asks.push(in_a_level);
       seenLevels.push(level);
-      // at the end of a pair every subject of its pool has been drawn exactly once
+      // at the end of a pair every subject of its pool has been seen
       if (ART_SKILL.pairs.some((p) => p[1] === level)) expect([...pairDrawn].sort((x, y) => x - y)).toEqual(ids(unlockedAt(level)));
     }
     expect(seenLevels).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
-    expect(asks).toEqual([2, 4, 3, 5, 4, 5, 4, 5, 9]);
-    expect(drawn).toBe(41);
+    expect(asks).toEqual([4, 8, 6, 10, 8, 10, 9, 9, 18]);
+    expect(drawn).toBe(82);
     expect(stats.skillRecord("art")).toEqual({ level: 10, base: null });
   });
   it("reads a level that has moved on as an empty record, so nothing is ever reset by hand", () => {
@@ -516,14 +538,11 @@ describe("Draw in the real game, at the desk", () => {
     drawOne(s);
     expect(offered(1, s.game.sketchbook.drawnAt(poolKey(1))).length).toBe(before - 1);
     expect(s.game.artLevel?.()).toBe(1);
-    drawOne(s);
-    // two drawings at level 1 (the pool rule) and the level is 2: the pair's pool is shared, so the two drawn are not offered again, the
-    // house and cat joined it, and four are left
+    for (let i = 1; i < drawingsNeeded(1); i++) drawOne(s);
+    // level 1 asked for four (its pool of four, once): the level is 2, and the pair's pool is shared, so the four drawn are not offered again
+    // and only the house and cat that joined the pool are left to draw
     expect(s.game.artLevel?.()).toBe(2);
-    const left = offered(2, s.game.sketchbook.drawnAt(poolKey(2)));
-    expect(left.length).toBe(4);
-    expect(left).toContain("house");
-    expect(left).toContain("cat");
+    expect(offered(2, s.game.sketchbook.drawnAt(poolKey(2))).sort()).toEqual(["cat", "house"]);
   });
   it("reduced motion: the finished card at once, no wait", () => {
     const s = setup(true);

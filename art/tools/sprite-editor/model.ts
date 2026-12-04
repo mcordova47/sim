@@ -67,6 +67,7 @@ export class Editor {
 
   /** A new empty sprite (not on disk until saved). Name and size follow the same rules as any file: the tile multiple, icon- sprites free. */
   blank(name: string, width: number, height: number): Loaded {
+    if (!(Number.isInteger(width) && Number.isInteger(height) && width >= 1 && height >= 1)) return { ok: false, errors: [`${name}: the size must be at least 1 x 1`] };
     const probe = parseSprite(`${name}.sprite`, `size: ${width}x${height}\n` + Array.from({ length: height }, () => ".".repeat(width)).join("\n") + "\n");
     if (probe.errors.length || !probe.grid) return { ok: false, errors: probe.errors };
     const r = this.load(name, serialiseSprite(probe.grid));

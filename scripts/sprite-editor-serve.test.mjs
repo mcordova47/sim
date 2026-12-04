@@ -93,6 +93,7 @@ describe('refusals leave the files alone', () => {
       expect(post(app, { name: 'plain', text }).status).toBe(422);
     }
     expect(post(app, { name: 'plain', text: 5 }).status).toBe(400);
+    expect(post(app, { name: 'plain', text: 'size: 0x0\n' }).status).toBe(422);
     expect(read(root, 'plain')).toBe(SPRITE);
   });
 

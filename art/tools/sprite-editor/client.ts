@@ -202,6 +202,8 @@ const KEY_TOOLS: Record<string, Tool> = { p: "pencil", e: "erase", f: "fill", i:
 document.addEventListener("keydown", (e) => {
   const typing = (e.target as HTMLElement).tagName === "INPUT" || (e.target as HTMLElement).tagName === "SELECT";
   const mod = e.metaKey || e.ctrlKey;
+  // In a text box Cmd or Ctrl Z and Y belong to the text; saving still works from there.
+  if (typing && mod && ["z", "y"].includes(e.key.toLowerCase())) return;
   if (mod && e.key.toLowerCase() === "z") { e.preventDefault(); if (e.shiftKey) doRedo(); else doUndo(); return; }
   if (mod && e.key.toLowerCase() === "y") { e.preventDefault(); doRedo(); return; }
   if (mod && e.key.toLowerCase() === "s") { e.preventDefault(); void save(); return; }

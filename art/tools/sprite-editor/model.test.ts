@@ -147,6 +147,7 @@ describe("opening and new sprites", () => {
     bad("../x", 16, 16);
     bad("odd-size", 10, 16);
     bad("zero", 0, 16);
+    bad("empty", 0, 0);
     bad("huge", 5000, 16);
     expect(new Editor().blank("icon-tiny", 7, 7).ok).toBe(true);
   });

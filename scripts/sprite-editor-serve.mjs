@@ -99,6 +99,7 @@ export function createApp({ root, token, port }) {
     if (body.create !== true && !exists) return refuse(404, `There is no sprite called ${name} to save over, so nothing was saved.`);
     const parsed = parseSprite(`${name}.sprite`, text);
     if (parsed.errors.length) return refuse(422, `${parsed.errors[0]} (${parsed.errors.length} problem${parsed.errors.length === 1 ? '' : 's'}), so nothing was saved.`);
+    if (!(parsed.width >= 1 && parsed.height >= 1)) return refuse(422, `${name}: the size must be at least 1 x 1, so nothing was saved.`);
     const comments = text.split(/\r?\n/).filter((l) => l.startsWith('#'));
     const out = serializeSprite(parsed, comments);
     // Render first (it cannot fail on text that parsed), then write both files.

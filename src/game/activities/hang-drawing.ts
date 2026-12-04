@@ -7,10 +7,11 @@ import { BaseActivity, needHost, registerActivity, type ActivityHost } from "../
 import { PAGE } from "../drawing";
 import { SUBJECTS } from "../drawing/kinds";
 import { FRIDGE_PLACES, type Mark } from "../drawing/works";
-import { fridgePlaces, hangable, hexOf, pageRows } from "../drawing/fridge";
+import { fridgePlaces, hangable, hexOf, magnetKey, pageRows } from "../drawing/fridge";
 import { wrapText } from "../dialog";
 import { examineLayout, type Rect } from "./examine";
-import { paintBook, sketchbookLayout, TAP_GRACE, SKETCHBOOK_CARD_SCALE, TOSS_KEYS } from "./sketchbook";
+import { paintFridge } from "./fridge-chrome";
+import { sketchbookLayout, TAP_GRACE, SKETCHBOOK_CARD_SCALE, TOSS_KEYS } from "./sketchbook";
 
 // Hang a drawing (issue 262, docs/drawing-design.md sections 6.3 and 6.4): a task at the fridge, offered from ART level 2 while there is a drawing to
 // hang or one hung. One quiet card over the dimmed room (the sketchbook look), the player standing in front of the fridge facing it with the
@@ -183,7 +184,7 @@ export class HangDrawingActivity extends BaseActivity {
     ctx.fillRect(0, 0, screen.width, screen.height);
     const lay = examineLayout(screen);
     const btn = hangLayout(screen);
-    paintBook(ctx, lay.card);
+    paintFridge(ctx, lay.card);
     const rows = pageRows(mark);
     const w = PAGE.w * SKETCHBOOK_CARD_SCALE;
     const h = PAGE.h * SKETCHBOOK_CARD_SCALE;
@@ -193,6 +194,10 @@ export class HangDrawingActivity extends BaseActivity {
     rows?.forEach((row, y) => {
       for (let x = 0; x < row.length; x++) rect(ctx, row[x], x0 + x * SKETCHBOOK_CARD_SCALE, y0 + y * SKETCHBOOK_CARD_SCALE, SKETCHBOOK_CARD_SCALE, SKETCHBOOK_CARD_SCALE);
     });
+    // the magnet holding the page, over its top edge
+    const mx = x0 + Math.floor(w / 2) - 3;
+    rect(ctx, "1", mx - 1, y0 - 4, 8, 5);
+    rect(ctx, magnetKey(mark), mx, y0 - 3, 6, 3);
     const opts = { color: COLOR.ink, shadow: null } as const;
     const narrow = screen.width < 300;
     const dx = narrow ? 11 : 0;

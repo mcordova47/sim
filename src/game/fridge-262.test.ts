@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { NO_INPUT, type Controls } from "../input/controls";
 import { fakeHost } from "./activities/fake-host";
 import { FridgeDoorActivity, doorCells } from "./activities/fridge-door";
+import { HANDLE, paintFridge } from "./activities/fridge-chrome";
 import { HangDrawingActivity, hangLayout } from "./activities/hang-drawing";
 import { TAP_GRACE } from "./activities/sketchbook";
 import { setTouchHints } from "../render/hints";
@@ -556,5 +557,26 @@ describe("the fridge in the real game", () => {
 describe("markKey", () => {
   it("is the same for the hung copy and the page it came from", () => {
     expect(markKey({ s: 1, k: 1, l: 2 })).toBe(markKey(mk(1, 5)));
+  });
+});
+
+describe("the fridge chrome", () => {
+  it("paints palette colours only, inside the card, wide and narrow, and leaves the content clear of the handle", () => {
+    for (const view of VIEWS) {
+      const card = { x: view.width >= 300 ? 12 : 4, y: view.width >= 300 ? 22 : 16, w: view.width >= 300 ? view.width - 24 : view.width - 8, h: view.width >= 300 ? view.height - 28 : view.height - 18 };
+      const { ctx, boxes } = ctxRecorder();
+      paintFridge(ctx, card);
+      for (const b of boxes) {
+        expect(HEXES.has(b.c), b.c).toBe(true);
+        expect(b.x).toBeGreaterThanOrEqual(card.x);
+        expect(b.y).toBeGreaterThanOrEqual(card.y);
+        expect(b.x + b.w).toBeLessThanOrEqual(card.x + card.w);
+        expect(b.y + b.h).toBeLessThanOrEqual(card.y + card.h);
+      }
+      // the door's steel in the close-up starts right of the handle and ends left of the hinges
+      const { door } = doorCells(view, [0]);
+      expect(door.x).toBeGreaterThanOrEqual(card.x + HANDLE);
+      expect(door.x + door.w).toBeLessThanOrEqual(card.x + card.w - 5);
+    }
   });
 });

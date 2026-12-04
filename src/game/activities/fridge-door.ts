@@ -8,6 +8,7 @@ import { SUBJECTS } from "../drawing/kinds";
 import { FRIDGE_PLACES, type Mark } from "../drawing/works";
 import { hexOf, magnetKey, pageRows, STEEL_KEY } from "../drawing/fridge";
 import { examineLayout, type Rect } from "./examine";
+import { HANDLE, paintFridge } from "./fridge-chrome";
 
 // Look at fridge door (issue 262, docs/drawing-design.md section 6.2): a quiet look at the door in Examine's style, offered once something is hung.
 // A card over the dimmed room shows the door as steel with each hung drawing as a full page at 2x under its magnet, with its plain name below, so
@@ -29,7 +30,8 @@ export interface DoorCell extends Rect {
 // in the steel. A pure function of the view and which places hold a drawing.
 export function doorCells(view: { width: number; height: number }, filled: readonly number[]): { door: Rect; cells: DoorCell[] } {
   const { card } = examineLayout(view);
-  const door = { x: card.x + 8, y: card.y + 8, w: card.w - 16, h: card.h - 26 };
+  // clear of the handle on the left and the hinges on the right
+  const door = { x: card.x + HANDLE + 4, y: card.y + 8, w: card.w - HANDLE - 4 - 10, h: card.h - 26 };
   const perRow = view.width >= 300 ? 3 : 2;
   const rows = Math.ceil(filled.length / perRow);
   const top = door.y + Math.floor((door.h - (rows * CELL_H + (rows - 1) * GAP)) / 2);
@@ -97,8 +99,7 @@ export class FridgeDoorActivity extends BaseActivity {
     ctx.fillRect(0, 0, screen.width, screen.height);
     const { card } = examineLayout(screen);
     const { door, cells } = doorCells(screen, this.hung.map((h) => h.place));
-    rect("1", card.x, card.y, card.w, card.h);
-    rect("6", card.x + 1, card.y + 1, card.w - 2, card.h - 2);
+    paintFridge(ctx, card);
     rect("1", door.x, door.y, door.w, door.h);
     rect(STEEL_KEY, door.x + 1, door.y + 1, door.w - 2, door.h - 2);
     const opts = { color: COLOR.ink, shadow: null } as const;
@@ -120,7 +121,7 @@ export class FridgeDoorActivity extends BaseActivity {
       const name = SUBJECTS[mark.k].toUpperCase();
       drawText(ctx, name, px + Math.floor((CELL_W - textWidth(name)) / 2), py + PAGE.h * DOOR_CARD_SCALE + 4, opts);
     });
-    drawText(ctx, screen.width < 300 ? "TAP TO CLOSE" : "E TO CLOSE", card.x + 10, card.y + card.h - 12, opts);
+    drawText(ctx, screen.width < 300 ? "TAP TO CLOSE" : "E TO CLOSE", card.x + HANDLE + 4, card.y + card.h - 12, opts);
   }
 }
 

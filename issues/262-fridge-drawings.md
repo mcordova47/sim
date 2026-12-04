@@ -2,7 +2,7 @@
 id: "262"
 title: "Drawings on the fridge"
 short: "Fridge drawings"
-status: done
+status: review
 owner: marc + claude
 depends_on: ["260"]
 summary: "Hang a drawing on the fridge door from ART level 2, and look closely at the door."
@@ -101,3 +101,4 @@ the fridge door papers and magnets painted over the fridge sprite (8 x 6, sectio
   - (4) Docs and tests: the new as-built note in docs/drawing-design.md 6.3 and the sync.md row are accurate for the code. Stale text left (nit, not blocking): docs/drawing-design.md line 165 (the rule) still says "Places: one at level 2, two at level 4, three at level 6" and line 349 says "the first fridge has three places"; the as-built note below line 165 supersedes them but the lines contradict it. Whoever next edits that doc (or 263) should fix them. Tests cover the fixed sync cases, the random-document check, the touch-only boxes and the one-place rules.
   - Could not verify: real touch hardware and hand feel, two real devices syncing, other browsers (all in `unverified`).
   - Tell the planner: PLAN.md's table needs 262 marked done; branch to merge is issue/262-fridge-drawings. Issue 263 writes its own ART level 4 line and can reuse `works.hung` place ids; fix the two stale lines in drawing-design.md when touching it.
+- 2026-12-04 (author, Marc's chrome request): both fridge cards now look like the fridge door seen from the front. New `activities/fridge-chrome.ts` (`paintFridge`): ink outline, a soft grey steel edge (lighter top and left), a cream-white enamel panel, a slim dark handle strip with a pale ridge down the left and two hinge nubs on the right edge; palette keys only, nothing readable. Hang a drawing uses it in place of the spiral book (same layout, so the picture, text and arrows keep their room; the picture gets a magnet over its top edge in the drawing's own magnet colour); Look at fridge door uses it round the steel field, which now sits clear of the handle and hinges (`doorCells`), and its close hint moved right of the handle. The touch-only boxes are unchanged. Seen in the dev server (headless Chrome): 1x (320 x 192) and 4x (1280 x 768): the white enamel door with the grey edge, handle left and hinges right, the page with its pencil edge and blue magnet, text and arrows clear of the handle; phone 390 x 844 touch: the same, with HANG and TAKE DOWN boxes; the close-up shows the mist steel field with the page, its magnet and name, and TAP TO CLOSE. One new test (palette only, inside the card, the close-up's field clear of handle and hinges); npm test, build, sprites, check:dist and issues:check re-run below. The skill tests for the sketchbook card are untouched (it keeps its spiral book).

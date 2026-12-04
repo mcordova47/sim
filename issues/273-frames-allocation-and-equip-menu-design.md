@@ -16,7 +16,10 @@ decisions:
       - "with painting (ART 8): the first frame (and perhaps more) comes with the unlock, so ART 4 becomes a quiet level"
       - "still at ART 4, given early so the player has frames waiting"
     recommendation: "with painting (ART 8)"
-    status: open
+    status: answered
+    answer: "Marc: paint by numbers at ART 4, painting and the first frame at ART 7 (sculpting stays at ART 10); so ART 4 is not quiet (paint by numbers), levels 5, 6, 8 and 9 are quiet"
+    by: marc
+    on: 2026-12-04
   - id: d2
     who: marc
     q: "How does the player get more blank frames (n of them)?"
